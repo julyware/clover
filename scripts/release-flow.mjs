@@ -626,27 +626,20 @@ async function confirmPlan() {
 
 function pushBranch() {
   log(`pushing ${branch} to origin ${repo}`);
-  // Output is captured so a rejection can be explained, but ssh still prompts
-  // for the key passphrase on the terminal.
-  const result = spawnSync('git', ['push', 'origin', branch], {
-    cwd: ROOT,
-    encoding: 'utf8',
-    stdio: ['inherit', 'pipe', 'pipe'],
-  });
-  if (result.stdout) process.stdout.write(result.stdout);
-  if (result.stderr) process.stderr.write(result.stderr);
-  if (result.status === 0) return;
-
-  const output = `${result.stdout || ''}${result.stderr || ''}`;
-  if (/rejected|non-fast-forward|fetch first/i.test(output)) {
+  // Must inherit the terminal: git on Windows asks ssh for the key passphrase
+  // through the console, so piping stdout/stderr makes the push fail with
+  // "Permission denied (publickey)" without ever showing a prompt.
+  try {
+    execInherit('git', ['push', 'origin', branch]);
+  } catch (error) {
     fail(
-      `origin/${branch} has commits this checkout does not have, so the release commits were not pushed.\n` +
-        `  git fetch origin\n` +
+      `${error.message}\n` +
+        'If the push was rejected because origin moved:\n' +
+        '  git fetch origin\n' +
         `  git rebase origin/${branch}\n` +
-        `  pnpm release:flow --resume --yes`,
+        '  pnpm release:flow --resume --yes',
     );
   }
-  fail(`git push origin ${branch} exited with ${result.status}`);
 }
 
 async function npmLatest(names) {
