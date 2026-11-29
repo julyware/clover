@@ -179,19 +179,39 @@ export class AcpService {
    */
   readonly loadingSessionId = signal<string | null>(null);
 
+  /** True while restoring the last selected project/session from the server. */
+  readonly isRestoringPreviousSession = signal(false);
+
   /**
    * True until the boot-time selection has been resolved. The read-only viewer
    * instance never boots a selection, so it starts resolved.
    */
   private readonly bootPending = signal<boolean>(!this.readOnly);
 
-  /**
-   * True while the panel has nothing to show yet: still resolving the persisted
-   * selection at startup, or a session load/resume is in flight.
-   */
-  readonly isLoading = computed(() => this.bootPending() || this.loadingSessionId() !== null);
-
+  /** True while the selected agent's subprocess is starting and ACP initialize is in flight. */
+  readonly isAgentStarting = computed(() => {
+    const agentId = this.selectedAgent()?.id;
+    return !!agentId && this.installedAgents().some(
+      agent => agent.id === agentId && agent.status === 'starting',
+    );
+  });
   readonly loadingText = signal<string | null>(null);
+  readonly loadingMessage = computed(() => {
+    if (this.isAgentStarting()) return 'Warming up agent...';
+    if (this.isRestoringPreviousSession()) return 'Restoring previous session...';
+    return this.loadingText() || 'Loading...';
+  });
+  /**
+   * True while the persisted selection is being resolved/restored, a session
+   * load/resume is in flight, or the selected agent is starting.
+   */
+  readonly isLoading = computed(() =>
+    this.bootPending()
+    || this.loadingSessionId() !== null
+    || this.isAgentStarting()
+    || this.isRestoringPreviousSession(),
+  );
+
   readonly processingStartTime = signal<number | null>(null);
 
   readonly activeTodosId = signal<string | null>(null);
@@ -328,7 +348,7 @@ export class AcpService {
    */
   private handleAgentStatusEvent(event: { type: string; payload: any }): void {
     if (event.type === 'agents_status_snapshot') {
-      this.mergeAgentStatuses((event.payload?.agents ?? []) as AgentStatusInfo[]);
+      this.mergeAgentStatuses((event.payload?.agents ?? []) as AgentStatusInfo[], false);
     } else if (event.type === 'agent_status_changed') {
       const agent = event.payload?.agent as AgentStatusInfo | undefined;
       if (agent) this.mergeAgentStatuses([agent]);
@@ -424,7 +444,7 @@ export class AcpService {
       const agents = await this.sseService.listInstalledAgents();
       // 增量合并而非整体覆盖：HTTP 响应可能晚于状态推送到达（状态流先给了
       // 更新的快照），整体 set 会把新状态冲回旧值。
-      this.mergeAgentStatuses(agents as AgentStatusInfo[]);
+      this.mergeAgentStatuses(agents as AgentStatusInfo[], false);
       if (!this.selectedAgent()) {
         this.selectedAgent.set(pickInitialAgent(this.installedAgents()));
       }
@@ -437,7 +457,7 @@ export class AcpService {
    * 将后端推送的 AgentStatusInfo 增量合并进 installedAgents（按 id 匹配）。
    * 内容未变化的 agent 不替换，避免无谓的 signal 写入与下游重算。
    */
-  private mergeAgentStatuses(incoming: AgentStatusInfo[]): void {
+  private mergeAgentStatuses(incoming: AgentStatusInfo[], acceptSameTimestamp = true): void {
     if (!incoming.length) return;
     const byId = new Map(this.installedAgents().map(a => [a.id, a]));
     let changed = false;
@@ -446,6 +466,10 @@ export class AcpService {
       if (!existing) {
         byId.set(info.id, info);
         changed = true;
+        continue;
+      }
+      if (info.lastChecked < existing.lastChecked
+        || (!acceptSameTimestamp && info.lastChecked === existing.lastChecked)) {
         continue;
       }
       if (JSON.stringify(existing) !== JSON.stringify(info)) {

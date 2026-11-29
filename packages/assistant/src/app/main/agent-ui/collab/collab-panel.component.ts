@@ -97,6 +97,7 @@ export class CollabPanelComponent {
   /** Human label per runtime status, shown as a badge inside the agent picker. */
   private static readonly agentStatusText: Record<AgentRuntimeStatus, string> = {
     connected: 'Connected',
+    starting: 'Starting...',
     available: 'Available',
     unknown: 'Status unknown',
     unavailable: 'Unavailable',
@@ -106,6 +107,7 @@ export class CollabPanelComponent {
   /** Css class per runtime status, shared by the status dot and badge. */
   private static readonly agentStatusClass: Record<AgentRuntimeStatus, string> = {
     connected: 'st-connected',
+    starting: 'st-starting',
     available: 'st-available',
     unknown: 'st-unknown',
     unavailable: 'st-unavailable',

@@ -933,9 +933,6 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       }
     };
 
-    // 连接即全量快照：无需前端额外发起一次列表请求。
-    send({ type: 'agents_status_snapshot', payload: { agents: registry.getStatus() }, timestamp: Date.now() });
-
     const unsubscribe = registry.onStatusChange((info) => {
       send({ type: 'agent_status_changed', payload: { agent: info }, timestamp: Date.now() });
     });
@@ -944,6 +941,10 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
     const unsubscribeRemoved = registry.onAgentRemoved((agentId) => {
       send({ type: 'agent_removed', payload: { agentId }, timestamp: Date.now() });
     });
+
+    // Subscribe before the snapshot so a status transition cannot fall between
+    // the initial read and listener registration.
+    send({ type: 'agents_status_snapshot', payload: { agents: registry.getStatus() }, timestamp: Date.now() });
 
     const heartbeat = setInterval(() => {
       if (closed) return;

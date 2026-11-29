@@ -17,6 +17,8 @@ pub enum AgentRuntimeStatus {
     Unavailable,
     /// Installed but the process is not running.
     Offline,
+    /// The agent subprocess is starting and its `initialize` request is in flight.
+    Starting,
     /// Subprocess started and `initialize` succeeded.
     Connected,
 }

@@ -152,7 +152,7 @@
     @if (acpService.isLoading() || settling() || acpService.messages().length > 0) {
       <div class="acp-loading-screen" aria-live="polite">
         <div class="loading-spinner"></div>
-        <p class="loading-text">{{ acpService.loadingText() || 'Loading...' }}</p>
+        <p class="loading-text">{{ acpService.loadingMessage() }}</p>
       </div>
     } @else {
       <div class="acp-chat-empty"></div>

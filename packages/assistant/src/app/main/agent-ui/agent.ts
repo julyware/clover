@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
+import { Component, ElementRef, inject, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AcpService } from "../../shared/acp/acp.service";import type { ProjectInfo } from "../../shared/acp/acp.service";
@@ -82,6 +82,7 @@ export class AgentComponent {
   /** True only in the browser; used to skip rendering the ACP panel during SSR. */
   protected readonly isBrowser = computed(() => isPlatformBrowser(this.platformId));
   readonly filePicker = viewChild(FilePickerDialogComponent);
+  private readonly sidebarContent = viewChild<ElementRef<HTMLElement>>('sidebarContent');
 
   searchQuery = signal('');
   selectedProject = computed(() => this.acpService.getSelectedProjectInfo(this.acpService.selectedProjectPath()));
@@ -275,6 +276,7 @@ export class AgentComponent {
    * the highlight dark while unknown avoids that "wrong → right" transition.
    */
   private readonly selectionPending = signal<boolean>(true);
+  private readonly restoringSidebarSessionId = signal<string | null>(null);
 
   /**
    * Single source of truth for the sidebar highlight: exactly one of
@@ -296,10 +298,11 @@ export class AgentComponent {
    * nothing is highlighted until the real item is known.
    */
   private readonly activeItemKey = computed<string | null>(() => {
-    if (this.selectionPending()) return null;
+    const sessionId = this.activeSessionId();
+    if (this.selectionPending() &&
+        (!sessionId || sessionId !== this.restoringSidebarSessionId())) return null;
 
     const selected = this.selectedProject();
-    const sessionId = this.activeSessionId();
 
     if (selected?.type === 'task' && sessionId &&
         selected.sessions?.some(s => s.sessionId === sessionId)) {
@@ -360,6 +363,12 @@ export class AgentComponent {
       });
     }
 
+    effect(() => {
+      const sessionId = this.restoringSidebarSessionId();
+      if (!sessionId || this.activeSessionId() !== sessionId) return;
+      this.scrollRestoredSidebarItemIntoView(sessionId);
+    });
+
     // Content-first: a session selected from the list (or created by sending a
     // message) opens the chat overlay automatically. Back-to-list clears the
     // session and flips isNewSession back to true, so this won't reopen it.
@@ -407,11 +416,13 @@ export class AgentComponent {
    * is now in use rather than carried over.
    */
   private async hydrateSelection(): Promise<void> {
+    this.acpService.isRestoringPreviousSession.set(true);
     try {
       const p = await this.acpService.getSelectedProject();
       if (p.selectedProject) this.acpService.selectedProjectPath.set(p.selectedProject);
 
       if (!p.selectedSessionId) {
+        this.acpService.isRestoringPreviousSession.set(false);
         // Nothing to restore: end the boot loading state right away instead of
         // waiting for the (still pending) project/task listing.
         this.acpService.finishBoot();
@@ -421,24 +432,66 @@ export class AgentComponent {
       if (!cur) return;
 
       if (cur.type === 'project') {
+        if (p.selectedSessionId && this.layoutService.dockMode() === 'agent-first') {
+          this.layoutService.projectsSectionCollapsed.set(false);
+          this.collapsedProjects.update(collapsed => {
+            if (!collapsed.has(cur.path)) return collapsed;
+            const next = new Set(collapsed);
+            next.delete(cur.path);
+            return next;
+          });
+        }
         await this.loadSessionsForProject(cur.path);
         if (p.selectedSessionId) {
+          this.restoringSidebarSessionId.set(p.selectedSessionId);
           await this.loadSession(p.selectedSessionId);
         }
-      } else if (cur.type === 'task' && cur.sessions?.length > 0) {
-        // task: 页面刷新时加载 session 消息
-        const sessionId = cur.sessions[0]?.sessionId;
-        if (sessionId) {
-          await this.loadTaskSession(cur.id!, sessionId);
+      } else if (cur.type === 'task') {
+        if (this.layoutService.dockMode() === 'agent-first') {
+          this.layoutService.tasksSectionCollapsed.set(false);
+        }
+        if (cur.sessions?.length > 0) {
+          // task: 页面刷新时加载 session 消息
+          const sessionId = cur.sessions[0]?.sessionId;
+          if (sessionId) {
+            this.restoringSidebarSessionId.set(sessionId);
+            await this.loadTaskSession(cur.id!, sessionId);
+          }
         }
       }
     } finally {
       // Whatever happened above, the selection is no longer unknown: let the
       // sidebar highlight resolve (even if it resolves to New Task). A session
       // load that is still in flight keeps `isLoading` true on its own.
+      this.acpService.isRestoringPreviousSession.set(false);
       this.selectionPending.set(false);
+      this.restoringSidebarSessionId.set(null);
       this.acpService.finishBoot();
+      this.scrollActiveSidebarItemIntoView();
     }
+  }
+
+  private scrollActiveSidebarItemIntoView(): void {
+    if (!isPlatformBrowser(this.platformId) || this.layoutService.dockMode() !== 'agent-first') return;
+
+    requestAnimationFrame(() => {
+      const activeItem = this.sidebarContent()?.nativeElement
+        .querySelector<HTMLElement>('.task-item.active, .session-item.active');
+      activeItem?.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  private scrollRestoredSidebarItemIntoView(sessionId: string): void {
+    if (!isPlatformBrowser(this.platformId) || this.layoutService.dockMode() !== 'agent-first') return;
+
+    requestAnimationFrame(() => {
+      const sidebar = this.sidebarContent()?.nativeElement;
+      const items = sidebar?.querySelectorAll<HTMLElement>(
+        '.task-item[data-session-id], .session-item[data-session-id]'
+      );
+      const item = Array.from(items ?? []).find(row => row.dataset['sessionId'] === sessionId);
+      item?.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   getInitial(name: string): string {

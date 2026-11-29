@@ -1037,6 +1037,10 @@
   background: #4ec9b0;
   box-shadow: 0 0 4px #4ec9b0;
 }
+.st-starting {
+  background: #d7ba7d;
+  box-shadow: 0 0 4px #d7ba7d;
+}
 .st-available {
   background: #3794ff;
   box-shadow: 0 0 4px #3794ff;
@@ -1203,6 +1207,11 @@
   color: #4ec9b0;
   border-color: #4ec9b0;
   background: rgba(78, 201, 176, 0.12);
+}
+.ap-badge.st-starting {
+  color: #d7ba7d;
+  border-color: #d7ba7d;
+  background: rgba(215, 186, 125, 0.12);
 }
 .ap-badge.st-available {
   color: #3794ff;

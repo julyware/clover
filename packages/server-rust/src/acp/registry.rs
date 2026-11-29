@@ -395,6 +395,7 @@ impl AgentRegistry {
             handle.set_status(AgentRuntimeStatus::Available, None);
         }
 
+        handle.set_status(AgentRuntimeStatus::Starting, None);
         match client.connect(ConnectParams::default()).await {
             Ok(()) => {
                 handle.set_status(AgentRuntimeStatus::Connected, None);
@@ -671,6 +672,25 @@ mod tests {
             }
         }
         assert!(saw_unavailable, "expected an unavailable status event");
+    }
+
+    #[tokio::test]
+    async fn starting_status_is_broadcast() {
+        let registry = AgentRegistry::new(
+            vec![agent("codex", "codex-acp", None)],
+            Arc::new(EventSink::default()),
+        );
+        let mut rx = registry.subscribe_status();
+        registry
+            .handle("codex")
+            .expect("agent handle")
+            .set_status(AgentRuntimeStatus::Starting, None);
+
+        let event = tokio::time::timeout(Duration::from_millis(500), rx.recv())
+            .await
+            .expect("starting status event")
+            .expect("status event");
+        assert_eq!(event.status, AgentRuntimeStatus::Starting);
     }
 
     #[tokio::test]

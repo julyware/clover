@@ -283,6 +283,11 @@ export class AgentRegistry {
       this.emitStatus(state);
     }
 
+    state.status = 'starting';
+    state.error = undefined;
+    state.lastChecked = Date.now();
+    this.emitStatus(state);
+
     try {
       await connection.connect({ command, args, env });
     } catch (error) {
