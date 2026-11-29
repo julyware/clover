@@ -27,6 +27,25 @@
       <div class="settings-section custom-scroll">
         <h2 class="section-title">General Settings</h2>
 
+        <!-- Language -->
+        <div class="setting-item">
+          <div class="setting-info">
+            <label class="setting-label">{{ 'settings.language.label' | translate }}</label>
+            <p class="setting-desc">{{ 'settings.language.description' | translate }}</p>
+          </div>
+          <div class="setting-control language-control">
+            <select
+              class="setting-select"
+              [ngModel]="selectedLocale()"
+              (ngModelChange)="onLocaleChange($event)"
+            >
+              @for (language of languageOptions; track language.locale) {
+                <option [value]="language.locale">{{ language.label }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
         <!-- Server URL -->
         <div class="setting-item">
           <div class="setting-info">

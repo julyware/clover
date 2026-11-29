@@ -1,0 +1,13 @@
+{
+    "File": "फ़ाइल",
+    "app": {
+        "hello": "नमस्ते {{value}}",
+        "title": "अनुवाद डेमो"
+    },
+    "settings": {
+        "language": {
+            "label": "भाषा",
+            "description": "ऐप की प्रदर्शन भाषा बदलें"
+        }
+    }
+}

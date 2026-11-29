@@ -1,0 +1,13 @@
+{
+    "File": "קובץ",
+    "app": {
+        "hello": "שלום {{value}}",
+        "title": "הדגמת תרגום"
+    },
+    "settings": {
+        "language": {
+            "label": "שפה",
+            "description": "שינוי שפת התצוגה של האפליקציה"
+        }
+    }
+}

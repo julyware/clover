@@ -36,6 +36,8 @@ import { KeepAliveDirective } from './shared/keep-alive.directive';
 import { DockMode, LayoutService } from './main/layout.service';
 import { OverviewComponent } from './main/overview/overview.component';
 import { APP_VERSION } from '../app-version';
+import { TranslatePipe } from './shared/i18n/translate.pipe';
+import { TranslationService } from './shared/i18n/translation.service';
 
 /** Dock 布局项标识，与模板中 #dockIcon 的 @case 分支一一对应 */
 type DockItemId = DockMode;
@@ -76,7 +78,8 @@ interface DockItem {
     standalone: true,
     imports: [UserCenterComponent, SettingsComponent, AstMenuComponent, AstSubmenuComponent, AstTabGroupComponent,
       AstTabComponent, ContentComponent, OverviewComponent, NotificationComponent, TerminalComponent, DatePipe, NgTemplateOutlet,
-        AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, AstModalComponent], // Add TerminalComponent to imports
+        AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, AstModalComponent,
+        TranslatePipe], // Add TerminalComponent to imports
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);
@@ -101,6 +104,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   http = inject(HttpClient);
   injector = inject(Injector);
   private readonly localServer = inject(LocalServerService);
+  private readonly translations = inject(TranslationService);
 
   private hostEl = inject(ElementRef<HTMLElement>);
   private resizeObserver?: ResizeObserver;
@@ -234,6 +238,11 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   constructor(injector: Injector,) {
     super();
     let me = this;
+    afterNextRender(() => {
+      void this.translations.initialize().catch(error => {
+        console.error('Failed to initialize translations:', error);
+      });
+    });
     afterNextRender(() => {
       if (chrome && chrome.tabs) {
         chrome.tabs.getCurrent((val: any) => {

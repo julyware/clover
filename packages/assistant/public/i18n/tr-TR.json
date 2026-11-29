@@ -1,0 +1,13 @@
+{
+    "File": "Dosya",
+    "app": {
+        "hello": "Merhaba {{value}}",
+        "title": "Çeviri demosu"
+    },
+    "settings": {
+        "language": {
+            "label": "Dil",
+            "description": "Uygulamanın görüntüleme dilini değiştirin"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "File": "Ficheiro",
+    "app": {
+        "hello": "Olá {{value}}",
+        "title": "Demonstração de tradução"
+    },
+    "settings": {
+        "language": {
+            "label": "Idioma",
+            "description": "Alterar o idioma de apresentação da aplicação"
+        }
+    }
+}

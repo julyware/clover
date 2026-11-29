@@ -1,0 +1,13 @@
+{
+    "File": "Bestand",
+    "app": {
+        "hello": "Hallo {{value}}",
+        "title": "Vertalingsdemo"
+    },
+    "settings": {
+        "language": {
+            "label": "Taal",
+            "description": "De weergavetaal van de app wijzigen"
+        }
+    }
+}

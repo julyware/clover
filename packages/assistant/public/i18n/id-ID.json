@@ -1,0 +1,13 @@
+{
+    "File": "Berkas",
+    "app": {
+        "hello": "Halo {{value}}",
+        "title": "Demo Terjemahan"
+    },
+    "settings": {
+        "language": {
+            "label": "Bahasa",
+            "description": "Ubah bahasa tampilan aplikasi"
+        }
+    }
+}

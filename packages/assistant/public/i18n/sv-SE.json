@@ -1,0 +1,13 @@
+{
+    "File": "Fil",
+    "app": {
+        "hello": "Hej {{value}}",
+        "title": "Översättningsdemo"
+    },
+    "settings": {
+        "language": {
+            "label": "Språk",
+            "description": "Ändra appens visningsspråk"
+        }
+    }
+}

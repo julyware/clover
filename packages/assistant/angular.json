@@ -44,6 +44,11 @@
                 "glob": "utmsource.json",
                 "input": "src/",
                 "output": "/"
+              },
+              {
+                "glob": "**/*",
+                "input": "public/i18n/",
+                "output": "/i18n/"
               }
             ],
             "styles": [
@@ -126,6 +131,11 @@
                   "glob": "utmsource.json",
                   "input": "src/",
                   "output": "/"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "public/i18n/",
+                  "output": "/i18n/"
                 }
               ],
               "styles": [

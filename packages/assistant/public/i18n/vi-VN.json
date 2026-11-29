@@ -1,0 +1,13 @@
+{
+    "File": "Tệp",
+    "app": {
+        "hello": "Xin chào {{value}}",
+        "title": "Bản demo dịch thuật"
+    },
+    "settings": {
+        "language": {
+            "label": "Ngôn ngữ",
+            "description": "Thay đổi ngôn ngữ hiển thị của ứng dụng"
+        }
+    }
+}
