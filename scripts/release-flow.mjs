@@ -84,6 +84,7 @@ Options:
   --bump <type>        Create the changeset non-interactively: patch|minor|major
   --summary <text>     Changeset summary (with --bump)
   --branch <name>      Branch to release from (default: main)
+  --offline            Use the cached origin/<branch> instead of fetching
   --skip-npm           Do not publish @julyware/clover-server/-ui/clover
   --no-watch           Push the tags but do not run gh run watch
   --publish-desktop    Publish the desktop draft release after a green build
@@ -101,6 +102,7 @@ function parseArgs(argv) {
     bump: null,
     summary: null,
     branch: 'main',
+    offline: false,
     skipNpm: false,
     noWatch: false,
     publishDesktop: false,
@@ -156,6 +158,9 @@ function parseArgs(argv) {
         break;
       case '--skip-npm':
         opts.skipNpm = true;
+        break;
+      case '--offline':
+        opts.offline = true;
         break;
       case '--no-watch':
         opts.noWatch = true;
@@ -401,12 +406,21 @@ function preflight() {
     }
   }
 
-  // A failed fetch (no network, missing SSH key) is not fatal: the local
-  // origin/<branch> ref and the tag lookup below still catch stale state.
-  try {
-    execCapture('git', ['fetch', 'origin', branch]);
-  } catch (error) {
-    warn(`git fetch failed (${error.message.split('\n')[0]}); using the cached origin/${branch}`);
+  // The fetch must succeed: a stale origin/<branch> makes the up-to-date check
+  // and the later push unreliable (a release can otherwise fail as
+  // non-fast-forward after the version commit already exists). Inherit the
+  // terminal so an SSH key passphrase can be entered.
+  if (opts.offline) {
+    warn(`--offline: using the cached origin/${branch}; the remote may have moved`);
+  } else {
+    try {
+      execInherit('git', ['fetch', 'origin', branch]);
+    } catch {
+      fail(
+        `could not fetch origin/${branch}; run \`git fetch origin ${branch}\` manually ` +
+          '(a passphrase-protected SSH key needs a terminal), then retry, or pass --offline to use the cached ref',
+      );
+    }
   }
 
   const remoteHead = tryCapture('git', ['rev-parse', `origin/${branch}`]);
@@ -612,7 +626,27 @@ async function confirmPlan() {
 
 function pushBranch() {
   log(`pushing ${branch} to origin ${repo}`);
-  execInherit('git', ['push', 'origin', branch]);
+  // Output is captured so a rejection can be explained, but ssh still prompts
+  // for the key passphrase on the terminal.
+  const result = spawnSync('git', ['push', 'origin', branch], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    stdio: ['inherit', 'pipe', 'pipe'],
+  });
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  if (result.status === 0) return;
+
+  const output = `${result.stdout || ''}${result.stderr || ''}`;
+  if (/rejected|non-fast-forward|fetch first/i.test(output)) {
+    fail(
+      `origin/${branch} has commits this checkout does not have, so the release commits were not pushed.\n` +
+        `  git fetch origin\n` +
+        `  git rebase origin/${branch}\n` +
+        `  pnpm release:flow --resume --yes`,
+    );
+  }
+  fail(`git push origin ${branch} exited with ${result.status}`);
 }
 
 async function npmLatest(names) {

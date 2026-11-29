@@ -112,8 +112,12 @@ pnpm release:flow --desktop             # 只发 clover-desktop-v*
 pnpm release:flow --bump minor --summary "..."
 pnpm release:flow --yes                 # 跳过确认（无人值守）
 pnpm release:flow --resume --yes        # 失败后从 push 继续（已完成的步骤自动跳过）
+pnpm release:flow --offline             # 跳过 fetch，用本地缓存的 origin/main（网络不可用）
 pnpm release:flow --dry-run             # 只做预检并打印计划，不写任何东西
 ```
+
+> preflight 会执行 `git fetch origin main`，因此带 passphrase 的 SSH key 需要能弹出终端输入；
+> fetch 失败时脚本直接中止，避免用过期 ref 发版（否则会在 `git push` 时才以 non-fast-forward 失败）。
 
 - 桌面端默认停在 **draft**；`--publish-desktop`（或最后一步的交互确认）会把它转正。
 - 已存在的 tag：如果远端 tag 已指向 HEAD 则跳过推送，指向其它提交则直接报错，避免误发。
