@@ -1,4 +1,5 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
+import type { UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 
 /**
@@ -14,9 +15,48 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
   styleUrls: ['./titlebar.component.css'],
   standalone: true,
 })
-export class TitlebarComponent {
+export class TitlebarComponent implements OnInit, OnDestroy {
   /** 是否显示窗口控制按钮（仅“最右侧”那一段为 true）。 */
   @Input() showControls = false;
+
+  protected readonly isMaximized = signal(false);
+  private unlistenResize: UnlistenFn | undefined;
+  private destroyed = false;
+
+  ngOnInit(): void {
+    if (this.showControls && typeof window !== 'undefined') {
+      void this.watchMaximizeState();
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.destroyed = true;
+    this.unlistenResize?.();
+  }
+
+  private async watchMaximizeState(): Promise<void> {
+    try {
+      const unlisten = await getCurrentWindow().onResized(() => {
+        void this.refreshMaximizeState();
+      });
+      if (this.destroyed) {
+        unlisten();
+      } else {
+        this.unlistenResize = unlisten;
+      }
+      await this.refreshMaximizeState();
+    } catch (error) {
+      console.error('Failed to monitor window maximize state:', error);
+    }
+  }
+
+  private async refreshMaximizeState(): Promise<void> {
+    try {
+      this.isMaximized.set(await getCurrentWindow().isMaximized());
+    } catch (error) {
+      console.error('Failed to read window maximize state:', error);
+    }
+  }
 
   protected async onMinimize(): Promise<void> {
     try {

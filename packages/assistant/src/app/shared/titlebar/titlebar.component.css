@@ -61,6 +61,14 @@
   background: var(--vscode-hover-background, rgba(255, 255, 255, 0.08));
 }
 
+.window-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
 .win-btn#btn-close:hover {
   background: #e81123;
   color: #ffffff;
