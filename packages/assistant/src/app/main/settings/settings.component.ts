@@ -10,6 +10,7 @@ import { BUILTIN_THEME_PRESETS } from "../../builtin-theme-presets";
 import { THEME_CHIP_CATEGORIES } from "../../shared/skill-manager/built-in/theme-chips-library";
 import { ThemePreviewSvgComponent, ThemePreviewVariant } from "../../shared/acp/theme-preview-svg.component";
 import { NotificationService } from "../../shared/notification/notification.service";
+import { TranslatePipe } from "../../shared/i18n/translate.pipe";
 import { AstMenuComponent } from "../../shared/ast-menu/ast-menu.component";
 import { AcpRegistryDialogComponent, AcpRegistryAgent } from "../../shared/acp/acp-registry-dialog.component";
 import {
@@ -45,7 +46,7 @@ function readNumber(raw: string): number {
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css'],
   standalone: true,
-  imports: [FormsModule, ThemePreviewSvgComponent, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
+  imports: [FormsModule, ThemePreviewSvgComponent, TranslatePipe, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
 })
 export class SettingsComponent {
   private settingsService = inject(SettingsService);
@@ -78,6 +79,8 @@ export class SettingsComponent {
   notificationDuration = this.settingsService.notificationDuration;
 
   selectedModel = this.settingsService.selectedModel;
+  readonly languageOptions = this.settingsService.languageOptions;
+  readonly selectedLocale = this.settingsService.selectedLocale;
 
   serverStatus = signal<'unknown' | 'connected' | 'disconnected'>('unknown');
   serverTesting = signal(false);
@@ -474,6 +477,13 @@ export class SettingsComponent {
   onModelChange(event: Event) {
     const value = (event.target as HTMLSelectElement).value;
     this.settingsService.setSelectedModel(value);
+  }
+
+  onLocaleChange(locale: string): void {
+    void this.settingsService.setLocale(locale).catch(error => {
+      const detail = error instanceof Error ? error.message : String(error);
+      this.notification.showNotification(`Failed to change language: ${detail}`, 'error');
+    });
   }
 
   /**

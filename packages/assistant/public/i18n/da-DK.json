@@ -1,0 +1,13 @@
+{
+    "File": "Fil",
+    "app": {
+        "hello": "Hej {{value}}",
+        "title": "Oversættelsesdemo"
+    },
+    "settings": {
+        "language": {
+            "label": "Sprog",
+            "description": "Skift appens visningssprog"
+        }
+    }
+}

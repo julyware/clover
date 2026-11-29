@@ -1,0 +1,13 @@
+{
+    "File": "ملف",
+    "app": {
+        "hello": "مرحبًا {{value}}",
+        "title": "عرض ترجمة"
+    },
+    "settings": {
+        "language": {
+            "label": "اللغة",
+            "description": "تغيير لغة عرض التطبيق"
+        }
+    }
+}

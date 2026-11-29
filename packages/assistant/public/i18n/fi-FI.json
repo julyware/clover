@@ -1,0 +1,13 @@
+{
+    "File": "Tiedosto",
+    "app": {
+        "hello": "Hei {{value}}",
+        "title": "Käännösdemo"
+    },
+    "settings": {
+        "language": {
+            "label": "Kieli",
+            "description": "Vaihda sovelluksen näyttökieltä"
+        }
+    }
+}

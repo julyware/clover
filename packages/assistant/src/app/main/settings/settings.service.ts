@@ -4,6 +4,8 @@ import { ThemeService } from '../../theme.service';
 import { ThemeLibraryService } from '../../theme-library.service';
 import { BUILTIN_THEME_PRESETS } from '../../builtin-theme-presets';
 import { NotificationService } from '../../shared/notification/notification.service';
+import { LOCALE_OPTIONS } from '../../shared/i18n/locale.util';
+import { TranslationService } from '../../shared/i18n/translation.service';
 
 export interface SettingsCategory {
   id: string;
@@ -53,6 +55,7 @@ export class SettingsService {
   private themeService = inject(ThemeService);
   private themeLibrary = inject(ThemeLibraryService);
   private notificationService = inject(NotificationService);
+  private translationService = inject(TranslationService);
 
   readonly categories: SettingsCategory[] = [
     { id: 'general', label: 'General', icon: '#icon-settings' },
@@ -75,6 +78,8 @@ export class SettingsService {
   notificationDuration = signal<number>(5);
 
   selectedModel = signal<string>('deepseek-v4-flash');
+  readonly languageOptions = LOCALE_OPTIONS;
+  readonly selectedLocale = this.translationService.locale;
 
   constructor() {
     this.currentTheme.set(this.themeService.getCurrentTheme());
@@ -224,5 +229,8 @@ export class SettingsService {
     }
   }
 
+  setLocale(locale: string): Promise<void> {
+    return this.translationService.setLocale(locale);
+  }
 
 }

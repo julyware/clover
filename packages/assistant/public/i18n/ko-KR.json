@@ -1,0 +1,13 @@
+{
+    "File": "파일",
+    "app": {
+        "hello": "안녕하세요 {{value}}",
+        "title": "번역 데모"
+    },
+    "settings": {
+        "language": {
+            "label": "언어",
+            "description": "앱 표시 언어 변경"
+        }
+    }
+}

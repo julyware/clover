@@ -1,0 +1,13 @@
+{
+    "File": "文件",
+    "app": {
+        "hello": "你好 {{value}}",
+        "title": "翻译示例"
+    },
+    "settings": {
+        "language": {
+            "label": "语言",
+            "description": "更改应用程序的显示语言"
+        }
+    }
+}

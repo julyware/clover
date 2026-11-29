@@ -1,0 +1,13 @@
+{
+    "File": "File",
+    "app": {
+        "hello": "hello {{value}}",
+        "title": "Translation Demo"
+    },
+    "settings": {
+        "language": {
+            "label": "Language",
+            "description": "Change the display language"
+        }
+    }
+}
