@@ -1,5 +1,16 @@
 # @julyware/community-widget
 
+## 3.0.0
+
+### Major Changes
+
+- 55e3806: warm agents and restore sessions faster
+
+### Patch Changes
+
+- Updated dependencies [55e3806]
+  - @julyware/common@3.0.0
+
 ## 2.0.0
 
 ### Major Changes

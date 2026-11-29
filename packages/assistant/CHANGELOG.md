@@ -1,5 +1,11 @@
 # @julyware/clover-ui
 
+## 3.0.0
+
+### Major Changes
+
+- 55e3806: warm agents and restore sessions faster
+
 ## 2.0.0
 
 ### Major Changes
