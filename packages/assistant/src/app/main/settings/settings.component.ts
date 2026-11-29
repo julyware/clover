@@ -593,6 +593,7 @@ export class SettingsComponent {
   agentStatusLabel(status: AgentRuntimeStatus): string {
     switch (status) {
       case 'connected': return 'Connected';
+      case 'starting': return 'Starting...';
       case 'unavailable': return 'Unavailable';
       case 'offline': return 'Offline';
       case 'available': return 'Available';

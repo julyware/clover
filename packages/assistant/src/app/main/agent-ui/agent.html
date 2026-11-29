@@ -41,7 +41,7 @@
       </div>
     </div>
 
-    <div class="sidebar-content custom-scroll">
+    <div class="sidebar-content custom-scroll" #sidebarContent>
       <!-- Tasks Header -->
       <div class="nav-item"
         (click)="layoutService.toggleTasksSection()">
@@ -60,6 +60,7 @@
         <div class="task-list custom-scroll">
           @for (task of filteredTasks(); track task.id) {
             <div class="task-item"
+              [attr.data-session-id]="task.sessions[0]?.sessionId || null"
               [class.active]="isTaskActive(task)"
               [class.loading]="acpService.loadingSessionId() === (task.sessions[0]?.sessionId || '')"
               (click)="loadTaskSession(task.id!, task.sessions[0]?.sessionId || '')">
@@ -119,6 +120,7 @@
           <div class="project-sessions">
             @for (session of sessionsOf(project); track session.sessionId) {
               <div class="session-item" [class.active]="isSessionActive(project, session)"
+                [attr.data-session-id]="session.sessionId"
                 [class.loading]="acpService.loadingSessionId() === session.sessionId"
                 [class.disabled]="acpService.loadingSessionId() !== null"
                 (click)="loadSession(session.sessionId)"
@@ -309,7 +311,7 @@
             </div>
 
             <!-- Selected session content, overlaid on the session list -->
-            @if (contentFirstSessionOpen()) {
+            @if (contentFirstSessionOpen() || acpService.isRestoringPreviousSession()) {
               <div class="cf-session-overlay">
                 <div class="cf-session-overlay-header">
                   <button class="cf-back-btn" (click)="closeContentFirstSession()" title="Back to sessions">

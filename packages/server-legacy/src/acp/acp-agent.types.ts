@@ -22,14 +22,15 @@ export interface AgentConfig {
 /**
  * Runtime status of an agent.
  *
- * Display precedence (fixed): connected > unavailable > offline > available.
+ * Display precedence (fixed): connected > starting > unavailable > offline > available.
  * - `connected`   连接：子进程已启动并且 initialize 执行成功
+ * - `starting`    预热：正在启动子进程并执行 initialize
  * - `unavailable` 不可用：Agent 未安装（PATH 探测失败）
  * - `offline`     离线：Agent 已安装但子进程未启动（预热失败/进程退出）
- * - `available`   可用：Agent 已安装（运行态尚未判定/预热进行中）
+ * - `available`   可用：Agent 已安装（运行态尚未判定）
  * - `unknown`     尚未探测（前端显示“检查中”）
  */
-export type AgentRuntimeStatus = 'unknown' | 'available' | 'unavailable' | 'offline' | 'connected';
+export type AgentRuntimeStatus = 'unknown' | 'available' | 'unavailable' | 'offline' | 'starting' | 'connected';
 
 /**
  * Agent 的完整视图：继承 AgentConfig 的全部持久化字段（id/name/command/args/

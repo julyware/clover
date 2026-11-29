@@ -848,6 +848,8 @@ fn normalize_env(env: &Value) -> indexmap::IndexMap<String, String> {
 async fn agent_events(State(state): State<AppState>) -> Response {
     let registry = state.agents.clone();
     let (tx, rx) = tokio::sync::mpsc::channel::<Result<Event, Infallible>>(64);
+    let mut status_rx = registry.subscribe_status();
+    let mut removed_rx = registry.subscribe_removed();
 
     let snapshot = json!({
         "type": "agents_status_snapshot",
@@ -857,9 +859,6 @@ async fn agent_events(State(state): State<AppState>) -> Response {
     let _ = tx
         .send(Ok(Event::default().data(snapshot.to_string())))
         .await;
-
-    let mut status_rx = registry.subscribe_status();
-    let mut removed_rx = registry.subscribe_removed();
 
     tokio::spawn(async move {
         loop {
