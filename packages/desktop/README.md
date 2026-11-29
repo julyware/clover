@@ -79,6 +79,14 @@ into the binary at compile time.
 Versions are managed by changesets, like the other `@julyware/*` packages. Release flow:
 
 ```bash
+# One-shot: changeset -> bump -> commit -> push -> tags -> watch CI
+pnpm release:flow --desktop
+```
+
+The script (`.changeset/README.md` section 5) does everything below in one go. The
+manual steps, if you want them one at a time:
+
+```bash
 # 1. Bump versions on main, commit and push
 pnpm release
 git add ...

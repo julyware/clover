@@ -9,6 +9,7 @@ pnpm changeset          # 交互式添加变更说明（选择 patch / minor / m
 pnpm version-packages   # 执行 changeset version：统一 bump 所有子包版本 + 更新 CHANGELOG + 同步内部依赖
 pnpm login              # 发布前登录 npm（必须用 pnpm login，不要用 npm login）
 pnpm release            # 先 version-packages，再发布三个包（会触发各包 prepublishOnly 构建）
+pnpm release:flow       # 一键串起以上全部步骤，并打 tag、监听 CI（见第 5 节）
 ```
 
 ## 日常流程
@@ -80,6 +81,43 @@ git push origin clover-desktop-vX.Y.Z
   **draft** GitHub Release，确认后手动 Publish；
 - 两个 tag 都必须指向包含版本 bump 的提交，且 tag 里的版本要与对应
   `package.json` 一致。
+
+### 5. 一键发版（`pnpm release:flow`）
+
+第 1–4 步可以用 `scripts/release-flow.mjs` 串起来。前提：在 `main` 上、工作区干净、
+已 `pnpm login`、`gh` 已登录且有 push 权限。
+
+```bash
+pnpm release:flow
+```
+
+| 步骤 | 内容 |
+| --- | --- |
+| Preflight | 分支、工作区、`gh`/npm 登录、workflow 是否在 HEAD 上 |
+| Changeset | 复用已有 changeset，或交互式运行 `pnpm changeset`；`--bump` 时直接生成（新文件单独提交） |
+| Version bump | `pnpm version-packages`，并校验所有 `@julyware/*` 与 Cargo 版本一致 |
+| Release commit | 只暂存 `package.json` / `CHANGELOG.md` / `Cargo.toml` / `Cargo.lock`，bot 身份提交 |
+| Push | `git push origin main` |
+| npm publish | `pnpm release` 发布三个 JS 包（`--skip-npm` 跳过） |
+| Tags | 按目标打并推送 `clover-cli-vX.Y.Z` / `clover-desktop-vX.Y.Z` |
+| CI | 并行 `gh run watch` 两个 workflow，任一失败即退出非零 |
+| Verify | 轮询 npm dist-tags，列出 draft Release 产物；可选发布 |
+
+常用参数：
+
+```bash
+pnpm release:flow                       # 两个 tag 都发
+pnpm release:flow --cli                 # 只发 clover-cli-v*
+pnpm release:flow --desktop             # 只发 clover-desktop-v*
+pnpm release:flow --bump minor --summary "..."
+pnpm release:flow --yes                 # 跳过确认（无人值守）
+pnpm release:flow --resume --yes        # 失败后从 push 继续（已完成的步骤自动跳过）
+pnpm release:flow --dry-run             # 只做预检并打印计划，不写任何东西
+```
+
+- 桌面端默认停在 **draft**；`--publish-desktop`（或最后一步的交互确认）会把它转正。
+- 已存在的 tag：如果远端 tag 已指向 HEAD 则跳过推送，指向其它提交则直接报错，避免误发。
+- `--help` 查看全部参数。
 
 ## 配置说明（.changeset/config.json）
 
