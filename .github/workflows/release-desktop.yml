@@ -30,8 +30,94 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # The four platform jobs upload into a single release. Creating that release
+  # here, before the matrix starts, is what keeps the parallel `tauri-action`
+  # calls from each creating their own draft when they all see it missing (one
+  # draft per platform, installers split across them).
+  prepare:
+    name: Prepare draft release
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+      version: ${{ steps.release.outputs.version }}
+      release_id: ${{ steps.draft.outputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve release tag
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./packages/desktop/package.json').version")"
+          node scripts/sync-cargo-version.mjs --check
+
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            tag="$GITHUB_REF_NAME"
+            if [[ "$tag" != "clover-desktop-v$version" ]]; then
+              echo "::error::tag $tag does not match packages/desktop/package.json ($version)."
+              echo "::error::Run 'pnpm release', commit the version bump, then tag clover-desktop-v$version."
+              exit 1
+            fi
+          else
+            # Manual dispatch: build the current branch for the version in
+            # packages/desktop/package.json. The tag must already exist.
+            tag="clover-desktop-v$version"
+          fi
+
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Releasing $tag"
+
+      - name: Create or reuse the draft release
+        id: draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag="${{ steps.release.outputs.tag }}"
+          version="${{ steps.release.outputs.version }}"
+
+          # Releases are tag-driven: never let the API create a tag from the
+          # default branch when the expected tag was not pushed.
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$tag" >/dev/null 2>&1; then
+            echo "::error::tag $tag does not exist on origin; push the tag before releasing."
+            exit 1
+          fi
+
+          # A re-run or a manual dispatch must reuse the release that already
+          # exists for this tag instead of opening a second one.
+          id="$(gh release view "$tag" --json databaseId --jq '.databaseId' 2>/dev/null || true)"
+          if [[ -n "$id" ]]; then
+            echo "Reusing release $id for $tag"
+          else
+            notes="$RUNNER_TEMP/release-notes.md"
+            printf '%s\n' \
+              'Clover desktop installers.' \
+              '' \
+              'Download the package for your platform below:' \
+              '- Windows: `.msi` or `-setup.exe`' \
+              '- macOS: `.dmg` (Apple Silicon / Intel)' \
+              '- Linux: `.AppImage`, `.deb` or `.rpm`' \
+              > "$notes"
+
+            # The tag existence was verified above; the API would otherwise create the
+            # tag from the default branch.
+            id="$(gh api -X POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$tag" \
+              -f name="Clover $version" \
+              -F draft=true \
+              -F body=@"$notes" \
+              --jq '.id')"
+            echo "Created draft release $id for $tag"
+          fi
+
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
   build:
     name: Build ${{ matrix.id }}
+    needs: prepare
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
@@ -97,31 +183,6 @@ jobs:
       # packages/desktop/package.json (see tauriScript below).
       - name: Install workspace dependencies
         run: pnpm install --no-frozen-lockfile
-
-      - name: Resolve release tag
-        id: release
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="$(node -p "require('./packages/desktop/package.json').version")"
-          node scripts/sync-cargo-version.mjs --check
-
-          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
-            tag="$GITHUB_REF_NAME"
-            if [[ "$tag" != "clover-desktop-v$version" ]]; then
-              echo "::error::tag $tag does not match packages/desktop/package.json ($version)."
-              echo "::error::Run 'pnpm release', commit the version bump, then tag clover-desktop-v$version."
-              exit 1
-            fi
-          else
-            # Manual dispatch: build the current branch as a draft release for
-            # the version in packages/desktop/package.json.
-            tag="clover-desktop-v$version"
-          fi
-
-          echo "tag=$tag" >> "$GITHUB_OUTPUT"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          echo "Releasing $tag"
 
       # GitHub turns an unset secret into an empty environment variable, and
       # tauri-bundler imports APPLE_CERTIFICATE whenever the variable exists.
@@ -203,17 +264,9 @@ jobs:
           # The repo has no tracked pnpm lockfile, so the action cannot detect
           # pnpm on its own.
           tauriScript: pnpm tauri
-          tagName: ${{ steps.release.outputs.tag }}
-          releaseName: 'Clover ${{ steps.release.outputs.version }}'
-          releaseBody: |
-            Clover desktop installers.
-
-            Download the package for your platform below:
-            - Windows: `.msi` or `-setup.exe`
-            - macOS: `.dmg` (Apple Silicon / Intel)
-            - Linux: `.AppImage`, `.deb` or `.rpm`
-          releaseDraft: true
-          prerelease: false
+          # prepare opened the draft release; its id is what makes every
+          # platform upload into that one release instead of creating its own.
+          releaseId: ${{ needs.prepare.outputs.release_id }}
           # Flip to true after enabling tauri-plugin-updater.
           includeUpdaterJson: false
           args: ${{ matrix.args }}

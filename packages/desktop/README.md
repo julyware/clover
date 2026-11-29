@@ -101,12 +101,15 @@ git push origin clover-desktop-vX.Y.Z
 `.github/workflows/release-desktop.yml` will:
 
 1. Verify that the tag matches the versions in `packages/desktop/package.json` and `Cargo.toml`;
-2. Build on 4 platforms:
+2. Open the draft Release **once** in a `prepare` job and hand its id to the four
+   platform jobs, so parallel `tauri-action` runs all upload into the same release
+   (without this they race and create one draft per platform);
+3. Build on 4 platforms:
    - Windows x64: `.msi` + NSIS `-setup.exe`
    - macOS Apple Silicon: `.dmg`
    - macOS Intel: `.dmg`
    - Linux x64: `.AppImage` + `.deb` + `.rpm`
-3. Create a **draft** GitHub Release and upload the installers; publish it manually on the web once verified.
+4. Create a **draft** GitHub Release and upload the installers; publish it manually on the web once verified.
 
 ### Rebuilding a single platform
 
@@ -121,6 +124,8 @@ gh run watch
 
 A manual trigger builds the code at the current ref, but the Release still uses the
 `clover-desktop-vX.Y.Z` tag derived from the version in `packages/desktop/package.json`.
+The `prepare` job reuses the release that already exists for that tag, so a re-run never
+opens a second draft; the tag itself must already exist on origin.
 
 The desktop and CLI tags are independent of each other:
 
