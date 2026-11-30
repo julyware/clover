@@ -8,15 +8,19 @@ import { pickParentObject, getNodeAbsolutePath, getFileIcon, computeFileIcons } 
 import { LocalServerService } from '../local-server/local-server.service';
 import { AstTabComponent } from '../ast-tab/ast-tab.component';
 import { AstTabGroupComponent } from '../ast-tab/ast-tab-group/ast-tab-group.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
   selector: 'app-file-picker-dialog',
   standalone: true,
-  imports: [CommonModule, AstModalComponent, AstTreeComponent, FormsModule, AstTabGroupComponent, AstTabComponent],
+  imports: [CommonModule, AstModalComponent, AstTreeComponent, FormsModule, AstTabGroupComponent, AstTabComponent, TranslatePipe],
   templateUrl: './file-picker-dialog.component.html',
   styleUrls: ['./file-picker-dialog.component.css']
 })
 export class FilePickerDialogComponent {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   /** Directory names hidden from the picker: they are noise for project selection. */
   private static readonly IGNORED_ENTRIES = [
     'node_modules', '.git', 'dist', 'build', '__pycache__',
@@ -31,7 +35,7 @@ export class FilePickerDialogComponent {
 
   visible = signal(false);
   mode = signal<'folder' | 'file'>('folder');
-  title = signal('Select Folder');
+  title = signal('filePicker.selectFolder');
   currentPath = signal('');
   treeData = signal<AstTreeNode[]>([]);
   selectedNode = signal<AstTreeNode | null>(null);
@@ -52,7 +56,7 @@ export class FilePickerDialogComponent {
 
   openFolderPicker(startPath: string = '') {
     this.mode.set('folder');
-    this.title.set('Open Folder');
+    this.title.set('filePicker.openFolder');
     this.selectedNode.set(null);
     this.viewMode.set('icon');
     this.visible.set(true);
@@ -65,7 +69,7 @@ export class FilePickerDialogComponent {
 
   openFilePicker(startPath: string = '') {
     this.mode.set('file');
-    this.title.set('Open File');
+    this.title.set('filePicker.openFile');
     this.selectedNode.set(null);
     this.viewMode.set('icon');
     this.visible.set(true);

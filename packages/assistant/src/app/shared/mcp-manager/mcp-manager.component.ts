@@ -12,6 +12,8 @@ import {
 } from './mcp-registry.service';
 import { LocalServerService } from '../local-server/local-server.service';
 import { SkeletonGate, createSkeletonRows } from '../skeleton/skeleton';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 type ManagerTab = 'configured' | 'registry';
 
@@ -21,11 +23,13 @@ const SEARCH_DEBOUNCE_MS = 300;
 @Component({
   selector: 'app-mcp-manager',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './mcp-manager.component.html',
   styleUrls: ['./mcp-manager.component.css'],
 })
 export class McpManagerComponent implements OnInit, OnDestroy {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private readonly registryService = inject(McpRegistryService);
   private readonly localServer = inject(LocalServerService);
   private readonly platformId = inject(PLATFORM_ID);
@@ -88,7 +92,7 @@ export class McpManagerComponent implements OnInit, OnDestroy {
         this.loading = false;
       })
       .catch(err => {
-        this.error = 'Failed to load servers';
+        this.error = this.translations.translate('managers.mcp.errors.loadFailed');
         this.loading = false;
         console.error('Failed to load MCP servers:', err);
       });
@@ -226,12 +230,12 @@ export class McpManagerComponent implements OnInit, OnDestroy {
     const taken = new Set(this.servers.map(server => server.name));
     const localName = deriveLocalName(item.server.name, taken);
     if (!localName) {
-      this.error = `"${item.server.name}" conflicts with an existing server name`;
+      this.error = this.translations.translate('managers.mcp.errors.nameConflict', { name: item.server.name });
       return;
     }
     const config = buildLocalConfig(item.server, localName);
     if (!config) {
-      this.error = `"${item.server.name}" cannot be installed locally (no runnable package or remote transport)`;
+      this.error = this.translations.translate('managers.mcp.errors.cannotInstall', { name: item.server.name });
       return;
     }
 
@@ -250,7 +254,7 @@ export class McpManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to install server from registry';
+        this.error = this.translations.translate('managers.mcp.errors.installFailed');
         console.error('Failed to install MCP server from registry:', err);
       })
       .finally(() => {
@@ -286,11 +290,11 @@ export class McpManagerComponent implements OnInit, OnDestroy {
   saveServer(): void {
     const name = this.formData.name?.trim();
     if (!name) {
-      this.nameError = 'Name is required';
+      this.nameError = this.translations.translate('managers.mcp.errors.nameRequired');
       return;
     }
     if (!/^[a-zA-Z0-9_-]+$/.test(name)) {
-      this.nameError = 'Name may only contain letters, numbers, hyphens and underscores (no spaces)';
+      this.nameError = this.translations.translate('managers.mcp.errors.nameInvalid');
       return;
     }
 
@@ -321,13 +325,13 @@ export class McpManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to save server';
+        this.error = this.translations.translate('managers.mcp.errors.saveFailed');
         console.error('Failed to save MCP server:', err);
       });
   }
 
   deleteServer(name: string): void {
-    if (!confirm(`Are you sure you want to delete server "${name}"?`)) {
+    if (!confirm(this.translations.translate('managers.mcp.confirmDelete', { name }))) {
       return;
     }
 
@@ -341,7 +345,7 @@ export class McpManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to delete server';
+        this.error = this.translations.translate('managers.mcp.errors.deleteFailed');
         console.error('Failed to delete MCP server:', err);
       });
   }

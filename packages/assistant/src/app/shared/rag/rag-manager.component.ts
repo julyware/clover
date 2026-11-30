@@ -18,6 +18,8 @@ import { RagService, type RagUploadCandidate } from './rag.service';
 import { RagEvalComponent } from './rag-eval.component';
 import { RagInsightsComponent } from './rag-insights.component';
 import { RAG_STRATEGIES, type RagRetrievalStrategy } from './rag-agent-profile';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 type RagTab = 'knowledge' | 'search' | 'evaluate' | 'insights' | 'agent';
 
@@ -25,11 +27,13 @@ type RagTab = 'knowledge' | 'search' | 'evaluate' | 'insights' | 'agent';
   selector: 'app-rag-manager',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, FormsModule, RagEvalComponent, RagInsightsComponent],
+  imports: [CommonModule, FormsModule, TranslatePipe, RagEvalComponent, RagInsightsComponent],
   templateUrl: './rag-manager.component.html',
   styleUrls: ['./rag-manager.component.css'],
 })
 export class RagManagerComponent implements OnInit {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private readonly platformId = inject(PLATFORM_ID);
   private readonly ragService = inject(RagService);
   private readonly acpService = inject(AcpService);
@@ -139,7 +143,7 @@ export class RagManagerComponent implements OnInit {
       }
     }
     if (rejected.length > 0) {
-      this.error.set(`Unsupported file type: ${rejected.join(', ')}. Text-based documents only.`);
+      this.error.set(this.translations.translate('managers.rag.errors.unsupportedFiles', { files: rejected.join(', ') }));
     }
   }
 
@@ -274,7 +278,7 @@ export class RagManagerComponent implements OnInit {
 
   ragServerLabel(): string {
     const names = this.ragService.serverNames();
-    if (names.length === 0) return 'Not configured';
+    if (names.length === 0) return this.translations.translate('managers.rag.agent.notConfigured');
     const base = names.join(', ');
     return this.ragService.isAttached() ? `${base} (attached)` : base;
   }

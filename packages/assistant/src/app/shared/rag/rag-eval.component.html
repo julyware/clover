@@ -1,37 +1,38 @@
+@let translationRevision = translationRevisionSignal();
 <div class="panel">
   <div class="eval-summary">
     <div class="stat">
-      <span class="stat-label">Hit rate</span>
+      <span class="stat-label">{{ 'managers.rag.eval.hitRate' | translate: translationRevision }}</span>
       <span class="stat-value">{{ percent(summary().hitRate) }}</span>
-      <span class="stat-sub">{{ summary().completedCount }} retrievals</span>
+      <span class="stat-sub">{{ 'managers.rag.eval.retrievals' | translate: { count: summary().completedCount }: translationRevision }}</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Cited rate</span>
+      <span class="stat-label">{{ 'managers.rag.eval.citedRate' | translate: translationRevision }}</span>
       <span class="stat-value">{{ percent(summary().citedRate) }}</span>
-      <span class="stat-sub">Proportion cited</span>
+      <span class="stat-sub">{{ 'managers.rag.eval.proportionCited' | translate: translationRevision }}</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Avg top score</span>
+      <span class="stat-label">{{ 'managers.rag.eval.avgTopScore' | translate: translationRevision }}</span>
       <span class="stat-value">{{ percent(summary().avgTopScore, 1) }}</span>
-      <span class="stat-sub">Mean of top relevance scores</span>
+      <span class="stat-sub">{{ 'managers.rag.eval.meanTopScore' | translate: translationRevision }}</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Relevant rate</span>
+      <span class="stat-label">{{ 'managers.rag.eval.relevantRate' | translate: translationRevision }}</span>
       <span class="stat-value">{{ percent(summary().relevantRate) }}</span>
-      <span class="stat-sub">{{ summary().evaluatedCount }} rated</span>
+      <span class="stat-sub">{{ 'managers.rag.eval.rated' | translate: { count: summary().evaluatedCount }: translationRevision }}</span>
     </div>
   </div>
 
   <div class="section-head">
-    <h4>Retrieval history</h4>
+    <h4>{{ 'managers.rag.eval.history' | translate: translationRevision }}</h4>
     <div class="action-row inline">
-      <button type="button" class="btn btn-secondary" (click)="exportReport()">Export</button>
+      <button type="button" class="btn btn-secondary" (click)="exportReport()">{{ 'common.export' | translate: translationRevision }}</button>
       <label class="btn btn-secondary import-btn">
-        Import
+        {{ 'common.import' | translate: translationRevision }}
         <input type="file" accept="application/json,.json" class="file-input" (change)="onImport($event)" />
       </label>
       <button type="button" class="btn btn-ghost btn-danger" [disabled]="searches().length === 0" (click)="clearAll()">
-        Clear
+        {{ 'common.clear' | translate: translationRevision }}
       </button>
     </div>
   </div>
@@ -42,7 +43,7 @@
 
   @if (searches().length === 0) {
     <div class="status-line">
-      No retrievals recorded yet. Run a search from the <strong>Search</strong> tab to populate this report.
+      {{ 'managers.rag.eval.empty' | translate: translationRevision }}
     </div>
   } @else {
     <ul class="eval-list">

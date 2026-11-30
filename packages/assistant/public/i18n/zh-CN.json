@@ -4,7 +4,11 @@
         "hello": "你好 {{value}}",
         "title": "翻译示例",
         "common": {
-            "close": "关闭"
+            "close": "关闭",
+            "export": "导出",
+            "import": "导入",
+            "clear": "清除",
+            "remove": "移除"
         },
         "layout": {
             "agentFirst": "Agent 优先",
@@ -754,6 +758,157 @@
             "loadFailed": "加载 Session 失败",
             "copyFailed": "复制 Session ID 到剪贴板失败。"
         }
+    },
+    "common": {
+        "loading": "加载中…",
+        "loadingEllipsis": "加载中...",
+        "dismiss": "关闭",
+        "edit": "编辑",
+        "delete": "删除",
+        "view": "查看",
+        "copy": "复制",
+        "open": "打开",
+        "cancel": "取消",
+        "refresh": "刷新",
+        "close": "关闭",
+        "export": "导出",
+        "import": "导入",
+        "clear": "清除",
+        "remove": "移除"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP 服务来源",
+            "configured": "已配置",
+            "officialRegistry": "官方注册表",
+            "addServer": "添加服务",
+            "noServers": "尚未配置 MCP 服务。",
+            "searchPlaceholder": "搜索官方注册表（例如 filesystem）",
+            "searchAria": "搜索官方 MCP 注册表",
+            "loadingRegistry": "正在加载官方 MCP 注册表…",
+            "noRegistryServers": "官方注册表中未找到服务。",
+            "editServer": "编辑服务",
+            "confirmDelete": "确定要删除服务“{{name}}”吗？",
+            "errors": {
+                "loadFailed": "加载服务失败",
+                "nameConflict": "“{{name}}”与现有服务名称冲突",
+                "cannotInstall": "无法在本地安装“{{name}}”（没有可运行包或远程传输）",
+                "installFailed": "从注册表安装服务失败",
+                "nameRequired": "名称不能为空",
+                "nameInvalid": "名称只能包含字母、数字、连字符和下划线，不能包含空格",
+                "saveFailed": "保存服务失败",
+                "deleteFailed": "删除服务失败"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Skill 来源",
+            "configured": "已配置",
+            "httpCatalog": "HTTP 目录",
+            "addSkill": "添加 Skill",
+            "noSkills": "暂无线索。",
+            "builtIn": "内置",
+            "editSkill": "编辑 Skill",
+            "viewSkill": "查看 Skill",
+            "confirmOverwrite": "Skill“{{name}}”已存在，是否覆盖？",
+            "confirmDelete": "确定要删除 Skill“{{name}}”吗？",
+            "errors": {
+                "loadFailed": "加载 Skill 失败",
+                "catalogFailed": "加载 Skill 目录失败",
+                "installFailed": "安装 Skill 失败",
+                "nameRequired": "名称不能为空",
+                "nameInvalid": "名称只能包含字母、数字、连字符和下划线，不能包含空格",
+                "contentRequired": "内容不能为空",
+                "saveFailed": "保存 Skill 失败",
+                "copyFailed": "复制 Skill 失败",
+                "deleteFailed": "删除 Skill 失败"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG 知识库区域",
+            "errors": {
+                "unsupportedFiles": "不支持的文件类型：{{files}}。仅支持文本文档。"
+            },
+            "tabs": {
+                "knowledge": "知识库",
+                "search": "搜索",
+                "evaluate": "评估",
+                "insights": "洞察",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "将文本文档拖放到此处，或",
+                "chooseFiles": "选择文件",
+                "unsupportedFormats": "暂不支持 PDF 和 DOCX。",
+                "write": "写入知识库",
+                "indexedDocuments": "已索引文档",
+                "empty": "知识库为空。"
+            },
+            "search": {
+                "query": "查询",
+                "queryPlaceholder": "你想查找什么？",
+                "topK": "Top K",
+                "limitDocument": "限制到指定文档（可选）",
+                "documentIdPlaceholder": "文档 ID",
+                "searching": "Agent 正在搜索…",
+                "noMatches": "没有匹配的文档。",
+                "noResultsYet": "暂无结果，请运行一次搜索。"
+            },
+            "eval": {
+                "hitRate": "命中率",
+                "retrievals": "{{count}} 次检索",
+                "citedRate": "引用率",
+                "proportionCited": "被引用的比例",
+                "avgTopScore": "平均最高分",
+                "meanTopScore": "最高相关性分数的平均值",
+                "relevantRate": "相关率",
+                "rated": "已评价 {{count}} 条",
+                "history": "检索历史",
+                "empty": "暂无检索记录。"
+            },
+            "insights": {
+                "searches": "搜索次数",
+                "noResultsCount": "{{count}} 次无结果",
+                "indexRuns": "索引次数",
+                "chunksCount": "{{count}} 个片段",
+                "avgLatency": "平均延迟",
+                "avgTopScore": "平均最高分",
+                "qualityRates": "质量指标",
+                "latency": "延迟",
+                "dispatchToResult": "发起 → 返回",
+                "recentOperations": "最近操作",
+                "noOperations": "暂无操作记录。"
+            },
+            "agent": {
+                "profile": "RAG Agent 配置",
+                "notConfigured": "未配置",
+                "newProfile": "新建配置",
+                "activeProfile": "当前配置",
+                "name": "名称",
+                "dataSources": "数据源",
+                "reload": "重新加载",
+                "retrievalStrategy": "检索策略",
+                "defaultTopK": "默认 Top K",
+                "minScore": "最低分数（0–1）",
+                "citationStyle": "引用格式",
+                "answerInstruction": "回答指令",
+                "allowedTools": "允许的工具",
+                "attachAutomatically": "自动附加"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "选择文件夹",
+        "openFolder": "打开文件夹",
+        "openFile": "打开文件",
+        "goUp": "返回上一级",
+        "refresh": "刷新",
+        "thisPc": "此电脑",
+        "enterPath": "输入路径...",
+        "treeView": "树形视图",
+        "iconView": "图标视图",
+        "emptyFolder": "此文件夹为空",
+        "selected": "已选择：{{path}}",
+        "localFiles": "本地文件"
     },
     "dialogs": {
         "importProject": {

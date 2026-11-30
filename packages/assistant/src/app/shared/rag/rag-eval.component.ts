@@ -2,6 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RagMetricsService, type RagMetricRecord, type RagRecordFeedback } from './rag-metrics.service';
 import type { RagSearchHit } from '../acp/tool-call-info.pipe';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 /**
  * Retrieval quality evaluation.
@@ -15,12 +17,14 @@ import type { RagSearchHit } from '../acp/tool-call-info.pipe';
   selector: 'app-rag-eval',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './rag-eval.component.html',
   styleUrls: ['./rag-eval.component.css'],
 })
 export class RagEvalComponent {
   private readonly metrics = inject(RagMetricsService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   readonly summary = this.metrics.summary;
   readonly citationFeedback = this.metrics.citationFeedback;

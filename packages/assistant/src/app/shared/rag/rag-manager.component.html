@@ -1,26 +1,27 @@
+@let translationRevision = translationRevisionSignal();
 <div class="rag-manager">
   <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="RAG knowledge base sections">
+    <div class="tabs" role="tablist" [attr.aria-label]="'managers.rag.sectionsAria' | translate: translationRevision">
       <button type="button" role="tab" class="tab"
               [class.active]="tab() === 'knowledge'"
               [attr.aria-selected]="tab() === 'knowledge'"
-              (click)="switchTab('knowledge')">Knowledge Base</button>
+              (click)="switchTab('knowledge')">{{ 'managers.rag.tabs.knowledge' | translate: translationRevision }}</button>
       <button type="button" role="tab" class="tab"
               [class.active]="tab() === 'search'"
               [attr.aria-selected]="tab() === 'search'"
-              (click)="switchTab('search')">Search</button>
+              (click)="switchTab('search')">{{ 'managers.rag.tabs.search' | translate: translationRevision }}</button>
       <button type="button" role="tab" class="tab"
               [class.active]="tab() === 'evaluate'"
               [attr.aria-selected]="tab() === 'evaluate'"
-              (click)="switchTab('evaluate')">Evaluate</button>
+              (click)="switchTab('evaluate')">{{ 'managers.rag.tabs.evaluate' | translate: translationRevision }}</button>
       <button type="button" role="tab" class="tab"
               [class.active]="tab() === 'insights'"
               [attr.aria-selected]="tab() === 'insights'"
-              (click)="switchTab('insights')">Insights</button>
+              (click)="switchTab('insights')">{{ 'managers.rag.tabs.insights' | translate: translationRevision }}</button>
       <button type="button" role="tab" class="tab"
               [class.active]="tab() === 'agent'"
               [attr.aria-selected]="tab() === 'agent'"
-              (click)="switchTab('agent')">Agent</button>
+              (click)="switchTab('agent')">{{ 'managers.rag.tabs.agent' | translate: translationRevision }}</button>
     </div>
     <span class="server-chip" [class.missing]="!ragServiceApi.hasRagServer()"
           [title]="'RAG MCP server: ' + ragServerLabel()">
@@ -51,12 +52,12 @@
            (dragover)="onDragOver($event)"
            (dragleave)="onDragLeave($event)"
            (drop)="onDrop($event)">
-        <p class="upload-hint">Drop text documents here, or</p>
+        <p class="upload-hint">{{ 'managers.rag.knowledge.dropHint' | translate: translationRevision }}</p>
         <input #fileInput type="file" multiple class="file-input"
                accept=".txt,.md,.markdown,.json,.jsonl,.csv,.tsv,.log,.yaml,.yml,.xml,.html,.css,.js,.mjs,.cjs,.ts,.tsx,.jsx,.py,.go,.rs,.java,.kt,.c,.h,.cpp,.hpp,.cs,.rb,.php,.sh,.sql,.toml,.ini,.conf"
                (change)="onFilesPicked($event)" />
-        <button type="button" class="btn btn-secondary" (click)="fileInput.click()">Choose files</button>
-        <p class="upload-note">PDF and DOCX are not supported yet.</p>
+        <button type="button" class="btn btn-secondary" (click)="fileInput.click()">{{ 'managers.rag.knowledge.chooseFiles' | translate: translationRevision }}</button>
+        <p class="upload-note">{{ 'managers.rag.knowledge.unsupportedFormats' | translate: translationRevision }}</p>
       </div>
 
       @if (!ragServiceApi.canUse('index')) {
@@ -76,29 +77,29 @@
               </div>
               <div class="item-actions">
                 <button type="button" class="btn btn-ghost btn-danger"
-                        [disabled]="!canUpload()" (click)="removeCandidate(file.name)">Remove</button>
+                        [disabled]="!canUpload()" (click)="removeCandidate(file.name)">{{ 'common.remove' | translate: translationRevision }}</button>
               </div>
             </li>
           }
         </ul>
         <div class="action-row">
           <button type="button" class="btn btn-primary" [disabled]="!canUpload()" (click)="upload()">
-            Write to knowledge base
+            {{ 'managers.rag.knowledge.write' | translate: translationRevision }}
           </button>
           <button type="button" class="btn btn-ghost" [disabled]="!canUpload()" (click)="clearCandidates()">
-            Clear
+            {{ 'common.clear' | translate: translationRevision }}
           </button>
         </div>
       }
 
       <div class="section-head">
-        <h4>Indexed documents</h4>
+        <h4>{{ 'managers.rag.knowledge.indexedDocuments' | translate: translationRevision }}</h4>
         <div class="action-row inline">
           @if (lastIndex(); as indexed) {
             <span class="hint">Last indexed: {{ indexed.documentId }} ({{ indexed.chunksCount }} chunks)</span>
           }
           <button type="button" class="btn btn-secondary" [disabled]="!canSubmit()" (click)="refreshDocuments()">
-            Refresh
+            {{ 'common.refresh' | translate: translationRevision }}
           </button>
         </div>
       </div>
@@ -108,7 +109,7 @@
           Not loaded yet. Use <strong>Refresh</strong> to ask the agent to list the knowledge base.
         </div>
       } @else if (documents().length === 0) {
-        <div class="status-line">The knowledge base is empty.</div>
+        <div class="status-line">{{ 'managers.rag.knowledge.empty' | translate: translationRevision }}</div>
       } @else {
         <ul class="item-list">
           @for (doc of documents(); track doc.documentId) {
@@ -132,25 +133,25 @@
   @if (tab() === 'search') {
     <div class="panel">
       <div class="field">
-        <label for="rag-query">Query</label>
+        <label for="rag-query">{{ 'managers.rag.search.query' | translate: translationRevision }}</label>
         <input id="rag-query" type="text" [ngModel]="query()" (ngModelChange)="query.set($event)"
-               autocomplete="off" placeholder="What are you looking for?" />
+               autocomplete="off" [placeholder]="'managers.rag.search.queryPlaceholder' | translate: translationRevision" />
       </div>
 
       <div class="field-row">
         <div class="field">
-          <label for="rag-limit">Top K</label>
+          <label for="rag-limit">{{ 'managers.rag.search.topK' | translate: translationRevision }}</label>
           <input id="rag-limit" type="number" min="1" max="50" [ngModel]="limit()" (ngModelChange)="limit.set($event)" />
         </div>
         <div class="field grow">
-          <label for="rag-scope">Limit to document (optional)</label>
+          <label for="rag-scope">{{ 'managers.rag.search.limitDocument' | translate: translationRevision }}</label>
           <input id="rag-scope" type="text" [ngModel]="scopeDocumentId()" (ngModelChange)="scopeDocumentId.set($event)"
-                 autocomplete="off" spellcheck="false" placeholder="documentId" />
+                 autocomplete="off" spellcheck="false" [placeholder]="'managers.rag.search.documentIdPlaceholder' | translate: translationRevision" />
         </div>
       </div>
 
       <div class="action-row">
-        <button type="button" class="btn btn-primary" [disabled]="!canSearch()" (click)="search()">Search</button>
+        <button type="button" class="btn btn-primary" [disabled]="!canSearch()" (click)="search()">{{ 'managers.rag.tabs.search' | translate: translationRevision }}</button>
         @if (ragServiceApi.strategy() !== 'vector') {
           <span class="hint">Strategy: {{ ragServiceApi.strategy() }}</span>
         }
@@ -163,11 +164,11 @@
       }
 
       @if (isProcessing()) {
-        <div class="status-line">Agent is searching…</div>
+        <div class="status-line">{{ 'managers.rag.search.searching' | translate: translationRevision }}</div>
       }
 
       @if (ragServiceApi.hasSearchResult() && hits().length === 0) {
-        <div class="status-line">No matching documents.</div>
+        <div class="status-line">{{ 'managers.rag.search.noMatches' | translate: translationRevision }}</div>
       } @else if (hits().length > 0) {
         <ul class="hit-list">
           @for (hit of hits(); track hit.documentId + '-' + hit.chunkIndex) {
@@ -182,7 +183,7 @@
           }
         </ul>
       } @else {
-        <div class="status-line">No results yet. Run a search to populate this list.</div>
+        <div class="status-line">{{ 'managers.rag.search.noResultsYet' | translate: translationRevision }}</div>
       }
     </div>
   }
@@ -201,17 +202,17 @@
   @if (tab() === 'agent') {
     <div class="panel">
       <div class="section-head">
-        <h4>RAG agent profile</h4>
+        <h4>{{ 'managers.rag.agent.profile' | translate: translationRevision }}</h4>
         <div class="action-row inline">
-          <button type="button" class="btn btn-secondary" (click)="createProfile()">New profile</button>
+          <button type="button" class="btn btn-secondary" (click)="createProfile()">{{ 'managers.rag.agent.newProfile' | translate: translationRevision }}</button>
           <button type="button" class="btn btn-ghost btn-danger"
-                  [disabled]="profiles().length <= 1" (click)="deleteActiveProfile()">Delete</button>
+                  [disabled]="profiles().length <= 1" (click)="deleteActiveProfile()">{{ 'common.delete' | translate: translationRevision }}</button>
         </div>
       </div>
 
       <div class="field-row">
         <div class="field grow">
-          <label for="rag-profile">Active profile</label>
+          <label for="rag-profile">{{ 'managers.rag.agent.activeProfile' | translate: translationRevision }}</label>
           <select id="rag-profile" [ngModel]="ragServiceApi.activeProfileId()"
                   (ngModelChange)="setActiveProfile($event)">
             @for (profile of profiles(); track profile.id) {
@@ -220,18 +221,18 @@
           </select>
         </div>
         <div class="field grow">
-          <label for="rag-profile-name">Name</label>
+          <label for="rag-profile-name">{{ 'managers.rag.agent.name' | translate: translationRevision }}</label>
           <input id="rag-profile-name" type="text" [ngModel]="profile().name"
                  (ngModelChange)="renameProfile($event)" autocomplete="off" />
         </div>
       </div>
 
       <div class="field">
-        <label>Data sources</label>
+        <label>{{ 'managers.rag.agent.dataSources' | translate: translationRevision }}</label>
         @if (ragServiceApi.serversLoading()) {
-          <div class="status-line">Loading…</div>
+          <div class="status-line">{{ 'common.loading' | translate: translationRevision }}</div>
         } @else if (ragServiceApi.servers().length === 0) {
-          <div class="status-line">No MCP servers configured.</div>
+          <div class="status-line">{{ 'managers.mcp.noServers' | translate: translationRevision }}</div>
         } @else {
           <ul class="item-list">
             @for (server of ragServiceApi.servers(); track server.name) {
@@ -256,7 +257,7 @@
           session when <em>Attach automatically</em> is on.
         </p>
         <div class="action-row inline">
-          <button type="button" class="btn btn-secondary" (click)="ragServiceApi.refreshServers()">Reload</button>
+          <button type="button" class="btn btn-secondary" (click)="ragServiceApi.refreshServers()">{{ 'managers.rag.agent.reload' | translate: translationRevision }}</button>
         </div>
         @if (ragServiceApi.serversError(); as serversError) {
           <div class="error-banner" role="alert">{{ serversError }}</div>
@@ -264,7 +265,7 @@
       </div>
 
       <div class="field">
-        <label for="rag-strategy">Retrieval strategy</label>
+        <label for="rag-strategy">{{ 'managers.rag.agent.retrievalStrategy' | translate: translationRevision }}</label>
         <select id="rag-strategy" [ngModel]="profile().strategy" (ngModelChange)="setStrategy($event)">
           @for (strategy of strategies; track strategy.id) {
             <option [ngValue]="strategy.id">{{ strategy.label }}</option>
@@ -281,19 +282,19 @@
 
       <div class="field-row">
         <div class="field">
-          <label for="rag-topk">Default Top K</label>
+          <label for="rag-topk">{{ 'managers.rag.agent.defaultTopK' | translate: translationRevision }}</label>
           <input id="rag-topk" type="number" min="1" max="50" [ngModel]="profile().defaultTopK"
                  (ngModelChange)="setDefaultTopK($event)" />
         </div>
         <div class="field">
-          <label for="rag-minscore">Min score (0–1)</label>
+          <label for="rag-minscore">{{ 'managers.rag.agent.minScore' | translate: translationRevision }}</label>
           <input id="rag-minscore" type="number" min="0" max="1" step="0.05" [ngModel]="profile().minScore"
                  (ngModelChange)="setMinScore($event)" />
         </div>
       </div>
 
       <div class="field">
-        <label for="rag-citation">Citation style</label>
+        <label for="rag-citation">{{ 'managers.rag.agent.citationStyle' | translate: translationRevision }}</label>
         <input id="rag-citation" type="text" [ngModel]="profile().citationStyle"
                (ngModelChange)="setCitationStyle($event)" spellcheck="false" />
         <p class="field-hint">
@@ -303,14 +304,14 @@
       </div>
 
       <div class="field">
-        <label for="rag-instruction">Answer instruction</label>
+        <label for="rag-instruction">{{ 'managers.rag.agent.answerInstruction' | translate: translationRevision }}</label>
         <textarea id="rag-instruction" rows="3" [ngModel]="profile().answerInstruction"
                   (ngModelChange)="setAnswerInstruction($event)"></textarea>
         <p class="field-hint">Appended to every retrieval prompt to steer answer style and grounding.</p>
       </div>
 
       <div class="field">
-        <label>Allowed tools</label>
+        <label>{{ 'managers.rag.agent.allowedTools' | translate: translationRevision }}</label>
         <div class="chip-row">
           @for (tool of tools; track tool) {
             <label class="checkbox-row">
@@ -325,7 +326,7 @@
       <div class="field">
         <label class="checkbox-row">
           <input type="checkbox" [ngModel]="profile().autoAttach" (ngModelChange)="setAutoAttach($event)" />
-          <span>Attach automatically</span>
+          <span>{{ 'managers.rag.agent.attachAutomatically' | translate: translationRevision }}</span>
         </label>
         <p class="field-hint">
           When on, submitting from this panel adds the profile's servers to the session's

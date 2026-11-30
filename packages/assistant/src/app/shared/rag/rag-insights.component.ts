@@ -1,6 +1,8 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RagMetricsService, type RagMetricRecord } from './rag-metrics.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 /**
  * Retrieval observability.
@@ -13,12 +15,14 @@ import { RagMetricsService, type RagMetricRecord } from './rag-metrics.service';
   selector: 'app-rag-insights',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './rag-insights.component.html',
   styleUrls: ['./rag-insights.component.css'],
 })
 export class RagInsightsComponent {
   private readonly metrics = inject(RagMetricsService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   readonly summary = this.metrics.summary;
 
