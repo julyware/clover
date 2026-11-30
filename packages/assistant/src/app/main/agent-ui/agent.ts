@@ -12,6 +12,8 @@ import { AcpPermissionDialogComponent } from "../../shared/acp/acp-permission-di
 import { FilePickerDialogComponent } from "../../shared/file-picker-dialog/file-picker-dialog.component";
 import { RemoteServerDialogComponent } from "../../shared/remote-server/remote-server-dialog.component";
 import { TitlebarComponent } from "../../shared/titlebar/titlebar.component";
+import { TranslatePipe } from "../../shared/i18n/translate.pipe";
+import { TranslationService } from "../../shared/i18n/translation.service";
 import { LocalServerService } from "../../shared/local-server/local-server.service";
 import type { SessionInfo } from "../../shared/acp/acp.model";
 import { AstMenuComponent } from "../../shared/ast-menu/ast-menu.component";
@@ -69,10 +71,13 @@ function readCollapsedProjects(): Set<string> {
     RemoteServerDialogComponent,
     ProcessingIndicatorComponent,
     TitlebarComponent,
+    TranslatePipe,
   ],
 })
 export class AgentComponent {
   readonly hasNativeTitleBar = input(true);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   protected acpService = inject(AcpService);
   protected layoutService = inject(LayoutService);
   protected collabService = inject(CollabService);
@@ -103,11 +108,12 @@ export class AgentComponent {
    */
   protected readonly remoteServerUrl = signal(this.localServerService.serverUrl);
   /** Tooltip for the remote-server entry points. */
-  protected readonly remoteServerTitle = computed(() =>
-    this.remoteServerUrl()
-      ? `Connected to ${this.remoteServerUrl()}`
-      : 'Connect to a local or remote server'
-  );
+  protected readonly remoteServerTitle = computed(() => {
+    this.translationRevisionSignal();
+    return this.remoteServerUrl()
+      ? this.translations.translate('workspace.agent.connectedToServer', { url: this.remoteServerUrl() })
+      : this.translations.translate('workspace.agent.connectToServer');
+  });
 
   /** Open the remote-server dialog. */
   openRemoteServerDialog(): void {
@@ -211,10 +217,14 @@ export class AgentComponent {
 
   /** Knowledge-base tooltip, mirroring the AppComponent sidebar button. */
   protected readonly ragButtonTitle = computed(() => {
+    this.translationRevisionSignal();
     const summary = this.ragMetrics.summary();
-    if (summary.completedCount === 0) return 'Knowledge Base';
+    if (summary.completedCount === 0) return this.translations.translate('workspace.agent.knowledgeBase');
     const hitRate = summary.hitRate === null ? '—' : `${Math.round(summary.hitRate * 100)}%`;
-    return `Knowledge Base · hit rate ${hitRate} · ${summary.completedCount} searches`;
+    return this.translations.translate('workspace.agent.knowledgeBaseSummary', {
+      hitRate,
+      count: summary.completedCount,
+    });
   });
 
   protected projects = computed(() => {
@@ -599,7 +609,7 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to load session:', error);
-      this.panelError.set(error?.message || 'Failed to load session');
+      this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToLoadSession'));
     }
   }
 
@@ -617,13 +627,13 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to resume session:', error);
-      this.panelError.set(error?.message || 'Failed to resume session');
+      this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToResumeSession'));
     }
   }
 
   async deleteSession(event: MouseEvent, sessionId: string, agentId?: string): Promise<void> {
     event.stopPropagation();
-    if (!confirm('Are you sure you want to delete this session?')) return;
+    if (!confirm(this.translations.translate('workspace.agent.confirmDeleteSession'))) return;
 
     const owner = this.acpService.projects()
       .find(p => p.sessions?.some(s => s.sessionId === sessionId));
@@ -792,7 +802,7 @@ export class AgentComponent {
 
   async deleteTask(event: MouseEvent, taskId: string): Promise<void> {
     event.stopPropagation();
-    if (!confirm('Are you sure you want to delete this task?')) return;
+    if (!confirm(this.translations.translate('workspace.agent.confirmDeleteTask'))) return;
 
     const selected = this.selectedProject();
     const wasActive = selected?.type === 'task' && selected.id === taskId;
@@ -875,7 +885,7 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to load task session:', error);
-      this.panelError.set(error?.message || 'Failed to load session');
+      this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToLoadSession'));
     }
   }
 
@@ -944,13 +954,15 @@ export class AgentComponent {
       await this.acpService.addProject(name, path);
     } catch (error: any) {
       console.error('[Agent] Failed to add project:', error?.message || error);
-      alert('Failed to add project: ' + (error?.message || 'Unknown error'));
+      alert(this.translations.translate('workspace.agent.failedToAddProject', {
+        detail: error?.message || this.translations.translate('workspace.agent.unknownError'),
+      }));
     }
   }
 
   async deleteProject(event: MouseEvent, project: ProjectInfo): Promise<void> {
     event.stopPropagation();
-    if (!confirm(`Delete project "${project.name}"?`)) return;
+    if (!confirm(this.translations.translate('workspace.agent.confirmDeleteProject', { name: project.name }))) return;
 
     const selected = this.selectedProject();
     const wasActive = selected?.type === 'project' && selected.path === project.path;

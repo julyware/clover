@@ -1,5 +1,7 @@
 import { Component, computed, inject, output } from '@angular/core';
 import { AcpService } from '../../shared/acp/acp.service';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../shared/i18n/translation.service';
 
 /**
  * Overview 面板：只展示当前激活 session/task 的派生信息，完全依赖 AcpService，
@@ -11,9 +13,12 @@ import { AcpService } from '../../shared/acp/acp.service';
   templateUrl: './overview.component.html',
   styleUrls: ['./overview.component.css'],
   standalone: true,
+  imports: [TranslatePipe],
 })
 export class OverviewComponent {
   private acpService = inject(AcpService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   /** 点击任意卡片即关闭 overview，回到 workspace */
   readonly closed = output<void>();
@@ -24,24 +29,27 @@ export class OverviewComponent {
 
   /** 激活会话标题；无会话时回退到选中项目/任务名 */
   readonly overviewSessionTitle = computed(() => {
+    this.translationRevisionSignal();
     const state = this.acpService.sessionState();
     const title = state.title?.trim();
     if (title) return title;
     const info = this.acpService.getSelectedProjectInfo(this.acpService.selectedProjectPath());
     if (info) return info.name;
     if (state.cwd) return state.cwd.split(/[/\\]/).pop() || state.cwd;
-    return this.acpService.hasActiveSession() ? 'Untitled Session' : 'New Task';
+    return this.acpService.hasActiveSession()
+      ? this.translations.translate('workspace.agent.untitledSession')
+      : this.translations.translate('workspace.agent.newTask');
   });
 
   /** 连接状态徽标 */
   readonly overviewStatus = computed<{ label: string; cls: string }>(() => {
     const state = this.acpService.sessionState();
-    if (state.error) return { label: 'Error', cls: 'status-error' };
-    if (state.isConnecting) return { label: 'Connecting', cls: 'status-connecting' };
-    if (state.isConnected && state.agentConnected) return { label: 'Connected', cls: 'status-connected' };
-    if (state.isConnected) return { label: 'Agent Offline', cls: 'status-error' };
-    if (this.acpService.hasActiveSession()) return { label: 'Disconnected', cls: 'status-idle' };
-    return { label: 'Idle', cls: 'status-idle' };
+    if (state.error) return { label: 'workspace.overview.status.error', cls: 'status-error' };
+    if (state.isConnecting) return { label: 'workspace.overview.status.connecting', cls: 'status-connecting' };
+    if (state.isConnected && state.agentConnected) return { label: 'workspace.overview.status.connected', cls: 'status-connected' };
+    if (state.isConnected) return { label: 'workspace.overview.status.agentOffline', cls: 'status-error' };
+    if (this.acpService.hasActiveSession()) return { label: 'workspace.overview.status.disconnected', cls: 'status-idle' };
+    return { label: 'workspace.overview.status.idle', cls: 'status-idle' };
   });
 
   /** 当前激活会话所属 agent（优先会话记录中的 agentId，其次选中的 agent） */
@@ -88,26 +96,41 @@ export class OverviewComponent {
   readonly overviewProcessing = computed(() => this.acpService.isCurrentSessionProcessing());
 
   readonly overviewActivityText = computed(() => {
+    this.translationRevisionSignal();
     const messages = this.acpService.messages();
     const last = messages[messages.length - 1];
-    if (!last?.timestamp) return 'No messages yet';
+    if (!last?.timestamp) return this.translations.translate('workspace.overview.noMessagesYet');
     const rel = this.getRelativeTime(last.timestamp);
-    return rel === 'just now' ? 'Active just now' : `Active ${rel} ago`;
+    return rel === this.translations.translate('workspace.overview.relativeTime.justNow')
+      ? this.translations.translate('workspace.overview.activeJustNow')
+      : this.translations.translate('workspace.overview.activeAgo', { relative: rel });
   });
 
   readonly overviewTokensValue = computed(() => {
+    this.translationRevisionSignal();
     const usage = this.acpService.usage();
     if (!usage) return '—';
     const total = usage.totalTokens ?? (usage.inputTokens ?? 0) + (usage.outputTokens ?? 0);
-    return total ? `${this.formatCount(total)} tokens` : '—';
+    return total
+      ? this.translations.translate('workspace.overview.tokensValue', { count: this.formatCount(total) })
+      : '—';
   });
 
   readonly overviewTokensSub = computed(() => {
+    this.translationRevisionSignal();
     const plan = this.overviewPlanProgress();
-    if (plan) return `Plan ${plan.done}/${plan.total} steps done`;
+    if (plan) {
+      return this.translations.translate('workspace.overview.planProgress', {
+        done: plan.done,
+        total: plan.total,
+      });
+    }
     const usage = this.acpService.usage();
-    if (!usage) return 'No usage yet';
-    return `↑ ${this.formatCount(usage.inputTokens ?? 0)} in · ↓ ${this.formatCount(usage.outputTokens ?? 0)} out`;
+    if (!usage) return this.translations.translate('workspace.overview.noUsageYet');
+    return this.translations.translate('workspace.overview.inputOutput', {
+      input: this.formatCount(usage.inputTokens ?? 0),
+      output: this.formatCount(usage.outputTokens ?? 0),
+    });
   });
 
   readonly overviewPlanProgress = computed(() => {
@@ -123,11 +146,11 @@ export class OverviewComponent {
   private getRelativeTime(date: Date | string): string {
     const diffMs = Date.now() - new Date(date).getTime();
     const diffMin = Math.floor(diffMs / 60000);
-    if (diffMin < 1) return 'just now';
-    if (diffMin < 60) return `${diffMin}m`;
+    if (diffMin < 1) return this.translations.translate('workspace.overview.relativeTime.justNow');
+    if (diffMin < 60) return this.translations.translate('workspace.overview.relativeTime.minutes', { count: diffMin });
     const diffHr = Math.floor(diffMin / 60);
-    if (diffHr < 24) return `${diffHr}h`;
-    return `${Math.floor(diffHr / 24)}d`;
+    if (diffHr < 24) return this.translations.translate('workspace.overview.relativeTime.hours', { count: diffHr });
+    return this.translations.translate('workspace.overview.relativeTime.days', { count: Math.floor(diffHr / 24) });
   }
 
   private formatCount(n: number): string {

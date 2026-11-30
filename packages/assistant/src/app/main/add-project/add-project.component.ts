@@ -9,17 +9,21 @@ import { NotificationService } from '../../shared/notification/notification.serv
 import { AstModalComponent } from '../../shared/ast-modal/ast-modal.component';
 import { FileInputComponent } from '../../shared/file-input/file-input.component';
 import { ExplorerComponent } from '../../shared/explorer/explorer.component';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../shared/i18n/translation.service';
 
 @Component({
     selector: 'app-add-project',
     templateUrl: './add-project.component.html',
     styleUrls: ['./add-project.component.css'],
     standalone: true,
-    imports: [ExplorerComponent, AstModalComponent, FileInputComponent, FormsModule, AstTreeComponent]
+    imports: [ExplorerComponent, AstModalComponent, FileInputComponent, FormsModule, AstTreeComponent, TranslatePipe]
 })
 export class AddProjectComponent implements OnInit {
   private coreService = inject(CoreService);
   private notificationService = inject(NotificationService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   readonly confirmed = output<Array<any>>();
   readonly apiInfoSelected = output<Array<any>>();
@@ -188,7 +192,7 @@ export class AddProjectComponent implements OnInit {
         node.content = '';
       }
     } else {
-      node.content = 'Binary file - content not loaded';
+      node.content = this.translations.translate('workspace.content.binaryFileNotLoaded');
     }
   }
 

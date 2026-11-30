@@ -2,6 +2,8 @@ import { Component, inject, input, output, signal } from "@angular/core";
 
 import { CoreService } from '../../core.service';
 import { NotificationService } from '../../shared/notification/notification.service';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../shared/i18n/translation.service';
 
 interface DashboardCategory {
   id: string;
@@ -11,22 +13,24 @@ interface DashboardCategory {
 @Component({
   selector: 'div[user-center]',
   standalone: true,
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './user-center.component.html',
   styleUrls: ['./user-center.component.css']
 })
 export class UserCenterComponent {
   protected coreService = inject(CoreService)
   protected notificationService = inject(NotificationService)
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   readonly previousViewId = input<number>(1);
   readonly goBack = output<number>();
 
   categories: DashboardCategory[] = [
-    { id: 'profile', label: 'Profile' },
-    { id: 'overview', label: 'Overview' },
-    { id: 'activity', label: 'Activity' },
-    { id: 'account', label: 'Account' },
+    { id: 'profile', label: 'profile.categories.profile' },
+    { id: 'overview', label: 'profile.categories.overview' },
+    { id: 'activity', label: 'profile.categories.activity' },
+    { id: 'account', label: 'profile.categories.account' },
   ];
 
   selectedCategory = signal<string>('profile');
@@ -43,7 +47,10 @@ export class UserCenterComponent {
     localStorage.clear();
     sessionStorage.clear();
     this.coreService.isAuthenticated.set(false);
-    this.notificationService.showNotification('Signed out successfully', 'info');
+    this.notificationService.showNotification(
+      this.translations.translate('profile.notifications.signedOut'),
+      'info',
+    );
   }
 
   onGoBack() {

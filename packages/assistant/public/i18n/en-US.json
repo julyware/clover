@@ -230,7 +230,197 @@
             "agentUpdateFailed": "Update failed: {{detail}}"
         }
     },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Search sessions",
+            "newTask": "New Task",
+            "remoteServer": "Remote Server",
+            "remoteBadge": "remote",
+            "tasks": "Tasks ({{count}})",
+            "untitled": "Untitled",
+            "deleteTask": "Delete Task",
+            "projects": "Projects",
+            "addProject": "Add project",
+            "moreActions": "More actions",
+            "untitledSession": "Untitled Session",
+            "loadSession": "Load Session",
+            "resumeSession": "Resume Session",
+            "deleteSession": "Delete Session",
+            "expandProject": "Expand Project",
+            "collapseProject": "Collapse Project",
+            "multiAgentCollaboration": "Multi-Agent Collaboration",
+            "deleteProject": "Delete Project",
+            "sessions": "Sessions",
+            "noSessions": "No sessions",
+            "backToSessions": "Back to sessions",
+            "overview": "Overview",
+            "skills": "Skills",
+            "mcpServers": "MCP Servers",
+            "connectToServer": "Connect to a local or remote server",
+            "connectedToServer": "Connected to {{url}}",
+            "knowledgeBase": "Knowledge Base",
+            "knowledgeBaseSummary": "Knowledge Base · hit rate {{hitRate}} · {{count}} searches",
+            "confirmDeleteSession": "Are you sure you want to delete this session?",
+            "confirmDeleteTask": "Are you sure you want to delete this task?",
+            "confirmDeleteProject": "Delete project \"{{name}}\"?",
+            "failedToAddProject": "Failed to add project: {{detail}}",
+            "failedToLoadSession": "Failed to load session",
+            "failedToResumeSession": "Failed to resume session",
+            "unknownError": "Unknown error"
+        },
+        "content": {
+            "workspace": "Workspace",
+            "overview": "Overview",
+            "openFolder": "Open Folder",
+            "openFile": "Open File",
+            "empty": {
+                "title": "NO FOLDER/FILE OPENED",
+                "description": "You have not yet opened a folder or file.",
+                "browseHint": "Click to browse and select a local folder or file.",
+                "projectHint": "Pick a project in the Agent panel to browse its files here."
+            },
+            "fork": "Fork",
+            "collapseAll": "Collapse All",
+            "shareOnCommunity": "Share on Community",
+            "confirmShare": "Are you sure you want to share on Community?",
+            "share": "Share",
+            "duplicateEntry": "Duplicate Entry",
+            "duplicateEntryDescription": "This name and username combination already exists. Jump to the existing project?",
+            "jumpToProject": "Jump to Project",
+            "selectSaveLocation": "Select Save Location",
+            "selectSaveLocationDescription": "Please select a folder in the tree below to save the imported files/folders.",
+            "saveHere": "Save Here",
+            "search": "Search",
+            "searchKeywords": "Input keywords",
+            "plugins": "Plugins",
+            "underDevelopment": "This feature is under development.",
+            "hideAgent": "Hide Agent",
+            "showAgent": "Show Agent",
+            "newTab": "New Tab",
+            "noTabsOpen": "No tabs open",
+            "untitledFile": "Untitled",
+            "binaryFileNotLoaded": "Binary file - content not loaded",
+            "confirmDeleteProject": "Are you sure you want to delete this project? This action cannot be undone.",
+            "notifications": {
+                "localFileAccessUnavailable": "Local file system access is unavailable. Configure the Server URL in Settings.",
+                "projectFilesUpdated": "Project files updated",
+                "forkSuccessful": "Fork successful",
+                "forkFailed": "Fork failed",
+                "saveFailed": "Save failed",
+                "saveError": "An error occurred while saving.",
+                "noProjectToDelete": "No project to delete",
+                "projectDeleted": "Project deleted successfully",
+                "projectDeleteFailed": "Failed to delete project",
+                "folderOpenedNotAdded": "Folder opened, but could not be added to the Agent project list: {{detail}}",
+                "unknownError": "Unknown error",
+                "openFolderFailed": "Failed to open folder",
+                "openFileFailed": "Failed to open file",
+                "noReadPermission": "No read permission for this file. Please grant permission to view its content.",
+                "selectFolderLocation": "Please select a folder location to save.",
+                "locationUnavailable": "The selected location is no longer available.",
+                "selectFolder": "Please select a folder to save the files.",
+                "fileSavedLocally": "File saved locally",
+                "fileSaveFailed": "Failed to save: {{detail}}",
+                "fileSavedToServer": "File saved to server successfully",
+                "fileSaveToServerFailed": "Failed to save file: {{detail}}",
+                "deleted": "Deleted: {{name}}",
+                "deleteFailed": "Failed to delete: {{detail}}",
+                "created": "Created: {{name}}",
+                "createFailed": "Failed to create: {{detail}}",
+                "externalFileUpdated": "File changed externally. Content updated."
+            }
+        },
+        "overview": {
+            "session": "Session",
+            "agent": "Agent",
+            "modelMode": "Model / Mode",
+            "project": "Project",
+            "activity": "Activity",
+            "tokensAndPlan": "Tokens & Plan",
+            "modeValue": "Mode: {{mode}}",
+            "status": {
+                "error": "Error",
+                "connecting": "Connecting",
+                "connected": "Connected",
+                "agentOffline": "Agent Offline",
+                "disconnected": "Disconnected",
+                "idle": "Idle"
+            },
+            "noProject": "No project",
+            "processing": "Agent is working…",
+            "messageCountOne": "{{count}} message",
+            "messageCountOther": "{{count}} messages",
+            "noMessagesYet": "No messages yet",
+            "activeJustNow": "Active just now",
+            "activeAgo": "Active {{relative}} ago",
+            "tokensValue": "{{count}} tokens",
+            "planProgress": "Plan {{done}}/{{total}} steps done",
+            "noUsageYet": "No usage yet",
+            "inputOutput": "↑ {{input}} in · ↓ {{output}} out",
+            "relativeTime": {
+                "justNow": "just now",
+                "minutes": "{{count}}m",
+                "hours": "{{count}}h",
+                "days": "{{count}}d"
+            },
+            "projectType": {
+                "project": "project",
+                "task": "task"
+            }
+        }
+    },
+    "profile": {
+        "back": "Back",
+        "avatarAlt": "Avatar",
+        "user": "User",
+        "notSignedIn": "Not signed in",
+        "categories": {
+            "profile": "Profile",
+            "overview": "Overview",
+            "activity": "Activity",
+            "account": "Account"
+        },
+        "profile": {
+            "title": "Profile",
+            "username": "Username",
+            "email": "Email",
+            "phone": "Phone",
+            "userId": "User ID",
+            "memberSince": "Member since",
+            "signInToView": "Sign in to view your profile details."
+        },
+        "overview": {
+            "title": "Overview",
+            "connectedServers": "Connected Servers",
+            "authStatus": "Auth Status",
+            "signedIn": "Signed in",
+            "guest": "Guest"
+        },
+        "activity": {
+            "title": "Activity",
+            "comingSoon": "Activity tracking coming soon",
+            "description": "You will see recently edited files, API calls, and terminal sessions here."
+        },
+        "account": {
+            "title": "Account",
+            "signedIn": "Signed in",
+            "signOut": "Sign Out",
+            "notSignedIn": "You are not signed in."
+        },
+        "notifications": {
+            "signedOut": "Signed out successfully"
+        }
+    },
     "dialogs": {
+        "importProject": {
+            "title": "Import API",
+            "fromApiDefinition": "From API Definition",
+            "fromLocal": "From Local",
+            "apiDefinitionInstruction": "Paste the URL of an OpenAPI 2.0, OpenAPI 3.0+, or cURL definition into the following input box.",
+            "apiDefinitionUrlPlaceholder": "Input the URL of the API definition to fetch API data.",
+            "import": "Import",
+            "openFile": "Open file:"
+        },
         "addAgent": {
             "addTitle": "Add Agent From Disk",
             "editTitle": "Edit Agent (From Disk)",

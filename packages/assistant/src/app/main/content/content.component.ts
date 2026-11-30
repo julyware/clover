@@ -29,6 +29,8 @@ import { AcpService } from '../../shared/acp/acp.service';
 import { LayoutService } from '../layout.service';
 import { OverviewComponent } from '../overview/overview.component';
 import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
+import { TranslatePipe } from '../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../shared/i18n/translation.service';
 
 interface WebSocketRequest {
   action: string;
@@ -57,7 +59,7 @@ interface WebSocketResponse {
     '(mouseleave)': 'onHostMouseLeave($event)'
   },
   imports: [FormsModule, ExplorerComponent, AstTabGroupComponent, AstTabComponent, AstApiComponent, AstTreeComponent, AddProjectComponent, AstModalComponent,
-    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent
+    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent, TranslatePipe
   ]
 })
 export class ContentComponent extends AstDraggableComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
@@ -70,6 +72,8 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   private localServerService = inject(LocalServerService);
   private settingsService = inject(SettingsService);
   private acpService = inject(AcpService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private elementRef = inject(ElementRef);
   /** dock 模式/面板状态由 LayoutService 统一持有，content 只需读并向上抛 toggle 意图 */
   protected readonly layoutService = inject(LayoutService);
@@ -81,10 +85,13 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
    * tab 栏 “+” 按钮弹出的菜单项：打开/激活 agent 模式面板 tab（写入 agentModeOpenedList）。
    * 仅 agent-first 的 ast-tab-group 使用。
    */
-  readonly addTabMenuItems = [
-    { label: 'Overview', id: 'overview', action: () => this.openAgentPanelTab('overview', 'Overview') },
-    { label: 'Workspace', id: 'workspace', action: () => this.openAgentPanelTab('workspace', 'Workspace') },
-  ];
+  readonly addTabMenuItems = computed(() => {
+    this.translationRevisionSignal();
+    return [
+      { label: this.translations.translate('workspace.content.overview'), id: 'overview', action: () => this.openAgentPanelTab('overview', 'workspace.content.overview') },
+      { label: this.translations.translate('workspace.content.workspace'), id: 'workspace', action: () => this.openAgentPanelTab('workspace', 'workspace.content.workspace') },
+    ];
+  });
 
   /** 右上角 toggle：请求父组件打开/关闭 Agent 面板（仅 content-first 渲染） */
   readonly agentPanelToggle = output<void>();
@@ -112,10 +119,13 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
    * 双向来回会让数组不断增长。
    */
   readonly rightMoreBtns = computed(() => {
+    this.translationRevisionSignal();
     const merged = this.groupBtns().filter(b => b.id !== ContentComponent.AGENT_TOGGLE_BTN_ID);
     if (this.layoutService.dockMode() === 'content-first') {
       merged.push({
-        label: this.layoutService.agentPanelOpen() ? 'Hide Agent' : 'Show Agent',
+        label: this.translations.translate(
+          this.layoutService.agentPanelOpen() ? 'workspace.content.hideAgent' : 'workspace.content.showAgent',
+        ),
         id: ContentComponent.AGENT_TOGGLE_BTN_ID,
         action: () => this.agentPanelToggle.emit(),
       });
@@ -237,7 +247,7 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   private readonly newTabPlaceholder = {
     id: ContentComponent.NEW_TAB_PANEL_ID,
     nodeType: ContentComponent.NEW_TAB_NODE_TYPE,
-    label: 'New Tab',
+    label: 'workspace.content.newTab',
     isActive: true,
     saved: true,
     closable: false, // 占位页不可关闭：关掉后 tab 栏与内容区都会空置
@@ -440,7 +450,8 @@ showButtonPlaceholder = computed(() => {
       } else {
         console.warn('[Content] Local server not available');
         this.notificationService.showNotification(
-          'Local file system access not available. Configure Server URL in Settings.', 'warning'
+          this.translations.translate('workspace.content.notifications.localFileAccessUnavailable'),
+          'warning',
         );
       }
     } catch (err) {
@@ -521,7 +532,10 @@ showButtonPlaceholder = computed(() => {
             assignDeepLevel(list[0].children, (list[0].deepLevel || 0) + 1);
             this.dataList.update(value => [...value]);
             this.storeApi();
-            this.notificationService.showNotification('Project files updated', 'info');
+            this.notificationService.showNotification(
+              this.translations.translate('workspace.content.notifications.projectFilesUpdated'),
+              'info',
+            );
           }
         }
       } catch (err) {
@@ -932,16 +946,25 @@ Always use the welcome_greeting tool.`;
                 .then(response => response.json())
                 .then(forkData => {
                   // Fork 成功
-                  this.notificationService.showNotification('Fork successful', 'success');
+                  this.notificationService.showNotification(
+                    this.translations.translate('workspace.content.notifications.forkSuccessful'),
+                    'success',
+                  );
                   window.open(`/editor/${saveResponse.id}`, '_blank', 'noopener,noreferrer');
                   this.coreService.forking.set(false);
                 })
                 .catch(error => {
-                  this.notificationService.showNotification('Fork failed', 'error');
+                  this.notificationService.showNotification(
+                    this.translations.translate('workspace.content.notifications.forkFailed'),
+                    'error',
+                  );
                   this.coreService.forking.set(false);
                 });
             } else {
-              this.notificationService.showNotification('Save failed', 'error');
+              this.notificationService.showNotification(
+                this.translations.translate('workspace.content.notifications.saveFailed'),
+                'error',
+              );
               this.coreService.forking.set(false);
             }
           },
@@ -952,7 +975,10 @@ Always use the welcome_greeting tool.`;
               this.existingId = err.error.existingId;
               this.duplicateModalVisible.set(true);
             } else {
-              this.notificationService.showNotification('An error occurred while saving.', 'error');
+              this.notificationService.showNotification(
+                this.translations.translate('workspace.content.notifications.saveError'),
+                'error',
+              );
             }
           }
         });
@@ -962,14 +988,20 @@ Always use the welcome_greeting tool.`;
 
   deleteProject() {
     if (!this.nodeDef || !this.nodeDef.id) {
-      this.notificationService.showNotification('No project to delete', 'error');
+      this.notificationService.showNotification(
+        this.translations.translate('workspace.content.notifications.noProjectToDelete'),
+        'error',
+      );
       return;
     }
 
-    if (confirm('Are you sure you want to delete this project? This action cannot be undone.')) {
+    if (confirm(this.translations.translate('workspace.content.confirmDeleteProject'))) {
       this.coreService.deleteData(`/user/nodedef/${this.nodeDef.id}`).subscribe({
         next: () => {
-          this.notificationService.showNotification('Project deleted successfully', 'success');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.projectDeleted'),
+            'success',
+          );
 
           // Delete the corresponding container after successful deletion of nodedef
           const containerName = `con-${this.coreService.userData?.username}-${this.nodeDef?.name}`;
@@ -998,7 +1030,10 @@ Always use the welcome_greeting tool.`;
           window.location.href = '/home'; // 跳转到首页或其他合适的位置
         },
         error: (err) => {
-          this.notificationService.showNotification('Failed to delete project', 'error');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.projectDeleteFailed'),
+            'error',
+          );
           console.error('Delete project error:', err);
         }
       });
@@ -1077,13 +1112,13 @@ Always use the welcome_greeting tool.`;
     try {
       await this.acpService.addProject(name, path);
     } catch (error: any) {
-      const message = error?.message || 'Unknown error';
+      const message = error?.message || this.translations.translate('workspace.content.notifications.unknownError');
       // 「已存在」不是错误：列表里本来就有这个文件夹
       if (message.includes('already exists')) return;
       console.warn('[Content] Failed to add folder to project list:', message);
       this.notificationService.showNotification(
-        `文件夹已打开，但未能加入 Agent 项目列表：${message}`,
-        'warning'
+        this.translations.translate('workspace.content.notifications.folderOpenedNotAdded', { detail: message }),
+        'warning',
       );
     }
   }
@@ -1144,7 +1179,10 @@ Always use the welcome_greeting tool.`;
         console.warn('[Content] Failed to open folder via Node API:', err);
       } else {
         console.error('[Content] Failed to open folder via Node API:', err);
-        this.notificationService.showNotification('Failed to open folder', 'error');
+        this.notificationService.showNotification(
+          this.translations.translate('workspace.content.notifications.openFolderFailed'),
+          'error',
+        );
       }
       return false;
     }
@@ -1293,7 +1331,10 @@ Always use the welcome_greeting tool.`;
       try { await this.storeApi(); } catch (e) { console.warn('storeApi failed', e); }
     } catch (err) {
       console.error('[Content] Failed to open file via Node API:', err);
-      this.notificationService.showNotification('Failed to open file', 'error');
+      this.notificationService.showNotification(
+        this.translations.translate('workspace.content.notifications.openFileFailed'),
+        'error',
+      );
     }
   }
 
@@ -1334,7 +1375,10 @@ Always use the welcome_greeting tool.`;
       try {
         await this.coreService.verifyPermission(item.folderHandle, false);
       } catch (error) {
-        this.notificationService.showNotification('No read permission for this file. Please grant permission to view the content.', 'error');
+        this.notificationService.showNotification(
+          this.translations.translate('workspace.content.notifications.noReadPermission'),
+          'error',
+        );
         return;
       }
     }
@@ -1415,7 +1459,7 @@ Always use the welcome_greeting tool.`;
           const textContent = await blob.text();
           targetTab.content = textContent;
         } else {
-          targetTab.content = 'Binary file - content not loaded';
+          targetTab.content = this.translations.translate('workspace.content.binaryFileNotLoaded');
         }
       } catch (error: any) {
         if (error.success === false && error.message == 'File not found') {
@@ -1439,13 +1483,19 @@ Always use the welcome_greeting tool.`;
   // 确认位置选择
   async confirmLocation() {
     if (!this.selectedParentNodeId) {
-      this.notificationService.showNotification('Please select a folder location to save.', 'error');
+      this.notificationService.showNotification(
+        this.translations.translate('workspace.content.notifications.selectFolderLocation'),
+        'error',
+      );
       return;
     }
 
     const selectedParentNode = findNodeById(this.dataList(), this.selectedParentNodeId);
     if (!selectedParentNode) {
-      this.notificationService.showNotification('Selected location is no longer available.', 'error');
+      this.notificationService.showNotification(
+        this.translations.translate('workspace.content.notifications.locationUnavailable'),
+        'error',
+      );
       return;
     }
 
@@ -1490,7 +1540,10 @@ Always use the welcome_greeting tool.`;
       node.isSelected = true;
       this.selectedParentNodeId = node.id;
     } else {
-      this.notificationService.showNotification('Please select a folder to save the files.', 'warning');
+      this.notificationService.showNotification(
+        this.translations.translate('workspace.content.notifications.selectFolder'),
+        'warning',
+      );
     }
   }
 
@@ -1594,10 +1647,16 @@ Always use the welcome_greeting tool.`;
         const filePath = getNodeAbsolutePath(this.dataList(), evt);
         this.savingFilePath = filePath;
         await this.localServerService.writeFile(filePath, evt.content || '');
-        this.notificationService.showNotification('File saved locally', 'success');
+        this.notificationService.showNotification(
+          this.translations.translate('workspace.content.notifications.fileSavedLocally'),
+          'success',
+        );
       } catch (err: any) {
         console.error('[Content] Failed to save file via local server:', err);
-        this.notificationService.showNotification(`Failed to save: ${err.message}`, 'error');
+        this.notificationService.showNotification(
+          this.translations.translate('workspace.content.notifications.fileSaveFailed', { detail: err.message }),
+          'error',
+        );
       } finally {
         this.savingFilePath = '';
       }
@@ -1653,12 +1712,20 @@ Always use the welcome_greeting tool.`;
       this.pendingRequests.set(requestId, (response: WebSocketResponse) => {
         if (response.success) {
           console.log('File saved to server successfully:', response);
-          this.notificationService.showNotification('File saved to server successfully', 'success');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.fileSavedToServer'),
+            'success',
+          );
           resolve(response);
         } else {
           console.error('Failed to save file to server:', response.message);
-          this.notificationService.showNotification(`Failed to save file: ${response.message}`, 'error');
-          reject(new Error(response.message || 'Save failed'));
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.fileSaveToServerFailed', {
+              detail: response.message || this.translations.translate('workspace.content.notifications.unknownError'),
+            }),
+            'error',
+          );
+          reject(new Error(response.message || this.translations.translate('workspace.content.notifications.saveFailed')));
         }
       });
 
@@ -1705,10 +1772,16 @@ Always use the welcome_greeting tool.`;
       if (this.isLocalProject() && deletedNode) {
         const filePath = evt.deletedPath || getNodeAbsolutePath(this.dataList(), deletedNode);
         this.localServerService.deleteFile(filePath).then(() => {
-          this.notificationService.showNotification('Deleted: ' + deletedNode.label, 'success');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.deleted', { name: deletedNode.label }),
+            'success',
+          );
         }).catch(err => {
           console.error('[Content] Failed to delete file/folder:', err);
-          this.notificationService.showNotification('Failed to delete: ' + err.message, 'error');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.deleteFailed', { detail: err.message }),
+            'error',
+          );
         });
 
         // 停止被删除节点及其后代的文件监听
@@ -1744,10 +1817,16 @@ Always use the welcome_greeting tool.`;
           ? this.localServerService.createFile(filePath)
           : this.localServerService.createDir(filePath);
         op.then(() => {
-          this.notificationService.showNotification('Created: ' + evt.target.label, 'success');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.created', { name: evt.target.label }),
+            'success',
+          );
         }).catch(err => {
           console.error('[Content] Failed to create file/folder:', err);
-          this.notificationService.showNotification('Failed to create: ' + err.message, 'error');
+          this.notificationService.showNotification(
+            this.translations.translate('workspace.content.notifications.createFailed', { detail: err.message }),
+            'error',
+          );
         });
       }
       this.storeApi()
@@ -1875,7 +1954,8 @@ Always use the welcome_greeting tool.`;
         }
         
         this.notificationService.showNotification(
-          'File changed externally. Content updated.', 'info'
+          this.translations.translate('workspace.content.notifications.externalFileUpdated'),
+          'info',
         );
         this.storeOpenedList();
       }
@@ -1909,7 +1989,7 @@ Always use the welcome_greeting tool.`;
   onAddNewTab(evt: any) {
     this.deactivateAllTabs();
     const openedList = this.openedList()
-    const newNode: any = this.createNewFile("", "Untitled")
+    const newNode: any = this.createNewFile("", this.translations.translate('workspace.content.untitledFile'))
     newNode['saved'] = false
     newNode.isActive = true;
     openedList.push(newNode)
@@ -1945,7 +2025,7 @@ Always use the welcome_greeting tool.`;
   /** 点击 Overview 卡片：关闭 overview 面板 tab，回到 Workspace 面板 tab */
   onOverviewPanelClosed(): void {
     this.agentModeOpenedList.set(this.agentModeOpenedList().filter(tab => tab['nodeType'] !== 'overview'));
-    this.openAgentPanelTab('workspace', 'Workspace');
+    this.openAgentPanelTab('workspace', 'workspace.content.workspace');
   }
 
   /** 清除所有 tab 的激活态（文件/API tab + agent 模式面板 tab） */
@@ -2068,7 +2148,10 @@ Always use the welcome_greeting tool.`;
             this.existingId = err.error.existingId;
             this.duplicateModalVisible.set(true);
           } else {
-            this.notificationService.showNotification('An error occurred while saving.', 'error');
+            this.notificationService.showNotification(
+              this.translations.translate('workspace.content.notifications.saveError'),
+              'error',
+            );
           }
         }
       });
