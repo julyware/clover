@@ -3,12 +3,82 @@
     "app": {
         "hello": "hello {{value}}",
         "title": "Translation Demo",
+        "apiEditor": {
+            "editTitle": "Open API data in editor",
+            "editApi": "Edit API",
+            "send": "Send",
+            "none": "None",
+            "key": "Key",
+            "value": "Value",
+            "noParameters": "No parameters available.",
+            "addNew": "Add New",
+            "authorizationType": "Authorization Type",
+            "username": "Username",
+            "password": "Password",
+            "token": "Token",
+            "grantType": "Grant Type",
+            "authorizationEndpoint": "Authorization Endpoint",
+            "redirectUrl": "Redirect URL",
+            "tokenEndpoint": "Token Endpoint",
+            "clientId": "Client ID",
+            "clientSecret": "Client Secret",
+            "scopes": "Scopes",
+            "generateToken": "Generate Token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Sending request...",
+            "cancel": "Cancel",
+            "responseBody": "Body",
+            "status": "Status",
+            "time": "Time",
+            "back": "Back",
+            "save": "Save",
+            "escapeHint": "Press the ESC key to exit",
+            "tabs": {
+                "parameters": "Parameters",
+                "headers": "Headers",
+                "auth": "Auth",
+                "body": "Body"
+            },
+            "auth": {
+                "noAuth": "No Auth",
+                "basicAuth": "Basic Auth",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Authorization Code",
+                "implicit": "Implicit",
+                "passwordCredentials": "Resource Owner Password Credentials",
+                "clientCredentials": "Client Credentials"
+            },
+            "clientAuthentication": {
+                "label": "Client Authentication",
+                "headers": "Send credentials in headers",
+                "body": "Send credentials in body"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Input keywords filtering",
+            "newApi": "New API",
+            "newFile": "New File",
+            "newFolder": "New Folder",
+            "openInFileExplorer": "Open in File Explorer",
+            "delete": "Delete",
+            "rename": "Rename",
+            "duplicate": "Duplicate",
+            "shareOnCommunity": "Share on Community"
+        },
+        "tabs": {
+            "newTab": "New Tab",
+            "closeAll": "Close All",
+            "closeOthers": "Close Others"
+        },
         "common": {
             "close": "Close",
             "export": "Export",
             "import": "Import",
             "clear": "Clear",
-            "remove": "Remove"
+            "remove": "Remove",
+            "selectValue": "Select or enter a value"
         },
         "layout": {
             "agentFirst": "Agent First",

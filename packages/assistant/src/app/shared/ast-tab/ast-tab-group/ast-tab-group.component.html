@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 <div data-layer="tab-header" [style.border-top]="headerBorderTop()"
     (mouseenter)="whenMouseEnterTabContainer($event)"
     (mouseleave)="whenMouseLeaveTabContainer($event)">
@@ -46,7 +47,7 @@
       <div data-layer="remaining_space" class="RemainingSpace ast-remaining-space" (dblclick)="dblclickAddTab()" [style.cursor]="addTabEnable()?'pointer': ''"
         [style.border-bottom]="tabType() && (tabType()['type']=='bilateral')?'1px var(--vscode-background) solid':''">
         @if (addTabEnable() || addTabMenuItems().length > 0) {
-          <div data-layer="add_tab_btn" class="btn-svg ast-add-tab-btn" title="New Tab"
+          <div data-layer="add_tab_btn" class="btn-svg ast-add-tab-btn" [title]="'app.tabs.newTab' | translate: translationRevision"
             (click)="onAddTabButtonClick($event)" (dblclick)="$event.stopPropagation()">
             <svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <line x1="8" y1="3" x2="8" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></line>
@@ -91,10 +92,10 @@
   <div ast-menu [(isOpen)]="isOpen"  [menuInitiator]="menuInitiator"  class="more-btn-dropdown-content ast-right-menu">
   <div data-layer="closeall" class="ast-menu-every-item" (click)="closeTabs('close-all')">
     <svg t="1770186219664" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="12615" width="16" height="16"><path d="M450.3 625.5L557.8 733 502 784.8 398.5 677.3 291 784.8 239.2 733l107.5-107.5L239.2 522l51.8-55.8 107.5 107.5L502 466.2l55.8 55.8-107.5 103.5zM287 291H135.7L64 362.7v525.7l71.7 71.7h525.7l71.7-71.7V737.1h151.3l75.7-75.7V139.7L884.4 64H362.7L287 139.7V291z m75.7-151.3h521.7v521.7H733.1V362.7L661.4 291H362.7V139.7z m298.6 748.6H135.7V362.7h525.7v525.7z" p-id="12616"></path></svg>
-    <span>Close All</span></div>
+    <span>{{ 'app.tabs.closeAll' | translate: translationRevision }}</span></div>
   <div data-layer="closeothers" class="ast-menu-every-item" (click)="closeTabs('close-others')">
     <svg t="1770186174559" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="11634" width="16" height="16"><path d="M512 0a512 512 0 1 1 0 1024A512 512 0 0 1 512 0z m0 76.8a435.2 435.2 0 1 0 0 870.4 435.2 435.2 0 0 0 0-870.4z m243.2 396.8c21.211429 0 38.4 21.211429 38.4 47.542857 0 26.258286-17.188571 47.542857-38.4 47.542857h-486.4c-21.211429 0-38.4-21.284571-38.4-47.542857 0-26.331429 17.188571-47.542857 38.4-47.542857z" p-id="11635"></path></svg>
-    <span>Close Others</span></div>
+    <span>{{ 'app.tabs.closeOthers' | translate: translationRevision }}</span></div>
 </div>
 }
 

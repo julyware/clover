@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 @if(editApiSourceCodeEnable == false) {
   <div class="ast-api-overlay">
     <div data-layer="edit-btn" class="EditBtn ast-edit-btn" [style.clip-path]="showEditBtn" [style.display]="!editApiSourceCodeEnable?'inline-flex':'none'" (click)="editApiSourceCodeFn($event)">
@@ -8,7 +9,7 @@
             fill="var(--primary-color, rgb(103, 137, 186))"></path>
         </svg>
       </div>
-      <div data-layer="Edit" class="Edit ast-edit" title="Open API data in editor">Edit API</div>
+      <div data-layer="Edit" class="Edit ast-edit" [title]="'app.apiEditor.editTitle' | translate: translationRevision">{{ 'app.apiEditor.editApi' | translate: translationRevision }}</div>
     </div>
   </div>
   <div class="ast-api-url-bar">
@@ -16,7 +17,7 @@
     <input type="text" name="uri" [(ngModel)]="apiInfo.url"
       class="ast-api-url-input"
       autocomplete="off" spellcheck="false">
-    <button class="sendRequestBtn" (click)="sendRequest()">Send</button>
+    <button class="sendRequestBtn" (click)="sendRequest()">{{ 'app.apiEditor.send' | translate: translationRevision }}</button>
   </div>
   <div class="ast-api-main-content">
 
@@ -29,7 +30,7 @@
     <div id="req_section_{{apiInfo.id}}" class="flat-form ast-api-request-section"
       [style.height]="topPct * 100 + '%'">
       <div ast-tab-group [closable]="false" [fobiddenContextMenu]="true"  [tabType]="{'type':'textbottom'}">
-        <div ast-tab [label]="'Parameters'" [id]="'request_parameters'" [minWidth]="'122px'" role="tabpanel"
+        <div ast-tab [label]="'app.apiEditor.tabs.parameters' | translate: translationRevision" [id]="'request_parameters'" [minWidth]="'122px'" role="tabpanel"
           aria-hidden="false" [isActivated]="true" (onClickTab)="onParamsClickTab($event)">
           @if(rawQueryOrPathParasCount>0 || apiInfo.customQueryparameters.length>0) {
           <div class="parameter-content">
@@ -83,10 +84,10 @@
                   <!-- <label for="name" class="parameter-label">{{parameter.name || 'Parameter'}}:</label> -->
                   <input type="text" id="name" name="name"  class="parameter-label" [(ngModel)]="parameter.name"
                   (focus)="customParamKeyFocus($event, apiInfo.customQueryparameters, paraIndex)" (blur)="customParamKeyBlur($event, apiInfo.customQueryparameters, paraIndex)"
-                    (keydown)="setEditStatus($event, true)" autocomplete="off" placeholder="Key" required>
+                    (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.key' | translate: translationRevision" required>
                   <input type="text" id="name" name="name"  class="input-area" [(ngModel)]="parameter.value"
                   (focus)="customParamValueFocus($event, apiInfo.customQueryparameters, paraIndex)" (blur)="customParamValueBlur($event, apiInfo.customQueryparameters, paraIndex)"
-                    (keydown)="setEditStatus($event, true)" autocomplete="off" placeholder="Value" required>
+                    (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.value' | translate: translationRevision" required>
                   <svg class="btn-svg deleteItemBtn"  width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" 
                     (click)="deleteCustomParams(apiInfo.customQueryparameters, paraIndex)">
                     <path d="M3.75 8.25V9.75H14.25V8.25H3.75Z" fill="#787777" />
@@ -105,7 +106,7 @@
               </div>
               <div data-layer="no-content-tips" class="NoContentTips ast-no-content-tips">
                 <div data-layer="The request has no any parameters"
-                  class="TheRequestHasNoAnyParameters ast-no-content-tips-text">No parameters available.
+                  class="TheRequestHasNoAnyParameters ast-no-content-tips-text">{{ 'app.apiEditor.noParameters' | translate: translationRevision }}
                 </div>
               </div>
               <div data-layer="add-new-content" class="AddNewContent ast-add-new-content-btn" (click)="addCustomParams(apiInfo.customQueryparameters)">
@@ -114,12 +115,12 @@
                     <path d="M8.25 8.25V3.75H9.75V8.25H14.25V9.75H9.75V14.25H8.25V9.75H3.75V8.25H8.25Z" fill="#5B6371" />
                   </svg>
                 </div>
-                <div data-layer="Add New" class="AddNew ast-add-new">Add New</div>
+                <div data-layer="Add New" class="AddNew ast-add-new">{{ 'app.apiEditor.addNew' | translate: translationRevision }}</div>
               </div>
             </div>
           }
         </div>
-        <div ast-tab [label]="'Headers'" [id]="'request_headers'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
+        <div ast-tab [label]="'app.apiEditor.tabs.headers' | translate: translationRevision" [id]="'request_headers'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
           (onClickTab)="onHeadersClickTab($event)">
           @if(rawHeaderParasCount>0 || apiInfo.customHeaderparameters.length>0) {
           <div class="parameter-content">
@@ -140,10 +141,10 @@
                   <!-- <label for="name" class="parameter-label">{{parameter.name || 'Parameter'}}:</label> -->
                   <input type="text" id="name" name="name"  class="parameter-label" [(ngModel)]="parameter.name"
                   (focus)="customParamKeyFocus($event, apiInfo.customHeaderparameters, paraIndex)" (blur)="customParamKeyBlur($event, apiInfo.customHeaderparameters, paraIndex)"
-                    (keydown)="setEditStatus($event, true)" autocomplete="off" placeholder="Key" required>
+                    (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.key' | translate: translationRevision" required>
                   <input type="text" id="name" name="name"  class="input-area" [(ngModel)]="parameter.value"
                   (focus)="customParamValueFocus($event, apiInfo.customHeaderparameters, paraIndex)" (blur)="customParamValueBlur($event, apiInfo.customHeaderparameters, paraIndex)"
-                    (keydown)="setEditStatus($event, true)" autocomplete="off" placeholder="Value" required>
+                    (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.value' | translate: translationRevision" required>
                   <svg class="btn-svg deleteItemBtn" width="18" height="18" viewBox="0 0 18 18" fill="none"
                     xmlns="http://www.w3.org/2000/svg" (click)="deleteCustomParams(apiInfo.customHeaderparameters, paraIndex)">
                     <path d="M3.75 8.25V9.75H14.25V8.25H3.75Z" fill="#787777" />
@@ -162,7 +163,7 @@
               </div>
               <div data-layer="no-content-tips" class="NoContentTips ast-no-content-tips">
                 <div data-layer="The request has no any parameters"
-                  class="TheRequestHasNoAnyParameters ast-no-content-tips-text">No parameters available.
+                  class="TheRequestHasNoAnyParameters ast-no-content-tips-text">{{ 'app.apiEditor.noParameters' | translate: translationRevision }}
                 </div>
               </div>
               <div data-layer="add-new-content" class="AddNewContent ast-add-new-content-btn" (click)="addCustomParams(apiInfo.customHeaderparameters)">
@@ -171,99 +172,99 @@
                     <path d="M8.25 8.25V3.75H9.75V8.25H14.25V9.75H9.75V14.25H8.25V9.75H3.75V8.25H8.25Z" fill="#5B6371" />
                   </svg>
                 </div>
-                <div data-layer="Add New" class="AddNew ast-add-new">Add New</div>
+                <div data-layer="Add New" class="AddNew ast-add-new">{{ 'app.apiEditor.addNew' | translate: translationRevision }}</div>
               </div>
             </div>
           }
         </div>
-        <div ast-tab [label]="'Auth'" [id]="'request_auth'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
+        <div ast-tab [label]="'app.apiEditor.tabs.auth' | translate: translationRevision" [id]="'request_auth'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
           (onClickTab)="onAuthClickTab($event)">
             <div class="parameter-content">
               <div class="parameter-item">
-                <label class="parameter-label">Authorization Type:</label>
-                <ast-select [data]="auths" [inputValue]="apiInfo.auth.authType"  [width]="'8rem'" (selected)="authTypeChange($event)" [readonly]="true"></ast-select>
+                <label class="parameter-label">{{ 'app.apiEditor.authorizationType' | translate: translationRevision }}:</label>
+                <ast-select [data]="auths()" [inputValue]="apiInfo.auth.authType"  [width]="'8rem'" (selected)="authTypeChange($event)" [readonly]="true"></ast-select>
               </div>
               @if (apiInfo.auth.authType=='Basic Auth') {
                 <div class="parameter-item">
-                  <label for="userName" class="parameter-label">Username:</label>
+                  <label for="userName" class="parameter-label">{{ 'app.apiEditor.username' | translate: translationRevision }}:</label>
                   <input type="text" id="userName" name="userName" class="input-area" [(ngModel)]="apiInfo.auth.userName"
                     autocomplete="off" required>
                 </div>
                 <div class="parameter-item">
-                  <label for="passWord" class="parameter-label">Password:</label>
+                  <label for="passWord" class="parameter-label">{{ 'app.apiEditor.password' | translate: translationRevision }}:</label>
                   <input type="text" id="passWord" name="passWord" class="input-area" [(ngModel)]="apiInfo.auth.passWord"
                     autocomplete="off" required>
                 </div>
               } @else if (apiInfo.auth.authType=='OAuth 2.0') {
                 <div class="parameter-item">
-                  <label for="token" class="parameter-label">Token:</label>
+                  <label for="token" class="parameter-label">{{ 'app.apiEditor.token' | translate: translationRevision }}:</label>
                   <input type="text" id="token" name="token" class="input-area" [(ngModel)]="apiInfo.auth.token"
                     autocomplete="off" required>
                 </div>
                 <div class="parameter-item">
-                  <label  class="parameter-label">Grant Type:</label>
-                  <ast-select [data]="grantTypes" [inputValue]="apiInfo.auth.grantType" [width]="'20rem'" (selected)="grantTypeChange($event)" [readonly]="true"></ast-select>
+                  <label  class="parameter-label">{{ 'app.apiEditor.grantType' | translate: translationRevision }}:</label>
+                  <ast-select [data]="grantTypes()" [inputValue]="apiInfo.auth.grantType" [width]="'20rem'" (selected)="grantTypeChange($event)" [readonly]="true"></ast-select>
                 </div>
                 @if(apiInfo.auth.grantType=='authorization_code'||apiInfo.auth.grantType=='Implicit') {
                   <div class="parameter-item">
-                    <label for="authorizationEndpoint" class="parameter-label">Authorization Endpoint:</label>
+                    <label for="authorizationEndpoint" class="parameter-label">{{ 'app.apiEditor.authorizationEndpoint' | translate: translationRevision }}:</label>
                     <input type="text" id="authorizationEndpoint" name="authorizationEndpoint" class="input-area" [(ngModel)]="apiInfo.auth.authorizationEndpoint"
                       autocomplete="off" required>
                   </div>
                   <div class="parameter-item">
-                    <label for="RedirectURI" class="parameter-label">Redirect URL:</label>
+                    <label for="RedirectURI" class="parameter-label">{{ 'app.apiEditor.redirectUrl' | translate: translationRevision }}:</label>
                     <input type="text" id="RedirectURI" name="RedirectURI" class="input-area" [(ngModel)]="apiInfo.auth.redirectURI"
                       autocomplete="off" required>
                   </div>
                 }
                 @if(apiInfo.auth.grantType=='authorization_code'||apiInfo.auth.grantType=='client_credentials'||apiInfo.auth.grantType=='Resource Owner Password Credentials') {
                   <div class="parameter-item">
-                    <label for="TokenEndpoint" class="parameter-label">Token Endpoint:</label>
+                    <label for="TokenEndpoint" class="parameter-label">{{ 'app.apiEditor.tokenEndpoint' | translate: translationRevision }}:</label>
                     <input type="text" id="TokenEndpoint" name="TokenEndpoint" class="input-area" [(ngModel)]="apiInfo.auth.tokenEndpoint"
                       autocomplete="off" required>
                   </div>
                 }
                 <div class="parameter-item">
-                  <label for="ClientID" class="parameter-label">Client ID:</label>
+                  <label for="ClientID" class="parameter-label">{{ 'app.apiEditor.clientId' | translate: translationRevision }}:</label>
                   <input type="text" id="ClientID" name="ClientID" class="input-area" [(ngModel)]="apiInfo.auth.clientId"
                     autocomplete="off" required>
                 </div>
                 @if(apiInfo.auth.grantType=='authorization_code'||apiInfo.auth.grantType=='client_credentials'||apiInfo.auth.grantType=='Resource Owner Password Credentials') {
                   <div class="parameter-item">
-                    <label for="ClientSecret" class="parameter-label">Client Secret:</label>
+                    <label for="ClientSecret" class="parameter-label">{{ 'app.apiEditor.clientSecret' | translate: translationRevision }}:</label>
                     <input type="text" id="ClientSecret" name="ClientSecret" class="input-area" [(ngModel)]="apiInfo.auth.clientSecret"
                       autocomplete="off" required>
                   </div>
                 }
                 @if(apiInfo.auth.grantType=='Resource Owner Password Credentials') {
                   <div class="parameter-item">
-                    <label for="Username" class="parameter-label">Username:</label>
+                    <label for="Username" class="parameter-label">{{ 'app.apiEditor.username' | translate: translationRevision }}:</label>
                     <input type="text" id="Username" name="Username" class="input-area" [(ngModel)]="apiInfo.auth.username"
                       autocomplete="off" required>
                   </div>
                   <div class="parameter-item">
-                    <label for="Password" class="parameter-label">Password:</label>
+                    <label for="Password" class="parameter-label">{{ 'app.apiEditor.password' | translate: translationRevision }}:</label>
                     <input type="text" id="Password" name="Password" class="input-area" [(ngModel)]="apiInfo.auth.password"
                       autocomplete="off" required>
                   </div>
                 }
 
                 <div class="parameter-item">
-                  <label for="Scopes" class="parameter-label">Scopes:</label>
+                  <label for="Scopes" class="parameter-label">{{ 'app.apiEditor.scopes' | translate: translationRevision }}:</label>
                   <input type="text" id="Scopes" name="Scopes" class="input-area" [(ngModel)]="apiInfo.auth.scopes"
                     autocomplete="off" required>
                 </div>
                 <div class="parameter-item">
-                  <label for="clientAuthentication" class="parameter-label">Client Authentication:</label>
-                  <ast-select [data]="clientAuthenticationOpts" [inputValue]="apiInfo.auth.clientAuthentication" [width]="'20rem'" (selected)="clientAuthenticationChange($event)" [readonly]="true"></ast-select>
+                  <label for="clientAuthentication" class="parameter-label">{{ 'app.apiEditor.clientAuthentication.label' | translate: translationRevision }}:</label>
+                  <ast-select [data]="clientAuthenticationOpts()" [inputValue]="apiInfo.auth.clientAuthentication" [width]="'20rem'" (selected)="clientAuthenticationChange($event)" [readonly]="true"></ast-select>
                 </div>
                 <div class="parameter-item">
-                  <button  class="parameter-button" (click)="generateOAuth2Token()">Generate Token</button>
+                  <button  class="parameter-button" (click)="generateOAuth2Token()">{{ 'app.apiEditor.generateToken' | translate: translationRevision }}</button>
                 </div>
               }
             </div>
           </div>
-        <div ast-tab [label]="'Body'" [id]="'request_body'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
+        <div ast-tab [label]="'app.apiEditor.tabs.body' | translate: translationRevision" [id]="'request_body'" [minWidth]="'122px'" role="tabpanel" aria-hidden="false"
           (onClickTab)="onBodyClickTab($event)">
           @if(apiInfo['parameterHasFormDataVer2']) {
             <div class="parameter-content">
@@ -300,8 +301,8 @@
             <!-- Monaco Editor will be initialized here -->
             <div class="parameter-content">
               <div>
-                <label class="ast-api-content-type-label">Content-Type</label>
-                <ast-select [data]="consumeOpts" [inputValue]="apiInfo.currentConsume"  [width]="'18rem'" (selected)="consumeChange($event)" [readonly]="true">
+                <label class="ast-api-content-type-label">{{ 'app.apiEditor.contentType' | translate: translationRevision }}</label>
+                <ast-select [data]="consumeOpts()" [inputValue]="apiInfo.currentConsume"  [width]="'18rem'" (selected)="consumeChange($event)" [readonly]="true">
                 </ast-select>
               </div>
               @if(apiInfo.currentConsume== null || apiInfo.currentConsume=='application/json' || apiInfo.currentConsume=='application/xml' || apiInfo.currentConsume=='None' || apiInfo.currentConsume=='text/plain') {
@@ -324,20 +325,20 @@
       [style.height]="(1 - topPct) * 100 + '%'">
       <div class="ast-api-loading-overlay"
         [style.display]="ifSendingRequest?'block':'none'">
-        <div class="ast-api-sending-text">Sending request...</div>
+        <div class="ast-api-sending-text">{{ 'app.apiEditor.sendingRequest' | translate: translationRevision }}</div>
         <div class="ast-api-cancel-wrapper">
           <button class="request-cancel-btn ast-api-cancel-btn"
-            (click)="clickAbortRequest()">Cancel</button>
+            (click)="clickAbortRequest()">{{ 'app.apiEditor.cancel' | translate: translationRevision }}</button>
         </div>
       </div>
 
       <div data-layer="app-header" class="AppHeader ast-app-header">
         <div data-layer="left-app-header" class="LeftAppHeader ast-left-app-header">
-          <div data-layer="Project" class="Project ast-project">Body</div>
+          <div data-layer="Project" class="Project ast-project">{{ 'app.apiEditor.responseBody' | translate: translationRevision }}</div>
         </div>
         <div data-layer="right-app-header" class="RightAppHeader ast-right-app-header">
           <div data-svg-wrapper="" data-layer="user-btn" class="UserBtn">
-            Status: {{response.status}} {{response.statusText}} Time: {{requestDuration}}
+            {{ 'app.apiEditor.status' | translate: translationRevision }}: {{response.status}} {{response.statusText}} {{ 'app.apiEditor.time' | translate: translationRevision }}: {{requestDuration}}
           </div>
         </div>
       </div>
@@ -348,10 +349,10 @@
 } @else {
   <div class="ast-api-toolbar">
     <div class="ast-api-toolbar-btns">
-      <div class="ast-api-toolbar-btn" (click)="apiBackFn()">Back</div>
-      <div class="ast-api-toolbar-btn" (click)="apiSaveFn()">Save</div>
+      <div class="ast-api-toolbar-btn" (click)="apiBackFn()">{{ 'app.apiEditor.back' | translate: translationRevision }}</div>
+      <div class="ast-api-toolbar-btn" (click)="apiSaveFn()">{{ 'app.apiEditor.save' | translate: translationRevision }}</div>
     </div>
-    <div class="esc-hint" [style.display]="showEscHint ? 'block' : 'none'">Press the ESC key to exit</div>
+    <div class="esc-hint" [style.display]="showEscHint ? 'block' : 'none'">{{ 'app.apiEditor.escapeHint' | translate: translationRevision }}</div>
   </div>
   <div #editApiSourceCodeContainer class="ast-api-editor-container"></div>
 }

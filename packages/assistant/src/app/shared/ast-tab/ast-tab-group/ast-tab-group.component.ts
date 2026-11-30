@@ -1,16 +1,20 @@
-import { AfterContentInit, AfterViewInit, Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, computed, contentChildren, effect, input, model, output, signal, viewChild } from '@angular/core';
+import { AfterContentInit, AfterViewInit, Component, ElementRef, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, computed, contentChildren, effect, inject, input, model, output, signal, viewChild } from '@angular/core';
 import {CdkDrag, CdkDragDrop, CdkDropList} from '@angular/cdk/drag-drop';
 import { AstTabComponent, AstTabType } from '../ast-tab.component';
 import { AstMenuComponent } from '../../ast-menu/ast-menu.component';
+import { TranslatePipe } from '../../i18n/translate.pipe';
+import { TranslationService } from '../../i18n/translation.service';
 
 @Component({
   selector: '[ast-tab-group]',
   templateUrl: './ast-tab-group.component.html',
   styleUrls: ['./ast-tab-group.component.css'],
   standalone: true,
-  imports: [AstMenuComponent, CdkDropList, CdkDrag]
+  imports: [AstMenuComponent, CdkDropList, CdkDrag, TranslatePipe]
 })
 export class AstTabGroupComponent implements OnInit, OnChanges, AfterViewInit, AfterContentInit, OnDestroy {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
+
   topLevelTabs = contentChildren(AstTabComponent)
   tabUlRef = viewChild<ElementRef<HTMLUListElement>>('tabUlRef');
 

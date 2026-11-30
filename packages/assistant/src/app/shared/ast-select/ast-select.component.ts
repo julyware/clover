@@ -1,5 +1,7 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges, computed, input, output } from '@angular/core';
+import { Component, Input, OnChanges, OnInit, SimpleChanges, computed, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 
 @Component({
@@ -7,9 +9,11 @@ import { FormsModule } from '@angular/forms';
     templateUrl: './ast-select.component.html',
     styleUrls: ['./ast-select.component.css'],
     standalone: true,
-    imports: [FormsModule]
+    imports: [FormsModule, TranslatePipe]
 })
 export class AstSelectComponent implements OnInit, OnChanges {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
+
   readonly selected = output<any>();
   readonly focus = output<any>();
   readonly blur = output<any>();
@@ -26,7 +30,7 @@ export class AstSelectComponent implements OnInit, OnChanges {
   readonly width = input<string>("6rem");
   readonly readonly = input<boolean>(false);
 
-  selectedOption: any;
+  selectedOption: any = {};
   dataBackUp: any = []; // to backup original data
 
 // 用于存储计算出的宽度和位置
@@ -67,6 +71,9 @@ export class AstSelectComponent implements OnInit, OnChanges {
             return;
           }
           this.selectedOption = this.displayItems[0];
+        } else if (this.inputValue) {
+          const selectedItem = this.displayItems.find(item => item.value === this.inputValue);
+          this.selectedOption = selectedItem ?? {};
         }
       }
     }
