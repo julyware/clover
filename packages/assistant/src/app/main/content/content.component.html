@@ -1,3 +1,5 @@
+@let translationRevision = translationRevisionSignal();
+
 @if(layoutService.dockMode() === 'agent-first') {
   <!-- agent-first：内容面板自己的标题栏段，位于 tab 栏之上（与 content-first 的右列结构对称） -->
   @if (!hasNativeTitleBar()) {
@@ -5,10 +7,10 @@
   }
   <div ast-tab-group [layoutChangeSignal]="sideOpen()" [addTabEnable]="true" [tabGroupResizeObservable]="true" [tabType]="{'type':'filled'}"
   (addNewTab)="onAddNewTab($event)" [isDropListDisable]="false" (dragDrop)="dragDrop($event)"
-  [rightMoreButtons]="rightMoreBtns()" [addTabMenuItems]="addTabMenuItems"
+  [rightMoreButtons]="rightMoreBtns()" [addTabMenuItems]="addTabMenuItems()"
   (rightMoreButtonsChange)="onGroupBtns($event)" class="box-base-outflow">
     @for (openedTab of agentModeTabs(); track openedTab.id) {
-    <div ast-tab [id]="openedTab.id" [label]="((openedTab.symbol || '') + ' ' + openedTab.label)" [saved]="openedTab['saved']"
+    <div ast-tab [id]="openedTab.id" [label]="((openedTab.symbol || '') + ' ' + ((openedTab.nodeType === 'newTab' || openedTab.nodeType === 'workspace' || openedTab.nodeType === 'overview') ? (openedTab.label | translate: translationRevision) : openedTab.label))" [saved]="openedTab['saved']"
       [closable]="openedTab['closable'] !== false"
       [(isActivated)]="openedTab.isActive" role="tabpanel" aria-hidden="false" (onCloseTab)="onCloseTab($event)"
       (onClickTab)="onClickTab($event)">
@@ -16,21 +18,21 @@
         <!-- New Tab 占位页：没有其它面板 tab 时展示可打开的面板入口 -->
         <div class="ast-tab-empty">
           <div class="ast-tab-empty-list">
-            <button type="button" class="ast-tab-empty-row" (click)="openAgentPanelTab('workspace', 'Workspace')">
+            <button type="button" class="ast-tab-empty-row" (click)="openAgentPanelTab('workspace', 'workspace.content.workspace')">
               <svg class="ast-tab-empty-icon" width="18" height="18" viewBox="0 0 26 24">
                 <use href="#icon-folder"></use>
               </svg>
-              <span class="ast-tab-empty-label">Workspace</span>
+              <span class="ast-tab-empty-label">{{ 'workspace.content.workspace' | translate: translationRevision }}</span>
               <svg class="ast-tab-empty-plus" width="16" height="16" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M12 5v14M5 12h14"></path>
               </svg>
             </button>
-            <button type="button" class="ast-tab-empty-row" (click)="openAgentPanelTab('overview', 'Overview')">
+            <button type="button" class="ast-tab-empty-row" (click)="openAgentPanelTab('overview', 'workspace.content.overview')">
               <svg class="ast-tab-empty-icon" width="18" height="18">
                 <use href="#icon-overview"></use>
               </svg>
-              <span class="ast-tab-empty-label">Overview</span>
+              <span class="ast-tab-empty-label">{{ 'workspace.content.overview' | translate: translationRevision }}</span>
               <svg class="ast-tab-empty-plus" width="16" height="16" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M12 5v14M5 12h14"></path>
@@ -81,16 +83,16 @@
         @if(showButtonPlaceholder()) {
           <div class="ast-content-empty-state">
             <div class="ast-content-empty-card">
-              <div class="ast-content-empty-title">NO FOLDER/FILE OPENED</div>
-              <div class="ast-content-empty-desc">You have not yet opened a folder or file.</div>
+              <div class="ast-content-empty-title">{{ 'workspace.content.empty.title' | translate: translationRevision }}</div>
+              <div class="ast-content-empty-desc">{{ 'workspace.content.empty.description' | translate: translationRevision }}</div>
               @if (layoutService.dockMode() === 'content-first') {
                 <div class="ast-content-empty-actions">
-                  <button (click)="openFolderInContent('readwrite')" class="ast-content-empty-primary-btn">Open Folder</button>
-                  <button (click)="openFileInContent()" class="ast-content-empty-secondary-btn">Open File</button>
+                  <button (click)="openFolderInContent('readwrite')" class="ast-content-empty-primary-btn">{{ 'workspace.content.openFolder' | translate: translationRevision }}</button>
+                  <button (click)="openFileInContent()" class="ast-content-empty-secondary-btn">{{ 'workspace.content.openFile' | translate: translationRevision }}</button>
                 </div>
-                <div class="ast-content-empty-hint">Click to browse and select a local folder or file.</div>
+                <div class="ast-content-empty-hint">{{ 'workspace.content.empty.browseHint' | translate: translationRevision }}</div>
               } @else {
-                <div class="ast-content-empty-hint">Pick a project in the Agent panel to browse its files here.</div>
+                <div class="ast-content-empty-hint">{{ 'workspace.content.empty.projectHint' | translate: translationRevision }}</div>
               }
             </div>
           </div>
@@ -118,14 +120,14 @@
                   </svg>
                 </div> -->
               } @else {
-                <div data-svg-wrapper="" data-layer="fork-btn" (click)="forkBtn($event)" title="Fork"
+                <div data-svg-wrapper="" data-layer="fork-btn" (click)="forkBtn($event)" [title]="'workspace.content.fork' | translate: translationRevision"
                   class="btn-svg ForkBtn">
                   <svg class="icon" width="20" height="20">
                     <use href="#icon-fork"></use>
                   </svg>
                 </div>
                 @if(coreService.forking()) {
-                  <span class="ast-content-forking-text">Forking...</span>
+                  <span class="ast-content-forking-text">{{ 'app.status.forking' | translate: translationRevision }}</span>
                 }
               }
 
@@ -134,7 +136,7 @@
                   <use href="#icon-location"></use>
                 </svg>
               </div> -->
-              <div data-svg-wrapper="" data-layer="collapse-btn" (click)="CollapseBtn($event)" title="All Collapse"
+              <div data-svg-wrapper="" data-layer="collapse-btn" (click)="CollapseBtn($event)" [title]="'workspace.content.collapseAll' | translate: translationRevision"
                 class="btn-svg CollapseBtn">
                 <svg class="icon" width="19" height="21">
                   <use href="#icon-collapse"></use>
@@ -144,39 +146,39 @@
             </div>
           </div>
           <div ast-tree [(data)]="dataList" (nodeClick)="listClick($event)" (menuItemAction)="menuItemAction($event)" [isLocked]="isLocked" [folderBeforeToggle]="onFolderBeforeToggle" class="custom-scroll ast-content-tree"></div>
-          <ast-modal [title]="'Share on Community'" [visible]="shareOnMenuVisible" [modalSize]="'small'" (close)="shareOnMenuVisible = false">
+          <ast-modal [title]="'workspace.content.shareOnCommunity' | translate: translationRevision" [visible]="shareOnMenuVisible" [modalSize]="'small'" (close)="shareOnMenuVisible = false">
             <div class="ast-modal-body">
               <div class="ShareOnMessage">
-                Are you sure to share on Community?
+                {{ 'workspace.content.confirmShare' | translate: translationRevision }}
               </div>
               <div class="ShareOnActions">
-                <div class="btn cancel" (click)="shareOnMenuVisible = false">Cancel</div>
-                <div class="btn confirm" (click)="confirmShare()">Share</div>
+                <div class="btn cancel" (click)="shareOnMenuVisible = false">{{ 'settings.common.cancel' | translate: translationRevision }}</div>
+                <div class="btn confirm" (click)="confirmShare()">{{ 'workspace.content.share' | translate: translationRevision }}</div>
               </div>
             </div>
           </ast-modal>
-          <ast-modal [title]="'Duplicate Entry'" [visible]="duplicateModalVisible()" [modalSize]="'small'" (close)="cancelDuplicate()">
+          <ast-modal [title]="'workspace.content.duplicateEntry' | translate: translationRevision" [visible]="duplicateModalVisible()" [modalSize]="'small'" (close)="cancelDuplicate()">
             <div class="ast-modal-body">
               <div class="ShareOnMessage">
-                This name and username combination already exists. Jump to the existing project?
+                {{ 'workspace.content.duplicateEntryDescription' | translate: translationRevision }}
               </div>
               <div class="ShareOnActions">
-                <div class="btn cancel" (click)="cancelDuplicate()">Cancel</div>
-                <div class="btn confirm" (click)="confirmDuplicate()">Jump to Project</div>
+                <div class="btn cancel" (click)="cancelDuplicate()">{{ 'settings.common.cancel' | translate: translationRevision }}</div>
+                <div class="btn confirm" (click)="confirmDuplicate()">{{ 'workspace.content.jumpToProject' | translate: translationRevision }}</div>
               </div>
             </div>
           </ast-modal>
-          <ast-modal [title]="'Select Save Location'" [visible]="showLocationSelector()" [modalSize]="'large'" (close)="cancelLocation()">
+          <ast-modal [title]="'workspace.content.selectSaveLocation' | translate: translationRevision" [visible]="showLocationSelector()" [modalSize]="'large'" (close)="cancelLocation()">
             <div class="ast-modal-body select-location-modal-body">
               <div class="select-location-message">
-                Please select a folder in the tree below to save the imported files/folders.
+                {{ 'workspace.content.selectSaveLocationDescription' | translate: translationRevision }}
               </div>
               <div class="select-location-tree-wrapper">
                 <div ast-tree class="select-location-tree" [data]="locationSelectionTree()" (nodeClick)="onLocationNodeClick($event)" [fobiddenContextMenu]="true"></div>
               </div>
               <div class="ShareOnActions select-location-actions">
-                <div class="btn cancel" (click)="cancelLocation()">Cancel</div>
-                <div class="btn confirm" (click)="confirmLocation()">Save Here</div>
+                <div class="btn cancel" (click)="cancelLocation()">{{ 'settings.common.cancel' | translate: translationRevision }}</div>
+                <div class="btn confirm" (click)="confirmLocation()">{{ 'workspace.content.saveHere' | translate: translationRevision }}</div>
               </div>
             </div>
           </ast-modal>
@@ -184,15 +186,15 @@
         <app-add-project (apiInfoSelected)="apiSelected($event)" />
       } @else if(currentDisplayViewId==2) {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
-            <div>Search:</div>
+            <div>{{ 'workspace.content.search' | translate: translationRevision }}:</div>
           </div>
-          <div><input type="text"  name="name" autocomplete="off"  [(ngModel)]="searchKeyword" placeholder="input key words"><button (click)="searchText()">search</button></div>
+          <div><input type="text" name="name" autocomplete="off" [(ngModel)]="searchKeyword" [placeholder]="'workspace.content.searchKeywords' | translate: translationRevision"><button (click)="searchText()">{{ 'workspace.content.search' | translate: translationRevision }}</button></div>
           <div>{{searchResults}}</div>
       } @else if(currentDisplayViewId==3) {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
-            <div>Plugins:</div>
+            <div>{{ 'workspace.content.plugins' | translate: translationRevision }}:</div>
           </div>
-          <div>The function is under development.</div>
+          <div>{{ 'workspace.content.underDevelopment' | translate: translationRevision }}</div>
       }
       </div>
     }
@@ -235,7 +237,7 @@
               <button class="btn-svg ast-content-agent-toggle"
                 [class.active]="!layoutService.agentPanelOpen()"
                 (click)="agentPanelToggle.emit()"
-                [title]="layoutService.agentPanelOpen() ? 'Hide Agent' : 'Show Agent'">
+                [title]="(layoutService.agentPanelOpen() ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') | translate: translationRevision">
                 <svg class="icon" width="20" height="20">
                   <use href="#icon-panel-right"></use>
                 </svg>
@@ -255,7 +257,7 @@
                   <polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
               }
-              <p class="empty-state-text">{{ welcomeTip() || 'No tabs open' }}</p>
+              <p class="empty-state-text">{{ welcomeTip() || ('workspace.content.noTabsOpen' | translate: translationRevision) }}</p>
             </div>
           </div>
         }

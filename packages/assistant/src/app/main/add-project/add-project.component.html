@@ -1,4 +1,6 @@
-<ast-modal [title]="'Import API'" [visible]="visible" (close)="close()">
+@let translationRevision = translationRevisionSignal();
+
+<ast-modal [title]="'dialogs.importProject.title' | translate: translationRevision" [visible]="visible" (close)="close()">
   <style>
     /* scoped styles for folder selection tree inside the import modal */
     .add-project-tree .child-item {
@@ -26,7 +28,7 @@ padding-left: 6px;
           <use href="#icon-remote-server"></use>
         </svg>
       </div>
-      <div data-layer="From Remote Server" class="FromRemoteServer ast-from-remote-server">From API Definition
+      <div data-layer="From Remote Server" class="FromRemoteServer ast-from-remote-server">{{ 'dialogs.importProject.fromApiDefinition' | translate: translationRevision }}
       </div>
     </div>
     <div data-layer="from-local" class="FromLocal ast-from-local" [class.selected-imported-type]="importType=='3'"
@@ -36,7 +38,7 @@ padding-left: 6px;
           <use href="#icon-local-res"></use>
         </svg>
       </div>
-      <div data-layer="From Local" class="FromLocal ast-from-remote-server">From Local</div>
+      <div data-layer="From Local" class="FromLocal ast-from-remote-server">{{ 'dialogs.importProject.fromLocal' | translate: translationRevision }}</div>
     </div>
   </div>
   <div data-layer="import-content" class="ImportContent ast-import-content">
@@ -44,27 +46,26 @@ padding-left: 6px;
       <div data-layer="import-content-section" class="ImportContentSection ast-import-content-section">
         <div data-layer="import-desc-title" class="ImportDescTitle ast-import-desc-title">
           <div data-layer="import-desc" class="ImportDesc ast-import-desc">
-            <div>Import from API Definition</div>
+            <div>{{ 'dialogs.importProject.fromApiDefinition' | translate: translationRevision }}</div>
           </div>
           <div data-layer="import-desc-details" class="ImportDescDetails ast-import-desc-details">
-            <div>Paste URL of OpenAPI 2.0, OpenAPI 3.0+ or cURL into the
-            following input box.</div>
+            <div>{{ 'dialogs.importProject.apiDefinitionInstruction' | translate: translationRevision }}</div>
           </div>
         </div>
         <div data-layer="input-box-section" class="InputBoxSection ast-input-box-section">
           <input type="text" name="ccdd" class="ccdd" [(ngModel)]="importFromApiDefUrl"
-            placeholder="Input url of the api definition to fetch the api data."  class="InputBox ast-input-box" autocomplete="off">
+            [placeholder]="'dialogs.importProject.apiDefinitionUrlPlaceholder' | translate: translationRevision" class="InputBox ast-input-box" autocomplete="off">
           </div>
           <div data-layer="fetch-btn" class="FetchBtn ast-fetch-btn">
             <div data-layer="fetch-btn-text" class="btn-text ast-fetch-btn-text" (click)="importFromApiDef($event)">
-            Import</div>
+            {{ 'dialogs.importProject.import' | translate: translationRevision }}</div>
           </div>
         </div>
       } @else if(importType=='2'){
         <app-api-explorer (importOut)="importOutFromEcosystem($event)"></app-api-explorer>
       } @else {
         <div data-layer="import-content-section" class="ImportContentSection ast-import-content-section ast-add-project-import-section">
-          <div>Open file:</div>
+          <div>{{ 'dialogs.importProject.openFile' | translate: translationRevision }}</div>
           <div class="ast-add-project-file-row">
             <!-- file picker -->
             <file-input (fileContentChanged)="fileContentChangedFn($event)" (clearSelectd)="clearFileSelected()" />
@@ -77,7 +78,7 @@ padding-left: 6px;
           </div>
           <div data-layer="fetch-btn" class="FetchBtn ast-fetch-btn">
             <div data-layer="fetch-btn-text" class="btn-text ast-fetch-btn-text" (click)="importOutFromLocal()">
-            Import</div>
+            {{ 'dialogs.importProject.import' | translate: translationRevision }}</div>
           </div>
         </div>
       }

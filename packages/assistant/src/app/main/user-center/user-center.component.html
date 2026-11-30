@@ -1,23 +1,25 @@
+@let translationRevision = translationRevisionSignal();
+
 <div class="profile-container">
   <div class="profile-sidebar">
     <div class="profile-back-btn" (click)="onGoBack()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
-      <span>Back</span>
+      <span>{{ 'profile.back' | translate: translationRevision }}</span>
     </div>
     <div class="profile-header">
       @if (coreService.userData; as user) {
         <img
           [src]="user.avatar || '/assets/default-avatar.png'"
-          alt="Avatar"
+          [attr.alt]="'profile.avatarAlt' | translate: translationRevision"
           class="avatar"
         />
-        <div class="username">{{ user.username || 'User' }}</div>
+        <div class="username">{{ user.username || ('profile.user' | translate: translationRevision) }}</div>
         <div class="email">{{ user.email || '' }}</div>
       } @else {
         <div class="avatar-placeholder"></div>
-        <div class="username">Not signed in</div>
+        <div class="username">{{ 'profile.notSignedIn' | translate: translationRevision }}</div>
       }
     </div>
     <nav class="profile-nav">
@@ -27,7 +29,7 @@
           [class.active]="selectedCategory() === cat.id"
           (click)="setActiveCategory(cat.id)"
         >
-          <span>{{ cat.label }}</span>
+          <span>{{ cat.label | translate: translationRevision }}</span>
         </div>
       }
     </nav>
@@ -36,47 +38,47 @@
   <div class="profile-content">
     @if (selectedCategory() === 'profile') {
       <div class="profile-section">
-        <h2 class="section-title">Profile</h2>
+        <h2 class="section-title">{{ 'profile.profile.title' | translate: translationRevision }}</h2>
         @if (coreService.userData; as user) {
           <div class="detail-list">
             <div class="detail-row">
-              <span class="detail-label">Username</span>
+              <span class="detail-label">{{ 'profile.profile.username' | translate: translationRevision }}</span>
               <span class="detail-value">{{ user.username || '-' }}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Email</span>
+              <span class="detail-label">{{ 'profile.profile.email' | translate: translationRevision }}</span>
               <span class="detail-value">{{ user.email || '-' }}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Phone</span>
+              <span class="detail-label">{{ 'profile.profile.phone' | translate: translationRevision }}</span>
               <span class="detail-value">{{ user.phone || '-' }}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">User ID</span>
+              <span class="detail-label">{{ 'profile.profile.userId' | translate: translationRevision }}</span>
               <span class="detail-value">{{ user.id || '-' }}</span>
             </div>
             <div class="detail-row">
-              <span class="detail-label">Member since</span>
+              <span class="detail-label">{{ 'profile.profile.memberSince' | translate: translationRevision }}</span>
               <span class="detail-value">{{ user.createtime || '-' }}</span>
             </div>
           </div>
         } @else {
-          <p class="empty-text">Sign in to view your profile details.</p>
+          <p class="empty-text">{{ 'profile.profile.signInToView' | translate: translationRevision }}</p>
         }
       </div>
     }
 
     @if (selectedCategory() === 'overview') {
       <div class="profile-section">
-        <h2 class="section-title">Overview</h2>
+        <h2 class="section-title">{{ 'profile.overview.title' | translate: translationRevision }}</h2>
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-value">{{ serverCount }}</div>
-            <div class="stat-label">Connected Servers</div>
+            <div class="stat-label">{{ 'profile.overview.connectedServers' | translate: translationRevision }}</div>
           </div>
           <div class="stat-card">
-            <div class="stat-value">{{ coreService.isAuthenticated() ? 'Signed in' : 'Guest' }}</div>
-            <div class="stat-label">Auth Status</div>
+            <div class="stat-value">{{ (coreService.isAuthenticated() ? 'profile.overview.signedIn' : 'profile.overview.guest') | translate: translationRevision }}</div>
+            <div class="stat-label">{{ 'profile.overview.authStatus' | translate: translationRevision }}</div>
           </div>
         </div>
       </div>
@@ -84,30 +86,30 @@
 
     @if (selectedCategory() === 'activity') {
       <div class="profile-section">
-        <h2 class="section-title">Activity</h2>
+        <h2 class="section-title">{{ 'profile.activity.title' | translate: translationRevision }}</h2>
         <div class="placeholder-area">
           <div class="placeholder-icon">⚡</div>
-          <p class="placeholder-text">Activity tracking coming soon</p>
-          <p class="placeholder-desc">You will see recently edited files, API calls, and terminal sessions here.</p>
+          <p class="placeholder-text">{{ 'profile.activity.comingSoon' | translate: translationRevision }}</p>
+          <p class="placeholder-desc">{{ 'profile.activity.description' | translate: translationRevision }}</p>
         </div>
       </div>
     }
 
     @if (selectedCategory() === 'account') {
       <div class="profile-section">
-        <h2 class="section-title">Account</h2>
+        <h2 class="section-title">{{ 'profile.account.title' | translate: translationRevision }}</h2>
         @if (coreService.isAuthenticated()) {
           <div class="status-card">
             <div class="status-row">
               <span class="status-dot status-dot-connected"></span>
-              <span class="status-label-text">Signed in</span>
+              <span class="status-label-text">{{ 'profile.account.signedIn' | translate: translationRevision }}</span>
             </div>
           </div>
           <div class="action-area">
-            <button class="btn btn-danger" (click)="signOut()">Sign Out</button>
+            <button class="btn btn-danger" (click)="signOut()">{{ 'profile.account.signOut' | translate: translationRevision }}</button>
           </div>
         } @else {
-          <p class="empty-text">You are not signed in.</p>
+          <p class="empty-text">{{ 'profile.account.notSignedIn' | translate: translationRevision }}</p>
         }
       </div>
     }
