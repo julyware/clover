@@ -109,6 +109,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   injector = inject(Injector);
   private readonly localServer = inject(LocalServerService);
   private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   private hostEl = inject(ElementRef<HTMLElement>);
   private resizeObserver?: ResizeObserver;

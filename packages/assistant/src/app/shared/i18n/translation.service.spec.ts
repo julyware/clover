@@ -1,3 +1,4 @@
+import { Component, inject } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -5,6 +6,15 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { LOCALE_STORAGE_KEY } from './locale.util';
 import { TranslatePipe } from './translate.pipe';
 import { TranslationService } from './translation.service';
+
+@Component({
+  standalone: true,
+  imports: [TranslatePipe],
+  template: '@let revision = translationRevision(); {{ "File" | translate: revision }}',
+})
+class TranslationHostComponent {
+  readonly translationRevision = inject(TranslationService).revision;
+}
 
 describe('TranslationService', () => {
   let service: TranslationService;
@@ -41,6 +51,30 @@ describe('TranslationService', () => {
     expect(service.translate('File')).toBe('File');
     expect(service.translate('app.hello', { value: 'Clover' })).toBe('hello Clover');
     expect(new TranslatePipe(service).transform('File')).toBe('File');
+    expect(service.revision()).toBe(1);
+  });
+
+  it('refreshes pure translate bindings when the locale dictionary is applied', async () => {
+    const fixture = TestBed.createComponent(TranslationHostComponent);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent.trim()).toBe('File');
+
+    const initialized = service.initialize();
+    httpTesting.expectOne(request => request.url.endsWith('/i18n/en-US.json')).flush({ File: 'File' });
+    await initialized;
+    expect(service.revision()).toBe(1);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent.trim()).toBe('File');
+
+    const change = service.setLocale('zh-CN');
+    expect(service.revision()).toBe(1);
+    httpTesting.expectOne(request => request.url.endsWith('/i18n/en-US.json')).flush({ File: 'File' });
+    httpTesting.expectOne(request => request.url.endsWith('/i18n/zh-CN.json')).flush({ File: '文件' });
+    await change;
+
+    expect(service.revision()).toBe(2);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent.trim()).toBe('文件');
   });
 
   it('returns the key when no translation exists', async () => {

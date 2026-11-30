@@ -31,8 +31,10 @@ export class TranslationService {
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly dictionary = signal<TranslationDictionary>({});
+  private readonly revisionState = signal(0);
   private readonly localeState = signal<SupportedLocale>(DEFAULT_LOCALE);
   readonly locale = this.localeState.asReadonly();
+  readonly revision = this.revisionState.asReadonly();
   private initialization?: Promise<void>;
   private requestGeneration = 0;
   private appliedLocale: SupportedLocale = DEFAULT_LOCALE;
@@ -120,6 +122,7 @@ export class TranslationService {
       }
 
       this.dictionary.set(mergeTranslationDictionaries(fallback, selected));
+      this.revisionState.update(revision => revision + 1);
       this.appliedLocale = locale;
     } catch (error) {
       if (generation === this.requestGeneration) {

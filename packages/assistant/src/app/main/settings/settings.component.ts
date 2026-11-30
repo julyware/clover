@@ -11,6 +11,7 @@ import { THEME_CHIP_CATEGORIES } from "../../shared/skill-manager/built-in/theme
 import { ThemePreviewSvgComponent, ThemePreviewVariant } from "../../shared/acp/theme-preview-svg.component";
 import { NotificationService } from "../../shared/notification/notification.service";
 import { TranslatePipe } from "../../shared/i18n/translate.pipe";
+import { TranslationService } from "../../shared/i18n/translation.service";
 import { AstMenuComponent } from "../../shared/ast-menu/ast-menu.component";
 import { AcpRegistryDialogComponent, AcpRegistryAgent } from "../../shared/acp/acp-registry-dialog.component";
 import {
@@ -49,6 +50,7 @@ function readNumber(raw: string): number {
   imports: [FormsModule, ThemePreviewSvgComponent, TranslatePipe, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
 })
 export class SettingsComponent {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   private settingsService = inject(SettingsService);
   protected localServerService = inject(LocalServerService);
   private coreService = inject(CoreService);
