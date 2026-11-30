@@ -2,7 +2,56 @@
     "File": "文件",
     "app": {
         "hello": "你好 {{value}}",
-        "title": "翻译示例"
+        "title": "翻译示例",
+        "common": {
+            "close": "关闭"
+        },
+        "layout": {
+            "agentFirst": "Agent 优先",
+            "contentFirst": "内容优先"
+        },
+        "menu": {
+            "aboutClover": "关于 Clover",
+            "closeFolder": "关闭文件夹",
+            "community": "社区",
+            "file": "文件",
+            "help": "帮助",
+            "home": "主页",
+            "importApi": "导入 API",
+            "knowledgeBase": "知识库",
+            "mcpServers": "MCP 服务器",
+            "newFile": "新建文件",
+            "openFile": "打开文件",
+            "openFolder": "打开文件夹",
+            "profile": "个人资料",
+            "search": "搜索",
+            "settings": "设置",
+            "signIn": "登录",
+            "signOut": "退出登录",
+            "skills": "技能",
+            "terminal": "终端",
+            "view": "视图"
+        },
+        "notifications": {
+            "empty": "暂无通知",
+            "title": "通知"
+        },
+        "overview": {
+            "title": "概览"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "知识库 · 命中率 {{hitRate}} · 搜索 {{count}} 次"
+        },
+        "sidebar": {
+            "collapse": "收起侧边栏",
+            "expand": "展开侧边栏",
+            "indexingDocuments": "正在索引文档"
+        },
+        "status": {
+            "forking": "正在派生...",
+            "label": "状态",
+            "saving": "正在保存..."
+        }
     },
     "settings": {
         "language": {

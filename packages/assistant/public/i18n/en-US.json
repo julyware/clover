@@ -2,7 +2,56 @@
     "File": "File",
     "app": {
         "hello": "hello {{value}}",
-        "title": "Translation Demo"
+        "title": "Translation Demo",
+        "common": {
+            "close": "Close"
+        },
+        "layout": {
+            "agentFirst": "Agent First",
+            "contentFirst": "Content First"
+        },
+        "menu": {
+            "aboutClover": "About Clover",
+            "closeFolder": "Close Folder",
+            "community": "Community",
+            "file": "File",
+            "help": "Help",
+            "home": "Home",
+            "importApi": "Import API",
+            "knowledgeBase": "Knowledge Base",
+            "mcpServers": "MCP Servers",
+            "newFile": "New File",
+            "openFile": "Open File",
+            "openFolder": "Open Folder",
+            "profile": "Profile",
+            "search": "Search",
+            "settings": "Settings",
+            "signIn": "Sign In",
+            "signOut": "Sign Out",
+            "skills": "Skills",
+            "terminal": "Terminal",
+            "view": "View"
+        },
+        "notifications": {
+            "empty": "No notifications",
+            "title": "Notifications"
+        },
+        "overview": {
+            "title": "Overview"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Knowledge Base · hit rate {{hitRate}} · {{count}} searches"
+        },
+        "sidebar": {
+            "collapse": "Collapse Sidebar",
+            "expand": "Expand Sidebar",
+            "indexingDocuments": "Indexing documents"
+        },
+        "status": {
+            "forking": "Forking...",
+            "label": "Status",
+            "saving": "Saving..."
+        }
     },
     "settings": {
         "language": {
