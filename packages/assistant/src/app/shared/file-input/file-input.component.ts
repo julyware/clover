@@ -1,18 +1,23 @@
 import { Component, ElementRef, OnChanges, OnInit, SimpleChanges, afterNextRender, inject, output } from '@angular/core';
 import { NotificationService } from '../notification/notification.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 
 @Component({
     selector: 'file-input',
     templateUrl: './file-input.component.html',
     styleUrls: ['./file-input.component.css'],
-    standalone: true
+    standalone: true,
+    imports: [TranslatePipe]
 })
 export class FileInputComponent implements OnInit, OnChanges {
+    protected readonly translationRevisionSignal = inject(TranslationService).revision;
+    private readonly translations = inject(TranslationService);
     readonly fileContentChanged = output<Array<FileSystemFileHandle | FileSystemDirectoryHandle>>();
     readonly clearSelectd = output<void>();
 
-    fileNameDisplay: string = 'No file selected';
+    fileNameDisplay: string = this.translations.translate('legacy.fileInput.noFileSelected');
     isFileSelected = false;
     elementRef = inject(ElementRef);
     private notificationService = inject(NotificationService);
@@ -81,7 +86,7 @@ export class FileInputComponent implements OnInit, OnChanges {
 
     async openFileInContent() {
         if (!('showOpenFilePicker' in window)) {
-            this.notificationService.showNotification('The File System Access API is not supported in this browser.', 'error');
+            this.notificationService.showNotification(this.translations.translate('legacy.fileInput.apiUnsupported'), 'error');
             return;
         }
         // Try native file picker first

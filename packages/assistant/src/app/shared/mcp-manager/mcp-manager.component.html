@@ -120,7 +120,7 @@
                     <span class="badge badge-version">v{{ item.server.version }}</span>
                   }
                   @if (item.status === 'deprecated') {
-                    <span class="badge badge-deprecated" title="This server version is deprecated">deprecated</span>
+                    <span class="badge badge-deprecated"                     [title]="'managers.mcp.deprecatedTitle' | translate: translationRevision">{{ 'managers.mcp.deprecated' | translate: translationRevision }}</span>
                   }
                 </div>
                 @if (item.server.title && item.server.title !== item.server.name) {
@@ -135,7 +135,7 @@
               </div>
               <div class="item-actions">
                 @if (installedLocalName(item)) {
-                  <span class="badge badge-installed" title="A local server with this name already exists">installed</span>
+                  <span class="badge badge-installed"                   [title]="'managers.mcp.installedTitle' | translate: translationRevision">{{ 'managers.mcp.installed' | translate: translationRevision }}</span>
                 } @else if (canInstall(item)) {
                   <button
                     type="button"
@@ -152,8 +152,8 @@
                     [href]="link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Open project page"
-                  >Open ↗</a>
+                    [title]="'managers.mcp.openProjectPage' | translate: translationRevision"
+                  >{{ 'managers.mcp.openProject' | translate: translationRevision }} ↗</a>
                 }
               </div>
             </li>
@@ -174,7 +174,7 @@
       }
       <p class="registry-hint">
         Data from the
-        <a href="https://registry.modelcontextprotocol.io/docs" target="_blank" rel="noopener noreferrer">official MCP registry</a>
+        <a href="https://registry.modelcontextprotocol.io/docs" target="_blank" rel="noopener noreferrer">{{ 'managers.mcp.officialRegistryLink' | translate: translationRevision }}</a>
         (v0.1 API). Deprecated entries remain installable.
       </p>
     </div>
@@ -189,7 +189,7 @@
         </div>
         <div class="form-body">
           <div class="field">
-            <label for="mcp-type">Type</label>
+            <label for="mcp-type">{{ 'managers.mcp.type' | translate: translationRevision }}</label>
             <select id="mcp-type" [(ngModel)]="formData.type" [disabled]="!!editingServer">
               <option value="stdio">stdio</option>
               <option value="http">http</option>
@@ -197,7 +197,7 @@
           </div>
 
           <div class="field">
-            <label for="mcp-name">Name</label>
+            <label for="mcp-name">{{ 'managers.mcp.name' | translate: translationRevision }}</label>
             <input
               id="mcp-name"
               type="text"
@@ -206,32 +206,32 @@
               [disabled]="!!editingServer"
               [class.invalid]="!!nameError"
               pattern="[a-zA-Z0-9_-]+"
-              title="Letters, numbers, hyphens, underscores only"
+              [title]="'managers.mcp.nameHint' | translate: translationRevision"
               autocomplete="off"
               spellcheck="false"
-              placeholder="my-mcp-server"
+              [placeholder]="'managers.mcp.namePlaceholder' | translate: translationRevision"
             />
             @if (nameError) {
               <p class="field-error" role="alert">{{ nameError }}</p>
             } @else {
-              <p class="field-hint">Letters, numbers, - and _ only.</p>
+              <p class="field-hint">{{ 'managers.mcp.nameHint' | translate: translationRevision }}</p>
             }
           </div>
 
           <div class="field">
-            <label for="mcp-desc">Description</label>
+            <label for="mcp-desc">{{ 'managers.mcp.description' | translate: translationRevision }}</label>
             <input
               id="mcp-desc"
               type="text"
               [(ngModel)]="formData.description"
               autocomplete="off"
-              placeholder="Optional summary"
+              [placeholder]="'managers.mcp.descriptionPlaceholder' | translate: translationRevision"
             />
           </div>
 
           @if (formData.type === 'stdio') {
             <div class="field">
-              <label for="mcp-command">Command</label>
+              <label for="mcp-command">{{ 'managers.mcp.command' | translate: translationRevision }}</label>
               <input
                 id="mcp-command"
                 type="text"
@@ -243,7 +243,7 @@
             </div>
 
             <div class="field">
-              <label for="mcp-args">Arguments</label>
+              <label for="mcp-args">{{ 'managers.mcp.arguments' | translate: translationRevision }}</label>
               <input
                 id="mcp-args"
                 type="text"
@@ -253,25 +253,25 @@
                 spellcheck="false"
                 placeholder="--stdio, --verbose"
               />
-              <p class="field-hint">Comma-separated.</p>
+              <p class="field-hint">{{ 'managers.mcp.commaSeparated' | translate: translationRevision }}</p>
             </div>
           } @else {
             <div class="field">
-              <label for="mcp-url">URL</label>
+              <label for="mcp-url">{{ 'managers.mcp.url' | translate: translationRevision }}</label>
               <input
                 id="mcp-url"
                 type="text"
                 [(ngModel)]="formData.url"
                 autocomplete="off"
                 spellcheck="false"
-                placeholder="https://api.example.com/mcp"
+                [placeholder]="'managers.mcp.urlPlaceholder' | translate: translationRevision"
               />
             </div>
           }
         </div>
         <div class="form-footer">
-          <button type="button" class="btn btn-secondary" (click)="closeForm()">Cancel</button>
-          <button type="button" class="btn btn-primary" (click)="saveServer()">Save</button>
+          <button type="button" class="btn btn-secondary" (click)="closeForm()">{{ 'common.cancel' | translate: translationRevision }}</button>
+          <button type="button" class="btn btn-primary" (click)="saveServer()">{{ 'common.save' | translate: translationRevision }}</button>
         </div>
       </div>
     </div>

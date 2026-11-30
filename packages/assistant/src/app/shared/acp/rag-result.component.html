@@ -1,10 +1,11 @@
 <!-- [class] overwrites the static class, so the base name is repeated here. -->
+@let translationRevision = translationRevisionSignal();
 <div class="rag-result" [class]="'rag-result rag-' + result().kind">
   @switch (result().kind) {
     @case ('search') {
       <div class="rag-header">
-        <span class="rag-title">Search results</span>
-        <span class="rag-count">{{ hitCount() }} hits</span>
+        <span class="rag-title">{{ 'legacy.rag.searchResults' | translate: translationRevision }}</span>
+        <span class="rag-count">{{ 'legacy.rag.hitCount' | translate: { count: hitCount() }: translationRevision }}</span>
       </div>
       <ul class="rag-hits">
         @for (hit of result().hits; track hit.documentId + '-' + hit.chunkIndex) {
@@ -21,24 +22,24 @@
               <button
                 type="button"
                 class="rag-cite-btn"
-                title="Insert citation into the chat"
+                [title]="'legacy.rag.insertCitation' | translate: translationRevision"
                 (click)="insertCitation(hit)"
               >
-                Cite
+                {{ 'legacy.rag.cite' | translate: translationRevision }}
               </button>
-              <span class="rag-feedback" role="group" aria-label="Relevance feedback">
+              <span class="rag-feedback" role="group" [attr.aria-label]="'legacy.rag.relevanceFeedback' | translate: translationRevision">
                 <button
                   type="button"
                   class="rag-feedback-btn"
                   [class.active]="feedbackFor(hit) === 'up'"
-                  title="This result is relevant"
+                  [title]="'legacy.rag.relevant' | translate: translationRevision"
                   (click)="rate(hit, 'up')"
                 >👍</button>
                 <button
                   type="button"
                   class="rag-feedback-btn"
                   [class.active]="feedbackFor(hit) === 'down'"
-                  title="This result is irrelevant"
+                  [title]="'legacy.rag.irrelevant' | translate: translationRevision"
                   (click)="rate(hit, 'down')"
                 >👎</button>
               </span>
@@ -46,7 +47,7 @@
             <div class="rag-hit-text" [class.collapsed]="collapsed()">{{ excerpt(hit) }}</div>
             @if (isTruncated(hit)) {
               <button type="button" class="rag-expand" (click)="toggle($event)">
-                {{ collapsed() ? 'Show full text' : 'Collapse' }}
+                {{ (collapsed() ? 'legacy.rag.showFullText' : 'legacy.rag.collapse') | translate: translationRevision }}
               </button>
             }
           </li>
@@ -56,25 +57,25 @@
 
     @case ('index') {
       <div class="rag-header">
-        <span class="rag-title">Indexed into knowledge base</span>
+        <span class="rag-title">{{ 'legacy.rag.indexed' | translate: translationRevision }}</span>
       </div>
       <div class="rag-summary">
         <span class="rag-doc-id">{{ result().documentId }}</span>
-        <span class="rag-chunks">{{ result().chunksCount }} chunks</span>
+        <span class="rag-chunks">{{ 'legacy.rag.chunkCount' | translate: { count: result().chunksCount ?? 0 }: translationRevision }}</span>
       </div>
     }
 
     @case ('list') {
       <div class="rag-header">
-        <span class="rag-title">Knowledge base documents</span>
-        <span class="rag-count">{{ documentCount() }} docs</span>
+        <span class="rag-title">{{ 'legacy.rag.documents' | translate: translationRevision }}</span>
+        <span class="rag-count">{{ 'legacy.rag.docCount' | translate: { count: documentCount() }: translationRevision }}</span>
       </div>
       <ul class="rag-docs">
         @for (doc of result().documents; track doc.documentId) {
           <li class="rag-doc">
             <span class="rag-doc-id">{{ doc.documentId }}</span>
             <span class="rag-doc-source">{{ docSource(doc) }}</span>
-            <span class="rag-chunks">{{ doc.chunkCount }} chunks</span>
+            <span class="rag-chunks">{{ 'legacy.rag.chunkCount' | translate: { count: doc.chunkCount }: translationRevision }}</span>
           </li>
         }
       </ul>
@@ -82,7 +83,7 @@
 
     @case ('delete') {
       <div class="rag-header">
-        <span class="rag-title">{{ result().success ? 'Deleted from knowledge base' : 'Document not found in knowledge base' }}</span>
+        <span class="rag-title">{{ (result().success ? 'legacy.rag.deleted' : 'legacy.rag.documentNotFound') | translate: translationRevision }}</span>
       </div>
       <div class="rag-summary">
         <span class="rag-doc-id">{{ result().documentId }}</span>
