@@ -2,12 +2,1158 @@
     "File": "Archivo",
     "app": {
         "hello": "Hola {{value}}",
-        "title": "Demostración de traducción"
+        "title": "Demostración de traducción",
+        "apiEditor": {
+            "editTitle": "Abrir datos de API en el editor",
+            "editApi": "Editar API",
+            "send": "Enviar",
+            "none": "Ninguno",
+            "key": "Clave",
+            "value": "Valor",
+            "noParameters": "No hay parámetros disponibles.",
+            "addNew": "Añadir nuevo",
+            "authorizationType": "Tipo de autorización",
+            "username": "Nombre de usuario",
+            "password": "Contraseña",
+            "token": "Token",
+            "grantType": "Tipo de concesión",
+            "authorizationEndpoint": "Endpoint de autorización",
+            "redirectUrl": "URL de redirección",
+            "tokenEndpoint": "Endpoint de token",
+            "clientId": "ID de cliente",
+            "clientSecret": "Secreto de cliente",
+            "scopes": "Ámbitos",
+            "generateToken": "Generar token",
+            "contentType": "Tipo de contenido",
+            "sendingRequest": "Enviando solicitud...",
+            "cancel": "Cancelar",
+            "responseBody": "Cuerpo",
+            "status": "Estado",
+            "time": "Tiempo",
+            "back": "Atrás",
+            "save": "Guardar",
+            "escapeHint": "Pulsa la tecla ESC para salir",
+            "tabs": {
+                "parameters": "Parámetros",
+                "headers": "Cabeceras",
+                "auth": "Autorización",
+                "body": "Cuerpo"
+            },
+            "auth": {
+                "noAuth": "Sin autorización",
+                "basicAuth": "Autorización básica",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Código de autorización",
+                "implicit": "Implícito",
+                "passwordCredentials": "Credenciales de contraseña del propietario del recurso",
+                "clientCredentials": "Credenciales de cliente"
+            },
+            "clientAuthentication": {
+                "label": "Autenticación de cliente",
+                "headers": "Enviar credenciales en las cabeceras",
+                "body": "Enviar credenciales en el cuerpo"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Introduce palabras clave para filtrar",
+            "newApi": "Nueva API",
+            "newFile": "Nuevo archivo",
+            "newFolder": "Nueva carpeta",
+            "openInFileExplorer": "Abrir en el Explorador de archivos",
+            "delete": "Eliminar",
+            "rename": "Cambiar nombre",
+            "duplicate": "Duplicar",
+            "shareOnCommunity": "Compartir en la comunidad"
+        },
+        "tabs": {
+            "newTab": "Nueva pestaña",
+            "closeAll": "Cerrar todo",
+            "closeOthers": "Cerrar otras"
+        },
+        "common": {
+            "close": "Cerrar",
+            "export": "Exportar",
+            "import": "Importar",
+            "clear": "Borrar",
+            "remove": "Eliminar",
+            "selectValue": "Selecciona o introduce un valor"
+        },
+        "layout": {
+            "agentFirst": "Agente primero",
+            "contentFirst": "Contenido primero"
+        },
+        "menu": {
+            "aboutClover": "Acerca de Clover",
+            "closeFolder": "Cerrar carpeta",
+            "community": "Comunidad",
+            "file": "Archivo",
+            "help": "Ayuda",
+            "home": "Inicio",
+            "importApi": "Importar API",
+            "knowledgeBase": "Base de conocimiento",
+            "mcpServers": "Servidores MCP",
+            "newFile": "Nuevo archivo",
+            "openFile": "Abrir archivo",
+            "openFolder": "Abrir carpeta",
+            "profile": "Perfil",
+            "search": "Buscar",
+            "settings": "Configuración",
+            "signIn": "Iniciar sesión",
+            "signOut": "Cerrar sesión",
+            "skills": "Habilidades",
+            "terminal": "Terminal",
+            "view": "Ver"
+        },
+        "notifications": {
+            "empty": "No hay notificaciones",
+            "title": "Notificaciones"
+        },
+        "overview": {
+            "title": "Resumen"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Knowledge Base · hit rate {{hitRate}} · {{count}} searches"
+        },
+        "sidebar": {
+            "collapse": "Contraer barra lateral",
+            "expand": "Expandir barra lateral",
+            "indexingDocuments": "Indexando documentos"
+        },
+        "status": {
+            "forking": "Creando bifurcación...",
+            "label": "Estado",
+            "saving": "Guardando..."
+        }
     },
     "settings": {
+        "categories": {
+            "advanced": "Avanzado",
+            "appearance": "Apariencia",
+            "general": "General"
+        },
+        "advanced": {
+            "title": "Configuración avanzada"
+        },
         "language": {
             "label": "Idioma",
-            "description": "Cambiar el idioma de visualización de la aplicación"
+            "description": "Cambiar el idioma de la interfaz"
+        },
+        "common": {
+            "back": "Atrás",
+            "cancel": "Cancelar",
+            "delete": "Eliminar",
+            "ok": "Aceptar",
+            "resetDefaults": "Restablecer valores predeterminados",
+            "resetTextSettings": "Reset {{section}} text settings a defaults"
+        },
+        "confirm": {
+            "deleteTheme": "Eliminar \"{{name}}\" desde el theme library?",
+            "deleteAgent": "Eliminar \"{{name}}\"? Its configuration will be removed desde ~/.clover/acp.json.",
+            "uninstallAgent": "Uninstall \"{{name}}\"? Its configuration will be removed desde ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Configuración general",
+            "serverUrl": {
+                "label": "URL del servidor",
+                "description": "URL address para connecting a a local o remote server"
+            },
+            "connect": "Conectar",
+            "disconnect": "Desconectar",
+            "serverStatus": {
+                "label": "Estado del servidor",
+                "description": "Connection status de el local o remote server"
+            },
+            "status": {
+                "connected": "Conectado",
+                "disconnected": "Desconectado",
+                "checking": "Comprobando..."
+            },
+            "testing": "Probando...",
+            "testConnection": "Probar conexión",
+            "autoRefresh": {
+                "label": "Actualización automática",
+                "description": "Automatically refresh opened files when changes are detected"
+            },
+            "notificationDuration": {
+                "label": "Cierre automático de notificaciones",
+                "description": "Time en seconds before notifications auto-dismiss (0 = never)"
+            }
+        },
+        "agents": {
+            "label": "Agentes",
+            "description": "ACP agents pre-warmed by el local server",
+            "addAgent": "+ Añadir Agente",
+            "installFromRegistry": "+ Install From ACP Registry...",
+            "installFromRegistryDescription": "Install an agent desde el ACP registry",
+            "addFromDisk": "+ Añadir Agente From Disk...",
+            "addFromDiskDescription": "Añadir a local agent desde el filesystem",
+            "version": "Version {{version}}",
+            "cli": "CLI",
+            "notInstalled": "no instalado",
+            "removeConfiguration": "Eliminar este agent's configuration desde ~/.clover/acp.json",
+            "editConfiguration": "Edit este agent's executable path y arguments",
+            "uninstalling": "Desinstalando",
+            "uninstall": "Desinstalar",
+            "checking": "Comprobando...",
+            "checkNow": "Comprobar ahora",
+            "loading": "Cargando agentes...",
+            "noneAvailable": "No hay agentes disponibles",
+            "status": {
+                "connected": "Conectado",
+                "starting": "Iniciando...",
+                "unavailable": "No disponible",
+                "offline": "Sin conexión",
+                "available": "Disponible",
+                "checking": "Comprobando..."
+            }
+        },
+        "appearance": {
+            "title": "Apariencia"
+        },
+        "theme": {
+            "title": "Tema",
+            "currentTheme": "Tema actual:",
+            "currentThemeDescription": "Tema currently applied a el app",
+            "library": "Biblioteca de temas",
+            "generateWithAi": "+ Generate temas using AI",
+            "libraryDescription": "Built-en presets y temas you saved desde el generator. Haz clic a theme a preview y apply it",
+            "emptyLibrary": "No saved temas yet. Generate a theme y click \"Añadir a Tema Library\" a save it here.",
+            "preview": "Vista previa de {{name}}",
+            "deleteNamed": "Eliminar {{name}}",
+            "delete": "Eliminar tema",
+            "previous": "Tema anterior",
+            "next": "Tema siguiente",
+            "welcome": "Bienvenida",
+            "chat": "Chat",
+            "apply": "Aplicar"
+        },
+        "themeGroups": {
+            "builtIn": "Integrado"
+        },
+        "themeNames": {
+            "light": "Claro",
+            "dark": "Oscuro",
+            "custom": "Tema personalizado"
+        },
+        "themeCategories": {
+            "cartoon": "Caricatura",
+            "anime": "Anime",
+            "dominant": "Atrevido",
+            "anime-2d": "Anime 2D",
+            "solid": "Sólido",
+            "guofeng": "Classical Chinese",
+            "clear": "Nítido",
+            "aesthetic": "Estético",
+            "inspiring": "Motivador",
+            "individual": "Vanguardista",
+            "scenery": "Paisaje",
+            "fresh": "Fresco",
+            "animal": "Animales",
+            "art": "Arte y diseño",
+            "car": "Coches",
+            "color": "Colores",
+            "entertainment": "Entretenimiento",
+            "game": "Juegos",
+            "nature": "Naturaleza y paisajes",
+            "other": "Otros"
+        },
+        "editor": {
+            "title": "Editor",
+            "fontFamily": {
+                "label": "Familia tipográfica de la interfaz",
+                "description": "Font used para el application interface"
+            },
+            "fontSize": {
+                "label": "Tamaño de fuente de la interfaz",
+                "description": "Base font size para el interface (px)"
+            },
+            "lineHeight": {
+                "label": "Altura de línea",
+                "description": "Line height multiplier para text content"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Familia tipográfica del terminal",
+                "description": "Font used en el integrated terminal"
+            },
+            "fontSize": {
+                "label": "Tamaño de fuente del terminal",
+                "description": "Font size en el integrated terminal (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" applied",
+            "themeDeleted": "\"{{theme}}\" deleted",
+            "editorDefaultsRestored": "Editor text settings restored a defaults",
+            "terminalDefaultsRestored": "Terminal text settings restored a defaults",
+            "serverConnected": "Connected a {{url}}",
+            "serverConnectedLocal": "Conectado",
+            "serverDisconnected": "Desconectado",
+            "languageChangeFailed": "Error a change language: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" uninstalled",
+            "agentUninstallFailed": "Uninstall fallido: {{detail}}",
+            "agentInstalled": "\"{{name}}\" installed",
+            "agentInstallFailed": "Install fallido: {{detail}}",
+            "agentDeleted": "\"{{name}}\" deleted",
+            "agentDeleteFailed": "Eliminar fallido: {{detail}}",
+            "agentUpdated": "\"{{name}}\" updated",
+            "agentUpdateFailed": "Actualizar fallido: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Buscar sessions",
+            "newTask": "Nuevo Tarea",
+            "remoteServer": "Remote Servidor",
+            "remoteBadge": "remote",
+            "tasks": "Tareas ({{count}})",
+            "untitled": "Untitled",
+            "deleteTask": "Eliminar Tarea",
+            "projects": "Proyectos",
+            "addProject": "Añadir project",
+            "moreActions": "More actions",
+            "untitledSession": "Untitled Sesión",
+            "loadSession": "Load Sesión",
+            "resumeSession": "Resume Sesión",
+            "deleteSession": "Eliminar Sesión",
+            "expandProject": "Expand Proyecto",
+            "collapseProject": "Collapse Proyecto",
+            "multiAgentCollaboration": "Multi-Agente Collaboration",
+            "deleteProject": "Eliminar Proyecto",
+            "sessions": "Sesiones",
+            "noSessions": "No sessions",
+            "backToSessions": "Back a sessions",
+            "overview": "Resumen",
+            "skills": "Habilidades",
+            "mcpServers": "Servidores MCP",
+            "connectToServer": "Connect a a local o remote server",
+            "connectedToServer": "Connected a {{url}}",
+            "knowledgeBase": "Base de conocimiento",
+            "knowledgeBaseSummary": "Knowledge Base · hit rate {{hitRate}} · {{count}} searches",
+            "confirmDeleteSession": "Are you sure you want a delete este session?",
+            "confirmDeleteTask": "Are you sure you want a delete este task?",
+            "confirmDeleteProject": "Eliminar project \"{{name}}\"?",
+            "failedToAddProject": "Error a add project: {{detail}}",
+            "failedToLoadSession": "Error a load session",
+            "failedToResumeSession": "Error a resume session",
+            "unknownError": "Desconocido error"
+        },
+        "content": {
+            "workspace": "Espacio de trabajo",
+            "overview": "Resumen",
+            "openFolder": "Abrir carpeta",
+            "openFile": "Abrir archivo",
+            "empty": {
+                "title": "NO FOLDER/FILE OPENED",
+                "description": "Tú have not yet opened a folder o archivo.",
+                "browseHint": "Haz clic a browse y select a local folder o archivo.",
+                "projectHint": "Pick a project en el Agente panel a browse its files here."
+            },
+            "fork": "Fork",
+            "collapseAll": "Collapse Todo",
+            "shareOnCommunity": "Compartir en la comunidad",
+            "confirmShare": "Are you sure you want a share on Community?",
+            "share": "Share",
+            "duplicateEntry": "Duplicate Entry",
+            "duplicateEntryDescription": "Este name y nombre de usuario combination ya existe. Jump a el existing project?",
+            "jumpToProject": "Jump a Proyecto",
+            "selectSaveLocation": "Seleccionar Save Location",
+            "selectSaveLocationDescription": "Por favor select a folder en el tree below a save el imported files/folders.",
+            "saveHere": "Guardar aquí",
+            "search": "Buscar",
+            "searchKeywords": "Input keywords",
+            "plugins": "Plugins",
+            "underDevelopment": "Este feature is under development.",
+            "hideAgent": "Hide Agente",
+            "showAgent": "Show Agente",
+            "newTab": "Nueva pestaña",
+            "noTabsOpen": "No tabs open",
+            "untitledFile": "Untitled",
+            "binaryFileNotLoaded": "Binary archivo - content not loaded",
+            "confirmDeleteProject": "Are you sure you want a delete este project? Este action no se puede be undone.",
+            "notifications": {
+                "localFileAccessUnavailable": "Local archivo system access is unavailable. Configurar el Servidor URL en Configuración.",
+                "projectFilesUpdated": "Proyecto files updated",
+                "forkSuccessful": "Fork correctamente",
+                "forkFailed": "Fork fallido",
+                "saveFailed": "Error al guardar",
+                "saveError": "An error occurred while saving.",
+                "noProjectToDelete": "No project a delete",
+                "projectDeleted": "Proyecto deleted successfully",
+                "projectDeleteFailed": "Error a delete project",
+                "folderOpenedNotAdded": "Carpeta opened, but could not be added a el Agente project list: {{detail}}",
+                "unknownError": "Desconocido error",
+                "openFolderFailed": "Error a open folder",
+                "openFileFailed": "Error a open archivo",
+                "noReadPermission": "No read permission para este archivo. Por favor grant permission a view its content.",
+                "selectFolderLocation": "Por favor select a folder location a save.",
+                "locationUnavailable": "El selected location is no longer available.",
+                "selectFolder": "Por favor select a folder a save el files.",
+                "fileSavedLocally": "Archivo saved locally",
+                "fileSaveFailed": "Error a save: {{detail}}",
+                "fileSavedToServer": "Archivo saved a server successfully",
+                "fileSaveToServerFailed": "Error a save archivo: {{detail}}",
+                "deleted": "Eliminado: {{name}}",
+                "deleteFailed": "Error a delete: {{detail}}",
+                "created": "Created: {{name}}",
+                "createFailed": "Error a create: {{detail}}",
+                "externalFileUpdated": "Archivo changed externally. Contenido updated."
+            }
+        },
+        "overview": {
+            "session": "Sesión",
+            "agent": "Agente",
+            "modelMode": "Modelo / Modo",
+            "project": "Proyecto",
+            "activity": "Actividad",
+            "tokensAndPlan": "Tokens & Plan",
+            "modeValue": "Modo: {{mode}}",
+            "status": {
+                "error": "Error",
+                "connecting": "Connecting",
+                "connected": "Conectado",
+                "agentOffline": "Agente Offline",
+                "disconnected": "Desconectado",
+                "idle": "Idle"
+            },
+            "noProject": "No project",
+            "processing": "Agente is working…",
+            "messageCountOne": "{{count}} message",
+            "messageCountOther": "{{count}} mensajes",
+            "noMessagesYet": "No mensajes yet",
+            "activeJustNow": "Active just now",
+            "activeAgo": "Active {{relative}} ago",
+            "tokensValue": "{{count}} tokens",
+            "planProgress": "Plan {{done}}/{{total}} steps done",
+            "noUsageYet": "No usage yet",
+            "inputOutput": "↑ {{input}} en · ↓ {{output}} out",
+            "relativeTime": {
+                "justNow": "just now",
+                "minutes": "{{count}}m",
+                "hours": "{{count}}h",
+                "days": "{{count}}d"
+            },
+            "projectType": {
+                "project": "project",
+                "task": "task"
+            }
+        }
+    },
+    "profile": {
+        "back": "Atrás",
+        "avatarAlt": "Avatar",
+        "user": "Usuario",
+        "notSignedIn": "Not signed en",
+        "categories": {
+            "profile": "Perfil",
+            "overview": "Resumen",
+            "activity": "Actividad",
+            "account": "Cuenta"
+        },
+        "profile": {
+            "title": "Perfil",
+            "username": "Nombre de usuario",
+            "email": "Email",
+            "phone": "Phone",
+            "userId": "Usuario ID",
+            "memberSince": "Member since",
+            "signInToView": "Sign en a view tu profile details."
+        },
+        "overview": {
+            "title": "Resumen",
+            "connectedServers": "Connected Servers",
+            "authStatus": "Auth Estado",
+            "signedIn": "Signed en",
+            "guest": "Guest"
+        },
+        "activity": {
+            "title": "Actividad",
+            "comingSoon": "Actividad tracking coming soon",
+            "description": "Tú will see recently edited files, API calls, y terminal sessions here."
+        },
+        "account": {
+            "title": "Cuenta",
+            "signedIn": "Signed en",
+            "signOut": "Cerrar sesión",
+            "notSignedIn": "Tú are not signed en."
+        },
+        "notifications": {
+            "signedOut": "Signed out successfully"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "What can I help you con today?",
+            "toggleEditor": "Toggle Editor",
+            "overview": "Resumen",
+            "recent": "Recientes",
+            "untitledSession": "Untitled Sesión",
+            "sessionFallback": "Sesión {{id}}",
+            "tabs": {
+                "working": "Trabajando",
+                "coding": "Programando",
+                "design": "Diseño"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Documentación",
+                    "prompt": "Help me write technical documentation para my project. Ask me which part de el codebase o feature a document first, then draft it en Markdown."
+                },
+                "financialServices": {
+                    "label": "Servicios financieros",
+                    "prompt": "Help me build a financial-services feature (e.g. budgeting, invoicing, o payment reporting). Ask what data model y calculations you should start desde."
+                },
+                "visualization": {
+                    "label": "Visualización",
+                    "prompt": "Help me visualize data en my project. Ask which dataset o metric a chart y en what form (bar, line, pie, table), then propose el implementation."
+                },
+                "personalWorkspace": {
+                    "label": "Personal Espacio de trabajo",
+                    "prompt": "Help me set up a personal espacio de trabajo para notes y tasks en este project. Ask what structure y features you should start con."
+                },
+                "fixBug": {
+                    "label": "Fix a Error",
+                    "prompt": "I have a bug a fix. Ask me para el error message o reproduction steps, then locate el cause en el codebase y propose a minimal fix."
+                },
+                "writeTests": {
+                    "label": "Write Pruebas",
+                    "prompt": "Help me add tests para existing code. Ask which module o function a cover first, then write tests following este project’s conventions."
+                },
+                "refactor": {
+                    "label": "Refactorizar Código",
+                    "prompt": "Help me refactor part de este codebase. Ask which archivo o area a focus on y what el goal is (readability, performance, structure), then suggest incremental steps."
+                },
+                "reviewChanges": {
+                    "label": "Revisar Changes",
+                    "prompt": "Revisar el current changes en este repository para correctness y style. Ask if a specific archivo o feature should be el focus, then report issues con archivo references."
+                },
+                "generateTheme": {
+                    "label": "Generate Tema"
+                },
+                "landingPage": {
+                    "label": "Página de inicio",
+                    "prompt": "Help me design y build a landing page para my product. Ask about el product, audience, y desired sections, then propose a layout before implementing."
+                },
+                "dashboard": {
+                    "label": "Panel",
+                    "prompt": "Help me design a dashboard UI. Ask which metrics a show y para which users, then propose el widget layout y implement it."
+                },
+                "colorSystem": {
+                    "label": "Sistema de color",
+                    "prompt": "Help me create a color system para este interface. Ask about el mood y existing brand colors, then produce semantic color tokens con accessible contrasts."
+                },
+                "typography": {
+                    "label": "Tipografía",
+                    "prompt": "Help me define a typography scale para este project. Ask about el platforms y content density, then propose font sizes, weights, y line heights."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Describe what a build",
+            "themePlaceholder": "Describe a style o mood — e.g. lavender sky, dark ocean, cyberpunk",
+            "skill": "Skill",
+            "client": "Client",
+            "serverCount": "{{count}} servers",
+            "dismiss": "Descartar",
+            "agentDisconnected": "Agente disconnected. Sending will reconnect automatically y resume el chat.",
+            "noMatchingCommands": "No matching commands",
+            "linkNamePlaceholder": "Name (opcional)",
+            "linkUriPlaceholder": "archivo:/// o https:// URI",
+            "add": "Añadir",
+            "cancel": "Cancelar",
+            "remove": "Eliminar",
+            "themeGenerator": "Tema Generator",
+            "exitThemeGenerator": "Exit theme generator",
+            "browseChips": "Explorar el full style chips library",
+            "chipsLibrary": "Chips library",
+            "attach": "Adjuntar",
+            "addLink": "Añadir link",
+            "agent": "Agente",
+            "installFromRegistry": "Install From ACP Registry",
+            "installFromRegistryDescription": "Install an agent desde el ACP registry",
+            "addAgentFromDisk": "Añadir Agente From Disk",
+            "addAgentFromDiskDescription": "Añadir a local agent desde el filesystem",
+            "mcpServers": "Servidores MCP",
+            "noMcpServers": "No MCP servers configurado",
+            "settings": "Configuración",
+            "project": "Proyecto",
+            "selectProject": "Seleccionar Proyecto",
+            "openLocalFolder": "Abrir local folder",
+            "clearWorkspace": "Clear espacio de trabajo",
+            "all": "Todo",
+            "themeSeeds": {
+                "lavender-sky": "Cielo lavanda",
+                "dark-ocean": "Océano oscuro",
+                "cyberpunk-neon": "Neón cyberpunk",
+                "forest-calm": "Bosque sereno",
+                "sunset-beach": "Playa al atardecer",
+                "nordic-minimal": "Minimalismo nórdico"
+            },
+            "themeCategories": {
+                "cartoon": "Caricatura",
+                "anime": "Anime",
+                "dominant": "Atrevido",
+                "anime-2d": "Anime 2D",
+                "solid": "Sólido",
+                "guofeng": "Classical Chinese",
+                "clear": "Nítido",
+                "aesthetic": "Estético",
+                "inspiring": "Motivador",
+                "individual": "Vanguardista",
+                "scenery": "Paisaje",
+                "fresh": "Fresco",
+                "animal": "Animales",
+                "art": "Arte y diseño",
+                "car": "Coches",
+                "color": "Colores",
+                "entertainment": "Entretenimiento",
+                "game": "Juegos",
+                "nature": "Naturaleza y paisajes",
+                "other": "Otros"
+            },
+            "themeChips": {
+                "super-cartoon": "Super Cartoon",
+                "energetic-anime": "Energetic Anime",
+                "royal-black-gold": "Royal Black Gold",
+                "kawaii-anime": "Kawaii Anime",
+                "minimal-solid": "Minimal Solid",
+                "ink-wash-classic": "Ink Wash Classic",
+                "imperial-cinnabar": "Imperial Cinnabar",
+                "translucent-blue-white": "Translucent Blue-White",
+                "dreamy-aesthetic": "Dreamy Aesthetic",
+                "motivation-orange": "Motivation Orange",
+                "edgy-black": "Edgy Black",
+                "landscape-scroll": "Landscape Scroll",
+                "mint-breeze": "Mint Breeze",
+                "jungle-animals": "Jungle Animals",
+                "pet-companions": "Pet Companions",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Sports Car Metal",
+                "rainbow-gradient": "Rainbow Gradient",
+                "morandi-grey": "Morandi Grey",
+                "showtime-neon": "Showtime Neon",
+                "esports-rgb": "Esports RGB",
+                "pixel-retro": "Pixel Retro",
+                "misty-forest": "Misty Forest",
+                "sunset-coast": "Sunset Coast",
+                "vintage-film": "Vintage Film",
+                "future-tech": "Future Tech"
+            },
+            "errors": {
+                "unknown": "Desconocido error",
+                "projectAddFailed": "Error a add project: {{error}}",
+                "fileTooLarge": "\"{{name}}\" exceeds el 10MB size limit",
+                "fileAttachFailed": "Error a attach \"{{name}}\"",
+                "unsupportedImage": "El agent does not support image content",
+                "unsupportedAudio": "El agent does not support audio content",
+                "unsupportedResources": "El agent does not support embedded resources"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" updated",
+                "agentUpdateFailed": "Actualizar fallido: {{error}}",
+                "agentInstalled": "\"{{name}}\" installed",
+                "agentInstallFailed": "Install fallido para {{name}}",
+                "agentInstallError": "Install fallido: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Todo steps collapsed",
+            "allStepsExpanded": "Todo steps expanded",
+            "interrupted": "Interrumpido",
+            "fileChanged": "{{count}} archivo changed",
+            "filesChanged": "{{count}} files changed",
+            "unmodifiedLine": "{{count}} unmodified line",
+            "unmodifiedLines": "{{count}} unmodified lines",
+            "clickToEnlarge": "Haz clic a enlarge",
+            "enlargeImage": "Enlarge image",
+            "image": "Imagen",
+            "download": "Descargar",
+            "scrollToBottom": "Scroll a bottom",
+            "tasksCompleted": "Completado {{done}} de {{total}} tasks",
+            "questionsCancelled": "Preguntas cancelled",
+            "questionsAnswered": "Preguntas answered",
+            "searchCompleted": "Búsqueda completada",
+            "searchMatches": "{{count}}{{suffix}} coincidencias",
+            "searchFailed": "Buscar fallido",
+            "shell": "Shell",
+            "exploredWithRead": "Explored con 1 read",
+            "read": "Read",
+            "file": "archivo",
+            "imagePreview": "Imagen preview",
+            "close": "Cerrar",
+            "closeImagePreview": "Close image preview",
+            "status": {
+                "waiting": "Esperando",
+                "inProgress": "En curso",
+                "completed": "Completado",
+                "failed": "Error",
+                "unknown": "Desconocido"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} questions",
+            "selectAnswer": "Seleccionar an answer",
+            "customAnswer": "Escribe tu own answer",
+            "answerPlaceholder": "Escribe tu answer...",
+            "ignore": "Ignorar",
+            "next": "Siguiente",
+            "submit": "Enviar"
+        },
+        "permission": {
+            "title": "Permiso Obligatorio",
+            "toolExecution": "Herramienta Execution",
+            "toolId": "ID",
+            "description": "El agent wants a execute a tool que requires tu permission.",
+            "cancel": "Cancelar"
+        },
+        "plan": {
+            "title": "Execution Plan",
+            "priority": {
+                "high": "Alta",
+                "medium": "Media",
+                "low": "Baja"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Multi-Agente Collaboration",
+        "close": "Cerrar",
+        "dismiss": "Descartar",
+        "configureTitle": "Configurar Collaboration Sesiones",
+        "intro": "Sesión is el primary key: each Sesión is an independent participant que can bind a any Agente implementation, y el same Agente can be shared by multiple Sesiones. Each Sesión has its own role y responsibilities. A Sesión can be designated as el orchestrator, which receives each message first y decides which Sesión responds.",
+        "sessionNumber": "Sesión {{id}}",
+        "selectAgent": "Seleccionar Agente",
+        "roleOptional": "Rol (opcional)",
+        "responsibilitiesPlaceholder": "Responsabilidades, e.g. find security risks y performance issues",
+        "orchestrator": "Orquestador",
+        "orchestratorDescription": "Este session receives each message first y decides which session responds",
+        "removeSession": "Eliminar este session",
+        "noSessions": "No sessions yet. Haz clic \"+ Añadir Sesión\" below.",
+        "filterAgents": "Filtrar by name o id…",
+        "available": "Disponible",
+        "unavailable": "No disponible",
+        "cannotSelect": "{{status}} — no se puede be selected",
+        "noAgentsMatch": "No agents match “{{query}}”",
+        "addSession": "Añadir Sesión",
+        "refresh": "Actualizar",
+        "creatingSpace": "Creating space…",
+        "createSpace": "Crear Espacio de colaboración",
+        "sessions": "Sesiones",
+        "sessionSettings": "Sesión mode / model settings",
+        "orchestration": "Orchestration",
+        "fixedOrder": "Fixed order",
+        "orchestratorDecides": "Orquestador decides",
+        "maxTurns": "Max turns",
+        "executionOrder": "Orden de ejecución",
+        "moveUp": "Mover hacia arriba",
+        "moveDown": "Mover hacia abajo",
+        "subTaskPrompt": "Subtarea prompt",
+        "byKeyword": "By keyword",
+        "deleteSubTask": "Eliminar sub-task",
+        "addSubTask": "Subtarea",
+        "aggregation": "Agregación",
+        "none": "Ninguno",
+        "concurrency": "Concurrencia",
+        "conflictResolution": "Resolución de conflictos",
+        "firstCome": "First come, first served",
+        "memberPriority": "Member priority",
+        "random": "Random",
+        "routing": "Enrutamiento",
+        "auto": "Automático",
+        "byRole": "Por rol",
+        "specificSession": "Sesión específica",
+        "autoHint": "Automático = orchestrator decides → keyword matching; when specified, routes a el selected target first",
+        "noConfigurableOptions": "No configurable options",
+        "you": "Tú",
+        "session": "Sesión",
+        "turn": "Turno {{turn}}",
+        "subTask": "Subtarea {{id}}",
+        "handedOffFrom": "Handed off desde {{session}}",
+        "viewSessionConversation": "View este session's full conversation (incl. thinking y tool calls)",
+        "sessionDetails": "Sesión details",
+        "openSessionConversation": "Abrir el full conversation de este session",
+        "claimed": "Reclamado",
+        "relinquished": "Cedido",
+        "emptyMessages": "Send a prompt a start el collaboration. El orchestrator routes it a one de el sessions.",
+        "askSessions": "Ask el sessions…",
+        "stop": "Detener",
+        "send": "Enviar",
+        "modes": {
+            "single": "Único",
+            "pipeline": "Tubería",
+            "parallel": "Paralelo",
+            "voluntary": "Reclamación voluntaria"
+        },
+        "modeHints": {
+            "single": "One prompt is routed a exactly one Sesión; done when it finishes",
+            "pipeline": "Sesiones hand off en sequence; output flows stage by stage",
+            "parallel": "Sesiones handle mutually independent sub-tasks concurrently",
+            "voluntary": "On completion it broadcasts; remaining Sesiones decide whether a take over"
+        },
+        "agentStatus": {
+            "connected": "Conectado",
+            "starting": "Iniciando...",
+            "available": "Disponible",
+            "unknown": "Estado desconocido",
+            "unavailable": "No disponible",
+            "offline": "Sin conexión"
+        },
+        "roles": {
+            "codeReview": "Código review expert",
+            "documentationWriter": "Documentación writer",
+            "documentationReviewer": "Documentación reviewer"
+        },
+        "responsibilities": {
+            "codeReview": "Revisar code changes para correctness, security y performance: check edge cases y error handling, find potential defects y security risks, point out performance bottlenecks, y give actionable fix suggestions con priorities.",
+            "documentationWriter": "Write y maintain clear, accurate documentation: organize structure y information hierarchy, add usage examples y configuration notes, keep terminology y writing style consistent, y ensure el documentos stay en sync con el implementation.",
+            "documentationReviewer": "Revisar documentation para accuracy y readability: verify el content coincidencias el implementation, validate que reproduction steps y examples are correct y terminology is consistent, y point out missing information con concrete suggestions."
+        },
+        "errors": {
+            "createSpace": "Error a create collaboration space",
+            "createSpaceStatus": "Crear space fallido ({{status}})",
+            "updateConfig": "Error a update {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Copy Sesión ID: {{id}}",
+            "agent": "Agente {{id}}",
+            "loading": "Cargando…",
+            "retry": "Retry",
+            "deferred": "A collaboration turn is en progress. Automático-loading de este session's history is deferred a avoid conflicting con el running prompt.",
+            "loadNow": "Load now",
+            "loadFailed": "Error a load session",
+            "copyFailed": "Error a copy el session ID a el clipboard."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Autorizar",
+            "username": "nombre de usuario",
+            "password": "contraseña",
+            "login": "Iniciar sesión",
+            "signOut": "Sign out"
+        },
+        "service": {
+            "addTitle": "Añadir service",
+            "deleteTitle": "Eliminar service",
+            "resetTitle": "Confirm a reset service",
+            "name": "Nombre del servicio",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Nombre de ruta",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Puerto publicado",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "URL publicada",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "URL de especificación",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Añadir servicio",
+            "deleteService": "Eliminar servicio",
+            "resetService": "Reset Service"
+        },
+        "server": {
+            "environment": "Environment:",
+            "addTitle": "Añadir servidor",
+            "deleteTitle": "Eliminar servidor",
+            "scheme": "Esquema",
+            "ip": "IP",
+            "port": "Puerto",
+            "noServers": "No hay servidores.",
+            "addServer": "Añadir servidor",
+            "deleteServer": "Eliminar Servidor"
+        },
+        "fileInput": {
+            "dropHint": "Arrastra y suelta tu carpeta o archivo aquí",
+            "or": "o",
+            "openFolder": "Abrir carpeta",
+            "browseFiles": "Explorar archivos",
+            "clearSelection": "Borrar selección",
+            "noFileSelected": "No hay ningún archivo seleccionado",
+            "apiUnsupported": "El Archivo System Access API is not supported en este browser."
+        },
+        "privacy": {
+            "title": "Consejo: tu connection is not private, y no se puede fetch API",
+            "description": "Este server could not prove que it is {{host}}; its security certificate is not trusted by tu computer's operating system. Este may be caused by a misconfiguration o an attacker intercepting tu connection. Haz clic el privacy error page button a continue.",
+            "visitPage": "Visit privacy error page"
+        },
+        "preview": {
+            "previous": "Anterior preview",
+            "next": "Siguiente preview"
+        },
+        "rag": {
+            "searchResults": "Resultados de búsqueda",
+            "hitCount": "{{count}} hits",
+            "insertCitation": "Insertar cita en el chat",
+            "cite": "Citar",
+            "relevanceFeedback": "Valoración de relevancia",
+            "relevant": "Este resultado es relevante",
+            "irrelevant": "Este resultado no es relevante",
+            "showFullText": "Mostrar texto completo",
+            "collapse": "Contraer",
+            "indexed": "Indexado into knowledge base",
+            "chunkCount": "{{count}} fragmentos",
+            "documents": "Documentos de la base de conocimiento",
+            "docCount": "{{count}} documentos",
+            "deleted": "Eliminado desde knowledge base",
+            "documentNotFound": "Documento no encontrado en la base de conocimiento"
+        }
+    },
+    "common": {
+        "loading": "Cargando…",
+        "loadingEllipsis": "Cargando...",
+        "dismiss": "Descartar",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "view": "Ver",
+        "copy": "Copiar",
+        "open": "Abrir",
+        "cancel": "Cancelar",
+        "confirm": "Confirmar",
+        "refresh": "Actualizar",
+        "close": "Cerrar",
+        "export": "Exportar",
+        "import": "Importar",
+        "clear": "Borrar",
+        "remove": "Eliminar",
+        "save": "Guardar"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP server sources",
+            "deprecated": "obsoleto",
+            "deprecatedTitle": "Este server version is obsoleto",
+            "installed": "installed",
+            "installedTitle": "A local server con este name ya existe",
+            "openProject": "Abrir",
+            "openProjectPage": "Abrir project page",
+            "officialRegistryLink": "oficial MCP registry",
+            "type": "Escribe",
+            "name": "Nombre",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Letters, números, guiones, guiones bajos only",
+            "description": "Descripción",
+            "descriptionPlaceholder": "Opcional summary",
+            "command": "Comando",
+            "arguments": "Argumentos",
+            "commaSeparated": "Comma-separated.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Configurado",
+            "officialRegistry": "Registro oficial",
+            "addServer": "Añadir servidor",
+            "noServers": "No MCP servers configurado.",
+            "searchPlaceholder": "Buscar oficial registry (e.g. filesystem)",
+            "searchAria": "Buscar oficial MCP registry",
+            "loadingRegistry": "Cargando el oficial MCP registry…",
+            "noRegistryServers": "No servers found en el oficial registry.",
+            "editServer": "Editar servidor",
+            "confirmDelete": "Are you sure you want a delete server \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "No se pudieron cargar los servidores",
+                "nameConflict": "\"{{name}}\" conflicts con an existing server name",
+                "cannotInstall": "\"{{name}}\" no se puede be installed locally (no runnable package o remote transport)",
+                "installFailed": "Error a install server desde registry",
+                "nameRequired": "El nombre es obligatorio",
+                "nameInvalid": "El nombre solo puede contener letras, números, guiones y guiones bajos (sin espacios)",
+                "saveFailed": "Error a save server",
+                "deleteFailed": "Error a delete server"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Skill sources",
+            "filterPlaceholder": "Filtrar skills by name o description…",
+            "filterAria": "Filtrar catalog skills",
+            "loadingCatalogs": "Cargando skill catalogs…",
+            "name": "Nombre",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Letters, números, guiones, guiones bajos only",
+            "description": "Descripción",
+            "descriptionPlaceholder": "Opcional summary",
+            "content": "Contenido",
+            "contentPlaceholder": "Prompt text…",
+            "installed": "installed",
+            "installedTitle": "A local skill con este name ya existe",
+            "configured": "Configurado",
+            "httpCatalog": "Catálogo HTTP",
+            "addSkill": "Añadir Skill",
+            "noSkills": "No skills yet.",
+            "builtIn": "Integrado",
+            "editSkill": "Editar habilidad",
+            "viewSkill": "Ver habilidad",
+            "confirmOverwrite": "Skill \"{{name}}\" ya existe. Overwrite it?",
+            "confirmDelete": "Are you sure you want a delete skill \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Error a load skills",
+                "catalogFailed": "Error a load skill catalogs",
+                "installFailed": "Error a install skill",
+                "nameRequired": "El nombre es obligatorio",
+                "nameInvalid": "El nombre solo puede contener letras, números, guiones y guiones bajos (sin espacios)",
+                "contentRequired": "Contenido es obligatorio",
+                "saveFailed": "Error a save skill",
+                "copyFailed": "Error a copy skill",
+                "deleteFailed": "Error a delete skill"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG knowledge base sections",
+            "errors": {
+                "unsupportedFiles": "Unsupported archivo type: {{files}}. Text-based documents only."
+            },
+            "tabs": {
+                "knowledge": "Base de conocimiento",
+                "search": "Buscar",
+                "evaluate": "Evaluar",
+                "insights": "Información",
+                "agent": "Agente"
+            },
+            "knowledge": {
+                "dropHint": "Drop text documents here, o",
+                "chooseFiles": "Elegir archivos",
+                "unsupportedFormats": "PDF y DOCX are not supported yet.",
+                "write": "Write a knowledge base",
+                "indexedDocuments": "Indexado documents",
+                "empty": "El knowledge base is empty."
+            },
+            "search": {
+                "query": "Consulta",
+                "queryPlaceholder": "What are you looking para?",
+                "topK": "Top K",
+                "limitDocument": "Limitar a document (opcional)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agente is searching…",
+                "noMatches": "No matching documents.",
+                "noResultsYet": "No results yet. Ejecutar a search a populate este list."
+            },
+            "eval": {
+                "hitRate": "Tasa de aciertos",
+                "running": "running…",
+                "noResult": "no result",
+                "cited": "cited",
+                "overall": "General:",
+                "relevant": "Relevante",
+                "mixed": "Mixto",
+                "irrelevant": "Irrelevante",
+                "retrievals": "{{count}} retrievals",
+                "citedRate": "Citado rate",
+                "proportionCited": "Proporción citada",
+                "avgTopScore": "Media puntuación máxima",
+                "meanTopScore": "Mean de top relevance scores",
+                "relevantRate": "Relevante rate",
+                "rated": "{{count}} rated",
+                "history": "Retrieval history",
+                "empty": "No retrievals recorded yet."
+            },
+            "insights": {
+                "searches": "Búsquedas",
+                "noResultsCount": "{{count}} con no results",
+                "indexRuns": "Ejecuciones de indexación",
+                "chunksCount": "{{count}} fragmentos",
+                "avgLatency": "Media latency",
+                "avgTopScore": "Media puntuación máxima",
+                "qualityRates": "Quality rates",
+                "latency": "Latencia",
+                "dispatchToResult": "dispatch → result",
+                "recentOperations": "Recientes operations",
+                "noOperations": "No operations recorded yet."
+            },
+            "agent": {
+                "profile": "Perfil del agente RAG",
+                "notConfigured": "Not configurado",
+                "newProfile": "Nuevo profile",
+                "activeProfile": "Perfil activo",
+                "name": "Nombre",
+                "dataSources": "Fuentes de datos",
+                "reload": "Recargar",
+                "retrievalStrategy": "Estrategia de recuperación",
+                "defaultTopK": "Default Top K",
+                "minScore": "Min score (0–1)",
+                "citationStyle": "Estilo de cita",
+                "answerInstruction": "Respuesta instruction",
+                "allowedTools": "Herramientas permitidas",
+                "attachAutomatically": "Adjuntar automatically"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Seleccionar carpeta",
+        "openFolder": "Abrir carpeta",
+        "openFile": "Abrir archivo",
+        "goUp": "Subir",
+        "refresh": "Actualizar",
+        "thisPc": "Este equipo",
+        "enterPath": "Introduce la ruta...",
+        "treeView": "Vista de árbol",
+        "iconView": "Vista de iconos",
+        "emptyFolder": "Esta carpeta está vacía",
+        "selected": "Seleccionado: {{path}}",
+        "localFiles": "Archivos locales"
+    },
+    "dialogs": {
+        "importProject": {
+            "title": "Importar API",
+            "fromApiDefinition": "Desde una definición de API",
+            "fromLocal": "Desde el equipo local",
+            "apiDefinitionInstruction": "Paste el URL de an OpenAPI 2.0, OpenAPI 3.0+, o cURL definition into el following input box.",
+            "apiDefinitionUrlPlaceholder": "Input el URL de el API definition a fetch API data.",
+            "import": "Importar",
+            "openFile": "Abrir archivo:"
+        },
+        "addAgent": {
+            "addTitle": "Añadir Agente From Disk",
+            "editTitle": "Edit Agente (From Disk)",
+            "path": "ACP Agente Path",
+            "pathPlaceholder": "Path a el agent executable o shim",
+            "browse": "Explorar...",
+            "displayName": "Interfaz Name",
+            "displayNamePlaceholder": "Defaults a el archivo name",
+            "arguments": "Argumentos",
+            "optional": "(opcional)",
+            "argumentsPlaceholder": "e.g. --acp | -y @scope/pkg --acp | (opcional)",
+            "argumentsHint": "Opcional. Space separated; quote values containing spaces.",
+            "environmentVariables": "Environment Variables",
+            "environmentPlaceholder": "e.g. API_KEY=abc123, DEBUG=1 | (opcional)",
+            "environmentHint": "Opcional. Comma separated KEY=value pairs; el first = splits.",
+            "deleteTitle": "Eliminar este agent y remove its configuration",
+            "saveChanges": "Save Changes",
+            "addButton": "Añadir Agente"
+        },
+        "acpRegistry": {
+            "title": "Install From ACP Registry",
+            "searchPlaceholder": "Buscar agents...",
+            "loading": "Cargando agents desde ACP registry…",
+            "installing": "Installing...",
+            "install": "Install",
+            "noAgents": "No agents found",
+            "passMcpServers": "Pass custom MCP servers"
+        },
+        "remoteServer": {
+            "title": "Connect a Servidor",
+            "serverUrl": "URL del servidor",
+            "description": "URL de el local o remote server a connect a. Use Disconnect a go back a el server que hosts este page.",
+            "recent": "Recientes",
+            "useHistory": "Use {{url}}",
+            "removeHistory": "Eliminar {{url}}",
+            "removeHistoryLabel": "Eliminar history entry",
+            "current": "Current:",
+            "thisPageServer": "Este page's own server",
+            "connecting": "Connecting...",
+            "errors": {
+                "enterAddress": "Enter el address de el server a connect a.",
+                "httpOnly": "El address must start con http:// o https://",
+                "noResponse": "No server responded at {{url}}",
+                "connectFailed": "Error a connect a el server",
+                "disconnectFailed": "Error a switch a el local server"
+            },
+            "notifications": {
+                "connected": "Connected a {{url}}",
+                "switchedToLocal": "Switched back a el local server"
+            }
         }
     }
 }
