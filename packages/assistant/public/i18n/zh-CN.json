@@ -411,6 +411,350 @@
             "signedOut": "已成功退出登录"
         }
     },
+    "acp": {
+        "welcome": {
+            "title": "今天有什么可以帮你？",
+            "toggleEditor": "切换编辑器",
+            "overview": "概览",
+            "recent": "最近",
+            "untitledSession": "未命名会话",
+            "sessionFallback": "会话 {{id}}",
+            "tabs": {
+                "working": "日常",
+                "coding": "编码",
+                "design": "设计"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "技术文档",
+                    "prompt": "帮我为项目编写技术文档。先询问我想从代码库或哪个功能开始，然后用 Markdown 起草文档。"
+                },
+                "financialServices": {
+                    "label": "金融服务",
+                    "prompt": "帮我构建一个金融服务功能，例如预算管理、发票或支付报表。先询问应该从什么数据模型和计算逻辑开始。"
+                },
+                "visualization": {
+                    "label": "数据可视化",
+                    "prompt": "帮我将项目中的数据可视化。先询问要展示哪个数据集或指标，以及适合使用柱状图、折线图、饼图还是表格，然后提出实现方案。"
+                },
+                "personalWorkspace": {
+                    "label": "个人工作区",
+                    "prompt": "帮我在这个项目中搭建一个用于记录笔记和任务的个人工作区。先询问应该从什么结构和功能开始。"
+                },
+                "fixBug": {
+                    "label": "修复 Bug",
+                    "prompt": "我有一个 Bug 需要修复。先询问错误信息或复现步骤，然后在代码库中定位原因并提出最小化修复方案。"
+                },
+                "writeTests": {
+                    "label": "编写测试",
+                    "prompt": "帮我为现有代码添加测试。先询问要从哪个模块或函数开始，然后遵循项目约定编写测试。"
+                },
+                "refactor": {
+                    "label": "重构代码",
+                    "prompt": "帮我重构代码库的一部分。先询问要关注的文件或区域，以及目标是提升可读性、性能还是代码结构，然后提出渐进式步骤。"
+                },
+                "reviewChanges": {
+                    "label": "审查更改",
+                    "prompt": "请检查此仓库当前更改的正确性和代码风格。先询问是否需要重点检查特定文件或功能，然后提供带文件引用的问题报告。"
+                },
+                "generateTheme": {
+                    "label": "生成主题"
+                },
+                "landingPage": {
+                    "label": "产品落地页",
+                    "prompt": "帮我为产品设计并构建一个落地页。先询问产品、目标受众和期望的页面板块，然后在实现前提出布局方案。"
+                },
+                "dashboard": {
+                    "label": "仪表板",
+                    "prompt": "帮我设计一个仪表板界面。先询问要展示哪些指标以及面向哪些用户，然后提出组件布局并实现。"
+                },
+                "colorSystem": {
+                    "label": "色彩系统",
+                    "prompt": "帮我为这个界面创建一套色彩系统。先询问整体氛围和现有品牌颜色，然后生成具有良好可访问性对比度的语义化颜色令牌。"
+                },
+                "typography": {
+                    "label": "字体排版",
+                    "prompt": "帮我为项目定义一套字体比例。先询问目标平台和内容密度，然后提出字号、字重和行高。"
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "描述你想构建的内容",
+            "themePlaceholder": "描述一种风格或氛围，例如薰衣草色天空、深海或赛博朋克",
+            "skill": "技能",
+            "client": "客户端",
+            "serverCount": "{{count}} 个服务器",
+            "dismiss": "关闭提示",
+            "agentDisconnected": "Agent 已断开连接。发送消息时将自动重新连接并恢复对话。",
+            "noMatchingCommands": "没有匹配的命令",
+            "linkNamePlaceholder": "名称（可选）",
+            "linkUriPlaceholder": "file:/// 或 https:// URI",
+            "add": "添加",
+            "cancel": "取消",
+            "remove": "移除",
+            "themeGenerator": "主题生成器",
+            "exitThemeGenerator": "退出主题生成器",
+            "browseChips": "浏览全部风格标签",
+            "chipsLibrary": "风格标签库",
+            "attach": "附加文件",
+            "addLink": "添加链接",
+            "agent": "Agent",
+            "installFromRegistry": "从 ACP 注册表安装",
+            "installFromRegistryDescription": "从 ACP 注册表安装 Agent",
+            "addAgentFromDisk": "从磁盘添加 Agent",
+            "addAgentFromDiskDescription": "从本地文件系统添加 Agent",
+            "mcpServers": "MCP 服务器",
+            "noMcpServers": "尚未配置 MCP 服务器",
+            "settings": "设置",
+            "project": "项目",
+            "selectProject": "选择项目",
+            "openLocalFolder": "打开本地文件夹",
+            "clearWorkspace": "清除工作区",
+            "all": "全部",
+            "themeSeeds": {
+                "lavender-sky": "薰衣草色天空",
+                "dark-ocean": "深邃海洋",
+                "cyberpunk-neon": "赛博霓虹",
+                "forest-calm": "静谧森林",
+                "sunset-beach": "日落海滩",
+                "nordic-minimal": "北欧极简"
+            },
+            "themeCategories": {
+                "cartoon": "卡通",
+                "anime": "动漫",
+                "dominant": "醒目",
+                "anime-2d": "二维动漫",
+                "solid": "纯色",
+                "guofeng": "中国古典",
+                "clear": "清透",
+                "aesthetic": "美学",
+                "inspiring": "励志",
+                "individual": "个性",
+                "scenery": "风景",
+                "fresh": "清新",
+                "animal": "动物",
+                "art": "艺术与设计",
+                "car": "汽车",
+                "color": "色彩",
+                "entertainment": "娱乐",
+                "game": "游戏",
+                "nature": "自然与风景",
+                "other": "其他"
+            },
+            "themeChips": {
+                "super-cartoon": "超级卡通",
+                "energetic-anime": "活力动漫",
+                "royal-black-gold": "黑金王室",
+                "kawaii-anime": "可爱动漫",
+                "minimal-solid": "极简纯色",
+                "ink-wash-classic": "水墨经典",
+                "imperial-cinnabar": "朱砂御色",
+                "translucent-blue-white": "蓝白透亮",
+                "dreamy-aesthetic": "梦幻美学",
+                "motivation-orange": "励志橙色",
+                "edgy-black": "前卫黑色",
+                "landscape-scroll": "山水长卷",
+                "mint-breeze": "薄荷微风",
+                "jungle-animals": "丛林动物",
+                "pet-companions": "宠物伙伴",
+                "bauhaus": "包豪斯",
+                "mondrian": "蒙德里安",
+                "sports-car-metal": "跑车金属",
+                "rainbow-gradient": "彩虹渐变",
+                "morandi-grey": "莫兰迪灰",
+                "showtime-neon": "霓虹秀场",
+                "esports-rgb": "电竞 RGB",
+                "pixel-retro": "复古像素",
+                "misty-forest": "薄雾森林",
+                "sunset-coast": "海岸日落",
+                "vintage-film": "复古胶片",
+                "future-tech": "未来科技"
+            },
+            "errors": {
+                "unknown": "未知错误",
+                "projectAddFailed": "添加项目失败：{{error}}",
+                "fileTooLarge": "“{{name}}”超过 10MB 大小限制",
+                "fileAttachFailed": "附加“{{name}}”失败",
+                "unsupportedImage": "当前 Agent 不支持图片内容",
+                "unsupportedAudio": "当前 Agent 不支持音频内容",
+                "unsupportedResources": "当前 Agent 不支持嵌入式资源"
+            },
+            "notifications": {
+                "agentUpdated": "“{{name}}”已更新",
+                "agentUpdateFailed": "更新失败：{{error}}",
+                "agentInstalled": "“{{name}}”已安装",
+                "agentInstallFailed": "安装 {{name}} 失败",
+                "agentInstallError": "安装失败：{{error}}"
+            }
+        },
+        "chat": {
+            "allStepsCollapsed": "已折叠所有步骤",
+            "allStepsExpanded": "已展开所有步骤",
+            "interrupted": "已中断",
+            "fileChanged": "已更改 {{count}} 个文件",
+            "filesChanged": "已更改 {{count}} 个文件",
+            "unmodifiedLine": "{{count}} 行未修改",
+            "unmodifiedLines": "{{count}} 行未修改",
+            "clickToEnlarge": "点击放大",
+            "enlargeImage": "放大图片",
+            "image": "图片",
+            "download": "下载",
+            "scrollToBottom": "滚动到底部",
+            "tasksCompleted": "已完成 {{done}}/{{total}} 个任务",
+            "questionsCancelled": "问题已取消",
+            "questionsAnswered": "问题已回答",
+            "searchCompleted": "搜索完成",
+            "searchMatches": "{{count}}{{suffix}} 个匹配项",
+            "searchFailed": "搜索失败",
+            "shell": "终端",
+            "exploredWithRead": "通过 1 次读取完成探索",
+            "read": "读取",
+            "file": "文件",
+            "imagePreview": "图片预览",
+            "close": "关闭",
+            "closeImagePreview": "关闭图片预览",
+            "status": {
+                "waiting": "等待中",
+                "inProgress": "进行中",
+                "completed": "已完成",
+                "failed": "失败",
+                "unknown": "未知"
+            }
+        },
+        "question": {
+            "counter": "第 {{current}}/{{total}} 个问题",
+            "selectAnswer": "选择一个答案",
+            "customAnswer": "填写自定义答案",
+            "answerPlaceholder": "输入你的答案...",
+            "ignore": "忽略",
+            "next": "下一题",
+            "submit": "提交"
+        },
+        "permission": {
+            "title": "需要授权",
+            "toolExecution": "工具执行",
+            "toolId": "ID",
+            "description": "Agent 希望执行一项需要你授权的工具操作。",
+            "cancel": "取消"
+        },
+        "plan": {
+            "title": "执行计划",
+            "priority": {
+                "high": "高",
+                "medium": "中",
+                "low": "低"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "多 Agent 协作",
+        "close": "关闭",
+        "dismiss": "关闭提示",
+        "configureTitle": "配置协作会话",
+        "intro": "Session 是协作中的基本单元：每个 Session 都是独立的参与者，可以绑定任意 Agent 实现；同一个 Agent 也可以被多个 Session 共用。每个 Session 都有自己的角色和职责。你可以指定一个 Session 作为编排者，由它优先接收每条消息并决定由哪个 Session 响应。",
+        "sessionNumber": "Session {{id}}",
+        "selectAgent": "选择 Agent",
+        "roleOptional": "角色（可选）",
+        "responsibilitiesPlaceholder": "职责，例如：发现安全风险和性能问题",
+        "orchestrator": "编排者",
+        "orchestratorDescription": "此 Session 优先接收每条消息，并决定由哪个 Session 响应",
+        "removeSession": "移除此 Session",
+        "noSessions": "尚无 Session。点击下方的“+ 添加 Session”。",
+        "filterAgents": "按名称或 ID 筛选…",
+        "available": "可用",
+        "unavailable": "不可用",
+        "cannotSelect": "{{status}} — 当前不可选择",
+        "noAgentsMatch": "没有名称或 ID 匹配“{{query}}”的 Agent",
+        "addSession": "添加 Session",
+        "refresh": "刷新",
+        "creatingSpace": "正在创建协作空间…",
+        "createSpace": "创建协作空间",
+        "sessions": "Sessions",
+        "sessionSettings": "Session 模式 / 模型设置",
+        "orchestration": "编排方式",
+        "fixedOrder": "固定顺序",
+        "orchestratorDecides": "由编排者决定",
+        "maxTurns": "最大轮数",
+        "executionOrder": "执行顺序",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "subTaskPrompt": "子任务提示",
+        "byKeyword": "按关键词分配",
+        "deleteSubTask": "删除子任务",
+        "addSubTask": "添加子任务",
+        "aggregation": "结果汇总",
+        "none": "无",
+        "concurrency": "并发数",
+        "conflictResolution": "冲突处理",
+        "firstCome": "先到先得",
+        "memberPriority": "成员优先级",
+        "random": "随机",
+        "routing": "路由方式",
+        "auto": "自动",
+        "byRole": "按角色",
+        "specificSession": "指定 Session",
+        "autoHint": "自动模式由编排者根据关键词决定；指定目标后会优先路由到该目标",
+        "noConfigurableOptions": "没有可配置的选项",
+        "you": "你",
+        "session": "Session",
+        "turn": "第 {{turn}} 轮",
+        "subTask": "子任务 {{id}}",
+        "handedOffFrom": "由 {{session}} 移交",
+        "viewSessionConversation": "查看此 Session 的完整对话（包括思考过程和工具调用）",
+        "sessionDetails": "Session 详情",
+        "openSessionConversation": "打开此 Session 的完整对话",
+        "claimed": "已认领",
+        "relinquished": "已放弃",
+        "emptyMessages": "发送提示以开始协作。编排者会将其路由给其中一个 Session。",
+        "askSessions": "向各 Session 提问…",
+        "stop": "停止",
+        "send": "发送",
+        "modes": {
+            "single": "单点",
+            "pipeline": "流水线",
+            "parallel": "并行",
+            "voluntary": "自愿认领"
+        },
+        "modeHints": {
+            "single": "一条提示只路由给一个 Session，完成后结束",
+            "pipeline": "Sessions 按顺序移交任务，逐阶段传递结果",
+            "parallel": "Sessions 并发处理相互独立的子任务",
+            "voluntary": "完成后广播结果，由其他 Session 决定是否接手"
+        },
+        "agentStatus": {
+            "connected": "已连接",
+            "starting": "启动中...",
+            "available": "可用",
+            "unknown": "状态未知",
+            "unavailable": "不可用",
+            "offline": "离线"
+        },
+        "roles": {
+            "codeReview": "代码审查专家",
+            "documentationWriter": "文档编写者",
+            "documentationReviewer": "文档审阅者"
+        },
+        "responsibilities": {
+            "codeReview": "审查代码更改的正确性、安全性和性能：检查边界情况与错误处理，发现潜在缺陷和安全风险，指出性能瓶颈，并按优先级给出可执行的修复建议。",
+            "documentationWriter": "编写并维护清晰、准确的文档：组织结构和信息层级，补充用法示例与配置说明，保持术语和写作风格一致，并确保文档与实现同步。",
+            "documentationReviewer": "审查文档的准确性和可读性：确认内容符合实现，验证复现步骤和示例正确、术语一致，并以具体建议指出缺失信息。"
+        },
+        "errors": {
+            "createSpace": "创建协作空间失败",
+            "createSpaceStatus": "创建协作空间失败（{{status}}）",
+            "updateConfig": "更新 {{config}} 失败"
+        },
+        "detail": {
+            "copySessionId": "复制 Session ID：{{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "加载中…",
+            "retry": "重试",
+            "deferred": "协作轮次正在进行中。为避免与当前提示冲突，此 Session 的历史记录将暂缓自动加载。",
+            "loadNow": "立即加载",
+            "loadFailed": "加载 Session 失败",
+            "copyFailed": "复制 Session ID 到剪贴板失败。"
+        }
+    },
     "dialogs": {
         "importProject": {
             "title": "导入 API",

@@ -7,17 +7,20 @@ import { CollabSessionDetailComponent } from './collab-session-detail.component'
 import { AcpPermissionDialogComponent } from '../../../shared/acp/acp-permission-dialog.component';
 import type { ConfigOption } from '../../../shared/acp/acp.model';
 import type { AgentRuntimeStatus, AgentStatusInfo } from '../../../shared/acp/acp-sse.service';
+import { TranslatePipe } from '../../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../../shared/i18n/translation.service';
 
 interface ModeTab {
   id: CollabMode;
-  label: string;
-  hint: string;
+  labelKey: string;
+  hintKey: string;
 }
 
 interface RolePreset {
   role: string;
+  labelKey: string;
   /** Default responsibility text auto-filled when this role is picked. */
-  responsibility: string;
+  responsibilityKey: string;
 }
 
 /** View-model wrapper exposing an agent's runtime status as a displayable label + css class. */
@@ -32,40 +35,42 @@ interface AgentOptionView {
 @Component({
   selector: 'app-collab-panel',
   standalone: true,
-  imports: [CommonModule, FormsModule, AcpPermissionDialogComponent, CollabSessionDetailComponent],
+  imports: [CommonModule, FormsModule, AcpPermissionDialogComponent, CollabSessionDetailComponent, TranslatePipe],
   templateUrl: './collab-panel.component.html',
   styleUrls: ['./collab-panel.component.css'],
 })
 export class CollabPanelComponent {
   protected readonly collab = inject(CollabService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   /** Agent 列表单一数据源（与 Settings 页、agent 选择器共用）。 */
   protected readonly acp = inject(AcpService);
   protected readonly close = output<void>();
 
   /** Collaboration mode tabs (01 single / 02 pipeline / 03 parallel / 04 voluntary claim). */
   protected readonly modes: ModeTab[] = [
-    { id: 'single', label: 'Single', hint: 'One prompt is routed to exactly one Session; done when it finishes' },
-    { id: 'pipeline', label: 'Pipeline', hint: 'Sessions hand off in sequence; output flows stage by stage' },
-    { id: 'parallel', label: 'Parallel', hint: 'Sessions handle mutually independent sub-tasks concurrently' },
-    { id: 'voluntary', label: 'Voluntary claim', hint: 'On completion it broadcasts; remaining Sessions decide whether to take over' },
+    { id: 'single', labelKey: 'collaboration.modes.single', hintKey: 'collaboration.modeHints.single' },
+    { id: 'pipeline', labelKey: 'collaboration.modes.pipeline', hintKey: 'collaboration.modeHints.pipeline' },
+    { id: 'parallel', labelKey: 'collaboration.modes.parallel', hintKey: 'collaboration.modeHints.parallel' },
+    { id: 'voluntary', labelKey: 'collaboration.modes.voluntary', hintKey: 'collaboration.modeHints.voluntary' },
   ];
 
   /** Preset session roles offered by the picker dropdown, each with a default responsibility. */
   protected readonly rolePresets: RolePreset[] = [
     {
       role: 'Code review expert',
-      responsibility:
-        'Review code changes for correctness, security and performance: check edge cases and error handling, find potential defects and security risks, point out performance bottlenecks, and give actionable fix suggestions with priorities.',
+      labelKey: 'collaboration.roles.codeReview',
+      responsibilityKey: 'collaboration.responsibilities.codeReview',
     },
     {
       role: 'Documentation writer',
-      responsibility:
-        'Write and maintain clear, accurate documentation: organize structure and information hierarchy, add usage examples and configuration notes, keep terminology and writing style consistent, and ensure the docs stay in sync with the implementation.',
+      labelKey: 'collaboration.roles.documentationWriter',
+      responsibilityKey: 'collaboration.responsibilities.documentationWriter',
     },
     {
       role: 'Documentation reviewer',
-      responsibility:
-        'Review documentation for accuracy and readability: verify the content matches the implementation, validate that reproduction steps and examples are correct and terminology is consistent, and point out missing information with concrete suggestions.',
+      labelKey: 'collaboration.roles.documentationReviewer',
+      responsibilityKey: 'collaboration.responsibilities.documentationReviewer',
     },
   ];
 
@@ -96,12 +101,12 @@ export class CollabPanelComponent {
 
   /** Human label per runtime status, shown as a badge inside the agent picker. */
   private static readonly agentStatusText: Record<AgentRuntimeStatus, string> = {
-    connected: 'Connected',
-    starting: 'Starting...',
-    available: 'Available',
-    unknown: 'Status unknown',
-    unavailable: 'Unavailable',
-    offline: 'Offline',
+    connected: 'collaboration.agentStatus.connected',
+    starting: 'collaboration.agentStatus.starting',
+    available: 'collaboration.agentStatus.available',
+    unknown: 'collaboration.agentStatus.unknown',
+    unavailable: 'collaboration.agentStatus.unavailable',
+    offline: 'collaboration.agentStatus.offline',
   };
 
   /** Css class per runtime status, shared by the status dot and badge. */
@@ -160,7 +165,21 @@ export class CollabPanelComponent {
       this.collab.updateParticipant(id, { role });
       return;
     }
-    this.collab.updateParticipant(id, { role: preset.role, responsibility: preset.responsibility });
+    this.collab.updateParticipant(id, {
+      role: preset.role,
+      responsibility: this.translations.translate(preset.responsibilityKey),
+    });
+  }
+
+  protected roleLabelKey(role: string): string {
+    return this.rolePresets.find(preset => preset.role === role)?.labelKey ?? role;
+  }
+
+  protected agentUnavailableTitle(statusKey: string): string {
+    this.translationRevisionSignal();
+    return this.translations.translate('collaboration.cannotSelect', {
+      status: this.translations.translate(statusKey),
+    });
   }
 
   // --- Agent picker dropdown (create-time session agent selection) ------------
@@ -423,22 +442,30 @@ export class CollabPanelComponent {
   }
 
   protected statusLabel(message: CollabMessage): string {
-    if (message.participantId) return this.collab.participantLabel(message.participantId);
+    this.translationRevisionSignal();
+    if (message.participantId) return this.participantLabel(message.participantId);
     if (message.agentId) {
       const label = this.collab.agentLabelOf(message.agentId);
-      return message.agentRole ? `${label} · ${message.agentRole}` : label;
+      return message.agentRole ? `${label} · ${this.translations.translate(this.roleLabelKey(message.agentRole))}` : label;
     }
     return '';
   }
 
   /** Human label of a participant id (for "Handed off from" / "Relinquished" annotations). */
   protected participantLabel(participantId: string | undefined): string {
-    return this.collab.participantLabel(participantId);
+    if (!participantId) return '';
+    const participant = this.collab.space()?.agents.find(agent => agent.id === participantId)
+      ?? this.collab.participants().find(agent => agent.id === participantId);
+    if (!participant) return this.collab.participantLabel(participantId);
+    const name = this.collab.agentLabelOf(participant.agentId);
+    return participant.role ? `${name}·${this.translations.translate(this.roleLabelKey(participant.role))}` : name;
   }
 
   /** Human label of an ACP session id (fallback for older metadata). */
   protected sessionLabel(sessionId: string | undefined): string {
-    return this.collab.participantLabelBySession(sessionId);
+    if (!sessionId) return '';
+    const participant = this.collab.space()?.agents.find(agent => agent.sessionId === sessionId);
+    return participant ? this.participantLabel(participant.id) : this.collab.participantLabelBySession(sessionId);
   }
 
   /** Joins relinquished participant ids into a display label. */
@@ -458,7 +485,10 @@ export class CollabPanelComponent {
     if (!target) return;
     event?.stopPropagation();
     if (this.detailTarget()?.sessionId === target.sessionId) return;
-    this.detailTarget.set(target);
+    const participant = this.collab.space()?.agents.find(agent => agent.sessionId === target.sessionId);
+    this.detailTarget.set(participant
+      ? { ...target, label: this.participantLabel(participant.id) }
+      : target);
   }
 
   protected closeSessionDetail(): void {

@@ -6,6 +6,8 @@ import { ACP_READ_ONLY } from '../../../shared/acp/acp-readonly.token';
 import { AcpChatComponent } from '../../../shared/acp/acp-chat.component';
 import { NotificationService } from '../../../shared/notification/notification.service';
 import { copyText } from '../../../shared/clipboard.util';
+import { TranslatePipe } from '../../../shared/i18n/translate.pipe';
+import { TranslationService } from '../../../shared/i18n/translation.service';
 import type { CollabSessionTarget } from './collab.service';
 
 /**
@@ -30,7 +32,7 @@ import type { CollabSessionTarget } from './collab.service';
 @Component({
   selector: 'app-collab-session-detail',
   standalone: true,
-  imports: [CommonModule, AcpChatComponent],
+  imports: [CommonModule, AcpChatComponent, TranslatePipe],
   providers: [
     AcpService,
     AcpSseService,
@@ -54,6 +56,8 @@ export class CollabSessionDetailComponent implements OnDestroy {
   /** Shadow ACP instance — resolves to the local provider, not the root one. */
   protected readonly acp = inject(AcpService);
   private readonly notificationService = inject(NotificationService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   protected readonly loading = signal(false);
   protected readonly loadError = signal<string | null>(null);
@@ -102,7 +106,7 @@ export class CollabSessionDetailComponent implements OnDestroy {
       if (seq !== this.loadSeq) return;
     } catch (error) {
       if (seq !== this.loadSeq) return;
-      this.loadError.set((error as Error)?.message || 'Failed to load session');
+      this.loadError.set((error as Error)?.message || this.translations.translate('collaboration.detail.loadFailed'));
     } finally {
       if (seq === this.loadSeq) this.loading.set(false);
     }
@@ -128,7 +132,10 @@ export class CollabSessionDetailComponent implements OnDestroy {
     // `copyText` 在非安全上下文（局域网 IP + HTTP）会退回 execCommand，
     // 只有两条路都失败才提示用户，而不是点了完全没反应。
     void copyText(id).then(ok => {
-      if (!ok) this.notificationService.showNotification('Failed to copy the session ID to the clipboard.', 'error');
+      if (!ok) this.notificationService.showNotification(
+        this.translations.translate('collaboration.detail.copyFailed'),
+        'error',
+      );
     });
   }
 

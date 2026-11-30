@@ -5,6 +5,8 @@ import { AcpChatComponent } from './acp-chat.component';
 import { AcpChatInputComponent } from './acp-chat-input.component';
 import { AcpPermissionDialogComponent } from './acp-permission-dialog.component';
 import { WELCOME_TABS, type WelcomeAction, type WelcomeTabId } from './welcome-presets';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 import { buildThemePrompt, randomThemePromptSeed, THEME_SKILL_NAME } from '../skill-manager/built-in/theme-prompt-seeds';
 import { LayoutService } from '../../main/layout.service';
 import { formatRelativeTime, toTimestamp } from './relative-time.util';
@@ -22,7 +24,8 @@ import {
     CommonModule,
     AcpChatComponent,
     AcpChatInputComponent,
-    AcpPermissionDialogComponent
+    AcpPermissionDialogComponent,
+    TranslatePipe,
   ],
   templateUrl: './acp-panel.component.html',
   host: {
@@ -45,6 +48,8 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
   /** Emitted when the overview toggle button is clicked. Only in content-first mode. */
   overviewToggle = output<void>();
   protected acpService = inject(AcpService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   showSettings = signal<boolean>(false);
   /** Emitted when a recent task/session entry is clicked; the host opens it. */
   recentSessionOpen = output<RecentSessionEntry>();
@@ -74,6 +79,7 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
    * task's `createdAt` is used as the fallback.
    */
   protected readonly recentSessions = computed<RecentSessionEntry[]>(() => {
+    this.translationRevisionSignal();
     const openedAt = this.recentOpenedAt();
     const entries = new Map<string, RecentSessionEntry>();
 
@@ -92,7 +98,7 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
         if (!session.sessionId) continue;
         add({
           sessionId: session.sessionId,
-          title: session.title?.trim() || task.name || 'Untitled Session',
+          title: session.title?.trim() || task.name || this.translations.translate('acp.welcome.untitledSession'),
           kind: 'task',
           containerName: task.name,
           cwd: task.path,
@@ -110,7 +116,9 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
         if (!session.sessionId) continue;
         add({
           sessionId: session.sessionId,
-          title: session.title?.trim() || `Session ${session.sessionId.slice(0, 8)}`,
+          title: session.title?.trim() || this.translations.translate('acp.welcome.sessionFallback', {
+            id: session.sessionId.slice(0, 8),
+          }),
           kind: 'project',
           containerName: project.name,
           cwd: project.path,
@@ -130,7 +138,12 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
 
   /** Meta line of a recent row: owning task/project name plus relative time. */
   protected recentMeta(entry: RecentSessionEntry): string {
-    const time = formatRelativeTime(entry.openedAt || entry.updatedAt);
+    this.translationRevisionSignal();
+    const time = formatRelativeTime(
+      entry.openedAt || entry.updatedAt,
+      this.translations.locale(),
+      this.translations.translate('workspace.overview.relativeTime.justNow'),
+    );
     return time ? `${entry.containerName} · ${time}` : entry.containerName;
   }
 
@@ -200,8 +213,8 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
       this.chatInput?.prefillPrompt(`/${THEME_SKILL_NAME} ${buildThemePrompt(seed)}`);
       return;
     }
-    if (action.prompt) {
-      this.chatInput?.prefillPrompt(action.prompt);
+    if (action.promptKey) {
+      this.chatInput?.prefillPrompt(this.translations.translate(action.promptKey));
     }
   }
 

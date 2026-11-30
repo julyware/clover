@@ -6,21 +6,21 @@ export type WelcomeActionIcon = 'file-text' | 'dollar' | 'pie-chart' | 'home' | 
 
 export interface WelcomeAction {
   id: string;
-  label: string;
+  labelKey: string;
   icon: WelcomeActionIcon;
-  /** Static prompt template prefilled into the chat input. */
-  prompt?: string;
+  /** Translation key for the static prompt template prefilled into the chat input. */
+  promptKey?: string;
   /**
    * Dynamic entry (mirrors Settings → "+ Generate themes using AI"): prefills
    * the Theme-generator skill with a randomly seeded style prompt instead of
-   * a static `prompt`.
+   * a localized prompt resolved through `promptKey`.
    */
   themeGenerator?: boolean;
 }
 
 export interface WelcomeTab {
   id: WelcomeTabId;
-  label: string;
+  labelKey: string;
   icon: WelcomeTabIcon;
   actions: readonly WelcomeAction[];
 }
@@ -28,7 +28,7 @@ export interface WelcomeTab {
 /**
  * Welcome-screen presets: each category tab swaps the quick-action tags
  * below it; clicking a tag prefills the chat input (editable before
- * sending) with its `prompt`, except the `themeGenerator` entry which
+ * sending) with its localized `promptKey`, except the `themeGenerator` entry which
  * loads the Theme-generator skill with a random seed (same behavior as
  * Settings → "+ Generate themes using AI"). Static prompts open with an
  * instruction to ask clarifying questions so the agent does not guess
@@ -37,112 +37,100 @@ export interface WelcomeTab {
 export const WELCOME_TABS: readonly WelcomeTab[] = [
   {
     id: 'working',
-    label: 'Working',
+    labelKey: 'acp.welcome.tabs.working',
     icon: 'check-circle',
     actions: [
       {
         id: 'documentation',
-        label: 'Documentation',
+        labelKey: 'acp.welcome.actions.documentation.label',
         icon: 'file-text',
-        prompt:
-          'Help me write technical documentation for my project. Ask me which part of the codebase or feature to document first, then draft it in Markdown.',
+        promptKey: 'acp.welcome.actions.documentation.prompt',
       },
       {
         id: 'financial-services',
-        label: 'Financial Services',
+        labelKey: 'acp.welcome.actions.financialServices.label',
         icon: 'dollar',
-        prompt:
-          'Help me build a financial-services feature (e.g. budgeting, invoicing, or payment reporting). Ask what data model and calculations you should start from.',
+        promptKey: 'acp.welcome.actions.financialServices.prompt',
       },
       {
         id: 'visualization',
-        label: 'Visualization',
+        labelKey: 'acp.welcome.actions.visualization.label',
         icon: 'pie-chart',
-        prompt:
-          'Help me visualize data in my project. Ask which dataset or metric to chart and in what form (bar, line, pie, table), then propose the implementation.',
+        promptKey: 'acp.welcome.actions.visualization.prompt',
       },
       {
         id: 'personal-workspace',
-        label: 'Personal Workspace',
+        labelKey: 'acp.welcome.actions.personalWorkspace.label',
         icon: 'home',
-        prompt:
-          'Help me set up a personal workspace for notes and tasks in this project. Ask what structure and features you should start with.',
+        promptKey: 'acp.welcome.actions.personalWorkspace.prompt',
       },
     ],
   },
   {
     id: 'coding',
-    label: 'Coding',
+    labelKey: 'acp.welcome.tabs.coding',
     icon: 'code',
     actions: [
       {
         id: 'fix-bug',
-        label: 'Fix a Bug',
+        labelKey: 'acp.welcome.actions.fixBug.label',
         icon: 'bug',
-        prompt:
-          'I have a bug to fix. Ask me for the error message or reproduction steps, then locate the cause in the codebase and propose a minimal fix.',
+        promptKey: 'acp.welcome.actions.fixBug.prompt',
       },
       {
         id: 'write-tests',
-        label: 'Write Tests',
+        labelKey: 'acp.welcome.actions.writeTests.label',
         icon: 'test',
-        prompt:
-          'Help me add tests for existing code. Ask which module or function to cover first, then write tests following this project’s conventions.',
+        promptKey: 'acp.welcome.actions.writeTests.prompt',
       },
       {
         id: 'refactor',
-        label: 'Refactor Code',
+        labelKey: 'acp.welcome.actions.refactor.label',
         icon: 'refresh',
-        prompt:
-          'Help me refactor part of this codebase. Ask which file or area to focus on and what the goal is (readability, performance, structure), then suggest incremental steps.',
+        promptKey: 'acp.welcome.actions.refactor.prompt',
       },
       {
         id: 'review-changes',
-        label: 'Review Changes',
+        labelKey: 'acp.welcome.actions.reviewChanges.label',
         icon: 'git',
-        prompt:
-          'Review the current changes in this repository for correctness and style. Ask if a specific file or feature should be the focus, then report issues with file references.',
+        promptKey: 'acp.welcome.actions.reviewChanges.prompt',
       },
     ],
   },
   {
     id: 'design',
-    label: 'Design',
+    labelKey: 'acp.welcome.tabs.design',
     icon: 'smile',
     actions: [
       {
         id: 'generate-theme',
-        label: 'Generate Theme',
+        labelKey: 'acp.welcome.actions.generateTheme.label',
         icon: 'generate-theme',
         themeGenerator: true,
       },
       {
         id: 'landing-page',
-        label: 'Landing Page',
+        labelKey: 'acp.welcome.actions.landingPage.label',
         icon: 'layout',
-        prompt:
-          'Help me design and build a landing page for my product. Ask about the product, audience, and desired sections, then propose a layout before implementing.',
+        promptKey: 'acp.welcome.actions.landingPage.prompt',
       },
       {
         id: 'dashboard',
-        label: 'Dashboard',
+        labelKey: 'acp.welcome.actions.dashboard.label',
         icon: 'grid',
-        prompt:
-          'Help me design a dashboard UI. Ask which metrics to show and for which users, then propose the widget layout and implement it.',
+        promptKey: 'acp.welcome.actions.dashboard.prompt',
       },
       {
         id: 'color-system',
-        label: 'Color System',
+        labelKey: 'acp.welcome.actions.colorSystem.label',
         icon: 'palette',
-        prompt:
-          'Help me create a color system for this interface. Ask about the mood and existing brand colors, then produce semantic color tokens with accessible contrasts.',
+        promptKey: 'acp.welcome.actions.colorSystem.prompt',
       },
       {
         id: 'typography',
-        label: 'Typography',
+        labelKey: 'acp.welcome.actions.typography.label',
         icon: 'type',
-        prompt:
-          'Help me define a typography scale for this project. Ask about the platforms and content density, then propose font sizes, weights, and line heights.',
+        promptKey: 'acp.welcome.actions.typography.prompt',
       },
     ],
   },

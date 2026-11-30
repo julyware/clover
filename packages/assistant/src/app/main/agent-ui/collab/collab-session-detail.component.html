@@ -1,15 +1,16 @@
+@let translationRevision = translationRevisionSignal();
 <div class="detail-header">
   <div class="detail-heading">
     <span class="detail-label" [title]="target().label">{{ target().label }}</span>
     <button
       type="button"
       class="detail-session"
-      [title]="'Copy Session ID: ' + target().sessionId"
+      [title]="'collaboration.detail.copySessionId' | translate: { id: target().sessionId }: translationRevision"
       (click)="copySessionId()">
       {{ target().sessionId }}
     </button>
   </div>
-  <button type="button" class="detail-close" title="Close" (click)="closed.emit()">
+  <button type="button" class="detail-close" [title]="'collaboration.close' | translate: translationRevision" (click)="closed.emit()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
@@ -19,27 +20,27 @@
 
 <div class="detail-meta">
   @if (target().agentId) {
-    <span class="detail-chip">Agent {{ target().agentId }}</span>
+    <span class="detail-chip">{{ 'collaboration.detail.agent' | translate: { id: target().agentId ?? '' }: translationRevision }}</span>
   }
   @if (target().cwd) {
     <span class="detail-chip" [title]="target().cwd!">{{ target().cwd }}</span>
   }
   @if (loading()) {
-    <span class="detail-chip loading">Loading…</span>
+    <span class="detail-chip loading">{{ 'collaboration.detail.loading' | translate: translationRevision }}</span>
   }
 </div>
 
 @if (loadError(); as errorMessage) {
   <div class="detail-error">
     <span>{{ errorMessage }}</span>
-    <button type="button" class="detail-retry" (click)="retry()">Retry</button>
+    <button type="button" class="detail-retry" (click)="retry()">{{ 'collaboration.detail.retry' | translate: translationRevision }}</button>
   </div>
 }
 
 @if (deferred) {
   <div class="detail-deferred">
-    <p>A collaboration turn is in progress. Auto-loading of this session's history is deferred to avoid conflicting with the running prompt.</p>
-    <button type="button" class="detail-retry" (click)="retry()">Load now</button>
+    <p>{{ 'collaboration.detail.deferred' | translate: translationRevision }}</p>
+    <button type="button" class="detail-retry" (click)="retry()">{{ 'collaboration.detail.loadNow' | translate: translationRevision }}</button>
   </div>
 } @else {
   <div class="detail-body">

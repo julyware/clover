@@ -16,6 +16,8 @@ import { AstModalComponent } from '../../shared/ast-modal/ast-modal.component';
 import { DropdownPlacementDirective } from './dropdown-placement.directive';
 import { SkillService } from '../skills/skill.service';
 import { LayoutService } from '../../main/layout.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService, type TranslationParams } from '../i18n/translation.service';
 import {
   buildThemePrompt,
   THEME_PROMPT_SEEDS,
@@ -61,10 +63,14 @@ interface McpServerOption {
   description: string;
 }
 
+type ChatInputError =
+  | { kind: 'translation'; key: string; params?: TranslationParams }
+  | { kind: 'message'; message: string };
+
 @Component({
   selector: 'app-acp-chat-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, FilePickerDialogComponent, AstModalComponent, DropdownPlacementDirective, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
+  imports: [CommonModule, FormsModule, FilePickerDialogComponent, AstModalComponent, DropdownPlacementDirective, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent, TranslatePipe],
   templateUrl: './acp-chat-input.component.html',
   styles: [`
     :host {
@@ -1040,6 +1046,8 @@ export class AcpChatInputComponent {
   private readonly skillService = inject(SkillService);
   private readonly platformId = inject(PLATFORM_ID);
   private readonly localServer = inject(LocalServerService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   /** 项目选择入口只在 agent-first 渲染（content-first 下项目由内容区/文档侧决定） */
   protected readonly layoutService = inject(LayoutService);
 
@@ -1048,7 +1056,7 @@ export class AcpChatInputComponent {
   readonly filePicker = viewChild(FilePickerDialogComponent);
 
   inputValue = signal<string>('');
-  errorMessage = signal<string | null>(null);
+  errorMessage = signal<ChatInputError | null>(null);
   attachments = signal<AttachmentEntry[]>([]);
   isDragOver = signal<boolean>(false);
   showLinkInput = signal<boolean>(false);
@@ -1099,13 +1107,18 @@ export class AcpChatInputComponent {
   });
 
   readonly filteredCommands = computed(() => {
+    this.translationRevisionSignal();
     const text = this.inputValue();
     if (!text.startsWith('/')) return [];
     const query = text.slice(1).toLowerCase();
     const skillNames = new Set(this.skillService.skills().map(s => s.name.toLowerCase()));
     const skillCommands = this.skillService.skills()
       .filter(s => s.name.toLowerCase().includes(query))
-      .map(s => ({ name: s.name, description: s.description || 'Skill', source: 'client' as const }));
+      .map(s => ({
+        name: s.name,
+        description: s.description || this.translations.translate('acp.input.skill'),
+        source: 'client' as const,
+      }));
     const agentCommands = this.acpService.availableCommands()
       .filter(cmd => cmd.name.toLowerCase().includes(query) && !skillNames.has(cmd.name.toLowerCase()))
       .map(cmd => ({ ...cmd, source: 'command' as const }));
@@ -1126,11 +1139,12 @@ export class AcpChatInputComponent {
     return match?.[1] === THEME_SKILL_NAME;
   });
 
-  readonly chatPlaceholder = computed(() =>
-    this.isThemeScenario()
-      ? 'Describe a style or mood — e.g. lavender sky, dark ocean, cyberpunk'
-      : 'Describe what to build'
-  );
+  readonly chatPlaceholder = computed(() => {
+    this.translationRevisionSignal();
+    return this.translations.translate(this.isThemeScenario()
+      ? 'acp.input.themePlaceholder'
+      : 'acp.input.promptPlaceholder');
+  });
 
   /** Style seeds powering the one-click suggestion chips. */
   readonly themeSeeds: readonly ThemePromptSeed[] = THEME_PROMPT_SEEDS;
@@ -1139,6 +1153,22 @@ export class AcpChatInputComponent {
   readonly showChipsLibrary = signal(false);
   readonly activeChipCategoryId = signal<string>('all');
   readonly chipCategories: readonly ThemeChipCategory[] = THEME_CHIP_CATEGORIES;
+
+  protected themeSeedLabelKey(label: string): string {
+    return `acp.input.themeSeeds.${this.themeLabelId(label)}`;
+  }
+
+  protected themeCategoryLabelKey(id: string): string {
+    return `acp.input.themeCategories.${id}`;
+  }
+
+  protected themeChipLabelKey(label: string): string {
+    return `acp.input.themeChips.${this.themeLabelId(label)}`;
+  }
+
+  private themeLabelId(label: string): string {
+    return label.toLowerCase().replace(/\s+/g, '-');
+  }
 
   /** Chips shown in the panel grid: everything for "all", else one category. */
   readonly visibleLibraryChips = computed<readonly ThemeChip[]>(() => {
@@ -1153,14 +1183,23 @@ export class AcpChatInputComponent {
   });
 
   readonly mcpServerLabel = computed(() => {
+    this.translationRevisionSignal();
     const selected = this.selectedMcpServers();
-    if (selected.size === 0) return 'MCP Servers';
+    if (selected.size === 0) return this.translations.translate('acp.input.mcpServers');
     if (selected.size === 1) {
       const name = Array.from(selected)[0];
       return name.length > 16 ? name.slice(0, 14) + '…' : name;
     }
-    return `${selected.size} servers`;
+    return this.translations.translate('acp.input.serverCount', { count: selected.size });
   });
+
+  protected setTranslatedError(key: string, params?: TranslationParams): void {
+    this.errorMessage.set({ kind: 'translation', key, params });
+  }
+
+  protected setMessageError(message: string): void {
+    this.errorMessage.set({ kind: 'message', message });
+  }
 
   constructor() {
     this.loadMcpServers();
@@ -1341,10 +1380,16 @@ export class AcpChatInputComponent {
           env: request.env,
           description: request.description,
         });
-        this.notification.showNotification(`"${request.name}" updated`, 'success');
+        this.notification.showNotification(this.translations.translate(
+          'acp.input.notifications.agentUpdated',
+          { name: request.name },
+        ), 'success');
         await this.acpService.loadInstalledAgents();
       } catch (error) {
-        this.notification.showNotification(`Update failed: ${(error as Error).message}`, 'error');
+        this.notification.showNotification(this.translations.translate(
+          'acp.input.notifications.agentUpdateFailed',
+          { error: (error as Error).message },
+        ), 'error');
       }
       return;
     }
@@ -1372,16 +1417,25 @@ export class AcpChatInputComponent {
         job = await this.sseService.getAgentInstallJob(job.id);
       }
       if (job.status === 'succeeded') {
-        this.notification.showNotification(`"${config.name}" installed`, 'success');
+        this.notification.showNotification(this.translations.translate(
+          'acp.input.notifications.agentInstalled',
+          { name: config.name },
+        ), 'success');
         // 等状态推送/列表刷新落定后自动选中新 agent，装完即可用。
         await this.acpService.loadInstalledAgents();
         const fresh = this.acpService.installedAgents().find(a => a.id === config.id);
         if (fresh) this.selectAgent(fresh);
       } else {
-        this.notification.showNotification(job.error ?? `Install failed for ${config.name}`, 'error');
+        this.notification.showNotification(job.error ?? this.translations.translate(
+          'acp.input.notifications.agentInstallFailed',
+          { name: config.name },
+        ), 'error');
       }
     } catch (error) {
-      this.notification.showNotification(`Install failed: ${(error as Error).message}`, 'error');
+      this.notification.showNotification(this.translations.translate(
+        'acp.input.notifications.agentInstallError',
+        { error: (error as Error).message },
+      ), 'error');
     } finally {
       this.installingAgentIds.update(ids => ids.filter(id => id !== config.id));
     }
@@ -1479,7 +1533,9 @@ export class AcpChatInputComponent {
       await this.acpService.saveSelectedProject(path);
     } catch (error: any) {
       console.error('[ACP Chat] Failed to add project:', error?.message || error);
-      this.errorMessage.set('Failed to add project: ' + (error?.message || 'Unknown error'));
+      this.setTranslatedError('acp.input.errors.projectAddFailed', {
+        error: error?.message || this.translations.translate('acp.input.errors.unknown'),
+      });
     }
     this.showProjectDropdown.set(false);
     this.messageInput?.nativeElement?.focus();
@@ -1534,7 +1590,7 @@ export class AcpChatInputComponent {
   private async addFiles(files: File[]): Promise<void> {
     for (const file of files) {
       if (file.size > MAX_FILE_SIZE) {
-        this.errorMessage.set(`"${file.name}" exceeds the 10MB size limit`);
+        this.setTranslatedError('acp.input.errors.fileTooLarge', { name: file.name });
         continue;
       }
       try {
@@ -1544,7 +1600,7 @@ export class AcpChatInputComponent {
         }
       } catch (error) {
         console.error('[ACP Chat] Failed to attach file:', file.name, error);
-        this.errorMessage.set(`Failed to attach "${file.name}"`);
+        this.setTranslatedError('acp.input.errors.fileAttachFailed', { name: file.name });
       }
     }
   }
@@ -1561,7 +1617,7 @@ export class AcpChatInputComponent {
 
     if (mimeType.startsWith('image/')) {
       if (!this.supports('image')) {
-        this.errorMessage.set('The agent does not support image content');
+        this.setTranslatedError('acp.input.errors.unsupportedImage');
         return null;
       }
       const base64 = await this.readFileAsBase64(file);
@@ -1574,7 +1630,7 @@ export class AcpChatInputComponent {
 
     if (mimeType.startsWith('audio/')) {
       if (!this.supports('audio')) {
-        this.errorMessage.set('The agent does not support audio content');
+        this.setTranslatedError('acp.input.errors.unsupportedAudio');
         return null;
       }
       const base64 = await this.readFileAsBase64(file);
@@ -1586,7 +1642,7 @@ export class AcpChatInputComponent {
 
     if (mimeType.startsWith('text/') || TEXT_MIME_TYPES.has(mimeType)) {
       if (!this.supports('embeddedContext')) {
-        this.errorMessage.set('The agent does not support embedded resources');
+        this.setTranslatedError('acp.input.errors.unsupportedResources');
         return null;
       }
       const text = await this.readFileAsText(file);
@@ -1598,7 +1654,7 @@ export class AcpChatInputComponent {
 
     // Binary blob → embedded resource with base64 data
     if (!this.supports('embeddedContext')) {
-      this.errorMessage.set('The agent does not support embedded resources');
+      this.setTranslatedError('acp.input.errors.unsupportedResources');
       return null;
     }
     const blob = await this.readFileAsBase64(file);
@@ -1720,7 +1776,7 @@ export class AcpChatInputComponent {
       this.attachments.set([]);
     } catch (error) {
       console.error('[ACP Chat] Failed to send message:', error);
-      this.errorMessage.set(error instanceof Error ? error.message : String(error));
+      this.setMessageError(error instanceof Error ? error.message : String(error));
     }
   }
 

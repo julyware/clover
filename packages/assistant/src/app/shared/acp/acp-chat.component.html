@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 <div class="acp-chat-container">
   <cdk-virtual-scroll-viewport
     #messagesContainer
@@ -10,7 +11,7 @@
             @if (!group.isNew) {
               <div class="intermediate-header" (click)="toggleIntermediateSection(group)">
                 <span class="intermediate-toggle" [style.transform]="isIntermediateSectionCollapsed(group) ? null : 'rotate(90deg)'"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
-                <span class="intermediate-label">{{ isIntermediateSectionCollapsed(group) ? 'All steps collapsed' : 'All steps expanded' }}</span>
+                <span class="intermediate-label">{{ (isIntermediateSectionCollapsed(group) ? 'acp.chat.allStepsCollapsed' : 'acp.chat.allStepsExpanded') | translate: translationRevision }}</span>
               </div>
             }
             @if (!isIntermediateSectionCollapsed(group)) {
@@ -20,8 +21,8 @@
             }
           </div>
         } @else if (group.type === 'interrupted') {
-          <div class="interrupted-divider" role="separator" aria-label="Interrupted">
-            <span class="interrupted-label">Interrupted</span>
+          <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.interrupted' | translate: translationRevision">
+            <span class="interrupted-label">{{ 'acp.chat.interrupted' | translate: translationRevision }}</span>
           </div>
         } @else {
           @for (message of group.messages; track trackByMessageId($index, message)) {
@@ -42,7 +43,7 @@
                     @if (changedFilesFor(message); as files) {
                       <div class="files-changed">
                         <div class="files-changed-header">
-                          <span class="files-changed-title">{{ files.length }} files changed</span>
+                          <span class="files-changed-title">{{ (files.length === 1 ? 'acp.chat.fileChanged' : 'acp.chat.filesChanged') | translate: { count: files.length }: translationRevision }}</span>
                           <span class="files-changed-stats">
                             <span class="diff-additions">+{{ totalAdditions(files) }}</span>
                             <span class="diff-deletions">-{{ totalDeletions(files) }}</span>
@@ -77,7 +78,7 @@
                                           </div>
                                         }
                                         @case ('gap') {
-                                          <div class="diff-gap">⌄ {{ row.count }} unmodified lines</div>
+                                          <div class="diff-gap">⌄ {{ (row.count === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: row.count ?? 0 }: translationRevision }}</div>
                                         }
                                         @default {
                                           <div class="diff-line">
@@ -88,7 +89,7 @@
                                       }
                                     }
                                     @if (view.tail) {
-                                      <div class="diff-gap">⌄ {{ view.tail }} unmodified lines</div>
+                                      <div class="diff-gap">⌄ {{ (view.tail === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: view.tail }: translationRevision }}</div>
                                     }
                                   </div>
                                 }
@@ -107,9 +108,9 @@
                     @switch (block.type) {
                       @case ('image') {
                         <div class="content-block content-image">
-                          <button type="button" class="content-image-trigger" title="Click to enlarge" aria-label="Enlarge image"
+                          <button type="button" class="content-image-trigger" [title]="'acp.chat.clickToEnlarge' | translate: translationRevision" [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
                             (click)="openImagePreview(blockDataUrl(block))">
-                            <img [src]="blockDataUrl(block)" alt="Image" />
+                            <img [src]="blockDataUrl(block)" [alt]="'acp.chat.image' | translate: translationRevision" />
                           </button>
                         </div>
                       }
@@ -125,7 +126,7 @@
                           @if (block.resource.text) {
                             <pre class="resource-text">{{ resourcePreview(block) }}</pre>
                           } @else if (block.resource.blob) {
-                            <a class="resource-download" [href]="resourceDownloadUrl(block)" [download]="block | resourceName">Download</a>
+                            <a class="resource-download" [href]="resourceDownloadUrl(block)" [download]="block | resourceName">{{ 'acp.chat.download' | translate: translationRevision }}</a>
                           }
                         </div>
                       }
@@ -160,7 +161,7 @@
   }
 
   @if (!isNearBottom() && acpService.messages().length > 0) {
-    <button class="scroll-to-bottom-btn" (click)="scrollToBottom()" title="Scroll to bottom">
+    <button class="scroll-to-bottom-btn" (click)="scrollToBottom()" [title]="'acp.chat.scrollToBottom' | translate: translationRevision">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="12" y1="5" x2="12" y2="19"></line>
         <polyline points="19 12 12 19 5 12"></polyline>
@@ -184,7 +185,7 @@
     <div class="acp-todos-pinned">
       <div class="todos-card">
         <div class="todos-header" (click)="toggleTodosCollapse()">
-          <span class="todos-progress">Completed {{ activeTodosMessages()[0] | completedCount }} of {{ totalCount(activeTodosMessages()[0]) }} tasks</span>
+          <span class="todos-progress">{{ 'acp.chat.tasksCompleted' | translate: { done: activeTodosMessages()[0] | completedCount, total: totalCount(activeTodosMessages()[0]) }: translationRevision }}</span>
           <span class="todos-toggle-icon" [class.collapsed]="todosCollapsed">
             <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.427 7.427l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 7H4.604a.25.25 0 00-.177.427z"/></svg>
           </span>
@@ -248,7 +249,7 @@
                 <span class="tool-call-status-dot"></span>
                 <span class="tool-call-status-label">{{ getToolStatusLabel(message.toolStatus) }}</span>
               </span>
-              <span class="tool-call-title-text">{{ message.toolTitle || (message.toolStatus === 'failed' ? 'Questions cancelled' : 'Questions answered') }}</span>
+              <span class="tool-call-title-text">{{ message.toolTitle || ((message.toolStatus === 'failed' ? 'acp.chat.questionsCancelled' : 'acp.chat.questionsAnswered') | translate: translationRevision) }}</span>
             </div>
           </div>
         </div>
@@ -276,7 +277,7 @@
               <span class="search-count">{{ searchSummary(grep) }}</span>
             } @else if (message.toolStatus === 'failed') {
               <span class="search-separator">·</span>
-              <span class="search-count">Search failed</span>
+              <span class="search-count">{{ 'acp.chat.searchFailed' | translate: translationRevision }}</span>
             }
           </div>
         </div>
@@ -293,7 +294,7 @@
               <span class="search-count">{{ searchSummary(glob) }}</span>
             } @else if (message.toolStatus === 'failed') {
               <span class="search-separator">·</span>
-              <span class="search-count">Search failed</span>
+              <span class="search-count">{{ 'acp.chat.searchFailed' | translate: translationRevision }}</span>
             }
           </div>
         </div>
@@ -311,7 +312,7 @@
                 <span class="tool-call-status-dot"></span>
                 <span class="tool-call-status-label">{{ getToolStatusLabel(message.toolStatus) }}</span>
               </span>
-              <span class="tool-call-title-text">{{ message.toolKind === 'execute' ? 'Shell' : message.toolTitle }}</span>
+              <span class="tool-call-title-text">{{ message.toolKind === 'execute' ? ('acp.chat.shell' | translate: translationRevision) : message.toolTitle }}</span>
               @if (message.toolKind && message.toolKind !== 'execute') {
                 <span class="tool-call-kind-badge">{{ message.toolKind }}</span>
               }
@@ -363,9 +364,9 @@
             @if (message.toolKind === 'read' && message.toolStatus === 'completed' && (message | readInfo); as readInfo) {
               @if (isExpanded(message)) {
                 <div class="tool-call-read-info">
-                  <span class="read-explored">Explored with 1 read</span>
+                  <span class="read-explored">{{ 'acp.chat.exploredWithRead' | translate: translationRevision }}</span>
                   <span class="read-params">
-                    Read {{ message.toolLocations?.[0]?.path || 'file' }}
+                    {{ 'acp.chat.read' | translate: translationRevision }} {{ message.toolLocations?.[0]?.path || ('acp.chat.file' | translate: translationRevision) }}
                     @if (readInfo.offset !== undefined) {
                       offset={{ readInfo.offset }}
                     }
@@ -395,8 +396,8 @@
 <ng-template #imageLightboxOverlay>
   @if (zoomedImage(); as src) {
     <div class="image-lightbox-overlay" (click)="closeImagePreview()">
-      <img class="image-lightbox-image" [src]="src" alt="Image preview" (click)="$event.stopPropagation()" />
-      <button type="button" class="image-lightbox-close" title="Close" aria-label="Close image preview" (click)="closeImagePreview()">
+      <img class="image-lightbox-image" [src]="src" [alt]="'acp.chat.imagePreview' | translate: translationRevision" (click)="$event.stopPropagation()" />
+      <button type="button" class="image-lightbox-close" [title]="'acp.chat.close' | translate: translationRevision" [attr.aria-label]="'acp.chat.closeImagePreview' | translate: translationRevision" (click)="closeImagePreview()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />

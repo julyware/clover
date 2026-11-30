@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 <div class="acp-chat-input-container">
   <input #fileInput type="file" multiple hidden (change)="onFilesSelected($event)" />
   <div class="acp-chat-input-box" [class.drag-over]="isDragOver()" [class.theme-scenario]="isThemeScenario()" (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
@@ -9,8 +10,8 @@
 			<line x1="12" y1="8" x2="12" y2="12"/>
 			<line x1="12" y1="16" x2="12.01" y2="16"/>
 		  </svg>
-		  <span class="chat-error-text">{{ error }}</span>
-		  <button class="chat-error-close" title="Dismiss" (click)="errorMessage.set('')">
+		  <span class="chat-error-text">{{ error.kind === 'translation' ? (error.key | translate: error.params: translationRevision) : error.message }}</span>
+		  <button class="chat-error-close" [title]="'acp.input.dismiss' | translate: translationRevision" (click)="errorMessage.set(null)">
 			<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			  <line x1="18" y1="6" x2="6" y2="18"/>
 			  <line x1="6" y1="6" x2="18" y2="18"/>
@@ -25,7 +26,7 @@
 		  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
 		  <polyline points="21 3 21 9 15 9"/>
 		</svg>
-		<span>Agent disconnected. Sending will reconnect automatically and resume the chat.</span>
+		<span>{{ 'acp.input.agentDisconnected' | translate: translationRevision }}</span>
 	  </div>
 	}
 	@if (showSlashMenu()) {
@@ -36,13 +37,13 @@
 			<div class="slash-command-row">
 			  <span class="slash-command-name">/{{ cmd.name }}</span>
 			  @if (cmd.source === 'client') {
-				<span class="slash-command-badge">client</span>
+				<span class="slash-command-badge">{{ 'acp.input.client' | translate: translationRevision }}</span>
 			  }
 			</div>
 			<span class="slash-command-desc">{{ cmd.description }}</span>
 		  </button>
 		} @empty {
-		  <div class="slash-command-empty">No matching commands</div>
+		  <div class="slash-command-empty">{{ 'acp.input.noMatchingCommands' | translate: translationRevision }}</div>
 		}
 	  </div>
 	}
@@ -54,11 +55,11 @@
 	@if (showLinkInput()) {
 	  <div class="acp-chat-link-input">
 		<input [ngModel]="linkName()" (ngModelChange)="linkName.set($event)"
-		  placeholder="Name (optional)" (keydown.enter)="confirmResourceLink()" />
+		  [placeholder]="'acp.input.linkNamePlaceholder' | translate: translationRevision" (keydown.enter)="confirmResourceLink()" />
 		<input [ngModel]="linkUri()" (ngModelChange)="linkUri.set($event)"
-		  placeholder="file:/// or https:// URI" (keydown.enter)="confirmResourceLink()" />
-		<button class="link-add-btn" (click)="confirmResourceLink()" [disabled]="!linkUri().trim()">Add</button>
-		<button class="link-cancel-btn" (click)="showLinkInput.set(false)">Cancel</button>
+		  [placeholder]="'acp.input.linkUriPlaceholder' | translate: translationRevision" (keydown.enter)="confirmResourceLink()" />
+		<button class="link-add-btn" (click)="confirmResourceLink()" [disabled]="!linkUri().trim()">{{ 'acp.input.add' | translate: translationRevision }}</button>
+		<button class="link-cancel-btn" (click)="showLinkInput.set(false)">{{ 'acp.input.cancel' | translate: translationRevision }}</button>
 	  </div>
 	}
 	@if (attachments().length > 0) {
@@ -75,7 +76,7 @@
 			  </span>
 			}
 			<span class="attach-name" [title]="att.name">{{ att.name }}</span>
-			<button class="attach-remove" title="Remove" (click)="removeAttachment(att.id)">
+			<button class="attach-remove" [title]="'acp.input.remove' | translate: translationRevision" (click)="removeAttachment(att.id)">
 			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<line x1="18" y1="6" x2="6" y2="18"/>
 				<line x1="6" y1="6" x2="18" y2="18"/>
@@ -93,36 +94,36 @@
 			  <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.83-.44-1.12-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.56-2.5 5.56-5.55C21.97 6.01 17.46 2 12 2z"/>
 			  <circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/>
 			</svg>
-			<span>Theme Generator</span>
-			<button type="button" class="theme-scenario-clear" title="Exit theme generator" (click)="clearThemeScenario()">
+			<span>{{ 'acp.input.themeGenerator' | translate: translationRevision }}</span>
+			<button type="button" class="theme-scenario-clear" [title]="'acp.input.exitThemeGenerator' | translate: translationRevision" (click)="clearThemeScenario()">
 			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
 				<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
 			  </svg>
 			</button>
 		  </span>
-		  <button type="button" class="theme-chips-entry" [class.active]="showChipsLibrary()" title="Browse the full style chips library" (click)="toggleChipsLibrary()">
+		  <button type="button" class="theme-chips-entry" [class.active]="showChipsLibrary()" [title]="'acp.input.browseChips' | translate: translationRevision" (click)="toggleChipsLibrary()">
 			<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 			  <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
 			  <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
 			</svg>
-			<span>Chips library</span>
+			<span>{{ 'acp.input.chipsLibrary' | translate: translationRevision }}</span>
 		  </button>
 		</div>
 		<div class="theme-seed-chips">
 		  @for (seed of themeSeeds; track seed.label) {
-			<button type="button" class="theme-seed-chip" (click)="applyThemeSeed(seed)">{{ seed.label }}</button>
+			<button type="button" class="theme-seed-chip" (click)="applyThemeSeed(seed)">{{ themeSeedLabelKey(seed.label) | translate: translationRevision }}</button>
 		  }
 		</div>
 	  </div>
 	}
 	<div class="acp-chat-toolbar">
 	  <div class="acp-chat-toolbar-left">
-		<button class="toolbar-icon-btn" title="Attach" (click)="openFilePicker()">
+		<button class="toolbar-icon-btn" [title]="'acp.input.attach' | translate: translationRevision" (click)="openFilePicker()">
 		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
 		  </svg>
 		</button>
-		<button class="toolbar-icon-btn" title="Add link" (click)="openLinkInput()">
+		<button class="toolbar-icon-btn" [title]="'acp.input.addLink' | translate: translationRevision" (click)="openLinkInput()">
 		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
 			<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
@@ -130,7 +131,7 @@
 		</button>
 		@if (acpService.isNewSession()) {
 		  <div class="agent-selector">
-			<button class="toolbar-tag-btn" (click)="toggleAgentDropdown($event)" [title]="acpService.selectedAgent()?.name || 'Agent'">
+			<button class="toolbar-tag-btn" (click)="toggleAgentDropdown($event)" [title]="acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision)">
 			  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<circle cx="12" cy="12" r="10"/>
 				<circle cx="12" cy="12" r="4"/>
@@ -138,7 +139,7 @@
 				<line x1="3.95" y1="6.06" x2="8.54" y2="14"/>
 				<line x1="10.88" y1="21.94" x2="15.46" y2="14"/>
 			  </svg>
-			  <span>{{ acpService.selectedAgent()?.name || 'Agent' }}</span>
+			  <span>{{ acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision) }}</span>
 			</button>
 			@if (showAgentDropdown()) {
 			  <div class="agent-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="420">
@@ -154,18 +155,18 @@
 				}
 				<div class="agent-dropdown-divider"></div>
 				<button class="agent-option agent-option-action" (mousedown)="openRegistryDialog()">
-				  <span class="agent-name">+ Install From ACP Registry...</span>
-				  <span class="agent-desc">Install an agent from the ACP registry</span>
+				  <span class="agent-name">+ {{ 'acp.input.installFromRegistry' | translate: translationRevision }}...</span>
+				  <span class="agent-desc">{{ 'acp.input.installFromRegistryDescription' | translate: translationRevision }}</span>
 				</button>
 				<button class="agent-option agent-option-action" (mousedown)="onAddAgentFromDisk()">
-				  <span class="agent-name">+ Add Agent From Disk...</span>
-				  <span class="agent-desc">Add a local agent from the filesystem</span>
+				  <span class="agent-name">+ {{ 'acp.input.addAgentFromDisk' | translate: translationRevision }}...</span>
+				  <span class="agent-desc">{{ 'acp.input.addAgentFromDiskDescription' | translate: translationRevision }}</span>
 				</button>
 			  </div>
 			}
 		  </div>
 		} @else {
-		  <span class="agent-label" title="Agent">
+		  <span class="agent-label" [title]="'acp.input.agent' | translate: translationRevision">
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			  <circle cx="12" cy="12" r="10"/>
 			  <circle cx="12" cy="12" r="4"/>
@@ -173,7 +174,7 @@
 			  <line x1="3.95" y1="6.06" x2="8.54" y2="14"/>
 			  <line x1="10.88" y1="21.94" x2="15.46" y2="14"/>
 			</svg>
-			<span>{{ acpService.selectedAgent()?.name || 'Agent' }}</span>
+			<span>{{ acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision) }}</span>
 		  </span>
 		}
 		@if (modeConfig()) {
@@ -230,7 +231,7 @@
 		}
 		@if (acpService.isNewSession()) {
 		<div class="mcp-selector">
-		  <button class="toolbar-tag-btn" (click)="toggleMcpDropdown($event)" title="MCP Servers">
+		  <button class="toolbar-tag-btn" (click)="toggleMcpDropdown($event)" [title]="'acp.input.mcpServers' | translate: translationRevision">
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
 			</svg>
@@ -242,7 +243,7 @@
 		  @if (showMcpDropdown()) {
 			<div class="mcp-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="300">
 			  @if (mcpServers().length === 0) {
-				<div class="mcp-empty">No MCP servers configured</div>
+				<div class="mcp-empty">{{ 'acp.input.noMcpServers' | translate: translationRevision }}</div>
 			  } @else {
 				@for (server of mcpServers(); track server.name) {
 				  <button class="mcp-option" [class.selected]="isMcpServerSelected(server.name)"
@@ -264,7 +265,7 @@
 		}
 	  </div>
 	  <div class="acp-chat-toolbar-right">
-		<button class="toolbar-icon-btn" title="Settings">
+		<button class="toolbar-icon-btn" [title]="'acp.input.settings' | translate: translationRevision">
 		  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			<line x1="4" y1="21" x2="4" y2="14"></line>
 			<line x1="4" y1="10" x2="4" y2="3"></line>
@@ -295,11 +296,11 @@
   </div>
   @if(acpService.isNewSession() && layoutService.dockMode() === 'agent-first') {
 	<div class="project-selector">
-		<button class="toolbar-tag-btn" (click)="toggleProjectDropdown($event)" title="Project">
+		<button class="toolbar-tag-btn" (click)="toggleProjectDropdown($event)" [title]="'acp.input.project' | translate: translationRevision">
 		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 			<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
 		</svg>
-		<span>{{ currentProjectName() || 'Select Project' }}</span>
+		<span>{{ currentProjectName() || ('acp.input.selectProject' | translate: translationRevision) }}</span>
 		</button>
 		@if (showProjectDropdown()) {
 		<div class="project-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="300">
@@ -321,14 +322,14 @@
 			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<path d="M12 5v14m-7-7h14"/>
 			</svg>
-			<span>Open local folder</span>
+			<span>{{ 'acp.input.openLocalFolder' | translate: translationRevision }}</span>
 			</button>
 			@if (acpService.selectedProjectPath()) {
 			<button class="project-action" (mousedown)="clearProject(); $event.stopPropagation()">
 				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 				<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
 				</svg>
-				<span>Clear workspace</span>
+				<span>{{ 'acp.input.clearWorkspace' | translate: translationRevision }}</span>
 			</button>
 			}
 		</div>
@@ -336,17 +337,17 @@
 	</div>
   }
 </div>
-<ast-modal [visible]="showChipsLibrary()" title="Chips library" modalSize="large" (close)="showChipsLibrary.set(false)">
+<ast-modal [visible]="showChipsLibrary()" [title]="'acp.input.chipsLibrary' | translate: translationRevision" modalSize="large" (close)="showChipsLibrary.set(false)">
   <div class="ast-modal-body theme-chips-dialog-body">
 	<div class="theme-chips-cats custom-scroll">
-	  <button type="button" class="theme-chips-cat" [class.active]="activeChipCategoryId() === 'all'" (click)="selectChipCategory('all')">All</button>
+	  <button type="button" class="theme-chips-cat" [class.active]="activeChipCategoryId() === 'all'" (click)="selectChipCategory('all')">{{ 'acp.input.all' | translate: translationRevision }}</button>
 	  @for (cat of chipCategories; track cat.id) {
-		<button type="button" class="theme-chips-cat" [class.active]="activeChipCategoryId() === cat.id" (click)="selectChipCategory(cat.id)">{{ cat.label }}</button>
+		<button type="button" class="theme-chips-cat" [class.active]="activeChipCategoryId() === cat.id" (click)="selectChipCategory(cat.id)">{{ themeCategoryLabelKey(cat.id) | translate: translationRevision }}</button>
 	  }
 	</div>
 	<div class="theme-chips-grid custom-scroll">
 	  @for (chip of visibleLibraryChips(); track chip.label) {
-		<button type="button" class="theme-chips-item" (click)="applyLibraryChip(chip)">{{ chip.label }}</button>
+		<button type="button" class="theme-chips-item" (click)="applyLibraryChip(chip)">{{ themeChipLabelKey(chip.label) | translate: translationRevision }}</button>
 	  }
 	</div>
   </div>

@@ -1,7 +1,8 @@
+@let translationRevision = translationRevisionSignal();
 <div class="question-card" [class.submitted]="submitted()" [class.collapsed]="collapsed()">
   <!-- Header -->
   <div class="question-header" (click)="toggleCollapse()">
-    <span class="question-counter">{{ currentIndex() + 1 }}/{{ total() }} questions</span>
+    <span class="question-counter">{{ 'acp.question.counter' | translate: { current: currentIndex() + 1, total: total() }: translationRevision }}</span>
     <div class="question-nav-dots">
       @for (q of questions(); track $index) {
         <span class="nav-dot" [class.active]="$index === currentIndex()" [class.answered]="answers().has($index)"
@@ -17,7 +18,7 @@
   <!-- Question text -->
   <div class="question-body">
     <div class="question-title">{{ currentQuestion().question }}</div>
-    <div class="question-hint">Select an answer</div>
+    <div class="question-hint">{{ 'acp.question.selectAnswer' | translate: translationRevision }}</div>
 
     <!-- Options -->
     <div class="question-options">
@@ -43,9 +44,9 @@
           <span class="radio-inner"></span>
         </span>
         <div class="option-content">
-          <div class="option-label">Type your own answer</div>
+          <div class="option-label">{{ 'acp.question.customAnswer' | translate: translationRevision }}</div>
           @if (isCustomSelected(currentIndex())) {
-            <input type="text" class="custom-input" placeholder="Type your answer..."
+            <input type="text" class="custom-input" [placeholder]="'acp.question.answerPlaceholder' | translate: translationRevision"
               [ngModel]="customInputs().get(currentIndex()) || ''"
               (ngModelChange)="customInputs().set(currentIndex(), $event); selectAnswer(currentIndex(), '__custom__')"
               (click)="$event.stopPropagation()" />
@@ -56,11 +57,11 @@
 
     <!-- Footer -->
     <div class="question-footer">
-      <button class="btn-ignore" (click)="ignore()">Ignore</button>
+      <button class="btn-ignore" (click)="ignore()">{{ 'acp.question.ignore' | translate: translationRevision }}</button>
       @if (!isLast()) {
-        <button class="btn-next" (click)="nextQuestion()" [disabled]="!answers().has(currentIndex())">Next</button>
+        <button class="btn-next" (click)="nextQuestion()" [disabled]="!answers().has(currentIndex())">{{ 'acp.question.next' | translate: translationRevision }}</button>
       } @else {
-        <button class="btn-submit" (click)="submitAll()" [disabled]="!allAnswered()">Submit</button>
+        <button class="btn-submit" (click)="submitAll()" [disabled]="!allAnswered()">{{ 'acp.question.submit' | translate: translationRevision }}</button>
       }
     </div>
   </div>

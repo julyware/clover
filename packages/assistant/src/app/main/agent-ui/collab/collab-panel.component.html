@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 <div class="card-base">
   <div class="collab-header">
     <div class="collab-title">
@@ -7,13 +8,13 @@
         <circle cx="19" cy="19" r="2.5" />
         <path d="M10.5 7 6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
       </svg>
-      <span class="collab-heading">Multi-Agent Collaboration</span>
+      <span class="collab-heading">{{ 'collaboration.title' | translate: translationRevision }}</span>
       @if (collab.project(); as project) {
         <span class="collab-project">{{ project.name }}</span>
       }
     </div>
     <div class="collab-actions">
-      <button class="collab-icon-btn" title="Close" (click)="close.emit()">
+      <button class="collab-icon-btn" [title]="'collaboration.close' | translate: translationRevision" (click)="close.emit()">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="18" y1="6" x2="6" y2="18" />
           <line x1="6" y1="6" x2="18" y2="18" />
@@ -25,7 +26,7 @@
   @if (collab.error(); as errorMessage) {
     <div class="collab-error">
       <span>{{ errorMessage }}</span>
-      <button class="collab-error-dismiss" (click)="collab.error.set(null)">Dismiss</button>
+      <button class="collab-error-dismiss" (click)="collab.error.set(null)">{{ 'collaboration.dismiss' | translate: translationRevision }}</button>
     </div>
   }
 
@@ -36,14 +37,14 @@
       @if (!collab.space()) {
         <div class="collab-picker">
           <div class="collab-picker-intro">
-            <h3>Configure Collaboration Sessions</h3>
-            <p><strong>Session</strong> is the primary key: each Session is an independent participant that can bind to any Agent implementation, and the same Agent can be shared by multiple Sessions. Each Session has its own role and responsibilities. A Session can be designated as the <strong>orchestrator</strong>, which receives each message first and decides which Session responds.</p>
+            <h3>{{ 'collaboration.configureTitle' | translate: translationRevision }}</h3>
+            <p>{{ 'collaboration.intro' | translate: translationRevision }}</p>
           </div>
 
           <div class="session-list">
             @for (participant of collab.participants(); track participant.id; let i = $index) {
               <div class="session-row">
-                <span class="session-index" title="Session {{ participant.id }}">{{ i + 1 }}</span>
+                <span class="session-index" [title]="'collaboration.sessionNumber' | translate: { id: participant.id }: translationRevision">{{ i + 1 }}</span>
                 <button
                   type="button"
                   class="session-agent"
@@ -53,7 +54,7 @@
                     <span class="ap-dot" [ngClass]="agentStatusClass(sel.status)"></span>
                     <span class="ap-name">{{ sel.name }}</span>
                   } @else {
-                    <span class="ap-placeholder">Select Agent</span>
+                    <span class="ap-placeholder">{{ 'collaboration.selectAgent' | translate: translationRevision }}</span>
                   }
                   <svg class="ap-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <polyline points="6 9 12 15 18 9" />
@@ -63,33 +64,33 @@
                   class="session-role"
                   [ngModel]="participant.role"
                   (ngModelChange)="onParticipantRolePreset(participant.id, $event)">
-                  <option value="">Role (optional)</option>
+                  <option value="">{{ 'collaboration.roleOptional' | translate: translationRevision }}</option>
                   @for (preset of rolePresets; track preset.role) {
-                    <option [value]="preset.role">{{ preset.role }}</option>
+                    <option [value]="preset.role">{{ preset.labelKey | translate: translationRevision }}</option>
                   }
                 </select>
                 <input
                   class="session-input"
                   type="text"
-                  placeholder="Responsibilities, e.g. find security risks and performance issues"
+                  [placeholder]="'collaboration.responsibilitiesPlaceholder' | translate: translationRevision"
                   [ngModel]="participant.responsibility"
                   (ngModelChange)="onParticipantRole(participant.id, 'responsibility', $event)" />
                 <span
                   class="orchestrator-option"
                   [class.active]="collab.orchestratorId() === participant.id"
-                  title="This session receives each message first and decides which session responds"
+                  [title]="'collaboration.orchestratorDescription' | translate: translationRevision"
                   (click)="collab.setOrchestrator(participant.id)">
                   <input
                     type="radio"
                     name="collab-orchestrator"
                     [checked]="collab.orchestratorId() === participant.id"
                     tabindex="-1" />
-                  Orchestrator
+                  {{ 'collaboration.orchestrator' | translate: translationRevision }}
                 </span>
-                <button class="session-remove" title="Remove this session" (click)="removeParticipant(participant.id)">✕</button>
+                <button class="session-remove" [title]="'collaboration.removeSession' | translate: translationRevision" (click)="removeParticipant(participant.id)">✕</button>
               </div>
             } @empty {
-              <div class="collab-empty">No sessions yet. Click "+ Add Session" below.</div>
+              <div class="collab-empty">{{ 'collaboration.noSessions' | translate: translationRevision }}</div>
             }
           </div>
 
@@ -107,7 +108,7 @@
                     #agentFilterInput
                     type="text"
                     class="ap-search-input"
-                    placeholder="Filter by name or id…"
+                    [placeholder]="'collaboration.filterAgents' | translate: translationRevision"
                     [ngModel]="agentFilter()"
                     (ngModelChange)="onAgentFilter($event)"
                     (keydown)="onAgentPickerKeydown($event)"
@@ -118,10 +119,10 @@
                 <div class="ap-options custom-scroll">
                   @for (v of filteredAgentViews(); track v.agent.id; let i = $index, first = $first) {
                     @if (first && v.selectable) {
-                      <div class="ap-group">Available</div>
+                      <div class="ap-group">{{ 'collaboration.available' | translate: translationRevision }}</div>
                     }
                     @if (i === availableCount() && unavailableCount() > 0) {
-                      <div class="ap-group muted">Unavailable</div>
+                      <div class="ap-group muted">{{ 'collaboration.unavailable' | translate: translationRevision }}</div>
                     }
                     <button
                       type="button"
@@ -130,7 +131,7 @@
                       [disabled]="!v.selectable"
                       [class.active]="agentHighlightId() === v.agent.id"
                       [attr.data-id]="v.agent.id"
-                      [attr.title]="v.selectable ? null : v.statusLabel + ' — cannot be selected'"
+                      [attr.title]="v.selectable ? null : agentUnavailableTitle(v.statusLabel)"
                       (mouseenter)="agentHighlightId.set(v.agent.id)"
                       (click)="selectAgent(v)">
                       <span class="ap-dot" [ngClass]="v.statusClass"></span>
@@ -138,16 +139,16 @@
                         <span class="ap-name" [title]="v.agent.name">{{ v.agent.name }}</span>
                         <span class="ap-id" [title]="v.agent.id">{{ v.agent.id }}</span>
                       </span>
-                      <span class="ap-badge" [ngClass]="v.statusClass">{{ v.statusLabel }}</span>
+                      <span class="ap-badge" [ngClass]="v.statusClass">{{ v.statusLabel | translate: translationRevision }}</span>
                     </button>
                   } @empty {
-                    <div class="ap-empty">No agents match “{{ agentFilter() }}”</div>
+                    <div class="ap-empty">{{ 'collaboration.noAgentsMatch' | translate: { query: agentFilter() }: translationRevision }}</div>
                   }
                 </div>
 
                 <div class="ap-footer">
-                  <span class="ap-count"><b>{{ availableCount() }}</b> available</span>
-                  <span class="ap-count muted"><b>{{ unavailableCount() }}</b> unavailable</span>
+                  <span class="ap-count"><b>{{ availableCount() }}</b> {{ 'collaboration.available' | translate: translationRevision }}</span>
+                  <span class="ap-count muted"><b>{{ unavailableCount() }}</b> {{ 'collaboration.unavailable' | translate: translationRevision }}</span>
                 </div>
               </div>
             }
@@ -157,16 +158,16 @@
           }
 
           <div class="collab-picker-footer">
-            <button class="collab-btn ghost" (click)="addParticipant()">+ Add Session</button>
+            <button class="collab-btn ghost" (click)="addParticipant()">+ {{ 'collaboration.addSession' | translate: translationRevision }}</button>
             <span class="participants-spacer"></span>
             <button class="collab-btn ghost" (click)="collab.refreshAgents()" [disabled]="collab.creating()">
-              Refresh
+              {{ 'collaboration.refresh' | translate: translationRevision }}
             </button>
             <button
               class="collab-btn primary"
               [disabled]="!collab.canCreateSpace()"
               (click)="collab.createSpace()">
-              {{ collab.creating() ? 'Creating space…' : 'Create Collaboration Space' }}
+              {{ (collab.creating() ? 'collaboration.creatingSpace' : 'collaboration.createSpace') | translate: translationRevision }}
             </button>
           </div>
         </div>
@@ -174,17 +175,17 @@
         <!-- ============ Active space: chat ============ -->
         <div class="collab-space">
           <div class="collab-participants">
-            <span class="participants-label">Sessions:</span>
+            <span class="participants-label">{{ 'collaboration.sessions' | translate: translationRevision }}:</span>
             @for (participant of collab.space()!.agents; track participant.id) {
               <span
                 class="participant-chip"
                 [class.target]="collab.collabMode() === 'single' && collab.targetParticipantId() === participant.id">
                 {{ participant.agentId }}
                 @if (participant.role) {
-                  <span class="chip-role">{{ participant.role }}</span>
+                  <span class="chip-role">{{ roleLabelKey(participant.role) | translate: translationRevision }}</span>
                 }
                 @if (collab.space()!.orchestratorId === participant.id) {
-                  <span class="orch-badge" title="Orchestrator: routes each message first">ORCH</span>
+                  <span class="orch-badge" [title]="'collaboration.orchestratorDescription' | translate: translationRevision">ORCH</span>
                 }
               </span>
             }
@@ -192,7 +193,7 @@
             <button
               class="collab-icon-btn settings-toggle"
               [class.active]="showAgentSettings()"
-              title="Session mode / model settings"
+              [title]="'collaboration.sessionSettings' | translate: translationRevision"
               (click)="showAgentSettings.update(v => !v)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="3" />
@@ -208,9 +209,9 @@
                 <button
                   class="mode-tab"
                   [class.active]="collab.collabMode() === mode.id"
-                  [title]="mode.hint"
+                  [title]="mode.hintKey | translate: translationRevision"
                   (click)="setMode(mode.id)">
-                  {{ mode.label }}
+                  {{ mode.labelKey | translate: translationRevision }}
                 </button>
               }
             </div>
@@ -219,26 +220,26 @@
               @case ('pipeline') {
                 <div class="mode-config">
                   <label class="mode-field">
-                    Orchestration
+                    {{ 'collaboration.orchestration' | translate: translationRevision }}
                     <select [ngModel]="collab.pipelineMode()" (ngModelChange)="collab.pipelineMode.set($event)">
-                      <option value="static">Fixed order</option>
-                      <option value="orchestrated">Orchestrator decides</option>
+                      <option value="static">{{ 'collaboration.fixedOrder' | translate: translationRevision }}</option>
+                      <option value="orchestrated">{{ 'collaboration.orchestratorDecides' | translate: translationRevision }}</option>
                     </select>
                   </label>
                   <label class="mode-field">
-                    Max turns
+                    {{ 'collaboration.maxTurns' | translate: translationRevision }}
                     <input type="number" min="1" max="30" [ngModel]="collab.pipelineMaxTurns()"
                       (ngModelChange)="setNumber(collab.pipelineMaxTurns, $event)" />
                   </label>
                   @if (collab.pipelineMode() === 'static') {
                     <div class="pipeline-order">
-                      <span class="mode-field-label">Execution order</span>
+                      <span class="mode-field-label">{{ 'collaboration.executionOrder' | translate: translationRevision }}</span>
                       @for (participantId of collab.pipelineOrder(); track participantId; let i = $index) {
                         <span class="stage-chip">
                           {{ i + 1 }}. {{ participantLabel(participantId) }}
-                          <button class="stage-move" [disabled]="i === 0" (click)="moveStage(participantId, -1)" title="Move up">↑</button>
+                          <button class="stage-move" [disabled]="i === 0" (click)="moveStage(participantId, -1)" [title]="'collaboration.moveUp' | translate: translationRevision">↑</button>
                           <button class="stage-move" [disabled]="i === collab.pipelineOrder().length - 1"
-                            (click)="moveStage(participantId, 1)" title="Move down">↓</button>
+                            (click)="moveStage(participantId, 1)" [title]="'collaboration.moveDown' | translate: translationRevision">↓</button>
                         </span>
                       }
                     </div>
@@ -249,33 +250,33 @@
                 <div class="mode-config parallel-config">
                   @for (subTask of collab.parallelSubTasks(); track subTask.id) {
                     <div class="subtask-row">
-                      <input class="subtask-prompt" type="text" placeholder="Sub-task prompt"
+                      <input class="subtask-prompt" type="text" [placeholder]="'collaboration.subTaskPrompt' | translate: translationRevision"
                         [ngModel]="subTask.prompt" (ngModelChange)="onSubTaskPrompt(subTask.id, $event)" />
                       <select class="subtask-target" [ngModel]="subTask.targetRole"
                         (ngModelChange)="onSubTaskRole(subTask.id, $event)">
-                        <option value="">By keyword</option>
+                        <option value="">{{ 'collaboration.byKeyword' | translate: translationRevision }}</option>
                         @for (role of collab.availableRoles(); track role) {
-                          <option [value]="role">{{ role }}</option>
+                          <option [value]="role">{{ roleLabelKey(role) | translate: translationRevision }}</option>
                         }
                       </select>
-                      <button class="stage-move" title="Delete sub-task" (click)="removeSubTask(subTask.id)">✕</button>
+                      <button class="stage-move" [title]="'collaboration.deleteSubTask' | translate: translationRevision" (click)="removeSubTask(subTask.id)">✕</button>
                     </div>
                   }
                   <div class="subtask-actions">
-                    <button class="collab-btn ghost small" (click)="addSubTask()">+ Sub-task</button>
+                    <button class="collab-btn ghost small" (click)="addSubTask()">+ {{ 'collaboration.addSubTask' | translate: translationRevision }}</button>
                     <label class="mode-field">
-                      Aggregation
+                      {{ 'collaboration.aggregation' | translate: translationRevision }}
                       <select [ngModel]="collab.parallelAggregator()" (ngModelChange)="collab.parallelAggregator.set($event)">
-                        <option value="">None</option>
+                        <option value="">{{ 'collaboration.none' | translate: translationRevision }}</option>
                         @for (participant of collab.space()!.agents; track participant.id) {
                           <option [value]="participant.id">
-                            {{ participant.agentId }}{{ participant.role ? ' · ' + participant.role : '' }}
+                            {{ participant.agentId }}{{ participant.role ? ' · ' + (roleLabelKey(participant.role) | translate: translationRevision) : '' }}
                           </option>
                         }
                       </select>
                     </label>
                     <label class="mode-field">
-                      Concurrency
+                      {{ 'collaboration.concurrency' | translate: translationRevision }}
                       <input type="number" min="1" max="8" [ngModel]="collab.parallelMaxConcurrency()"
                         (ngModelChange)="collab.parallelMaxConcurrency.set(+$event)" />
                     </label>
@@ -285,15 +286,15 @@
               @case ('voluntary') {
                 <div class="mode-config">
                   <label class="mode-field">
-                    Conflict resolution
+                    {{ 'collaboration.conflictResolution' | translate: translationRevision }}
                     <select [ngModel]="collab.voluntaryConflict()" (ngModelChange)="collab.voluntaryConflict.set($event)">
-                      <option value="first-come">First come, first served</option>
-                      <option value="priority">Member priority</option>
-                      <option value="random">Random</option>
+                      <option value="first-come">{{ 'collaboration.firstCome' | translate: translationRevision }}</option>
+                      <option value="priority">{{ 'collaboration.memberPriority' | translate: translationRevision }}</option>
+                      <option value="random">{{ 'collaboration.random' | translate: translationRevision }}</option>
                     </select>
                   </label>
                   <label class="mode-field">
-                    Max turns
+                    {{ 'collaboration.maxTurns' | translate: translationRevision }}
                     <input type="number" min="1" max="30" [ngModel]="collab.voluntaryMaxTurns()"
                       (ngModelChange)="setNumber(collab.voluntaryMaxTurns, $event)" />
                   </label>
@@ -302,26 +303,26 @@
               @default {
                 <div class="mode-config">
                   <label class="mode-field">
-                    Routing
+                    {{ 'collaboration.routing' | translate: translationRevision }}
                     <select [ngModel]="collab.targetRoute()" (ngModelChange)="collab.setTargetRoute($event)">
-                      <option value="">Auto</option>
+                      <option value="">{{ 'collaboration.auto' | translate: translationRevision }}</option>
                       @if (collab.availableRoles().length) {
-                        <optgroup label="By role">
+                        <optgroup [label]="'collaboration.byRole' | translate: translationRevision">
                           @for (role of collab.availableRoles(); track role) {
-                            <option [value]="'role:' + role">{{ role }}</option>
+                            <option [value]="'role:' + role">{{ roleLabelKey(role) | translate: translationRevision }}</option>
                           }
                         </optgroup>
                       }
-                      <optgroup label="Specific session">
+                      <optgroup [label]="'collaboration.specificSession' | translate: translationRevision">
                         @for (participant of collab.space()!.agents; track participant.id) {
                           <option [value]="'participant:' + participant.id">
-                            {{ participant.agentId }}{{ participant.role ? ' · ' + participant.role : '' }}
+                            {{ participant.agentId }}{{ participant.role ? ' · ' + (roleLabelKey(participant.role) | translate: translationRevision) : '' }}
                           </option>
                         }
                       </optgroup>
                     </select>
                   </label>
-                  <span class="mode-hint">Auto = orchestrator decides → keyword matching; when specified, routes to the selected target first</span>
+                  <span class="mode-hint">{{ 'collaboration.autoHint' | translate: translationRevision }}</span>
                 </div>
               }
             }
@@ -334,7 +335,7 @@
                   <span class="settings-agent-name">
                     {{ participant.agentId }}
                     @if (participant.role) {
-                      <span class="settings-agent-role">{{ participant.role }}</span>
+                      <span class="settings-agent-role">{{ roleLabelKey(participant.role) | translate: translationRevision }}</span>
                     }
                   </span>
                   <div class="settings-options">
@@ -381,7 +382,7 @@
                         </label>
                       }
                     } @empty {
-                      <span class="settings-empty">No configurable options</span>
+                      <span class="settings-empty">{{ 'collaboration.noConfigurableOptions' | translate: translationRevision }}</span>
                     }
                   </div>
                 </div>
@@ -394,31 +395,31 @@
               @let target = sessionTarget(message);
               <div class="collab-message" [class.user]="message.role === 'user'" [class.agent]="message.role === 'agent'">
                 <div class="message-meta">
-                  <span class="message-role">{{ message.role === 'user' ? 'You' : (statusLabel(message) || 'Session') }}</span>
+                  <span class="message-role">{{ message.role === 'user' ? ('collaboration.you' | translate: translationRevision) : (statusLabel(message) || ('collaboration.session' | translate: translationRevision)) }}</span>
                   @if (message.turn) {
-                    <span class="message-badge">Turn {{ message.turn }}</span>
+                    <span class="message-badge">{{ 'collaboration.turn' | translate: { turn: message.turn }: translationRevision }}</span>
                   }
                   @if (message.subTaskId) {
-                    <span class="message-badge">Sub-task {{ message.subTaskId }}</span>
+                    <span class="message-badge">{{ 'collaboration.subTask' | translate: { id: message.subTaskId }: translationRevision }}</span>
                   }
                   @if (message.prevParticipantId) {
-                    <span class="message-badge">Handed off from {{ participantLabel(message.prevParticipantId) }}</span>
+                    <span class="message-badge">{{ 'collaboration.handedOffFrom' | translate: { session: participantLabel(message.prevParticipantId) }: translationRevision }}</span>
                   } @else if (message.prevSessionId) {
-                    <span class="message-badge">Handed off from {{ sessionLabel(message.prevSessionId) }}</span>
+                    <span class="message-badge">{{ 'collaboration.handedOffFrom' | translate: { session: sessionLabel(message.prevSessionId) }: translationRevision }}</span>
                   }
                   <span class="message-time">{{ message.time | date: 'HH:mm:ss' }}</span>
                   @if (target) {
                     <button
                       type="button"
                       class="message-detail-btn"
-                      title="View this session's full conversation (incl. thinking and tool calls)"
+                      [title]="'collaboration.viewSessionConversation' | translate: translationRevision"
                       (click)="openSessionDetail(target, $event)">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M15 3h6v6" />
                         <path d="M10 14 21 3" />
                         <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
                       </svg>
-                      <span>Session details</span>
+                      <span>{{ 'collaboration.sessionDetails' | translate: translationRevision }}</span>
                     </button>
                   }
                 </div>
@@ -428,14 +429,14 @@
                   [class.selected]="!!target && detailTarget()?.sessionId === target?.sessionId"
                   [attr.role]="target ? 'button' : null"
                   [attr.tabindex]="target ? 0 : null"
-                  [attr.title]="target ? 'Open the full conversation of this session' : null"
+                  [attr.title]="target ? ('collaboration.openSessionConversation' | translate: translationRevision) : null"
                   (click)="openSessionDetail(target, $event)"
                   (keydown.enter)="openSessionDetail(target, $event)">
                   @if (message.claimReason) {
-                    <div class="message-claim">Claimed: {{ message.claimReason }}</div>
+                    <div class="message-claim">{{ 'collaboration.claimed' | translate: translationRevision }}: {{ message.claimReason }}</div>
                   }
                   @if (message.relinquishedBy?.length) {
-                    <div class="message-relinquish">Relinquished: {{ relinquishedLabel(message.relinquishedBy) }}</div>
+                    <div class="message-relinquish">{{ 'collaboration.relinquished' | translate: translationRevision }}: {{ relinquishedLabel(message.relinquishedBy) }}</div>
                   }
                   @if (message.text) {
                     <div class="message-text">{{ message.text }}</div>
@@ -451,7 +452,7 @@
               </div>
             } @empty {
               <div class="collab-messages-empty">
-                Send a prompt to start the collaboration. The orchestrator routes it to one of the sessions.
+                {{ 'collaboration.emptyMessages' | translate: translationRevision }}
               </div>
             }
           </div>
@@ -460,7 +461,7 @@
             <textarea
               class="collab-input custom-scroll"
               rows="3"
-              placeholder="Ask the sessions…"
+              [placeholder]="'collaboration.askSessions' | translate: translationRevision"
               [ngModel]="draft()"
               (ngModelChange)="setDraft($event)"
               (keydown)="onKeydown($event)"
@@ -468,9 +469,9 @@
             </textarea>
             <div class="collab-input-actions">
               @if (collab.sending()) {
-                <button class="collab-btn danger" (click)="collab.cancel()">Stop</button>
+                <button class="collab-btn danger" (click)="collab.cancel()">{{ 'collaboration.stop' | translate: translationRevision }}</button>
               } @else {
-                <button class="collab-btn primary" [disabled]="!collab.canSend(draft())" (click)="send()">Send</button>
+                <button class="collab-btn primary" [disabled]="!collab.canSend(draft())" (click)="send()">{{ 'collaboration.send' | translate: translationRevision }}</button>
               }
             </div>
           </div>

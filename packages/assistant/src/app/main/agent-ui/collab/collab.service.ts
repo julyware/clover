@@ -18,6 +18,7 @@ import { openSseRequest, readSseFrames } from '../../../shared/acp/sse-transport
 import type { ConfigOption } from '../../../shared/acp/acp.model';
 import { AcpService, type ProjectInfo } from '../../../shared/acp/acp.service';
 import { uuid } from '../../../shared/uuid.util';
+import { TranslationService } from '../../../shared/i18n/translation.service';
 
 /**
  * One participating session inside a collaboration space (backend response).
@@ -124,6 +125,7 @@ export class CollabService {
   private sseService = inject(AcpSseService);
   /** Agent 列表单一数据源（由全局状态推送保持实时，Settings 页共用）。 */
   private acp = inject(AcpService);
+  private readonly translations = inject(TranslationService);
 
   /** Whether the collaboration panel replaces the ACP panel. */
   readonly panelOpen = signal(false);
@@ -280,7 +282,10 @@ export class CollabService {
       });
       const data = await res.json().catch(() => null);
       if (!res.ok || !data?.success) {
-        throw new Error(data?.message || `Create space failed (${res.status})`);
+        throw new Error(data?.message || this.translations.translate(
+          'collaboration.errors.createSpaceStatus',
+          { status: res.status },
+        ));
       }
       const space: CollabSpace = {
         spaceId: data.spaceId,
@@ -298,7 +303,7 @@ export class CollabService {
       this.parallelAggregator.set('');
       this.openWrapperSse(space, token);
     } catch (error) {
-      this.error.set((error as Error).message || 'Failed to create collaboration space');
+      this.error.set((error as Error).message || this.translations.translate('collaboration.errors.createSpace'));
       throw error;
     } finally {
       this.creating.set(false);
@@ -414,7 +419,10 @@ export class CollabService {
       }
     } catch (error) {
       console.error(`[Collab] Failed to set ${configId} on ${participantId}:`, error);
-      this.error.set((error as Error)?.message || `Failed to update ${configId}`);
+      this.error.set((error as Error)?.message || this.translations.translate(
+        'collaboration.errors.updateConfig',
+        { config: configId },
+      ));
     }
   }
 

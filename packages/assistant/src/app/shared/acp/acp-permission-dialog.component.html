@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 @if (isVisible()) {
   <div class="acp-dialog-overlay" (click)="cancel()">
     <div class="acp-dialog" (click)="$event.stopPropagation()">
@@ -6,7 +7,7 @@
           <svg class="acp-dialog-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
-          <span>Permission Required</span>
+          <span>{{ 'acp.permission.title' | translate: translationRevision }}</span>
         </div>
         <button class="acp-dialog-close" (click)="cancel()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -18,12 +19,12 @@
 
       <div class="acp-dialog-content">
         <div class="acp-dialog-tool-info">
-          <div class="tool-title">{{ toolTitle() }}</div>
-          <div class="tool-id">ID: {{ toolCallId() }}</div>
+          <div class="tool-title">{{ toolTitle() || ('acp.permission.toolExecution' | translate: translationRevision) }}</div>
+          <div class="tool-id">{{ 'acp.permission.toolId' | translate: translationRevision }}: {{ toolCallId() }}</div>
         </div>
 
         <div class="acp-dialog-message">
-          <p>The agent wants to execute a tool that requires your permission.</p>
+          <p>{{ 'acp.permission.description' | translate: translationRevision }}</p>
         </div>
 
         <div class="acp-dialog-options">
@@ -43,7 +44,7 @@
       </div>
 
       <div class="acp-dialog-footer">
-        <button class="acp-cancel-button" (click)="cancel()">Cancel</button>
+        <button class="acp-cancel-button" (click)="cancel()">{{ 'acp.permission.cancel' | translate: translationRevision }}</button>
       </div>
     </div>
   </div>
