@@ -5,19 +5,19 @@
         <!-- 侧边栏开关：折叠紧邻左栏的那块面板。agent-first 下是会话侧边栏，
              content-first 下是 Content 面板里的文件树侧栏。 -->
         <button class="acp-icon-button rail-sidebar-toggle" (click)="toggleLeftSidebar()"
-          [title]="leftSidebarCollapsed() ? 'Expand Sidebar' : 'Collapse Sidebar'">
+          [title]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate">
           <svg class="icon" width="24" height="24">
             <!-- 展开：面板实体在，内部色块填充；收起：只留外框，内部不填充 -->
             <use [attr.href]="leftSidebarCollapsed() ? '#icon-shrink-close' : '#icon-shrink-open'"></use>
           </svg>
         </button>
         @if(dockMode() === 'agent-first') {
-          <div data-svg-wrapper="" data-layer="skills-btn" class="btn-svg SkillsBtn" title="Skills" (click)="toggleSkillsManager()">
+          <div data-svg-wrapper="" data-layer="skills-btn" class="btn-svg SkillsBtn" [title]="'app.menu.skills' | translate" (click)="toggleSkillsManager()">
             <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M16.8 7C16.8 4.28 14.72 3 12 3C9.28 3 7.2 4.28 7.2 6.84C7.2 8.92 8.64 10.04 12 11C15.36 11.96 16.8 13.08 16.8 15.16C16.8 17.72 14.72 19 12 19C9.28 19 7.2 17.72 7.2 15"/>
             </svg>
           </div>
-          <div data-svg-wrapper="" data-layer="mcp-btn" class="btn-svg McpServersBtn" title="MCP Servers" (click)="toggleMcpManager()">
+          <div data-svg-wrapper="" data-layer="mcp-btn" class="btn-svg McpServersBtn" [title]="'app.menu.mcpServers' | translate" (click)="toggleMcpManager()">
             <svg class="icon" width="24" height="24">
               <use href="#icon-mcp"></use>
             </svg>
@@ -34,8 +34,8 @@
             </svg>
             @if (ragService.isIndexing()) {
               <!-- Indexing documents: a small spinning vortex overlaid on the book icon -->
-              <span class="rag-indexing-badge" title="Indexing documents…"
-                    role="status" aria-label="Indexing documents">
+              <span class="rag-indexing-badge" [title]="'app.sidebar.indexingDocuments' | translate"
+                    role="status" [attr.aria-label]="'app.sidebar.indexingDocuments' | translate">
                 <svg class="rag-indexing-vortex" viewBox="0 0 24 24" width="13" height="13"
                      fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
                   <path d="M12 3 a9 9 0 1 0 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 0 3 3"/>
@@ -45,12 +45,12 @@
           </div>
         }
         @if(dockMode() === 'content-first') {
-          <div data-svg-wrapper="" data-layer="search-btn" class="btn-svg SearchBtn" title="Search" (click)="toggleDisplayViewId(2)">
+          <div data-svg-wrapper="" data-layer="search-btn" class="btn-svg SearchBtn" [title]="'app.menu.search' | translate" (click)="toggleDisplayViewId(2)">
             <svg class="icon" width="26" height="25">
               <use href="#icon-search"></use>
             </svg>
           </div>
-          <div data-svg-wrapper="" data-layer="community-manage" class="btn-svg CommunityManage" title="Community" (click)="toggleDisplayViewId(4)">
+          <div data-svg-wrapper="" data-layer="community-manage" class="btn-svg CommunityManage" [title]="'app.menu.community' | translate" (click)="toggleDisplayViewId(4)">
             <svg class="icon" width="25" height="25">
               <use href="#icon-community-manage-btn"></use>
             </svg>
@@ -99,7 +99,7 @@
           </svg>
         </ng-template>
         <button class="acp-icon-button" (click)="toggleDockMode()"
-          [title]="dockMode() === 'agent-first' ? 'Agent First' : 'Content First'">
+          [title]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate">
           <ng-container [ngTemplateOutlet]="dockIcon" [ngTemplateOutletContext]="{ $implicit: dockMode() }"></ng-container>
         </button>
         <div #menuBtn data-svg-wrapper="" data-layer="project-folder-btn"  class="btn-svg" (click)="toggleMenu($event)">
@@ -117,7 +117,7 @@
             (mouseleave)="fileSubmenu.onParentLeave()">
             <div>
               <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
-              <span>{{ 'File' | translate }}</span>
+              <span>{{ 'app.menu.file' | translate }}</span>
             </div>
             <span class="submenu-arrow">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -128,23 +128,23 @@
             (mouseenter)="fileSubmenu.onMouseEnter()" (mouseleave)="fileSubmenu.onMouseLeave()">
             <div class="app-menu-item" (click)="onMenuAction('new-file')">
               <svg class="icon" width="16" height="16"><use href="#icon-add-file"></use></svg>
-              <span>New File</span>
+              <span>{{ 'app.menu.newFile' | translate }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('open-file')">
               <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
-              <span>Open File</span>
+              <span>{{ 'app.menu.openFile' | translate }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('open-folder')">
               <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
-              <span>Open Folder</span>
+              <span>{{ 'app.menu.openFolder' | translate }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('import-api')">
               <svg class="icon" width="16" height="16"><use href="#icon-import-btn"></use></svg>
-              <span>Import API</span>
+              <span>{{ 'app.menu.importApi' | translate }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('close-folder')">
               <svg class="icon" width="16" height="16"><use href="#icon-close-icon"></use></svg>
-              <span>Close Folder</span>
+              <span>{{ 'app.menu.closeFolder' | translate }}</span>
             </div>
             </div>
             </div>
@@ -155,7 +155,7 @@
             (mouseleave)="viewSubmenu.onParentLeave()">
             <div>
               <svg class="icon" width="16" height="16"><use href="#icon-search"></use></svg>
-              <span>View</span>
+              <span>{{ 'app.menu.view' | translate }}</span>
             </div>
             <span class="submenu-arrow">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -166,7 +166,7 @@
             (mouseenter)="viewSubmenu.onMouseEnter()" (mouseleave)="viewSubmenu.onMouseLeave()">
             <div class="app-menu-item" (click)="onMenuAction('search')">
               <svg class="icon" width="16" height="16"><use href="#icon-search"></use></svg>
-              <span>Search</span>
+              <span>{{ 'app.menu.search' | translate }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('terminal')">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
@@ -174,7 +174,7 @@
               <polyline points="4 17 10 11 4 5"></polyline>
               <line x1="12" y1="19" x2="20" y2="19"></line>
               </svg>
-              <span>Terminal</span>
+              <span>{{ 'app.menu.terminal' | translate }}</span>
             </div>
             </div>
             </div>
@@ -183,14 +183,14 @@
           <!-- Settings -->
           <div class="app-menu-item" (click)="onMenuAction('settings')">
             <svg class="icon" width="16" height="16"><use href="#icon-settings"></use></svg>
-            <span>Settings</span>
+            <span>{{ 'app.menu.settings' | translate }}</span>
           </div>
           <!-- Home -->
           <div class="app-menu-item">
             <svg class="icon" width="16" height="16">
             <use href="#icon-home"></use>
             </svg>
-            <a [href]="coreService.isAuthenticated() ? '/home' : '/official-site'" target="_blank">Home</a>
+            <a [href]="coreService.isAuthenticated() ? '/home' : '/official-site'" target="_blank">{{ 'app.menu.home' | translate }}</a>
           </div>
           <div class="app-menu-separator"></div>
 
@@ -203,12 +203,12 @@
               <polyline points="10 17 15 12 10 7"></polyline>
               <line x1="15" y1="12" x2="3" y2="12"></line>
             </svg>
-            <span>Sign In</span>
+            <span>{{ 'app.menu.signIn' | translate }}</span>
             </div>
           } @else {
             <div class="app-menu-item" (click)="onMenuAction('profile')">
             <svg class="icon" width="16" height="16"><use href="#icon-user-btn"></use></svg>
-            <span>Profile</span>
+            <span>{{ 'app.menu.profile' | translate }}</span>
             </div>
             <div class="app-menu-separator"></div>
             <div class="app-menu-item" (click)="onMenuAction('sign-out')">
@@ -218,7 +218,7 @@
               <polyline points="16 17 21 12 16 7"></polyline>
               <line x1="21" y1="12" x2="9" y2="12"></line>
             </svg>
-            <span>Sign Out</span>
+            <span>{{ 'app.menu.signOut' | translate }}</span>
             </div>
           }
           <!-- Help -->
@@ -229,7 +229,7 @@
               <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
               <line x1="12" y1="17" x2="12.01" y2="17"/>
             </svg>
-            <span>Help</span>
+            <span>{{ 'app.menu.help' | translate }}</span>
           </div>
           <!-- About -->
           <div class="app-menu-item" (click)="onMenuAction('about')">
@@ -239,7 +239,7 @@
               <line x1="12" y1="16" x2="12" y2="12"/>
               <line x1="12" y1="8" x2="12.01" y2="8"/>
             </svg>
-            <span>About Clover <small>v{{version}}</small></span>
+            <span>{{ 'app.menu.aboutClover' | translate }} <small>v{{version}}</small></span>
           </div>
         </div>
       </div>
@@ -299,7 +299,7 @@
                 </div>
               }
               <div data-layer="overview-longstrip" class="OverviewLongstrip ast-overview-longstrip">
-                <div data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" title="Terminal" (click)="toggleTerminal()">
+                <div data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" [title]="'app.menu.terminal' | translate" (click)="toggleTerminal()">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="4 17 10 11 4 5"></polyline>
@@ -319,17 +319,17 @@
                 @if (coreService.saving()) {
                   <div class="saving-indicator btn-svg" (click)="toggleIndicatorDetailPanel(2)">
                     <svg t="1777112002782" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6599" width="24" height="24"><path d="M511.882596 287.998081h-0.361244a31.998984 31.998984 0 0 1-31.659415-31.977309v-0.361244c0-0.104761 0.115598-11.722364 0.115598-63.658399V96.000564a31.998984 31.998984 0 1 1 64.001581 0V192.001129c0 52.586273-0.111986 63.88237-0.119211 64.337537a32.002596 32.002596 0 0 1-31.977309 31.659415zM511.998194 959.99842a31.998984 31.998984 0 0 1-31.998984-31.998984v-96.379871c0-51.610915-0.111986-63.174332-0.115598-63.286318s0-0.242033 0-0.361243a31.998984 31.998984 0 0 1 63.997968-0.314283c0 0.455167 0.11921 11.711527 0.11921 64.034093v96.307622a31.998984 31.998984 0 0 1-32.002596 31.998984zM330.899406 363.021212a31.897836 31.897836 0 0 1-22.866739-9.612699c-0.075861-0.075861-8.207461-8.370021-44.931515-45.094076L195.198137 240.429485a31.998984 31.998984 0 0 1 45.256635-45.253022L308.336112 263.057803c37.182834 37.182834 45.090463 45.253022 45.41197 45.578141A31.998984 31.998984 0 0 1 330.899406 363.021212zM806.137421 838.11473a31.901448 31.901448 0 0 1-22.628318-9.374279L715.624151 760.859111c-36.724054-36.724054-45.018214-44.859267-45.097687-44.93874a31.998984 31.998984 0 0 1 44.77618-45.729864c0.32512 0.317895 8.395308 8.229136 45.578142 45.411969l67.88134 67.88134a31.998984 31.998984 0 0 1-22.624705 54.630914zM224.000113 838.11473a31.901448 31.901448 0 0 0 22.628317-9.374279l67.88134-67.88134c36.724054-36.724054 45.021826-44.859267 45.097688-44.93874a31.998984 31.998984 0 0 0-44.776181-45.729864c-0.32512 0.317895-8.395308 8.229136-45.578142 45.411969l-67.88134 67.884953a31.998984 31.998984 0 0 0 22.628318 54.627301zM255.948523 544.058589h-0.361244c-0.104761 0-11.722364-0.115598-63.658399-0.115598H95.942765a31.998984 31.998984 0 1 1 0-64.00158h95.996952c52.586273 0 63.88237 0.111986 64.337538 0.11921a31.998984 31.998984 0 0 1 31.659414 31.97731v0.361244a32.002596 32.002596 0 0 1-31.988146 31.659414zM767.939492 544.058589h-96.619431c-52.586273 0-63.88237-0.111986-64.337538-0.11921a31.998984 31.998984 0 0 1-31.659414-31.97731v-0.361244a32.002596 32.002596 0 0 1 31.988146-31.659414h0.361244c0.104761 0 11.722364 0.115598 63.658399 0.115598h96.282566a31.998984 31.998984 0 1 1 0 64.00158z" fill="#666666"></path></svg>
-                    <span>Saving...</span>
+                    <span>{{ 'app.status.saving' | translate }}</span>
                   </div>
                 }
                 @if (coreService.forking()) {
                   <div class="forking-indicator btn-svg" (click)="toggleIndicatorDetailPanel(3)">
                     <svg t="1777112002782" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6599" width="24" height="24"><path d="M511.882596 287.998081h-0.361244a31.998984 31.998984 0 0 1-31.659415-31.977309v-0.361244c0-0.104761 0.115598-11.722364 0.115598-63.658399V96.000564a31.998984 31.998984 0 1 1 64.001581 0V192.001129c0 52.586273-0.111986 63.88237-0.119211 64.337537a32.002596 32.002596 0 0 1-31.977309 31.659415zM511.998194 959.99842a31.998984 31.998984 0 0 1-31.998984-31.998984v-96.379871c0-51.610915-0.111986-63.174332-0.115598-63.286318s0-0.242033 0-0.361243a31.998984 31.998984 0 0 1 63.997968-0.314283c0 0.455167 0.11921 11.711527 0.11921 64.034093v96.307622a31.998984 31.998984 0 0 1-32.002596 31.998984zM330.899406 363.021212a31.897836 31.897836 0 0 1-22.866739-9.612699c-0.075861-0.075861-8.207461-8.370021-44.931515-45.094076L195.198137 240.429485a31.998984 31.998984 0 0 1 45.256635-45.253022L308.336112 263.057803c37.182834 37.182834 45.090463 45.253022 45.41197 45.578141A31.998984 31.998984 0 0 1 330.899406 363.021212zM806.137421 838.11473a31.901448 31.901448 0 0 1-22.628318-9.374279L715.624151 760.859111c-36.724054-36.724054-45.018214-44.859267-45.097687-44.93874a31.998984 31.998984 0 0 1 44.77618-45.729864c0.32512 0.317895 8.395308 8.229136 45.578142 45.411969l67.88134 67.88134a31.998984 31.998984 0 0 1-22.624705 54.630914zM224.000113 838.11473a31.901448 31.901448 0 0 0 22.628317-9.374279l67.88134-67.88134c36.724054-36.724054 45.021826-44.859267 45.097688-44.93874a31.998984 31.998984 0 0 0-44.776181-45.729864c-0.32512 0.317895-8.395308 8.229136-45.578142 45.411969l-67.88134 67.884953a31.998984 31.998984 0 0 0 22.628318 54.627301zM255.948523 544.058589h-0.361244c-0.104761 0-11.722364-0.115598-63.658399-0.115598H95.942765a31.998984 31.998984 0 1 1 0-64.00158h95.996952c52.586273 0 63.88237 0.111986 64.337538 0.11921a31.998984 31.998984 0 0 1 31.659414 31.97731v0.361244a32.002596 32.002596 0 0 1-31.988146 31.659414zM767.939492 544.058589h-96.619431c-52.586273 0-63.88237-0.111986-64.337538-0.11921a31.998984 31.998984 0 0 1-31.659414-31.97731v-0.361244a32.002596 32.002596 0 0 1 31.988146-31.659414h0.361244c0.104761 0 11.722364 0.115598 63.658399 0.115598h96.282566a31.998984 31.998984 0 1 1 0 64.00158z" fill="#666666"></path></svg>
-                    <span>Forking...</span>
+                    <span>{{ 'app.status.forking' | translate }}</span>
                   </div>
                 }
                 <div data-layer="status-cnr" class="StatusCnr ast-methodtype">
-                  <div data-layer="Status" class="Status ast-projectname">Status</div>
+                  <div data-layer="Status" class="Status ast-projectname">{{ 'app.status.label' | translate }}</div>
                 </div>
                 <div data-layer="notification-cnr" class="NotificationCnr ast-notification-cnr" (click)="toggleIndicatorDetailPanel(1)">
                   <div data-svg-wrapper="" data-layer="notification" class="Notification">
@@ -357,10 +357,10 @@
      agent 面板与 content 面板的位置、宽度均不受影响；支持关闭按钮、点击遮罩关闭、点击卡片关闭 -->
 @if (agentOverlayOverviewOpen()) {
   <div class="ast-overview-popup-backdrop" (click)="closeOverview()"></div>
-  <div class="ast-overview-popup" role="dialog" aria-modal="true" aria-label="Overview">
+  <div class="ast-overview-popup" role="dialog" aria-modal="true" [attr.aria-label]="'app.overview.title' | translate">
     <div class="ast-overview-popup-header">
-      <div class="ast-overview-popup-title">Overview</div>
-      <button type="button" class="ast-overview-popup-close" title="Close" (click)="closeOverview()">×</button>
+      <div class="ast-overview-popup-title">{{ 'app.overview.title' | translate }}</div>
+      <button type="button" class="ast-overview-popup-close" [title]="'app.common.close' | translate" (click)="closeOverview()">×</button>
     </div>
     <div class="ast-overview-popup-body">
       <ast-overview (closed)="closeOverview()"></ast-overview>
@@ -371,13 +371,13 @@
 @if(indicatorDetailType != 'none') {
   <div class="indicator-panel" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
     <div class="indicator-panel-header">
-      <div>Notifications</div>
-      <button type="button" class="close-btn" title="Close" (click)="indicatorDetailType = 'none'">×</button>
+      <div>{{ 'app.notifications.title' | translate }}</div>
+      <button type="button" class="close-btn" [title]="'app.common.close' | translate" (click)="indicatorDetailType = 'none'">×</button>
     </div>
     <div class="indicator-panel-content">
       @if(indicatorDetailType == 1) {
         @if (notificationService.notifications().length === 0) {
-          <div class="no-indicator">No notifications</div>
+          <div class="no-indicator">{{ 'app.notifications.empty' | translate }}</div>
         } @else {
           @for (notification of notificationService.notifications(); track notification.id) {
             <div class="indicator-item">
@@ -392,7 +392,7 @@
         </div>
       } @else if(indicatorDetailType == 3) {
         <div class="indicator-item">
-          <div class="indicator-message">Forking in progress...</div>
+          <div class="indicator-message">{{ 'app.status.forking' | translate }}</div>
         </div>
       }
     </div>
@@ -400,7 +400,7 @@
 }
 
 <!-- Skills Manager Dialog -->
-<ast-modal [visible]="showSkillsManager()" [title]="'Skills'"
+<ast-modal [visible]="showSkillsManager()" [title]="'app.menu.skills' | translate"
            modalSize="xlarge" [draggable]="false"
            (close)="closeSkillsManager()">
   <div class="ast-modal-body">
@@ -411,7 +411,7 @@
 </ast-modal>
 
 <!-- MCP Manager Dialog -->
-<ast-modal [visible]="showMcpManager()" [title]="'MCP Servers'"
+<ast-modal [visible]="showMcpManager()" [title]="'app.menu.mcpServers' | translate"
            modalSize="xlarge" [draggable]="false"
            (close)="closeMcpManager()">
   <div class="ast-modal-body">
@@ -422,7 +422,7 @@
 </ast-modal>
 
 <!-- RAG Knowledge Base Dialog -->
-<ast-modal [visible]="showRagManager()" [title]="'Knowledge Base'"
+<ast-modal [visible]="showRagManager()" [title]="'app.menu.knowledgeBase' | translate"
            modalSize="xlarge" [draggable]="false"
            (close)="closeRagManager()">
   <div class="ast-modal-body">

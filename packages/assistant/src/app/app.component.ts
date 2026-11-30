@@ -92,10 +92,14 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   /** Sidebar tooltip: a one-line retrieval health summary (empty until first search). */
   protected ragButtonTitle = computed(() => {
+    this.translations.locale();
     const summary = this.ragMetrics.summary();
-    if (summary.completedCount === 0) return 'Knowledge Base';
+    if (summary.completedCount === 0) return this.translations.translate('app.menu.knowledgeBase');
     const hitRate = summary.hitRate === null ? '—' : `${Math.round(summary.hitRate * 100)}%`;
-    return `Knowledge Base · hit rate ${hitRate} · ${summary.completedCount} searches`;
+    return this.translations.translate('app.rag.knowledgeBaseSummary', {
+      hitRate,
+      count: summary.completedCount,
+    });
   });
   protected layoutService = inject(LayoutService);
   contentComp = viewChild(ContentComponent);
