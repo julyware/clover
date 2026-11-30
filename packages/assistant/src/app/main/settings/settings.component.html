@@ -1,3 +1,5 @@
+@let translationRevision = translationRevisionSignal();
+
 <div class="settings-container">
   <div class="settings-sidebar">
     <div class="settings-back-btn" (click)="onGoBack()">
@@ -30,8 +32,8 @@
         <!-- Language -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label">{{ 'settings.language.label' | translate }}</label>
-            <p class="setting-desc">{{ 'settings.language.description' | translate }}</p>
+            <label class="setting-label">{{ 'settings.language.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.language.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control language-control">
             <select
