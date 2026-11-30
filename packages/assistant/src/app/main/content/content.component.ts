@@ -61,6 +61,7 @@ interface WebSocketResponse {
   ]
 })
 export class ContentComponent extends AstDraggableComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
+  readonly hasNativeTitleBar = input(true);
   readonly addProjectComponent = viewChild(AddProjectComponent);
   readonly filePicker = viewChild(FilePickerDialogComponent);
   public myConfigService = inject(MyConfigService)

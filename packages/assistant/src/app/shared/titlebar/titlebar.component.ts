@@ -24,7 +24,7 @@ export class TitlebarComponent implements OnInit, OnDestroy {
   private destroyed = false;
 
   ngOnInit(): void {
-    if (this.showControls && typeof window !== 'undefined') {
+    if (this.showControls) {
       void this.watchMaximizeState();
     }
   }

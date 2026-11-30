@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
+import { Component, ElementRef, inject, signal, computed, effect, viewChild, output, PLATFORM_ID, input } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AcpService } from "../../shared/acp/acp.service";import type { ProjectInfo } from "../../shared/acp/acp.service";
@@ -72,6 +72,7 @@ function readCollapsedProjects(): Set<string> {
   ],
 })
 export class AgentComponent {
+  readonly hasNativeTitleBar = input(true);
   protected acpService = inject(AcpService);
   protected layoutService = inject(LayoutService);
   protected collabService = inject(CollabService);
