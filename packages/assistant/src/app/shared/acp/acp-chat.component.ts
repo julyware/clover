@@ -12,6 +12,8 @@ import { A2uiJsonRendererComponent } from './a2ui-json-renderer.component';
 import { ScrollingModule, VIRTUAL_SCROLL_STRATEGY } from '@angular/cdk/scrolling';
 import { DynamicVirtualScrollStrategy, DYNAMIC_VIRTUAL_SCROLL_STRATEGY_PROVIDER } from './dynamic-virtual-scroll.strategy';
 import type { ContentBlock, ImageContent, AudioContent, EmbeddedResource } from './acp.model';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 export interface MessageGroup {
   type: 'user' | 'assistant' | 'intermediate' | 'error' | 'interrupted';
@@ -34,7 +36,7 @@ const SETTLE_FALLBACK_MS = 400;
 @Component({
   selector: 'app-acp-chat',
   standalone: true,
-  imports: [CommonModule, ScrollingModule, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, RagResultComponent, CopyCodeButtonDirective, A2uiJsonRendererComponent],
+  imports: [CommonModule, ScrollingModule, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, RagResultComponent, CopyCodeButtonDirective, A2uiJsonRendererComponent, TranslatePipe],
   providers: [DYNAMIC_VIRTUAL_SCROLL_STRATEGY_PROVIDER],
   templateUrl: './acp-chat.component.html',
   styleUrls: ['./acp-chat.component.css']
@@ -63,6 +65,8 @@ export class AcpChatComponent implements OnDestroy {
   themeApply = output<Record<string, any>>();
 
   protected acpService = inject(AcpService);
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
 
   /**
    * The virtual scroll strategy owns the viewport position: this component only
@@ -353,8 +357,14 @@ export class AcpChatComponent implements OnDestroy {
 
   /** Trailing summary of a grep/glob tool call row, e.g. `(4 matches)`. */
   searchSummary(info: GrepInfo | GlobInfo): string {
-    if (info.matchCount === undefined) return 'Search completed';
-    return `(${info.matchCount}${info.truncated ? '+' : ''} matches)`;
+    this.translationRevisionSignal();
+    if (info.matchCount === undefined) {
+      return this.translations.translate('acp.chat.searchCompleted');
+    }
+    return `(${this.translations.translate('acp.chat.searchMatches', {
+      count: info.matchCount,
+      suffix: info.truncated ? '+' : '',
+    })})`;
   }
 
   /**
@@ -544,7 +554,7 @@ export class AcpChatComponent implements OnDestroy {
   }
 
   formatTime(date: Date): string {
-    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString(this.translations.locale(), { hour: '2-digit', minute: '2-digit' });
   }
 
   blockDataUrl(block: ImageContent | AudioContent): string {
@@ -562,12 +572,13 @@ export class AcpChatComponent implements OnDestroy {
   }
 
   getToolStatusLabel(status?: string): string {
+    this.translationRevisionSignal();
     switch (status) {
-      case 'pending': return 'Waiting';
-      case 'in_progress': return 'In progress';
-      case 'completed': return 'Completed';
-      case 'failed': return 'Failed';
-      default: return 'Unknown';
+      case 'pending': return this.translations.translate('acp.chat.status.waiting');
+      case 'in_progress': return this.translations.translate('acp.chat.status.inProgress');
+      case 'completed': return this.translations.translate('acp.chat.status.completed');
+      case 'failed': return this.translations.translate('acp.chat.status.failed');
+      default: return this.translations.translate('acp.chat.status.unknown');
     }
   }
 

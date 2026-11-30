@@ -411,6 +411,350 @@
             "signedOut": "Signed out successfully"
         }
     },
+    "acp": {
+        "welcome": {
+            "title": "What can I help you with today?",
+            "toggleEditor": "Toggle Editor",
+            "overview": "Overview",
+            "recent": "Recent",
+            "untitledSession": "Untitled Session",
+            "sessionFallback": "Session {{id}}",
+            "tabs": {
+                "working": "Working",
+                "coding": "Coding",
+                "design": "Design"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Documentation",
+                    "prompt": "Help me write technical documentation for my project. Ask me which part of the codebase or feature to document first, then draft it in Markdown."
+                },
+                "financialServices": {
+                    "label": "Financial Services",
+                    "prompt": "Help me build a financial-services feature (e.g. budgeting, invoicing, or payment reporting). Ask what data model and calculations you should start from."
+                },
+                "visualization": {
+                    "label": "Visualization",
+                    "prompt": "Help me visualize data in my project. Ask which dataset or metric to chart and in what form (bar, line, pie, table), then propose the implementation."
+                },
+                "personalWorkspace": {
+                    "label": "Personal Workspace",
+                    "prompt": "Help me set up a personal workspace for notes and tasks in this project. Ask what structure and features you should start with."
+                },
+                "fixBug": {
+                    "label": "Fix a Bug",
+                    "prompt": "I have a bug to fix. Ask me for the error message or reproduction steps, then locate the cause in the codebase and propose a minimal fix."
+                },
+                "writeTests": {
+                    "label": "Write Tests",
+                    "prompt": "Help me add tests for existing code. Ask which module or function to cover first, then write tests following this project’s conventions."
+                },
+                "refactor": {
+                    "label": "Refactor Code",
+                    "prompt": "Help me refactor part of this codebase. Ask which file or area to focus on and what the goal is (readability, performance, structure), then suggest incremental steps."
+                },
+                "reviewChanges": {
+                    "label": "Review Changes",
+                    "prompt": "Review the current changes in this repository for correctness and style. Ask if a specific file or feature should be the focus, then report issues with file references."
+                },
+                "generateTheme": {
+                    "label": "Generate Theme"
+                },
+                "landingPage": {
+                    "label": "Landing Page",
+                    "prompt": "Help me design and build a landing page for my product. Ask about the product, audience, and desired sections, then propose a layout before implementing."
+                },
+                "dashboard": {
+                    "label": "Dashboard",
+                    "prompt": "Help me design a dashboard UI. Ask which metrics to show and for which users, then propose the widget layout and implement it."
+                },
+                "colorSystem": {
+                    "label": "Color System",
+                    "prompt": "Help me create a color system for this interface. Ask about the mood and existing brand colors, then produce semantic color tokens with accessible contrasts."
+                },
+                "typography": {
+                    "label": "Typography",
+                    "prompt": "Help me define a typography scale for this project. Ask about the platforms and content density, then propose font sizes, weights, and line heights."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Describe what to build",
+            "themePlaceholder": "Describe a style or mood — e.g. lavender sky, dark ocean, cyberpunk",
+            "skill": "Skill",
+            "client": "Client",
+            "serverCount": "{{count}} servers",
+            "dismiss": "Dismiss",
+            "agentDisconnected": "Agent disconnected. Sending will reconnect automatically and resume the chat.",
+            "noMatchingCommands": "No matching commands",
+            "linkNamePlaceholder": "Name (optional)",
+            "linkUriPlaceholder": "file:/// or https:// URI",
+            "add": "Add",
+            "cancel": "Cancel",
+            "remove": "Remove",
+            "themeGenerator": "Theme Generator",
+            "exitThemeGenerator": "Exit theme generator",
+            "browseChips": "Browse the full style chips library",
+            "chipsLibrary": "Chips library",
+            "attach": "Attach",
+            "addLink": "Add link",
+            "agent": "Agent",
+            "installFromRegistry": "Install From ACP Registry",
+            "installFromRegistryDescription": "Install an agent from the ACP registry",
+            "addAgentFromDisk": "Add Agent From Disk",
+            "addAgentFromDiskDescription": "Add a local agent from the filesystem",
+            "mcpServers": "MCP Servers",
+            "noMcpServers": "No MCP servers configured",
+            "settings": "Settings",
+            "project": "Project",
+            "selectProject": "Select Project",
+            "openLocalFolder": "Open local folder",
+            "clearWorkspace": "Clear workspace",
+            "all": "All",
+            "themeSeeds": {
+                "lavender-sky": "Lavender Sky",
+                "dark-ocean": "Dark Ocean",
+                "cyberpunk-neon": "Cyberpunk Neon",
+                "forest-calm": "Forest Calm",
+                "sunset-beach": "Sunset Beach",
+                "nordic-minimal": "Nordic Minimal"
+            },
+            "themeCategories": {
+                "cartoon": "Cartoon",
+                "anime": "Anime",
+                "dominant": "Bold",
+                "anime-2d": "Anime 2D",
+                "solid": "Solid",
+                "guofeng": "Classical Chinese",
+                "clear": "Crisp",
+                "aesthetic": "Aesthetic",
+                "inspiring": "Motivational",
+                "individual": "Edgy",
+                "scenery": "Scenery",
+                "fresh": "Fresh",
+                "animal": "Animals",
+                "art": "Art & Design",
+                "car": "Cars",
+                "color": "Colors",
+                "entertainment": "Entertainment",
+                "game": "Games",
+                "nature": "Nature & Scenery",
+                "other": "Other"
+            },
+            "themeChips": {
+                "super-cartoon": "Super Cartoon",
+                "energetic-anime": "Energetic Anime",
+                "royal-black-gold": "Royal Black Gold",
+                "kawaii-anime": "Kawaii Anime",
+                "minimal-solid": "Minimal Solid",
+                "ink-wash-classic": "Ink Wash Classic",
+                "imperial-cinnabar": "Imperial Cinnabar",
+                "translucent-blue-white": "Translucent Blue-White",
+                "dreamy-aesthetic": "Dreamy Aesthetic",
+                "motivation-orange": "Motivation Orange",
+                "edgy-black": "Edgy Black",
+                "landscape-scroll": "Landscape Scroll",
+                "mint-breeze": "Mint Breeze",
+                "jungle-animals": "Jungle Animals",
+                "pet-companions": "Pet Companions",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Sports Car Metal",
+                "rainbow-gradient": "Rainbow Gradient",
+                "morandi-grey": "Morandi Grey",
+                "showtime-neon": "Showtime Neon",
+                "esports-rgb": "Esports RGB",
+                "pixel-retro": "Pixel Retro",
+                "misty-forest": "Misty Forest",
+                "sunset-coast": "Sunset Coast",
+                "vintage-film": "Vintage Film",
+                "future-tech": "Future Tech"
+            },
+            "errors": {
+                "unknown": "Unknown error",
+                "projectAddFailed": "Failed to add project: {{error}}",
+                "fileTooLarge": "\"{{name}}\" exceeds the 10MB size limit",
+                "fileAttachFailed": "Failed to attach \"{{name}}\"",
+                "unsupportedImage": "The agent does not support image content",
+                "unsupportedAudio": "The agent does not support audio content",
+                "unsupportedResources": "The agent does not support embedded resources"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" updated",
+                "agentUpdateFailed": "Update failed: {{error}}",
+                "agentInstalled": "\"{{name}}\" installed",
+                "agentInstallFailed": "Install failed for {{name}}",
+                "agentInstallError": "Install failed: {{error}}"
+            }
+        },
+        "chat": {
+            "allStepsCollapsed": "All steps collapsed",
+            "allStepsExpanded": "All steps expanded",
+            "interrupted": "Interrupted",
+            "fileChanged": "{{count}} file changed",
+            "filesChanged": "{{count}} files changed",
+            "unmodifiedLine": "{{count}} unmodified line",
+            "unmodifiedLines": "{{count}} unmodified lines",
+            "clickToEnlarge": "Click to enlarge",
+            "enlargeImage": "Enlarge image",
+            "image": "Image",
+            "download": "Download",
+            "scrollToBottom": "Scroll to bottom",
+            "tasksCompleted": "Completed {{done}} of {{total}} tasks",
+            "questionsCancelled": "Questions cancelled",
+            "questionsAnswered": "Questions answered",
+            "searchCompleted": "Search completed",
+            "searchMatches": "{{count}}{{suffix}} matches",
+            "searchFailed": "Search failed",
+            "shell": "Shell",
+            "exploredWithRead": "Explored with 1 read",
+            "read": "Read",
+            "file": "file",
+            "imagePreview": "Image preview",
+            "close": "Close",
+            "closeImagePreview": "Close image preview",
+            "status": {
+                "waiting": "Waiting",
+                "inProgress": "In progress",
+                "completed": "Completed",
+                "failed": "Failed",
+                "unknown": "Unknown"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} questions",
+            "selectAnswer": "Select an answer",
+            "customAnswer": "Type your own answer",
+            "answerPlaceholder": "Type your answer...",
+            "ignore": "Ignore",
+            "next": "Next",
+            "submit": "Submit"
+        },
+        "permission": {
+            "title": "Permission Required",
+            "toolExecution": "Tool Execution",
+            "toolId": "ID",
+            "description": "The agent wants to execute a tool that requires your permission.",
+            "cancel": "Cancel"
+        },
+        "plan": {
+            "title": "Execution Plan",
+            "priority": {
+                "high": "High",
+                "medium": "Medium",
+                "low": "Low"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Multi-Agent Collaboration",
+        "close": "Close",
+        "dismiss": "Dismiss",
+        "configureTitle": "Configure Collaboration Sessions",
+        "intro": "Session is the primary key: each Session is an independent participant that can bind to any Agent implementation, and the same Agent can be shared by multiple Sessions. Each Session has its own role and responsibilities. A Session can be designated as the orchestrator, which receives each message first and decides which Session responds.",
+        "sessionNumber": "Session {{id}}",
+        "selectAgent": "Select Agent",
+        "roleOptional": "Role (optional)",
+        "responsibilitiesPlaceholder": "Responsibilities, e.g. find security risks and performance issues",
+        "orchestrator": "Orchestrator",
+        "orchestratorDescription": "This session receives each message first and decides which session responds",
+        "removeSession": "Remove this session",
+        "noSessions": "No sessions yet. Click \"+ Add Session\" below.",
+        "filterAgents": "Filter by name or id…",
+        "available": "Available",
+        "unavailable": "Unavailable",
+        "cannotSelect": "{{status}} — cannot be selected",
+        "noAgentsMatch": "No agents match “{{query}}”",
+        "addSession": "Add Session",
+        "refresh": "Refresh",
+        "creatingSpace": "Creating space…",
+        "createSpace": "Create Collaboration Space",
+        "sessions": "Sessions",
+        "sessionSettings": "Session mode / model settings",
+        "orchestration": "Orchestration",
+        "fixedOrder": "Fixed order",
+        "orchestratorDecides": "Orchestrator decides",
+        "maxTurns": "Max turns",
+        "executionOrder": "Execution order",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "subTaskPrompt": "Sub-task prompt",
+        "byKeyword": "By keyword",
+        "deleteSubTask": "Delete sub-task",
+        "addSubTask": "Sub-task",
+        "aggregation": "Aggregation",
+        "none": "None",
+        "concurrency": "Concurrency",
+        "conflictResolution": "Conflict resolution",
+        "firstCome": "First come, first served",
+        "memberPriority": "Member priority",
+        "random": "Random",
+        "routing": "Routing",
+        "auto": "Auto",
+        "byRole": "By role",
+        "specificSession": "Specific session",
+        "autoHint": "Auto = orchestrator decides → keyword matching; when specified, routes to the selected target first",
+        "noConfigurableOptions": "No configurable options",
+        "you": "You",
+        "session": "Session",
+        "turn": "Turn {{turn}}",
+        "subTask": "Sub-task {{id}}",
+        "handedOffFrom": "Handed off from {{session}}",
+        "viewSessionConversation": "View this session's full conversation (incl. thinking and tool calls)",
+        "sessionDetails": "Session details",
+        "openSessionConversation": "Open the full conversation of this session",
+        "claimed": "Claimed",
+        "relinquished": "Relinquished",
+        "emptyMessages": "Send a prompt to start the collaboration. The orchestrator routes it to one of the sessions.",
+        "askSessions": "Ask the sessions…",
+        "stop": "Stop",
+        "send": "Send",
+        "modes": {
+            "single": "Single",
+            "pipeline": "Pipeline",
+            "parallel": "Parallel",
+            "voluntary": "Voluntary claim"
+        },
+        "modeHints": {
+            "single": "One prompt is routed to exactly one Session; done when it finishes",
+            "pipeline": "Sessions hand off in sequence; output flows stage by stage",
+            "parallel": "Sessions handle mutually independent sub-tasks concurrently",
+            "voluntary": "On completion it broadcasts; remaining Sessions decide whether to take over"
+        },
+        "agentStatus": {
+            "connected": "Connected",
+            "starting": "Starting...",
+            "available": "Available",
+            "unknown": "Status unknown",
+            "unavailable": "Unavailable",
+            "offline": "Offline"
+        },
+        "roles": {
+            "codeReview": "Code review expert",
+            "documentationWriter": "Documentation writer",
+            "documentationReviewer": "Documentation reviewer"
+        },
+        "responsibilities": {
+            "codeReview": "Review code changes for correctness, security and performance: check edge cases and error handling, find potential defects and security risks, point out performance bottlenecks, and give actionable fix suggestions with priorities.",
+            "documentationWriter": "Write and maintain clear, accurate documentation: organize structure and information hierarchy, add usage examples and configuration notes, keep terminology and writing style consistent, and ensure the docs stay in sync with the implementation.",
+            "documentationReviewer": "Review documentation for accuracy and readability: verify the content matches the implementation, validate that reproduction steps and examples are correct and terminology is consistent, and point out missing information with concrete suggestions."
+        },
+        "errors": {
+            "createSpace": "Failed to create collaboration space",
+            "createSpaceStatus": "Create space failed ({{status}})",
+            "updateConfig": "Failed to update {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Copy Session ID: {{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "Loading…",
+            "retry": "Retry",
+            "deferred": "A collaboration turn is in progress. Auto-loading of this session's history is deferred to avoid conflicting with the running prompt.",
+            "loadNow": "Load now",
+            "loadFailed": "Failed to load session",
+            "copyFailed": "Failed to copy the session ID to the clipboard."
+        }
+    },
     "dialogs": {
         "importProject": {
             "title": "Import API",

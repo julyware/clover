@@ -1,6 +1,8 @@
-import { Component, input, output, signal, computed } from '@angular/core';
+import { Component, inject, input, output, signal, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 export interface QuestionOption {
   label: string;
@@ -18,11 +20,12 @@ const CUSTOM_ANSWER_KEY = '__custom__';
 @Component({
   selector: 'app-acp-question',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './acp-question.component.html',
   styleUrls: ['./acp-question.component.css']
 })
 export class AcpQuestionComponent {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   questions = input.required<QuestionItem[]>();
   toolCallId = input.required<string>();
   submitted = input<boolean>(false);

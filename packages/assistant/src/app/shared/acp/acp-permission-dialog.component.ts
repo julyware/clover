@@ -1,5 +1,7 @@
 import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 export interface PermissionRequest {
   params: any;
@@ -9,11 +11,12 @@ export interface PermissionRequest {
 @Component({
   selector: 'app-acp-permission-dialog',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   templateUrl: './acp-permission-dialog.component.html',
   styleUrls: ['./acp-permission-dialog.component.css']
 })
 export class AcpPermissionDialogComponent implements OnInit, OnDestroy {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   isVisible = signal<boolean>(false);
   currentRequest = signal<PermissionRequest | null>(null);
   toolTitle = signal<string>('');
@@ -35,7 +38,7 @@ export class AcpPermissionDialogComponent implements OnInit, OnDestroy {
     const { params, resolve } = customEvent.detail;
 
     this.currentRequest.set({ params, resolve });
-    this.toolTitle.set(params.toolCall?.title || 'Tool Execution');
+    this.toolTitle.set(params.toolCall?.title || '');
     this.toolCallId.set(params.toolCall?.toolCallId || '');
     this.options.set(params.options || []);
     this.isVisible.set(true);

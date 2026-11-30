@@ -6,11 +6,15 @@ const DAY_MS = 24 * HOUR_MS;
 export type TimeInput = string | number | Date | null | undefined;
 
 /**
- * Formats a timestamp as a compact relative label (`just now`, `12m`, `3h`,
- * `5d`) and falls back to a short absolute date for anything older than a
- * month. Returns an empty string for missing/invalid input.
+ * Formats a timestamp as a locale-aware relative label and falls back to a
+ * short absolute date for anything older than a month. Returns an empty string
+ * for missing/invalid input.
  */
-export function formatRelativeTime(value: TimeInput): string {
+export function formatRelativeTime(
+  value: TimeInput,
+  locale = 'en-US',
+  justNow = 'just now',
+): string {
   if (value === null || value === undefined || value === '') return '';
 
   const time = value instanceof Date
@@ -21,20 +25,22 @@ export function formatRelativeTime(value: TimeInput): string {
   if (!Number.isFinite(time)) return '';
 
   const diffMs = Date.now() - time;
-  if (diffMs < MINUTE_MS) return 'just now';
+  if (diffMs < MINUTE_MS) return justNow;
 
+  const isEnglish = locale.toLowerCase().startsWith('en');
+  const relativeTime = new Intl.RelativeTimeFormat(locale, { numeric: 'auto', style: 'narrow' });
   const diffMin = Math.floor(diffMs / MINUTE_MS);
-  if (diffMin < 60) return `${diffMin}m`;
+  if (diffMin < 60) return isEnglish ? `${diffMin}m` : relativeTime.format(-diffMin, 'minute');
 
   const diffHr = Math.floor(diffMs / HOUR_MS);
-  if (diffHr < 24) return `${diffHr}h`;
+  if (diffHr < 24) return isEnglish ? `${diffHr}h` : relativeTime.format(-diffHr, 'hour');
 
   const diffDay = Math.floor(diffMs / DAY_MS);
-  if (diffDay < 30) return `${diffDay}d`;
+  if (diffDay < 30) return isEnglish ? `${diffDay}d` : relativeTime.format(-diffDay, 'day');
 
   const date = new Date(time);
   const sameYear = date.getFullYear() === new Date().getFullYear();
-  return date.toLocaleDateString('en-US', sameYear
+  return date.toLocaleDateString(locale, sameYear
     ? { month: 'short', day: 'numeric' }
     : { year: 'numeric', month: 'short', day: 'numeric' });
 }

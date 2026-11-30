@@ -1,3 +1,4 @@
+@let translationRevision = translationRevisionSignal();
 <div class="acp-header">
 	<div class="acp-title">
 		@if(hasSession() || acpService.sessionState().title) {
@@ -18,7 +19,7 @@
 		@if (layoutService.dockMode() === 'agent-first') {
 			@if(!acpService.isNewSession()) {
 				<button class="editor-toggle-btn" [class.active]="layoutService.astContentPanelOpen()"
-					(click)="editorToggle.emit()" title="Toggle Editor">
+					(click)="editorToggle.emit()" title="{{ 'acp.welcome.toggleEditor' | translate: translationRevision }}">
 					<svg class="icon" width="20" height="20">
 						<use href="#icon-shrink-close"></use>
 					</svg>
@@ -26,7 +27,7 @@
 			}
 		} @else {
 			<button class="editor-toggle-btn" [class.active]="layoutService.overviewOpen()"
-				(click)="overviewToggle.emit()" title="Overview">
+				(click)="overviewToggle.emit()" title="{{ 'acp.welcome.overview' | translate: translationRevision }}">
 				<svg class="icon" width="20" height="20">
 					<use href="#icon-overview"></use>
 				</svg>
@@ -39,7 +40,7 @@
 	@if (showWelcomeScreen()) {
 		<div class="acp-welcome-screen">
 			<div class="welcome-content">
-				<h2 class="welcome-title">What can I help you with today?</h2>
+				<h2 class="welcome-title">{{ 'acp.welcome.title' | translate: translationRevision }}</h2>
 				<div class="welcome-category-tabs">
 					@for (tab of welcomeTabs; track tab.id) {
 						<button class="welcome-tab" [class.active]="tab.id === activeWelcomeTabId()"
@@ -62,7 +63,7 @@
 									}
 								}
 							</svg>
-							{{ tab.label }}
+							{{ tab.labelKey | translate: translationRevision }}
 						</button>
 					}
 				</div>
@@ -150,7 +151,7 @@
 									}
 								}
 							</svg>
-							{{ action.label }}
+							{{ action.labelKey | translate: translationRevision }}
 						</button>
 					}
 				</div>
@@ -168,7 +169,7 @@
 	@if (showWelcomeScreen() && recentSessions().length) {
 		<div class="welcome-recent">
 			<div class="welcome-recent-header">
-				<span class="welcome-recent-title">Recent</span>
+				<span class="welcome-recent-title">{{ 'acp.welcome.recent' | translate: translationRevision }}</span>
 				<span class="welcome-recent-count">{{ recentSessions().length }}</span>
 			</div>
 			<div class="welcome-recent-list custom-scroll">

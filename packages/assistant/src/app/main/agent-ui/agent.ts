@@ -922,7 +922,12 @@ export class AgentComponent {
   }
 
   getRelativeTime(dateStr?: string): string {
-    return formatRelativeTime(dateStr);
+    this.translationRevisionSignal();
+    return formatRelativeTime(
+      dateStr,
+      this.translations.locale(),
+      this.translations.translate('workspace.overview.relativeTime.justNow'),
+    );
   }
 
   onSearchInput(event: Event): void {

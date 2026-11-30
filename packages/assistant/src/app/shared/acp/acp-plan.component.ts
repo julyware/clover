@@ -1,12 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AcpService, AcpPlan } from './acp.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
   selector: 'app-acp-plan',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TranslatePipe],
   template: `
+    @let translationRevision = translationRevisionSignal();
     @for (plan of planList; track plan.planId) {
     <div class="acp-plan-container" [class.collapsed]="collapsedPlans.has(plan.planId)">
       <div class="plan-header" (click)="toggleCollapse(plan.planId)">
@@ -15,7 +18,7 @@ import { AcpService, AcpPlan } from './acp.service';
             <path d="M9 11l3 3L22 4" />
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
-          <span class="plan-title">Execution Plan</span>
+          <span class="plan-title">{{ 'acp.plan.title' | translate: translationRevision }}</span>
           <span class="plan-progress-text">{{ getCompletedCount(plan) }}/{{ plan.entries.length }}</span>
         </div>
         <div class="plan-header-right">
@@ -60,7 +63,7 @@ import { AcpService, AcpPlan } from './acp.service';
           </div>
           <div class="entry-content">
             <span class="entry-text">{{ entry.content }}</span>
-            <span class="priority-badge" [class]="'priority-' + entry.priority">{{ entry.priority }}</span>
+            <span class="priority-badge" [class]="'priority-' + entry.priority">{{ priorityKey(entry.priority) | translate: translationRevision }}</span>
           </div>
         </div>
         }
@@ -275,6 +278,7 @@ import { AcpService, AcpPlan } from './acp.service';
 })
 export class AcpPlanComponent {
   private acpService = inject(AcpService);
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
 
   collapsedPlans = new Set<string>();
 
@@ -292,6 +296,12 @@ export class AcpPlanComponent {
 
   getCompletedCount(plan: AcpPlan): number {
     return plan.entries.filter(e => e.status === 'completed').length;
+  }
+
+  priorityKey(priority: string): string {
+    return ['high', 'medium', 'low'].includes(priority)
+      ? `acp.plan.priority.${priority}`
+      : priority;
   }
 
   getProgressPercent(plan: AcpPlan): number {
