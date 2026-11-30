@@ -182,6 +182,19 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   showMcpManager = signal<boolean>(false);
   /** Whether the RAG knowledge base dialog is open. */
   showRagManager = signal<boolean>(false);
+  /** Whether the About dialog is open. */
+  showAbout = signal<boolean>(false);
+
+  /** GitHub 仓库：About 与检查更新共用同一个数据源，避免版本号写死。 */
+  private static readonly RELEASES_LATEST_URL =
+    'https://api.github.com/repos/zhangcongmr/clover/releases/latest';
+  private static readonly RELEASES_PAGE_URL =
+    'https://github.com/zhangcongmr/clover/releases/latest';
+
+  /** 检查更新状态：idle / checking / upToDate / available / error。 */
+  updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
+  /** 最新版本号（已从 tag_name 中剥离前缀），仅在 available 时有值。 */
+  latestVersion = signal<string>('');
 
   /**
    * dock 布局项，模板按钮直接按 dockMode 渲染图标并触发 toggleDockMode()。
@@ -1055,6 +1068,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       case 'help':
         break;
       case 'about':
+        this.openAbout();
         break;
     }
   }
@@ -1395,5 +1409,66 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   closeRagManager(): void {
     this.showRagManager.set(false);
+  }
+
+  /** 打开 About 对话框，每次打开都重置上一次的检查结果。 */
+  openAbout(): void {
+    this.updateCheckState.set('idle');
+    this.latestVersion.set('');
+    this.showAbout.set(true);
+  }
+
+  closeAbout(): void {
+    this.showAbout.set(false);
+  }
+
+  /** 在浏览器中打开 GitHub Releases 页面以下载新版本。 */
+  openReleasesPage(): void {
+    window.open(AppComponent.RELEASES_PAGE_URL, '_blank', 'noopener,noreferrer');
+  }
+
+  /**
+   * 检查新版本：请求 GitHub Releases latest，与当前 APP_VERSION 比较。
+   * 版本号写死在官网是历史问题，这里统一以 Releases API 为准。
+   */
+  async checkForUpdate(): Promise<void> {
+    if (this.updateCheckState() === 'checking') return;
+    this.updateCheckState.set('checking');
+    this.latestVersion.set('');
+    try {
+      const response = await fetch(AppComponent.RELEASES_LATEST_URL, {
+        headers: { Accept: 'application/vnd.github+json' }
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const data = await response.json() as { tag_name?: string };
+      const latest = this.extractVersion(data.tag_name ?? '');
+      if (!latest) throw new Error('invalid tag_name');
+
+      this.latestVersion.set(latest);
+      this.updateCheckState.set(
+        this.isNewerVersion(latest, this.version) ? 'available' : 'upToDate'
+      );
+    } catch (error) {
+      console.error('checkForUpdate failed:', error);
+      this.updateCheckState.set('error');
+    }
+  }
+
+  /** 从 tag（如 clover-desktop-v3.0.0）中提取 x.y.z 版本号。 */
+  private extractVersion(tag: string): string {
+    return tag.match(/\d+\.\d+\.\d+/)?.[0] ?? '';
+  }
+
+  /** 逐段比较版本号：latest 严格大于 current 时才返回 true。 */
+  private isNewerVersion(latest: string, current: string): boolean {
+    const a = latest.split('.').map(Number);
+    const b = this.extractVersion(current).split('.').map(Number);
+    for (let i = 0; i < 3; i++) {
+      const av = a[i] ?? 0;
+      const bv = b[i] ?? 0;
+      if (av > bv) return true;
+      if (av < bv) return false;
+    }
+    return false;
   }
 }

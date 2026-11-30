@@ -433,3 +433,62 @@
     }
   </div>
 </ast-modal>
+
+<!-- About Clover Dialog -->
+<ast-modal [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
+           modalSize="medium" [draggable]="true"
+           (close)="closeAbout()">
+  <div class="ast-modal-body about-modal-body">
+    <div class="about-dialog">
+      <div class="about-brand">
+        <div class="about-logo" aria-hidden="true">C</div>
+        <div class="about-identity">
+          <div class="about-name">Clover</div>
+          <div class="about-version">{{ 'dialogs.about.version' | translate: { version: version }: translationRevision }}</div>
+        </div>
+      </div>
+
+      <p class="about-description">{{ 'dialogs.about.description' | translate: translationRevision }}</p>
+
+      <dl class="about-meta">
+        <div class="about-meta-row">
+          <dt>{{ 'dialogs.about.license' | translate: translationRevision }}</dt>
+          <dd>MIT</dd>
+        </div>
+        <div class="about-meta-row">
+          <dt>{{ 'dialogs.about.repository' | translate: translationRevision }}</dt>
+          <dd>
+            <a href="https://github.com/zhangcongmr/clover" target="_blank" rel="noopener noreferrer">github.com/zhangcongmr/clover</a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="about-update">
+        <button type="button" class="ast-confirm-btn about-check-btn" (click)="checkForUpdate()"
+                [disabled]="updateCheckState() === 'checking'">
+          @switch (updateCheckState()) {
+            @case ('checking') { {{ 'dialogs.about.checking' | translate: translationRevision }} }
+            @default { {{ 'dialogs.about.checkUpdate' | translate: translationRevision }} }
+          }
+        </button>
+
+        @if (updateCheckState() === 'upToDate') {
+          <span class="about-update-result about-update-ok">
+            {{ 'dialogs.about.upToDate' | translate: translationRevision }}
+          </span>
+        } @else if (updateCheckState() === 'available') {
+          <span class="about-update-result about-update-available">
+            {{ 'dialogs.about.available' | translate: { version: latestVersion() }: translationRevision }}
+            <button type="button" class="about-download-link" (click)="openReleasesPage()">
+              {{ 'dialogs.about.download' | translate: translationRevision }}
+            </button>
+          </span>
+        } @else if (updateCheckState() === 'error') {
+          <span class="about-update-result about-update-error">
+            {{ 'dialogs.about.checkFailed' | translate: translationRevision }}
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+</ast-modal>
