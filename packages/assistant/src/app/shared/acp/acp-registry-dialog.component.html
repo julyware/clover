@@ -1,6 +1,8 @@
+@let translationRevision = translationRevisionSignal();
+
 <ast-modal
   [visible]="visible()"
-  [title]="'Install From ACP Registry'"
+  [title]="'dialogs.acpRegistry.title' | translate: translationRevision"
   modalSize="xlarge"
   [draggable]="false"
   (close)="closeDialog()"
@@ -25,7 +27,7 @@
       <input
         type="text"
         class="registry-search-input"
-        placeholder="Search agents..."
+        [placeholder]="'dialogs.acpRegistry.searchPlaceholder' | translate: translationRevision"
         [(ngModel)]="searchQuery"
       />
     </div>
@@ -48,7 +50,7 @@
             <span class="registry-skeleton-btn"></span>
           </div>
         }
-        <span class="registry-sr-only">Loading agents from ACP registry…</span>
+        <span class="registry-sr-only">{{ 'dialogs.acpRegistry.loading' | translate: translationRevision }}</span>
       </div>
     }
     <!-- Error state -->
@@ -92,7 +94,7 @@
               <!-- Already installed: no button -->
             } @else if (installingIds().includes(agent.id)) {
               <button class="registry-install-btn" [disabled]="true">
-                Installing...
+                {{ 'dialogs.acpRegistry.installing' | translate: translationRevision }}
               </button>
             } @else {
               <button
@@ -100,13 +102,13 @@
                 (click)="install.emit(agent)"
                 [disabled]="loading()"
               >
-                Install
+                {{ 'dialogs.acpRegistry.install' | translate: translationRevision }}
               </button>
             }
           </div>
         }
         @if (filteredAgents().length === 0) {
-          <div class="registry-empty">No agents found</div>
+          <div class="registry-empty">{{ 'dialogs.acpRegistry.noAgents' | translate: translationRevision }}</div>
         }
       </div>
     }
@@ -115,16 +117,16 @@
     <div class="registry-options">
       <label class="registry-checkbox-option">
         <input type="checkbox" [(ngModel)]="passMcpServers" />
-        <span>Pass custom MCP servers</span>
+        <span>{{ 'dialogs.acpRegistry.passMcpServers' | translate: translationRevision }}</span>
       </label>
     </div>
 
     <!-- Footer buttons -->
     <div class="registry-footer">
       <button class="btn btn-secondary" (click)="ok.emit()" [disabled]="loading()">
-        OK
+        {{ 'settings.common.ok' | translate: translationRevision }}
       </button>
-      <button class="btn btn-secondary" (click)="closeDialog()">Cancel</button>
+      <button class="btn btn-secondary" (click)="closeDialog()">{{ 'settings.common.cancel' | translate: translationRevision }}</button>
     </div>
   </div>
 </ast-modal>

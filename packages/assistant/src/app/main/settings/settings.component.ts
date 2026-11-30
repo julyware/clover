@@ -32,7 +32,7 @@ export interface ThemeLibraryEntry extends SavedTheme {
 /** A rendered row of the Theme Library (built-in group first, then chip categories). */
 export interface ThemeGroup {
   id: string;
-  label: string;
+  labelKey: string;
   themes: ThemeLibraryEntry[];
 }
 
@@ -50,7 +50,8 @@ function readNumber(raw: string): number {
   imports: [FormsModule, ThemePreviewSvgComponent, TranslatePipe, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
 })
 export class SettingsComponent {
-  protected readonly translationRevisionSignal = inject(TranslationService).revision;
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private settingsService = inject(SettingsService);
   protected localServerService = inject(LocalServerService);
   private coreService = inject(CoreService);
@@ -138,10 +139,14 @@ export class SettingsComponent {
   readonly themeGroups = computed<ThemeGroup[]>(() => {
     const builtinGroup: ThemeGroup = {
       id: 'builtin',
-      label: 'Built-in',
+      labelKey: 'settings.themeGroups.builtIn',
       themes: this.builtinThemes,
     };
-    const groups: ThemeGroup[] = THEME_CHIP_CATEGORIES.map(c => ({ id: c.id, label: c.label, themes: [] }));
+    const groups: ThemeGroup[] = THEME_CHIP_CATEGORIES.map(c => ({
+      id: c.id,
+      labelKey: `settings.themeCategories.${c.id}`,
+      themes: [],
+    }));
     const otherGroup = groups.find(g => g.id === 'other') ?? groups[groups.length - 1];
     for (const theme of this.themeLibrary.themes()) {
       const group = groups.find(g => g.id === theme.categoryId) ?? otherGroup;
@@ -152,11 +157,12 @@ export class SettingsComponent {
 
   /** Name of the theme currently applied to the app (Light / Dark / saved title). */
   readonly currentThemeTitle = computed<string>(() => {
+    this.translationRevisionSignal();
     const current = this.currentTheme();
-    if (current === 'default') return 'Light';
-    if (current === 'dark') return 'Dark';
+    if (current === 'default') return this.translations.translate('settings.themeNames.light');
+    if (current === 'dark') return this.translations.translate('settings.themeNames.dark');
     const active = this.themeLibrary.themes().find(t => t.id === this.themeLibrary.activeId());
-    return active?.title ?? 'Custom Theme';
+    return active?.title ?? this.translations.translate('settings.themeNames.custom');
   });
 
   /**
@@ -282,7 +288,9 @@ export class SettingsComponent {
     // The draft now matches the service again: it may follow external changes.
     this.serverUrlDirty = false;
     this.serverUrlInput.set(this.defaultServerAddress());
-    this.showToast(url ? `Connected to ${url}` : 'Connected');
+    this.showToast(url
+      ? this.translations.translate('settings.notifications.serverConnected', { url })
+      : this.translations.translate('settings.notifications.serverConnectedLocal'));
     this.checkServerStatus();
   }
 
@@ -319,7 +327,7 @@ export class SettingsComponent {
     // `serverUrl` is now empty, so this falls back to the page's own origin —
     // the server the app just went back to.
     this.serverUrlInput.set(this.defaultServerAddress());
-    this.showToast('Disconnected');
+    this.showToast(this.translations.translate('settings.notifications.serverDisconnected'));
     this.checkServerStatus();
   }
 
@@ -351,6 +359,8 @@ export class SettingsComponent {
 
   /** Card/overlay title: built-in presets show Light/Dark instead of the preset title. */
   themeCardTitle(theme: ThemeLibraryEntry): string {
+    if (theme.builtinKey === 'default') return this.translations.translate('settings.themeNames.light');
+    if (theme.builtinKey === 'dark') return this.translations.translate('settings.themeNames.dark');
     return theme.displayTitle ?? theme.title;
   }
 
@@ -394,13 +404,19 @@ export class SettingsComponent {
   applyLibraryTheme(theme: ThemeLibraryEntry) {
     if (theme.builtinKey) {
       this.setTheme(theme.builtinKey);
-      this.notification.showNotification(`"${this.themeCardTitle(theme)}" applied`, 'success');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.themeApplied', { theme: this.themeCardTitle(theme) }),
+        'success',
+      );
       this.closePreview();
       return;
     }
     if (this.themeLibrary.apply(theme.id)) {
       this.settingsService.currentTheme.set('custom');
-      this.notification.showNotification(`"${theme.title}" applied`, 'success');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.themeApplied', { theme: theme.title }),
+        'success',
+      );
       this.closePreview();
     }
   }
@@ -408,12 +424,15 @@ export class SettingsComponent {
   deleteTheme(theme: ThemeLibraryEntry, event?: Event) {
     event?.stopPropagation();
     if (theme.builtinKey) return;
-    if (!confirm(`Delete "${theme.title}" from the theme library?`)) return;
+    if (!confirm(this.translations.translate('settings.confirm.deleteTheme', { name: theme.title }))) return;
     void this.themeLibrary.remove(theme.id);
     if (this.previewTheme()?.id === theme.id) {
       this.closePreview();
     }
-    this.notification.showNotification(`"${theme.title}" deleted`, 'info');
+    this.notification.showNotification(
+      this.translations.translate('settings.notifications.themeDeleted', { theme: theme.title }),
+      'info',
+    );
   }
 
   @HostListener('document:keydown.escape')
@@ -459,13 +478,19 @@ export class SettingsComponent {
   /** Restores the Editor (UI typography) group to the app defaults. */
   resetUiTextDefaults() {
     this.settingsService.resetUiTypography();
-    this.notification.showNotification('Editor text settings restored to defaults', 'info');
+    this.notification.showNotification(
+      this.translations.translate('settings.notifications.editorDefaultsRestored'),
+      'info',
+    );
   }
 
   /** Restores the Terminal group to the app defaults. */
   resetTerminalTextDefaults() {
     this.settingsService.resetTerminalTypography();
-    this.notification.showNotification('Terminal text settings restored to defaults', 'info');
+    this.notification.showNotification(
+      this.translations.translate('settings.notifications.terminalDefaultsRestored'),
+      'info',
+    );
   }
 
   onNotificationDurationChange(event: Event) {
@@ -484,7 +509,10 @@ export class SettingsComponent {
   onLocaleChange(locale: string): void {
     void this.settingsService.setLocale(locale).catch(error => {
       const detail = error instanceof Error ? error.message : String(error);
-      this.notification.showNotification(`Failed to change language: ${detail}`, 'error');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.languageChangeFailed', { detail }),
+        'error',
+      );
     });
   }
 
@@ -567,17 +595,25 @@ export class SettingsComponent {
    */
   async uninstallAgent(agent: AgentStatusInfo): Promise<void> {
     if (this.uninstallingAgentId()) return;
-    if (!confirm(`Uninstall "${agent.name}"? Its configuration will be removed from ~/.clover/acp.json.`)) return;
+    if (!confirm(this.translations.translate('settings.confirm.uninstallAgent', { name: agent.name }))) return;
 
     this.uninstallingAgentId.set(agent.id);
     this.agentsError.set(null);
     try {
       await this.sseService.uninstallAgent(agent.id);
       this.acp.installedAgents.update(list => list.filter(a => a.id !== agent.id));
-      this.notification.showNotification(`"${agent.name}" uninstalled`, 'success');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentUninstalled', { name: agent.name }),
+        'success',
+      );
     } catch (error) {
       this.agentsError.set((error as Error).message);
-      this.notification.showNotification(`Uninstall failed: ${(error as Error).message}`, 'error');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentUninstallFailed', {
+          detail: (error as Error).message,
+        }),
+        'error',
+      );
     } finally {
       this.uninstallingAgentId.set(null);
     }
@@ -604,12 +640,12 @@ export class SettingsComponent {
 
   agentStatusLabel(status: AgentRuntimeStatus): string {
     switch (status) {
-      case 'connected': return 'Connected';
-      case 'starting': return 'Starting...';
-      case 'unavailable': return 'Unavailable';
-      case 'offline': return 'Offline';
-      case 'available': return 'Available';
-      default: return 'Checking...';
+      case 'connected': return 'settings.agents.status.connected';
+      case 'starting': return 'settings.agents.status.starting';
+      case 'unavailable': return 'settings.agents.status.unavailable';
+      case 'offline': return 'settings.agents.status.offline';
+      case 'available': return 'settings.agents.status.available';
+      default: return 'settings.agents.status.checking';
     }
   }
 
@@ -684,7 +720,10 @@ export class SettingsComponent {
       if (job.status !== 'succeeded') {
         this.agentsError.set(job.error ?? `Install failed for ${agentConfig.name}`);
       } else {
-        this.notification.showNotification(`"${agentConfig.name}" installed`, 'success');
+        this.notification.showNotification(
+          this.translations.translate('settings.notifications.agentInstalled', { name: agentConfig.name }),
+          'success',
+        );
       }
 
       // Refresh the list either way; on success the agent is registered
@@ -692,7 +731,12 @@ export class SettingsComponent {
       await this.loadAgents();
     } catch (error) {
       this.agentsError.set((error as Error).message);
-      this.notification.showNotification(`Install failed: ${(error as Error).message}`, 'error');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentInstallFailed', {
+          detail: (error as Error).message,
+        }),
+        'error',
+      );
     } finally {
       this.installingAgentId.set(null);
       this.installStatusLine.set(null);
@@ -709,20 +753,28 @@ export class SettingsComponent {
     const name = this.editingDiskAgent?.name
       ?? this.acp.installedAgents().find(a => a.id === agentId)?.name
       ?? agentId;
-    if (!confirm(`Delete "${name}"? Its configuration will be removed from ~/.clover/acp.json.`)) return;
+    if (!confirm(this.translations.translate('settings.confirm.deleteAgent', { name }))) return;
 
     this.uninstallingAgentId.set(agentId);
     this.agentsError.set(null);
     try {
       await this.sseService.uninstallAgent(agentId);
       this.acp.installedAgents.update(list => list.filter(a => a.id !== agentId));
-      this.notification.showNotification(`"${name}" deleted`, 'success');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentDeleted', { name }),
+        'success',
+      );
       this.diskDialogVisible = false;
       this.editingDiskAgent = null;
       await this.loadAgents();
     } catch (error) {
       this.agentsError.set((error as Error).message);
-      this.notification.showNotification(`Delete failed: ${(error as Error).message}`, 'error');
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentDeleteFailed', {
+          detail: (error as Error).message,
+        }),
+        'error',
+      );
     } finally {
       this.uninstallingAgentId.set(null);
     }
@@ -760,11 +812,19 @@ export class SettingsComponent {
           env: request.env,
           description: request.description,
         });
-        this.notification.showNotification(`"${request.name}" updated`, 'success');
+        this.notification.showNotification(
+          this.translations.translate('settings.notifications.agentUpdated', { name: request.name }),
+          'success',
+        );
         await this.loadAgents();
       } catch (error) {
         this.agentsError.set((error as Error).message);
-        this.notification.showNotification(`Update failed: ${(error as Error).message}`, 'error');
+        this.notification.showNotification(
+          this.translations.translate('settings.notifications.agentUpdateFailed', {
+            detail: (error as Error).message,
+          }),
+          'error',
+        );
       }
       return;
     }

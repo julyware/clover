@@ -54,9 +54,233 @@
         }
     },
     "settings": {
+        "categories": {
+            "advanced": "高级",
+            "appearance": "外观",
+            "general": "常规"
+        },
+        "advanced": {
+            "title": "高级设置"
+        },
         "language": {
             "label": "语言",
             "description": "更改应用程序的显示语言"
+        },
+        "common": {
+            "back": "返回",
+            "cancel": "取消",
+            "delete": "删除",
+            "ok": "确定",
+            "resetDefaults": "恢复默认值",
+            "resetTextSettings": "将{{section}}文本设置恢复为默认值"
+        },
+        "confirm": {
+            "deleteTheme": "确定要从主题库中删除“{{name}}”吗？",
+            "deleteAgent": "确定要删除“{{name}}”吗？其配置将从 ~/.clover/acp.json 中移除。",
+            "uninstallAgent": "确定要卸载“{{name}}”吗？其配置将从 ~/.clover/acp.json 中移除。"
+        },
+        "general": {
+            "title": "常规设置",
+            "serverUrl": {
+                "label": "服务器 URL",
+                "description": "用于连接本地或远程服务器的 URL 地址"
+            },
+            "connect": "连接",
+            "disconnect": "断开连接",
+            "serverStatus": {
+                "label": "服务器状态",
+                "description": "本地或远程服务器的连接状态"
+            },
+            "status": {
+                "connected": "已连接",
+                "disconnected": "未连接",
+                "checking": "检查中..."
+            },
+            "testing": "测试中...",
+            "testConnection": "测试连接",
+            "autoRefresh": {
+                "label": "自动刷新",
+                "description": "检测到更改时自动刷新已打开的文件"
+            },
+            "notificationDuration": {
+                "label": "通知自动关闭",
+                "description": "通知自动消失前的秒数（0 表示永不关闭）"
+            }
+        },
+        "agents": {
+            "label": "Agents",
+            "description": "由本地服务器预热的 ACP Agents",
+            "addAgent": "+ 添加 Agent",
+            "installFromRegistry": "+ 从 ACP 注册表安装...",
+            "installFromRegistryDescription": "从 ACP 注册表安装 Agent",
+            "addFromDisk": "+ 从磁盘添加 Agent...",
+            "addFromDiskDescription": "从本地文件系统添加 Agent",
+            "version": "版本 {{version}}",
+            "cli": "CLI",
+            "notInstalled": "未安装",
+            "removeConfiguration": "从 ~/.clover/acp.json 中移除此 Agent 的配置",
+            "editConfiguration": "编辑此 Agent 的可执行文件路径和参数",
+            "uninstalling": "正在卸载",
+            "uninstall": "卸载",
+            "checking": "检查中...",
+            "checkNow": "立即检查",
+            "loading": "正在加载 Agents...",
+            "noneAvailable": "没有可用的 Agent",
+            "status": {
+                "connected": "已连接",
+                "starting": "正在启动...",
+                "unavailable": "不可用",
+                "offline": "离线",
+                "available": "可用",
+                "checking": "检查中..."
+            }
+        },
+        "appearance": {
+            "title": "外观"
+        },
+        "theme": {
+            "title": "主题",
+            "currentTheme": "当前主题：",
+            "currentThemeDescription": "当前应用使用的主题",
+            "library": "主题库",
+            "generateWithAi": "+ 使用 AI 生成主题",
+            "libraryDescription": "内置预设和从生成器保存的主题。点击主题可预览并应用",
+            "emptyLibrary": "还没有保存的主题。生成主题后，点击“添加到主题库”即可保存。",
+            "preview": "预览 {{name}}",
+            "deleteNamed": "删除 {{name}}",
+            "delete": "删除主题",
+            "previous": "上一个主题",
+            "next": "下一个主题",
+            "welcome": "欢迎页",
+            "chat": "聊天",
+            "apply": "应用"
+        },
+        "themeGroups": {
+            "builtIn": "内置"
+        },
+        "themeNames": {
+            "light": "浅色",
+            "dark": "深色",
+            "custom": "自定义主题"
+        },
+        "themeCategories": {
+            "cartoon": "卡通",
+            "anime": "动漫",
+            "dominant": "醒目",
+            "anime-2d": "二维动漫",
+            "solid": "纯色",
+            "guofeng": "中国古典风",
+            "clear": "清爽",
+            "aesthetic": "美学风格",
+            "inspiring": "励志",
+            "individual": "个性",
+            "scenery": "风景",
+            "fresh": "清新",
+            "animal": "动物",
+            "art": "艺术与设计",
+            "car": "汽车",
+            "color": "色彩",
+            "entertainment": "娱乐",
+            "game": "游戏",
+            "nature": "自然与风景",
+            "other": "其他"
+        },
+        "editor": {
+            "title": "编辑器",
+            "fontFamily": {
+                "label": "界面字体",
+                "description": "应用界面使用的字体"
+            },
+            "fontSize": {
+                "label": "界面字号",
+                "description": "界面的基础字号（px）"
+            },
+            "lineHeight": {
+                "label": "行高",
+                "description": "文本内容的行高倍数"
+            }
+        },
+        "terminal": {
+            "title": "终端",
+            "fontFamily": {
+                "label": "终端字体",
+                "description": "集成终端使用的字体"
+            },
+            "fontSize": {
+                "label": "终端字号",
+                "description": "集成终端中的字体大小（px）"
+            }
+        },
+        "notifications": {
+            "themeApplied": "已应用主题“{{theme}}”",
+            "themeDeleted": "已删除主题“{{theme}}”",
+            "editorDefaultsRestored": "编辑器文本设置已恢复为默认值",
+            "terminalDefaultsRestored": "终端文本设置已恢复为默认值",
+            "serverConnected": "已连接到 {{url}}",
+            "serverConnectedLocal": "已连接",
+            "serverDisconnected": "已断开连接",
+            "languageChangeFailed": "切换语言失败：{{detail}}",
+            "agentUninstalled": "已卸载“{{name}}”",
+            "agentUninstallFailed": "卸载失败：{{detail}}",
+            "agentInstalled": "已安装“{{name}}”",
+            "agentInstallFailed": "安装失败：{{detail}}",
+            "agentDeleted": "已删除“{{name}}”",
+            "agentDeleteFailed": "删除失败：{{detail}}",
+            "agentUpdated": "已更新“{{name}}”",
+            "agentUpdateFailed": "更新失败：{{detail}}"
+        }
+    },
+    "dialogs": {
+        "addAgent": {
+            "addTitle": "从磁盘添加 Agent",
+            "editTitle": "编辑磁盘 Agent",
+            "path": "ACP Agent 路径",
+            "pathPlaceholder": "Agent 可执行文件或启动脚本的路径",
+            "browse": "浏览...",
+            "displayName": "显示名称",
+            "displayNamePlaceholder": "默认使用文件名",
+            "arguments": "参数",
+            "optional": "（可选）",
+            "argumentsPlaceholder": "例如：--acp | -y @scope/pkg --acp | （可选）",
+            "argumentsHint": "可选。参数以空格分隔；含空格的值请用引号括起来。",
+            "environmentVariables": "环境变量",
+            "environmentPlaceholder": "例如：API_KEY=abc123, DEBUG=1 | （可选）",
+            "environmentHint": "可选。多个 KEY=value 项用逗号分隔；第一个 = 用于分隔键和值。",
+            "deleteTitle": "删除此 Agent 及其配置",
+            "saveChanges": "保存更改",
+            "addButton": "添加 Agent"
+        },
+        "acpRegistry": {
+            "title": "从 ACP 注册表安装",
+            "searchPlaceholder": "搜索 Agent...",
+            "loading": "正在从 ACP 注册表加载 Agents…",
+            "installing": "正在安装...",
+            "install": "安装",
+            "noAgents": "未找到 Agent",
+            "passMcpServers": "传递自定义 MCP 服务器"
+        },
+        "remoteServer": {
+            "title": "连接到服务器",
+            "serverUrl": "服务器 URL",
+            "description": "要连接的本地或远程服务器 URL。断开连接后将返回到提供此页面的服务器。",
+            "recent": "最近使用",
+            "useHistory": "使用 {{url}}",
+            "removeHistory": "移除 {{url}}",
+            "removeHistoryLabel": "从历史记录中移除",
+            "current": "当前：",
+            "thisPageServer": "当前页面所在的服务器",
+            "connecting": "正在连接...",
+            "errors": {
+                "enterAddress": "请输入要连接的服务器地址。",
+                "httpOnly": "地址必须以 http:// 或 https:// 开头",
+                "noResponse": "服务器 {{url}} 无响应",
+                "connectFailed": "连接服务器失败",
+                "disconnectFailed": "切换回本地服务器失败"
+            },
+            "notifications": {
+                "connected": "已连接到 {{url}}",
+                "switchedToLocal": "已切换回本地服务器"
+            }
         }
     }
 }

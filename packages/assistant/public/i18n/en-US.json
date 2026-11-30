@@ -54,9 +54,233 @@
         }
     },
     "settings": {
+        "categories": {
+            "advanced": "Advanced",
+            "appearance": "Appearance",
+            "general": "General"
+        },
+        "advanced": {
+            "title": "Advanced Settings"
+        },
         "language": {
             "label": "Language",
             "description": "Change the display language"
+        },
+        "common": {
+            "back": "Back",
+            "cancel": "Cancel",
+            "delete": "Delete",
+            "ok": "OK",
+            "resetDefaults": "Reset to defaults",
+            "resetTextSettings": "Reset {{section}} text settings to defaults"
+        },
+        "confirm": {
+            "deleteTheme": "Delete \"{{name}}\" from the theme library?",
+            "deleteAgent": "Delete \"{{name}}\"? Its configuration will be removed from ~/.clover/acp.json.",
+            "uninstallAgent": "Uninstall \"{{name}}\"? Its configuration will be removed from ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "General Settings",
+            "serverUrl": {
+                "label": "Server URL",
+                "description": "URL address for connecting to a local or remote server"
+            },
+            "connect": "Connect",
+            "disconnect": "Disconnect",
+            "serverStatus": {
+                "label": "Server Status",
+                "description": "Connection status of the local or remote server"
+            },
+            "status": {
+                "connected": "Connected",
+                "disconnected": "Disconnected",
+                "checking": "Checking..."
+            },
+            "testing": "Testing...",
+            "testConnection": "Test Connection",
+            "autoRefresh": {
+                "label": "Auto Refresh",
+                "description": "Automatically refresh opened files when changes are detected"
+            },
+            "notificationDuration": {
+                "label": "Notification Auto-Close",
+                "description": "Time in seconds before notifications auto-dismiss (0 = never)"
+            }
+        },
+        "agents": {
+            "label": "Agents",
+            "description": "ACP agents pre-warmed by the local server",
+            "addAgent": "+ Add Agent",
+            "installFromRegistry": "+ Install From ACP Registry...",
+            "installFromRegistryDescription": "Install an agent from the ACP registry",
+            "addFromDisk": "+ Add Agent From Disk...",
+            "addFromDiskDescription": "Add a local agent from the filesystem",
+            "version": "Version {{version}}",
+            "cli": "CLI",
+            "notInstalled": "not installed",
+            "removeConfiguration": "Remove this agent's configuration from ~/.clover/acp.json",
+            "editConfiguration": "Edit this agent's executable path and arguments",
+            "uninstalling": "Uninstalling",
+            "uninstall": "Uninstall",
+            "checking": "Checking...",
+            "checkNow": "Check Now",
+            "loading": "Loading agents...",
+            "noneAvailable": "No agents available",
+            "status": {
+                "connected": "Connected",
+                "starting": "Starting...",
+                "unavailable": "Unavailable",
+                "offline": "Offline",
+                "available": "Available",
+                "checking": "Checking..."
+            }
+        },
+        "appearance": {
+            "title": "Appearance"
+        },
+        "theme": {
+            "title": "Theme",
+            "currentTheme": "Current theme:",
+            "currentThemeDescription": "Theme currently applied to the app",
+            "library": "Theme Library",
+            "generateWithAi": "+ Generate themes using AI",
+            "libraryDescription": "Built-in presets and themes you saved from the generator. Click a theme to preview and apply it",
+            "emptyLibrary": "No saved themes yet. Generate a theme and click \"Add to Theme Library\" to save it here.",
+            "preview": "Preview {{name}}",
+            "deleteNamed": "Delete {{name}}",
+            "delete": "Delete theme",
+            "previous": "Previous theme",
+            "next": "Next theme",
+            "welcome": "Welcome",
+            "chat": "Chat",
+            "apply": "Apply"
+        },
+        "themeGroups": {
+            "builtIn": "Built-in"
+        },
+        "themeNames": {
+            "light": "Light",
+            "dark": "Dark",
+            "custom": "Custom Theme"
+        },
+        "themeCategories": {
+            "cartoon": "Cartoon",
+            "anime": "Anime",
+            "dominant": "Bold",
+            "anime-2d": "Anime 2D",
+            "solid": "Solid",
+            "guofeng": "Classical Chinese",
+            "clear": "Crisp",
+            "aesthetic": "Aesthetic",
+            "inspiring": "Motivational",
+            "individual": "Edgy",
+            "scenery": "Scenery",
+            "fresh": "Fresh",
+            "animal": "Animals",
+            "art": "Art & Design",
+            "car": "Cars",
+            "color": "Colors",
+            "entertainment": "Entertainment",
+            "game": "Games",
+            "nature": "Nature & Scenery",
+            "other": "Other"
+        },
+        "editor": {
+            "title": "Editor",
+            "fontFamily": {
+                "label": "UI Font Family",
+                "description": "Font used for the application interface"
+            },
+            "fontSize": {
+                "label": "UI Font Size",
+                "description": "Base font size for the interface (px)"
+            },
+            "lineHeight": {
+                "label": "Line Height",
+                "description": "Line height multiplier for text content"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Terminal Font Family",
+                "description": "Font used in the integrated terminal"
+            },
+            "fontSize": {
+                "label": "Terminal Font Size",
+                "description": "Font size in the integrated terminal (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" applied",
+            "themeDeleted": "\"{{theme}}\" deleted",
+            "editorDefaultsRestored": "Editor text settings restored to defaults",
+            "terminalDefaultsRestored": "Terminal text settings restored to defaults",
+            "serverConnected": "Connected to {{url}}",
+            "serverConnectedLocal": "Connected",
+            "serverDisconnected": "Disconnected",
+            "languageChangeFailed": "Failed to change language: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" uninstalled",
+            "agentUninstallFailed": "Uninstall failed: {{detail}}",
+            "agentInstalled": "\"{{name}}\" installed",
+            "agentInstallFailed": "Install failed: {{detail}}",
+            "agentDeleted": "\"{{name}}\" deleted",
+            "agentDeleteFailed": "Delete failed: {{detail}}",
+            "agentUpdated": "\"{{name}}\" updated",
+            "agentUpdateFailed": "Update failed: {{detail}}"
+        }
+    },
+    "dialogs": {
+        "addAgent": {
+            "addTitle": "Add Agent From Disk",
+            "editTitle": "Edit Agent (From Disk)",
+            "path": "ACP Agent Path",
+            "pathPlaceholder": "Path to the agent executable or shim",
+            "browse": "Browse...",
+            "displayName": "Display Name",
+            "displayNamePlaceholder": "Defaults to the file name",
+            "arguments": "Arguments",
+            "optional": "(optional)",
+            "argumentsPlaceholder": "e.g. --acp | -y @scope/pkg --acp | (optional)",
+            "argumentsHint": "Optional. Space separated; quote values containing spaces.",
+            "environmentVariables": "Environment Variables",
+            "environmentPlaceholder": "e.g. API_KEY=abc123, DEBUG=1 | (optional)",
+            "environmentHint": "Optional. Comma separated KEY=value pairs; the first = splits.",
+            "deleteTitle": "Delete this agent and remove its configuration",
+            "saveChanges": "Save Changes",
+            "addButton": "Add Agent"
+        },
+        "acpRegistry": {
+            "title": "Install From ACP Registry",
+            "searchPlaceholder": "Search agents...",
+            "loading": "Loading agents from ACP registry…",
+            "installing": "Installing...",
+            "install": "Install",
+            "noAgents": "No agents found",
+            "passMcpServers": "Pass custom MCP servers"
+        },
+        "remoteServer": {
+            "title": "Connect to Server",
+            "serverUrl": "Server URL",
+            "description": "URL of the local or remote server to connect to. Use Disconnect to go back to the server that hosts this page.",
+            "recent": "Recent",
+            "useHistory": "Use {{url}}",
+            "removeHistory": "Remove {{url}}",
+            "removeHistoryLabel": "Remove history entry",
+            "current": "Current:",
+            "thisPageServer": "This page's own server",
+            "connecting": "Connecting...",
+            "errors": {
+                "enterAddress": "Enter the address of the server to connect to.",
+                "httpOnly": "The address must start with http:// or https://",
+                "noResponse": "No server responded at {{url}}",
+                "connectFailed": "Failed to connect to the server",
+                "disconnectFailed": "Failed to switch to the local server"
+            },
+            "notifications": {
+                "connected": "Connected to {{url}}",
+                "switchedToLocal": "Switched back to the local server"
+            }
         }
     }
 }

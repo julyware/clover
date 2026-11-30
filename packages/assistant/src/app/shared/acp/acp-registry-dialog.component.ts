@@ -3,6 +3,8 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { HttpClient } from "@angular/common/http";
 import { AstModalComponent } from "../ast-modal/ast-modal.component";
+import { TranslatePipe } from "../i18n/translate.pipe";
+import { TranslationService } from "../i18n/translation.service";
 
 export interface AcpRegistryAgent {
   id: string;
@@ -31,12 +33,13 @@ const MIN_LOADING_DURATION = 350;
 @Component({
   selector: "app-acp-registry-dialog",
   standalone: true,
-  imports: [CommonModule, FormsModule, AstModalComponent],
+  imports: [CommonModule, FormsModule, AstModalComponent, TranslatePipe],
   templateUrl: "./acp-registry-dialog.component.html",
   styleUrls: ["./acp-registry-dialog.component.css"],
 })
 export class AcpRegistryDialogComponent {
   private http = inject(HttpClient);
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
 
   /** Parent-controlled visibility. */
   visible = input(false);

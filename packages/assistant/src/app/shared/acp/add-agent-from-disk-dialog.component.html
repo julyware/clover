@@ -1,55 +1,57 @@
+@let translationRevision = translationRevisionSignal();
+
 <ast-modal
   [visible]="visible()"
-  [title]="editing() ? 'Edit Agent (From Disk)' : 'Add Agent From Disk'"
+  [title]="(editing() ? 'dialogs.addAgent.editTitle' : 'dialogs.addAgent.addTitle') | translate: translationRevision"
   modalSize="large"
   [draggable]="false"
   (close)="closeDialog()"
 >
   <div class="ast-modal-body add-disk-dialog">
-    <label class="disk-field-label">ACP Agent Path <span class="disk-required">*</span></label>
+    <label class="disk-field-label">{{ 'dialogs.addAgent.path' | translate: translationRevision }} <span class="disk-required">*</span></label>
     <div class="disk-path-row">
       <input
         type="text"
         class="disk-input"
-        placeholder="Path to the agent executable or shim"
+        [placeholder]="'dialogs.addAgent.pathPlaceholder' | translate: translationRevision"
         [(ngModel)]="path"
       />
       <button class="btn btn-secondary disk-browse-btn" type="button" (click)="openBrowse()">
-        Browse...
+        {{ 'dialogs.addAgent.browse' | translate: translationRevision }}
       </button>
     </div>
 
-    <label class="disk-field-label">Display Name</label>
+    <label class="disk-field-label">{{ 'dialogs.addAgent.displayName' | translate: translationRevision }}</label>
     <input
       type="text"
       class="disk-input"
-      placeholder="Defaults to the file name"
+      [placeholder]="'dialogs.addAgent.displayNamePlaceholder' | translate: translationRevision"
       [(ngModel)]="displayName"
     />
 
     <label class="disk-field-label">
-      Arguments
-      <span class="disk-optional">(optional)</span>
+      {{ 'dialogs.addAgent.arguments' | translate: translationRevision }}
+      <span class="disk-optional">{{ 'dialogs.addAgent.optional' | translate: translationRevision }}</span>
     </label>
     <input
       type="text"
       class="disk-input"
-      placeholder="e.g. --acp   |   -y @scope/pkg --acp   |   (optional)"
+      [placeholder]="'dialogs.addAgent.argumentsPlaceholder' | translate: translationRevision"
       [(ngModel)]="argumentsText"
     />
-    <div class="disk-hint">Optional. Space separated; quote values containing spaces.</div>
+    <div class="disk-hint">{{ 'dialogs.addAgent.argumentsHint' | translate: translationRevision }}</div>
 
     <label class="disk-field-label">
-      Environment Variables
-      <span class="disk-optional">(optional)</span>
+      {{ 'dialogs.addAgent.environmentVariables' | translate: translationRevision }}
+      <span class="disk-optional">{{ 'dialogs.addAgent.optional' | translate: translationRevision }}</span>
     </label>
     <input
       type="text"
       class="disk-input"
-      placeholder="e.g. API_KEY=abc123, DEBUG=1   |   (optional)"
+      [placeholder]="'dialogs.addAgent.environmentPlaceholder' | translate: translationRevision"
       [(ngModel)]="envText"
     />
-    <div class="disk-hint">Optional. Comma separated KEY=value pairs; the first = splits.</div>
+    <div class="disk-hint">{{ 'dialogs.addAgent.environmentHint' | translate: translationRevision }}</div>
 
     <div class="disk-footer">
       @if (editing()) {
@@ -57,15 +59,15 @@
           class="btn btn-secondary disk-delete-btn"
           type="button"
           (click)="deleteAgent()"
-          title="Delete this agent and remove its configuration"
+          [title]="'dialogs.addAgent.deleteTitle' | translate: translationRevision"
         >
-          Delete
+          {{ 'settings.common.delete' | translate: translationRevision }}
         </button>
       }
       <button class="btn btn-secondary" type="button" (click)="submit()" [disabled]="!canConfirm()">
-        {{ editing() ? 'Save Changes' : 'Add Agent' }}
+        {{ (editing() ? 'dialogs.addAgent.saveChanges' : 'dialogs.addAgent.addButton') | translate: translationRevision }}
       </button>
-      <button class="btn btn-secondary" type="button" (click)="closeDialog()">Cancel</button>
+      <button class="btn btn-secondary" type="button" (click)="closeDialog()">{{ 'settings.common.cancel' | translate: translationRevision }}</button>
     </div>
   </div>
 </ast-modal>

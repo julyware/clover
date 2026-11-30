@@ -1,8 +1,10 @@
-import { Component, computed, effect, input, output, signal, viewChild } from "@angular/core";
+import { Component, computed, effect, inject, input, output, signal, viewChild } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AstModalComponent } from "../ast-modal/ast-modal.component";
 import { FilePickerDialogComponent } from "../file-picker-dialog/file-picker-dialog.component";
+import { TranslatePipe } from "../i18n/translate.pipe";
+import { TranslationService } from "../i18n/translation.service";
 
 /** Confirm 回调携带的请求体（editAgent 存在时为编辑模式，id 不可改）。 */
 export interface AddDiskAgentRequest {
@@ -76,11 +78,12 @@ function sanitizeId(path: string): string {
 @Component({
   selector: "app-add-agent-from-disk-dialog",
   standalone: true,
-  imports: [CommonModule, FormsModule, AstModalComponent, FilePickerDialogComponent],
+  imports: [CommonModule, FormsModule, AstModalComponent, FilePickerDialogComponent, TranslatePipe],
   templateUrl: "./add-agent-from-disk-dialog.component.html",
   styleUrls: ["./add-agent-from-disk-dialog.component.css"],
 })
 export class AddAgentFromDiskDialogComponent {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   /** Parent-controlled visibility. */
   readonly visible = input(false);
   /** 编辑模式：传入要编辑的 disk agent（id 固定，其余字段预填）。 */

@@ -58,9 +58,9 @@ export class SettingsService {
   private translationService = inject(TranslationService);
 
   readonly categories: SettingsCategory[] = [
-    { id: 'general', label: 'General', icon: '#icon-settings' },
-    { id: 'appearance', label: 'Appearance', icon: '#icon-appearance' },
-    { id: 'advanced', label: 'Advanced', icon: '#icon-advanced' },
+    { id: 'general', label: 'settings.categories.general', icon: '#icon-settings' },
+    { id: 'appearance', label: 'settings.categories.appearance', icon: '#icon-appearance' },
+    { id: 'advanced', label: 'settings.categories.advanced', icon: '#icon-advanced' },
   ];
 
   activeCategoryId = signal<string>('general');
