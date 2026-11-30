@@ -3,12 +3,82 @@
     "app": {
         "hello": "你好 {{value}}",
         "title": "翻译示例",
+        "apiEditor": {
+            "editTitle": "在编辑器中打开 API 数据",
+            "editApi": "编辑 API",
+            "send": "发送",
+            "none": "无",
+            "key": "键",
+            "value": "值",
+            "noParameters": "没有可用参数。",
+            "addNew": "新增",
+            "authorizationType": "授权类型",
+            "username": "用户名",
+            "password": "密码",
+            "token": "令牌",
+            "grantType": "授权类型",
+            "authorizationEndpoint": "授权端点",
+            "redirectUrl": "重定向 URL",
+            "tokenEndpoint": "令牌端点",
+            "clientId": "客户端 ID",
+            "clientSecret": "客户端密钥",
+            "scopes": "权限范围",
+            "generateToken": "生成令牌",
+            "contentType": "内容类型",
+            "sendingRequest": "正在发送请求...",
+            "cancel": "取消",
+            "responseBody": "响应体",
+            "status": "状态",
+            "time": "耗时",
+            "back": "返回",
+            "save": "保存",
+            "escapeHint": "按 ESC 键退出",
+            "tabs": {
+                "parameters": "参数",
+                "headers": "请求头",
+                "auth": "授权",
+                "body": "请求体"
+            },
+            "auth": {
+                "noAuth": "无授权",
+                "basicAuth": "基本授权",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "授权码",
+                "implicit": "隐式授权",
+                "passwordCredentials": "资源所有者密码凭据",
+                "clientCredentials": "客户端凭据"
+            },
+            "clientAuthentication": {
+                "label": "客户端身份验证",
+                "headers": "在请求头中发送凭据",
+                "body": "在请求体中发送凭据"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "输入关键字进行筛选",
+            "newApi": "新建 API",
+            "newFile": "新建文件",
+            "newFolder": "新建文件夹",
+            "openInFileExplorer": "在文件资源管理器中打开",
+            "delete": "删除",
+            "rename": "重命名",
+            "duplicate": "复制",
+            "shareOnCommunity": "分享到社区"
+        },
+        "tabs": {
+            "newTab": "新建标签页",
+            "closeAll": "关闭全部",
+            "closeOthers": "关闭其他"
+        },
         "common": {
             "close": "关闭",
             "export": "导出",
             "import": "导入",
             "clear": "清除",
-            "remove": "移除"
+            "remove": "移除",
+            "selectValue": "选择或输入值"
         },
         "layout": {
             "agentFirst": "Agent 优先",

@@ -1,8 +1,10 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, afterNextRender, output, viewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, afterNextRender, computed, inject, output, viewChild } from '@angular/core';
 import { CoreService } from '../../core.service';
 import { AstDraggableComponent } from '../ast-draggable/ast-draggable.component';
 import { AstTabComponent } from '../ast-tab/ast-tab.component';
 import { AstTabGroupComponent } from '../ast-tab/ast-tab-group/ast-tab-group.component';
+import { TranslationService } from '../i18n/translation.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
 
 import { FormsModule } from '@angular/forms';
 import { AstSelectComponent } from '../ast-select/ast-select.component';
@@ -19,62 +21,72 @@ import { json } from "@codemirror/lang-json";
     '(keydown)': 'saveApi($event)'
   },
   standalone: true,
-  imports: [FormsModule, AstSelectComponent, AstTabGroupComponent, AstTabComponent]
+  imports: [FormsModule, AstSelectComponent, AstTabGroupComponent, AstTabComponent, TranslatePipe]
 })
 export class AstApiComponent extends AstDraggableComponent implements OnInit, AfterViewInit {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
+
   reqEditorContainerView = viewChild<ElementRef<HTMLElement>>('reqEditorContainer');
   editApiSourceCodeContainerView = viewChild<ElementRef<HTMLElement>>('editApiSourceCodeContainer');
   @Input() apiInfo: any;
   readonly saved = output();
 
-  auths = [
-    {
-      value: "No Auth"
-    },
-    {
-      value: "Basic Auth",
-      parameters: [
-        {
-          name: "userName",
-          value: ""
-        },
-        {
-          name: "password",
-          value: ""
-        }
-      ]
-    },
-    {
-      value: "OAuth 2.0"
-    }
-  ]
+  auths = computed(() => {
+    this.translationRevisionSignal();
+    return [
+      {
+        value: "No Auth",
+        displayName: this.translations.translate('app.apiEditor.auth.noAuth'),
+      },
+      {
+        value: "Basic Auth",
+        displayName: this.translations.translate('app.apiEditor.auth.basicAuth'),
+        parameters: [
+          {
+            name: "userName",
+            value: ""
+          },
+          {
+            name: "password",
+            value: ""
+          }
+        ]
+      },
+      {
+        value: "OAuth 2.0",
+        displayName: this.translations.translate('app.apiEditor.auth.oauth2'),
+      }
+    ];
+  });
 
-  grantTypes = [
-    { value: "authorization_code" },
-    { value: "Implicit" },
-    { value: "Resource Owner Password Credentials" },
-    { value: "client_credentials" }
-  ]
+  grantTypes = computed(() => {
+    this.translationRevisionSignal();
+    return [
+      { value: "authorization_code", displayName: this.translations.translate('app.apiEditor.grantTypes.authorizationCode') },
+      { value: "Implicit", displayName: this.translations.translate('app.apiEditor.grantTypes.implicit') },
+      { value: "Resource Owner Password Credentials", displayName: this.translations.translate('app.apiEditor.grantTypes.passwordCredentials') },
+      { value: "client_credentials", displayName: this.translations.translate('app.apiEditor.grantTypes.clientCredentials') },
+    ];
+  });
 
-  clientAuthenticationOpts = [
-    { value: "Headers", displayName: "Send credentials in headers" },
-    { value: "Body", displayName: "Send credentials in body" }
-  ]
+  clientAuthenticationOpts = computed(() => {
+    this.translationRevisionSignal();
+    return [
+      { value: "Headers", displayName: this.translations.translate('app.apiEditor.clientAuthentication.headers') },
+      { value: "Body", displayName: this.translations.translate('app.apiEditor.clientAuthentication.body') },
+    ];
+  });
 
-  consumeOpts = [
-    {
-      value: "None"
-    },
-    {
-      value: "application/json"
-    },
-    {
-      value: "application/xml"
-    },
-    {
-      value: "application/x-www-form-urlencoded"
-    }
-  ]
+  consumeOpts = computed(() => {
+    this.translationRevisionSignal();
+    return [
+      { value: "None", displayName: this.translations.translate('app.apiEditor.none') },
+      { value: "application/json" },
+      { value: "application/xml" },
+      { value: "application/x-www-form-urlencoded" },
+    ];
+  });
 
   rawQueryOrPathParasCount = 0;
   rawHeaderParasCount = 0;

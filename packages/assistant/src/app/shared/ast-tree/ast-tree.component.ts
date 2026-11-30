@@ -6,6 +6,8 @@ import { HttpClient, HttpEventType } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { CoreService } from '../../core.service';
 import { LocalServerService } from '../local-server/local-server.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
   selector: '[ast-tree]',
@@ -15,9 +17,11 @@ import { LocalServerService } from '../local-server/local-server.service';
   host: {
     '(contextmenu)': 'showContextMenu({evt: $event, item: null})' // 监听组件根元素的右键菜单事件
   },
-  imports: [FormsModule, AstMenuComponent]
+  imports: [FormsModule, AstMenuComponent, TranslatePipe]
 })
 export class AstTreeComponent implements OnInit, OnChanges, AfterViewInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
+
   editorItemRefs = viewChildren<ElementRef<HTMLDivElement>>('editorItemRef');
   data = model<Array<AstTreeNode>>([])
   readonly isSearch = input(false);
