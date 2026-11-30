@@ -1095,6 +1095,18 @@
         "localFiles": "Local Files"
     },
     "dialogs": {
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover is an all-in-one AI workspace for developers, bringing code editing, agent collaboration and tool use together in a single workspace.",
+            "license": "License",
+            "repository": "Repository",
+            "checkUpdate": "Check for updates",
+            "checking": "Checking…",
+            "upToDate": "You are up to date",
+            "available": "Version {{version}} is available",
+            "download": "Download",
+            "checkFailed": "Check failed, please try again later"
+        },
         "importProject": {
             "title": "Import API",
             "fromApiDefinition": "From API Definition",

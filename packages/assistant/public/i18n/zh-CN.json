@@ -1095,6 +1095,18 @@
         "localFiles": "本地文件"
     },
     "dialogs": {
+        "about": {
+            "version": "版本 {{version}}",
+            "description": "Clover 是一款面向开发者的一体化 AI 工作台，将代码编辑、Agent 协作与工具调用整合在同一个工作空间中。",
+            "license": "许可证",
+            "repository": "开源仓库",
+            "checkUpdate": "检查新版本",
+            "checking": "正在检查…",
+            "upToDate": "当前已是最新版本",
+            "available": "发现新版本 {{version}}",
+            "download": "前往下载",
+            "checkFailed": "检查失败，请稍后重试"
+        },
         "importProject": {
             "title": "导入 API",
             "fromApiDefinition": "从 API 定义导入",
