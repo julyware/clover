@@ -3,17 +3,17 @@
   <span>由于访问{{url&&coreService.extractBasePath(url)}}使用的是HTTPS不安全证书，请先点击【前往“隐私设置错误”页面开启强制访问】，完成强制确认继续访问。</span>
 </x-dialog> -->
 
-<ast-modal [title]="'Tips:your connection is not private, and cannot fetch API'"  [visible]="visible" (close)="close()">
+@let translationRevision = translationRevisionSignal();
+<ast-modal [title]="'legacy.privacy.title' | translate: translationRevision" [visible]="visible" (close)="close()">
   <div class="ast-modal-body">
     <div class="ast-privacy-dialog-body">
-      <span>This server could not prove that it is {{url&&coreService.extractBasePath(url)}}; its security certificate is not trusted by your computer's operating system. This may be caused by a misconfiguration or an attacker intercepting your connection.
-        Click button of visit privacy error page, and continue to visit.</span>
+      <span>{{ 'legacy.privacy.description' | translate: { host: url ? coreService.extractBasePath(url) : '' }: translationRevision }}</span>
     </div>
   </div>
   <div class="ast-describe-btns">
-    <button type="button" class="confirm-button" (click)="goToPrivacySettingPage()">Visit privacy error page</button>
+    <button type="button" class="confirm-button" (click)="goToPrivacySettingPage()">{{ 'legacy.privacy.visitPage' | translate: translationRevision }}</button>
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancel()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>

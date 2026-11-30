@@ -1,6 +1,7 @@
+@let translationRevision = translationRevisionSignal();
 <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
   <div data-layer="ProjectName-cnr" class="ProjectnameCnr ast-projectname-cnr">
-    <div data-layer="ProjectName" class="Projectname ast-projectname">Environment:</div>
+    <div data-layer="ProjectName" class="Projectname ast-projectname">{{ 'legacy.server.environment' | translate: translationRevision }}</div>
   </div>
   <div data-layer="quickly-bars" class="QuicklyBars ast-quickly-bars">
     <!-- 这个 div 添加了 tabindex="0"，可以触发 blur -->
@@ -14,21 +15,19 @@
     </div>
     <div ast-menu [(isOpen)]="isOpen" [menuInitiator]="menuInitiator" (mouseentermenu)="mouseentermenu($event)" (mouseleavemenu)="mouseleavemenu($event)" 
         class="more-btn-dropdown-content ast-right-menu">
-      <div data-layer="Add Server" class="AddServer ast-menu-every-item" (click)="addServerDlg()"><span>Add
-          Server</span></div>
+      <div data-layer="Add Server" class="AddServer ast-menu-every-item" (click)="addServerDlg()"><span>{{ 'legacy.server.addServer' | translate: translationRevision }}</span></div>
       <div data-layer="Delete Sever" class="DeleteSever ast-menu-every-item" (click)="deleteServerDlg()">
-        <span>Delete Sever</span>
+        <span>{{ 'legacy.server.deleteServer' | translate: translationRevision }}</span>
       </div>
-      <div data-layer="Add Service" class="AddService ast-menu-every-item" (click)="addServiceDlg()"><span>Add
-          Service</span></div>
+      <div data-layer="Add Service" class="AddService ast-menu-every-item" (click)="addServiceDlg()"><span>{{ 'legacy.service.addService' | translate: translationRevision }}</span></div>
       <div data-layer="Delete Service" class="DeleteService ast-menu-every-item" (click)="deleteServiceDlg()">
-        <span>Delete Service</span>
+        <span>{{ 'legacy.service.deleteService' | translate: translationRevision }}</span>
       </div>
       <div data-layer="Reset Service" class="ResetService ast-menu-every-item" (click)="resetServiceDlg()">
-        <span>Reset Service</span>
+        <span>{{ 'legacy.service.resetService' | translate: translationRevision }}</span>
       </div>
       <div data-layer="Exit" class="Exit ast-menu-every-item" (click)="clearAuthorize(currentServer)">
-        <span>Exit</span>
+        <span>{{ 'legacy.authorize.signOut' | translate: translationRevision }}</span>
       </div>
     </div>
   </div>
@@ -39,17 +38,17 @@
 @if (currentServer && currentServer.data != null && shouldAuthorize) {
 <div id="aside_basic_info" class="ast-server-auth-panel">
   <form class="example-form ast-server-auth-form">
-    <label>Login</label>
-    <input placeholder="username" name="username"
+    <label>{{ 'legacy.authorize.login' | translate: translationRevision }}</label>
+    <input [placeholder]="'legacy.authorize.username' | translate: translationRevision" name="username"
       class="ast-server-auth-input"
       [(ngModel)]="currentServer.data.userName" autocomplete="off">
-    <input placeholder="password" name="password" type="password"
+    <input [placeholder]="'legacy.authorize.password' | translate: translationRevision" name="password" type="password"
       class="ast-server-auth-input"
       [(ngModel)]="currentServer.data.passwd" autocomplete="off">
     <div class="ast-server-auth-actions">
       <button mat-button color="primary" id="confirm_authorize_id" name="confirm_authorize_id"
         class="ast-server-auth-btn"
-        (click)="confirmAuthorize(currentServer)">{{authorizeBtnLabel}}</button>
+        (click)="confirmAuthorize(currentServer)">{{ 'legacy.authorize.title' | translate: translationRevision }}</button>
       <br>
     </div>
   </form>

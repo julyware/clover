@@ -11,6 +11,8 @@ import { ThemeService } from '../../theme.service';
 import { ThemeLibraryService } from '../../theme-library.service';
 import { NotificationService } from '../notification/notification.service';
 import { ThemePreviewSvgComponent, ThemePreviewVariant } from './theme-preview-svg.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 /** Ordered list of previews cycled through by the overlay navigation. */
 const PREVIEW_VARIANTS: ThemePreviewVariant[] = ['welcome', 'chat'];
@@ -18,12 +20,13 @@ const PREVIEW_VARIANTS: ThemePreviewVariant[] = ['welcome', 'chat'];
 @Component({
   selector: 'app-a2ui-json-renderer',
   standalone: true,
-  imports: [CommonModule, SurfaceComponent, FormatMessagePipe, ThemePreviewSvgComponent],
+  imports: [CommonModule, SurfaceComponent, FormatMessagePipe, ThemePreviewSvgComponent, TranslatePipe],
   templateUrl: './a2ui-json-renderer.component.html',
   styleUrls: ['./a2ui-json-renderer.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class A2uiJsonRendererComponent implements AfterViewInit, OnDestroy {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   content = input<string>('');
 
   themeApply = output<Record<string, any>>();

@@ -662,6 +662,8 @@
             }
         },
         "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
             "allStepsCollapsed": "All steps collapsed",
             "allStepsExpanded": "All steps expanded",
             "interrupted": "Interrupted",
@@ -829,6 +831,79 @@
             "copyFailed": "Failed to copy the session ID to the clipboard."
         }
     },
+    "legacy": {
+        "authorize": {
+            "title": "Authorize",
+            "username": "username",
+            "password": "password",
+            "login": "Login",
+            "signOut": "Sign out"
+        },
+        "service": {
+            "addTitle": "Add service",
+            "deleteTitle": "Delete service",
+            "resetTitle": "Confirm to reset service",
+            "name": "Service Name",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Route Name",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Publish port",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Publish URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Spec URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Add Service",
+            "deleteService": "Delete Service",
+            "resetService": "Reset Service"
+        },
+        "server": {
+            "environment": "Environment:",
+            "addTitle": "Add server",
+            "deleteTitle": "Delete server",
+            "scheme": "Scheme",
+            "ip": "IP",
+            "port": "Port",
+            "noServers": "No servers.",
+            "addServer": "Add Server",
+            "deleteServer": "Delete Server"
+        },
+        "fileInput": {
+            "dropHint": "Drag & drop your folder or file here",
+            "or": "or",
+            "openFolder": "Open Folder",
+            "browseFiles": "Browse Files",
+            "clearSelection": "Clear Selection",
+            "noFileSelected": "No file selected",
+            "apiUnsupported": "The File System Access API is not supported in this browser."
+        },
+        "privacy": {
+            "title": "Tips: your connection is not private, and cannot fetch API",
+            "description": "This server could not prove that it is {{host}}; its security certificate is not trusted by your computer's operating system. This may be caused by a misconfiguration or an attacker intercepting your connection. Click the privacy error page button to continue.",
+            "visitPage": "Visit privacy error page"
+        },
+        "preview": {
+            "previous": "Previous preview",
+            "next": "Next preview"
+        },
+        "rag": {
+            "searchResults": "Search results",
+            "hitCount": "{{count}} hits",
+            "insertCitation": "Insert citation into the chat",
+            "cite": "Cite",
+            "relevanceFeedback": "Relevance feedback",
+            "relevant": "This result is relevant",
+            "irrelevant": "This result is irrelevant",
+            "showFullText": "Show full text",
+            "collapse": "Collapse",
+            "indexed": "Indexed into knowledge base",
+            "chunkCount": "{{count}} chunks",
+            "documents": "Knowledge base documents",
+            "docCount": "{{count}} docs",
+            "deleted": "Deleted from knowledge base",
+            "documentNotFound": "Document not found in knowledge base"
+        }
+    },
     "common": {
         "loading": "Loading…",
         "loadingEllipsis": "Loading...",
@@ -839,16 +914,36 @@
         "copy": "Copy",
         "open": "Open",
         "cancel": "Cancel",
+        "confirm": "Confirm",
         "refresh": "Refresh",
         "close": "Close",
         "export": "Export",
         "import": "Import",
         "clear": "Clear",
-        "remove": "Remove"
+        "remove": "Remove",
+        "save": "Save"
     },
     "managers": {
         "mcp": {
             "sourcesAria": "MCP server sources",
+            "deprecated": "deprecated",
+            "deprecatedTitle": "This server version is deprecated",
+            "installed": "installed",
+            "installedTitle": "A local server with this name already exists",
+            "openProject": "Open",
+            "openProjectPage": "Open project page",
+            "officialRegistryLink": "official MCP registry",
+            "type": "Type",
+            "name": "Name",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Letters, numbers, hyphens, underscores only",
+            "description": "Description",
+            "descriptionPlaceholder": "Optional summary",
+            "command": "Command",
+            "arguments": "Arguments",
+            "commaSeparated": "Comma-separated.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
             "configured": "Configured",
             "officialRegistry": "Official Registry",
             "addServer": "Add Server",
@@ -872,6 +967,18 @@
         },
         "skill": {
             "sourcesAria": "Skill sources",
+            "filterPlaceholder": "Filter skills by name or description…",
+            "filterAria": "Filter catalog skills",
+            "loadingCatalogs": "Loading skill catalogs…",
+            "name": "Name",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Letters, numbers, hyphens, underscores only",
+            "description": "Description",
+            "descriptionPlaceholder": "Optional summary",
+            "content": "Content",
+            "contentPlaceholder": "Prompt text…",
+            "installed": "installed",
+            "installedTitle": "A local skill with this name already exists",
             "configured": "Configured",
             "httpCatalog": "HTTP Catalog",
             "addSkill": "Add Skill",
@@ -925,6 +1032,13 @@
             },
             "eval": {
                 "hitRate": "Hit rate",
+                "running": "running…",
+                "noResult": "no result",
+                "cited": "cited",
+                "overall": "Overall:",
+                "relevant": "Relevant",
+                "mixed": "Mixed",
+                "irrelevant": "Irrelevant",
                 "retrievals": "{{count}} retrievals",
                 "citedRate": "Cited rate",
                 "proportionCited": "Proportion cited",

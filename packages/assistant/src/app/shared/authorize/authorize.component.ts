@@ -3,15 +3,18 @@ import { Component, EventEmitter, OnInit, Output, inject } from '@angular/core';
 import { ConfigService, CoreService } from '../../core.service';
 import { FormsModule } from '@angular/forms';
 import { AstModalComponent } from '../ast-modal/ast-modal.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
     selector: 'app-authorize',
     templateUrl: './authorize.component.html',
     styleUrls: ['./authorize.component.css'],
     standalone: true,
-    imports: [AstModalComponent, FormsModule]
+    imports: [AstModalComponent, FormsModule, TranslatePipe]
 })
 export class AuthorizeComponent implements OnInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   private coreService = inject(CoreService);
   private http = inject(HttpClient);
 

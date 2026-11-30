@@ -1,11 +1,12 @@
+@let translationRevision = translationRevisionSignal();
 <section class="file-upload-section" id="dropZone">
     <div class="file-icon">📁</div>
-    <p>Drag & drop your folder or file here</p>
-    <p>or</p>
-    <div data-layer="open-folder-btn" class="file-input-label ast-file-input-open-folder" (click)="openFolder()">Open Folder</div>
-    <div data-layer="open-file-btn" class="file-input-label" (click)="openFileInContent()">Browse Files</div>
+    <p>{{ 'legacy.fileInput.dropHint' | translate: translationRevision }}</p>
+    <p>{{ 'legacy.fileInput.or' | translate: translationRevision }}</p>
+    <div data-layer="open-folder-btn" class="file-input-label ast-file-input-open-folder" (click)="openFolder()">{{ 'legacy.fileInput.openFolder' | translate: translationRevision }}</div>
+    <div data-layer="open-file-btn" class="file-input-label" (click)="openFileInContent()">{{ 'legacy.fileInput.browseFiles' | translate: translationRevision }}</div>
     @if(isFileSelected) {
-      <button class="action-button clear-button" (click)="clearFileSelect()">Clear Selection</button>
+      <button class="action-button clear-button" (click)="clearFileSelect()">{{ 'legacy.fileInput.clearSelection' | translate: translationRevision }}</button>
     }
 
     <div class="fileName">{{fileNameDisplay}}</div>

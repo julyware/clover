@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { AcpService } from './acp.service';
 import type { RagExtractResult, RagDocumentInfo, RagSearchHit } from './tool-call-info.pipe';
 import { RagMetricsService, type RagHitFeedback } from '../rag/rag-metrics.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 /** Excerpt length shown before a hit is expanded to its full chunk text. */
 const HIT_EXCERPT_LENGTH = 220;
@@ -18,10 +20,12 @@ const HIT_EXCERPT_LENGTH = 220;
   selector: 'app-rag-result',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe],
   templateUrl: './rag-result.component.html',
   styleUrls: ['./rag-result.component.css'],
 })
 export class RagResultComponent {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   private readonly acpService = inject(AcpService);
   private readonly metrics = inject(RagMetricsService);
 

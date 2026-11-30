@@ -662,6 +662,8 @@
             }
         },
         "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
             "allStepsCollapsed": "已折叠所有步骤",
             "allStepsExpanded": "已展开所有步骤",
             "interrupted": "已中断",
@@ -829,6 +831,79 @@
             "copyFailed": "复制 Session ID 到剪贴板失败。"
         }
     },
+    "legacy": {
+        "authorize": {
+            "title": "授权",
+            "username": "用户名",
+            "password": "密码",
+            "login": "登录",
+            "signOut": "退出"
+        },
+        "service": {
+            "addTitle": "添加服务",
+            "deleteTitle": "删除服务",
+            "resetTitle": "确认重置服务",
+            "name": "服务名称",
+            "namePlaceholder": "服务名称",
+            "routeName": "路由名称",
+            "routeNamePlaceholder": "路由名称",
+            "publishPort": "发布端口",
+            "publishPortPlaceholder": "发布端口",
+            "publishUrl": "发布 URL",
+            "publishUrlPlaceholder": "发布 URL",
+            "specUrl": "规范 URL",
+            "specUrlPlaceholder": "规范 URL",
+            "addService": "添加服务",
+            "deleteService": "删除服务",
+            "resetService": "重置服务"
+        },
+        "server": {
+            "environment": "环境：",
+            "addTitle": "添加服务器",
+            "deleteTitle": "删除服务器",
+            "scheme": "协议",
+            "ip": "IP",
+            "port": "端口",
+            "noServers": "没有服务器。",
+            "addServer": "添加服务器",
+            "deleteServer": "删除服务器"
+        },
+        "fileInput": {
+            "dropHint": "将文件夹或文件拖放到此处",
+            "or": "或",
+            "openFolder": "打开文件夹",
+            "browseFiles": "浏览文件",
+            "clearSelection": "清除所选内容",
+            "noFileSelected": "未选择文件",
+            "apiUnsupported": "当前浏览器不支持文件系统访问 API。"
+        },
+        "privacy": {
+            "title": "提示：连接不是私密连接，无法获取 API",
+            "description": "此服务器无法证明它是 {{host}}；您的操作系统不信任其安全证书。这可能是配置错误，也可能是有攻击者拦截了您的连接。请点击隐私错误页面按钮继续访问。",
+            "visitPage": "访问隐私错误页面"
+        },
+        "preview": {
+            "previous": "上一个预览",
+            "next": "下一个预览"
+        },
+        "rag": {
+            "searchResults": "搜索结果",
+            "hitCount": "{{count}} 条结果",
+            "insertCitation": "将引用插入聊天",
+            "cite": "引用",
+            "relevanceFeedback": "相关性反馈",
+            "relevant": "此结果相关",
+            "irrelevant": "此结果不相关",
+            "showFullText": "显示全文",
+            "collapse": "收起",
+            "indexed": "已写入知识库",
+            "chunkCount": "{{count}} 个分块",
+            "documents": "知识库文档",
+            "docCount": "{{count}} 个文档",
+            "deleted": "已从知识库删除",
+            "documentNotFound": "知识库中未找到文档"
+        }
+    },
     "common": {
         "loading": "加载中…",
         "loadingEllipsis": "加载中...",
@@ -839,16 +914,36 @@
         "copy": "复制",
         "open": "打开",
         "cancel": "取消",
+        "confirm": "确认",
         "refresh": "刷新",
         "close": "关闭",
         "export": "导出",
         "import": "导入",
         "clear": "清除",
-        "remove": "移除"
+        "remove": "移除",
+        "save": "保存"
     },
     "managers": {
         "mcp": {
             "sourcesAria": "MCP 服务来源",
+            "deprecated": "已弃用",
+            "deprecatedTitle": "此服务版本已弃用",
+            "installed": "已安装",
+            "installedTitle": "已存在同名本地服务",
+            "openProject": "打开",
+            "openProjectPage": "打开项目页面",
+            "officialRegistryLink": "官方 MCP 注册表",
+            "type": "类型",
+            "name": "名称",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "仅允许字母、数字、连字符和下划线",
+            "description": "描述",
+            "descriptionPlaceholder": "可选摘要",
+            "command": "命令",
+            "arguments": "参数",
+            "commaSeparated": "以逗号分隔。",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
             "configured": "已配置",
             "officialRegistry": "官方注册表",
             "addServer": "添加服务",
@@ -872,6 +967,18 @@
         },
         "skill": {
             "sourcesAria": "Skill 来源",
+            "filterPlaceholder": "按名称或描述筛选 Skill…",
+            "filterAria": "筛选目录 Skill",
+            "loadingCatalogs": "正在加载 Skill 目录…",
+            "name": "名称",
+            "namePlaceholder": "my-skill",
+            "nameHint": "仅允许字母、数字、连字符和下划线",
+            "description": "描述",
+            "descriptionPlaceholder": "可选摘要",
+            "content": "内容",
+            "contentPlaceholder": "提示词文本…",
+            "installed": "已安装",
+            "installedTitle": "已存在同名本地 Skill",
             "configured": "已配置",
             "httpCatalog": "HTTP 目录",
             "addSkill": "添加 Skill",
@@ -925,6 +1032,13 @@
             },
             "eval": {
                 "hitRate": "命中率",
+                "running": "运行中…",
+                "noResult": "无结果",
+                "cited": "已引用",
+                "overall": "总体：",
+                "relevant": "相关",
+                "mixed": "混合",
+                "irrelevant": "不相关",
                 "retrievals": "{{count}} 次检索",
                 "citedRate": "引用率",
                 "proportionCited": "被引用的比例",

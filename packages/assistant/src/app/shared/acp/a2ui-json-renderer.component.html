@@ -17,19 +17,20 @@
   }
 </div>
 
+@let translationRevision = translationRevisionSignal();
 <!-- Rendered via CDK Overlay (TemplatePortal) so it escapes the virtual
      scroll wrapper, whose inline transform would otherwise become the
      containing block for this fixed-position lightbox. -->
 <ng-template #zoomOverlay>
   @if (zoomedPreview(); as variant) {
     <div class="a2ui-screenshot-overlay" (click)="zoomedPreview.set(null)">
-      <button type="button" class="a2ui-preview-nav a2ui-preview-nav--prev" aria-label="Previous preview" (click)="stepPreview(-1, $event)">
+      <button type="button" class="a2ui-preview-nav a2ui-preview-nav--prev" [attr.aria-label]="'legacy.preview.previous' | translate: translationRevision" (click)="stepPreview(-1, $event)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
       </button>
       <div class="a2ui-preview-stage">
         <app-theme-preview-svg [variant]="variant" [palette]="previewPalette()" class="a2ui-preview-zoom" />
       </div>
-      <button type="button" class="a2ui-preview-nav a2ui-preview-nav--next" aria-label="Next preview" (click)="stepPreview(1, $event)">
+      <button type="button" class="a2ui-preview-nav a2ui-preview-nav--next" [attr.aria-label]="'legacy.preview.next' | translate: translationRevision" (click)="stepPreview(1, $event)">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>

@@ -1,44 +1,45 @@
-<ast-modal [title]="'Add server'" [visible]="addServerVisible" (close)="close()">
+@let translationRevision = translationRevisionSignal();
+<ast-modal [title]="'legacy.server.addTitle' | translate: translationRevision" [visible]="addServerVisible" (close)="close()">
   <div class="ast-modal-body">
     <form class="flat-form">
       <div class="field">
-        <label for="Scheme">Scheme</label>
+        <label for="Scheme">{{ 'legacy.server.scheme' | translate: translationRevision }}</label>
         <ast-select [data]="dataList" [inputValue]="data.scheme"></ast-select>
       </div>
 
       <div class="field">
-        <label for="IP">IP</label>
+        <label for="IP">{{ 'legacy.server.ip' | translate: translationRevision }}</label>
         <input id="IP" type="text" placeholder="127.0.0.1" name="IP" [(ngModel)]="data.ip" autocomplete="off" />
       </div>
 
       <div class="field">
-        <label for="Port">Port</label>
+        <label for="Port">{{ 'legacy.server.port' | translate: translationRevision }}</label>
         <input id="Port" type="text" placeholder="4200" name="Port" [(ngModel)]="data.port" autocomplete="off" />
       </div>
     </form>
   </div>
   <div class="ast-describe-btns">
-    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
-    <button type="button" class="btn btn-primary" (click)="confirm()">Confirm</button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">{{ 'common.cancel' | translate: translationRevision }}</button>
+    <button type="button" class="btn btn-primary" (click)="confirm()">{{ 'common.confirm' | translate: translationRevision }}</button>
   </div>
 </ast-modal>
 
-<ast-modal [title]="'Delete server'" [visible]="deleteServerVisible" (visibleChange)="visibleChangeDeleteDlg($event)" (close)="close()">
+<ast-modal [title]="'legacy.server.deleteTitle' | translate: translationRevision" [visible]="deleteServerVisible" (visibleChange)="visibleChangeDeleteDlg($event)" (close)="close()">
   <div class="ast-modal-body">
     <div class="ast-server-manager-delete-body">
       <ul class="ast-server-manager-list">
         @for (server of servers; track server) {
           <li class="ast-server-manager-row">
             <span class="ast-server-manager-name">{{ server.text }}</span>
-            <button type="button" class="btn btn-ghost btn-danger" (click)="deleteAction(server)">Delete</button>
+            <button type="button" class="btn btn-ghost btn-danger" (click)="deleteAction(server)">{{ 'common.delete' | translate: translationRevision }}</button>
           </li>
         } @empty {
-          <li class="ast-server-manager-empty">No servers.</li>
+          <li class="ast-server-manager-empty">{{ 'legacy.server.noServers' | translate: translationRevision }}</li>
         }
       </ul>
     </div>
   </div>
   <div class="ast-describe-btns">
-    <button type="button" class="btn btn-secondary" (click)="cancel()">Cancel</button>
+    <button type="button" class="btn btn-secondary" (click)="cancel()">{{ 'common.cancel' | translate: translationRevision }}</button>
   </div>
 </ast-modal>

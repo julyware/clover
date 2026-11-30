@@ -2,15 +2,18 @@ import { Component, OnInit, inject, viewChild } from '@angular/core';
 // import { XPlace } from '@ng-nest/ui/core';
 import { AstModalComponent } from '../ast-modal/ast-modal.component';
 import { ConfigService, CoreService } from '../../core.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
     selector: 'app-privacy-error-dialog',
     templateUrl: './privacy-error-dialog.component.html',
     styleUrls: ['./privacy-error-dialog.component.css'],
     standalone: true,
-    imports: [AstModalComponent]
+    imports: [AstModalComponent, TranslatePipe]
 })
 export class PrivacyErrorDialogComponent implements OnInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   coreService = inject(CoreService);
 
   readonly astModal = viewChild(AstModalComponent);

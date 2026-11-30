@@ -1,27 +1,28 @@
-<ast-modal [title]="'Authorize'"   [visible]="visible" (close)="close()">
+@let translationRevision = translationRevisionSignal();
+<ast-modal [title]="'legacy.authorize.title' | translate: translationRevision" [visible]="visible" (close)="close()">
   <div class="ast-modal-body">
     <form class="flat-form">
-      <label for="username">username:</label>
-      <input type="text" placeholder="username" name="username" [(ngModel)]="data.userName"
+      <label for="username">{{ 'legacy.authorize.username' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.authorize.username' | translate: translationRevision" name="username" [(ngModel)]="data.userName"
         autocomplete="off">
 
-      <label for="password">password:</label>
-      <input type="text"  placeholder="password" name="password" [(ngModel)]="data.passwd"
+      <label for="password">{{ 'legacy.authorize.password' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.authorize.password' | translate: translationRevision" name="password" [(ngModel)]="data.passwd"
         autocomplete="off">
     </form>
   </div>
   <div class="ast-describe-btns">
     <button type="submit" data-layer="confirm-btn" class="ConfirmBtn ast-confirm-btn" (click)="confirm()">
-      <div data-layer="Confirm" class="Confirm ast-confirm">Confirm</div>
+      <div data-layer="Confirm" class="Confirm ast-confirm">{{ 'common.confirm' | translate: translationRevision }}</div>
     </button>
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancel()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>
 
 
-<ast-modal [title]="'Authorize'"   [visible]="visible" (close)="close()">
+<ast-modal [title]="'legacy.authorize.title' | translate: translationRevision" [visible]="visible" (close)="close()">
   <div class="ast-modal-body">
     <div class="ast-authorize-tip-body">
       <span>{{contentTip}}</span>
@@ -29,7 +30,7 @@
   </div>
   <div class="ast-describe-btns">
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancelTipDlg()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>

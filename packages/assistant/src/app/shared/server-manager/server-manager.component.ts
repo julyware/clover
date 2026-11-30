@@ -5,15 +5,18 @@ import { ConfigService, CoreService } from '../../core.service';
 import { FormsModule } from '@angular/forms';
 import { AstModalComponent } from '../ast-modal/ast-modal.component';
 import { AstSelectComponent } from '../ast-select/ast-select.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
     selector: 'app-server-manager',
     templateUrl: './server-manager.component.html',
     styleUrls: ['./server-manager.component.css'],
     standalone: true,
-    imports: [AstModalComponent, FormsModule, AstSelectComponent]
+    imports: [AstModalComponent, FormsModule, AstSelectComponent, TranslatePipe]
 })
 export class ServerManagerComponent implements OnInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   private coreService = inject(CoreService);
   private http = inject(HttpClient);
 

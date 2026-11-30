@@ -1,32 +1,33 @@
-<ast-modal [title]="'Add service'" [visible]="addServiceVisible" (close)="close()">
+@let translationRevision = translationRevisionSignal();
+<ast-modal [title]="'legacy.service.addTitle' | translate: translationRevision" [visible]="addServiceVisible" (close)="close()">
   <div class="ast-modal-body">
     <form class="flat-form">
-      <label for="serviceName">Service Name:</label>
-      <input type="text" placeholder="ServiceName" name="serviceName" [(ngModel)]="data.serviceRoute.serviceName"
+      <label for="serviceName">{{ 'legacy.service.name' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.service.namePlaceholder' | translate: translationRevision" name="serviceName" [(ngModel)]="data.serviceRoute.serviceName"
         autocomplete="off">
 
-      <label for="routeName">Route Name:</label>
-      <input type="text"  placeholder="RouteName" name="routeName" [(ngModel)]="data.serviceRoute.routeName"
+      <label for="routeName">{{ 'legacy.service.routeName' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.service.routeNamePlaceholder' | translate: translationRevision" name="routeName" [(ngModel)]="data.serviceRoute.routeName"
         autocomplete="off">
 
-      <label for="publishPort">publishPort:</label>
-      <input type="text"  placeholder="publishPort" name="publishPort" [(ngModel)]="data.serviceRoute.publishPort"
+      <label for="publishPort">{{ 'legacy.service.publishPort' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.service.publishPortPlaceholder' | translate: translationRevision" name="publishPort" [(ngModel)]="data.serviceRoute.publishPort"
         autocomplete="off">
 
-      <label for="publishUrl">publishUrl:</label>
-      <input type="text"  placeholder="publishUrl" name="publishUrl" [(ngModel)]="data.serviceRoute.publishUrl"
+      <label for="publishUrl">{{ 'legacy.service.publishUrl' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.service.publishUrlPlaceholder' | translate: translationRevision" name="publishUrl" [(ngModel)]="data.serviceRoute.publishUrl"
         autocomplete="off">
 
-      <label for="specUrl">specUrl:</label>
-      <input type="text"  placeholder="specUrl" name="specUrl" [(ngModel)]="data.serviceRoute.specUrl" autocomplete="off">
+      <label for="specUrl">{{ 'legacy.service.specUrl' | translate: translationRevision }}:</label>
+      <input type="text" [placeholder]="'legacy.service.specUrlPlaceholder' | translate: translationRevision" name="specUrl" [(ngModel)]="data.serviceRoute.specUrl" autocomplete="off">
     </form>
   </div>
   <div class="ast-describe-btns">
     <button type="submit" data-layer="confirm-btn" class="ConfirmBtn ast-confirm-btn" (click)="confirm()">
-      <div data-layer="Confirm" class="Confirm ast-confirm">Confirm</div>
+      <div data-layer="Confirm" class="Confirm ast-confirm">{{ 'common.confirm' | translate: translationRevision }}</div>
     </button>
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancel()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>
@@ -34,23 +35,23 @@
 
 
 
-<ast-modal [title]="'Delete service'"  [visible]="deleteServiceVisible" (close)="close()">
+<ast-modal [title]="'legacy.service.deleteTitle' | translate: translationRevision" [visible]="deleteServiceVisible" (close)="close()">
   <div class="ast-modal-body">
     <div>
         @for (service of services; track service) {
           <ul class="ast-service-list">
             <li><span class="ast-service-name">{{service.routeName}}</span><button (click)="deleteAction(service)"
-          class="ast-service-delete-btn">Delete</button></li>
+          class="ast-service-delete-btn">{{ 'common.delete' | translate: translationRevision }}</button></li>
         </ul>
       }
     </div>
   </div>
   <div class="ast-describe-btns">
     <button type="submit" data-layer="confirm-btn" class="ConfirmBtn ast-confirm-btn" (click)="confirm()">
-      <div data-layer="Confirm" class="Confirm ast-confirm">Confirm</div>
+      <div data-layer="Confirm" class="Confirm ast-confirm">{{ 'common.confirm' | translate: translationRevision }}</div>
     </button>
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancel()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>
@@ -58,7 +59,7 @@
 
 
 
-<ast-modal [title]="'Confirm to reset service'"  [visible]="resetServiceVisible" (close)="close()">
+<ast-modal [title]="'legacy.service.resetTitle' | translate: translationRevision" [visible]="resetServiceVisible" (close)="close()">
   <div class="ast-modal-body">
       <div>
         @for (service of services; track service) {
@@ -70,10 +71,10 @@
   </div>
   <div class="ast-describe-btns">
     <button type="submit" data-layer="confirm-btn" class="ConfirmBtn ast-confirm-btn" (click)="confirm()">
-      <div data-layer="Confirm" class="Confirm ast-confirm">Confirm</div>
+      <div data-layer="Confirm" class="Confirm ast-confirm">{{ 'common.confirm' | translate: translationRevision }}</div>
     </button>
     <button type="submit" data-layer="cancel-btn" class="CancelBtn ast-cancel-btn" (click)="cancel()">
-      <div data-layer="Cancel" class="Cancel ast-cancel">Cancel</div>
+      <div data-layer="Cancel" class="Cancel ast-cancel">{{ 'common.cancel' | translate: translationRevision }}</div>
     </button>
   </div>
 </ast-modal>

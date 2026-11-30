@@ -78,11 +78,11 @@
         <input
           type="search"
           class="registry-search"
-          placeholder="Filter skills by name or description…"
+          [placeholder]="'managers.skill.filterPlaceholder' | translate: translationRevision"
           [(ngModel)]="catalogSearch"
           autocomplete="off"
           spellcheck="false"
-          aria-label="Filter catalog skills"
+          [attr.aria-label]="'managers.skill.filterAria' | translate: translationRevision"
         />
       </div>
 
@@ -104,7 +104,7 @@
             </li>
           }
         </ul>
-        <span class="skeleton-sr-only">Loading skill catalogs…</span>
+        <span class="skeleton-sr-only">{{ 'managers.skill.loadingCatalogs' | translate: translationRevision }}</span>
       } @else {
         @for (source of catalogSources; track source.url) {
           @if (source.error) {
@@ -134,7 +134,7 @@
                 </div>
                 <div class="item-actions">
                   @if (isInstalled(row.item)) {
-                    <span class="badge badge-installed" title="A local skill with this name already exists">installed</span>
+                    <span class="badge badge-installed" [title]="'managers.skill.installedTitle' | translate: translationRevision">{{ 'managers.skill.installed' | translate: translationRevision }}</span>
                   } @else {
                     <button
                       type="button"
@@ -167,7 +167,7 @@
         </div>
         <div class="form-body">
           <div class="field">
-            <label for="skill-name">Name</label>
+            <label for="skill-name">{{ 'managers.skill.name' | translate: translationRevision }}</label>
             <input
               id="skill-name"
               type="text"
@@ -176,48 +176,48 @@
               [disabled]="!!editingSkill || viewMode"
               [class.invalid]="!!nameError"
               pattern="[a-zA-Z0-9_-]+"
-              title="Letters, numbers, hyphens, underscores only"
+              [title]="'managers.skill.nameHint' | translate: translationRevision"
               autocomplete="off"
               spellcheck="false"
-              placeholder="my-skill"
+              [placeholder]="'managers.skill.namePlaceholder' | translate: translationRevision"
             />
             @if (nameError) {
               <p class="field-error" role="alert">{{ nameError }}</p>
             } @else {
-              <p class="field-hint">Letters, numbers, - and _ only.</p>
+              <p class="field-hint">{{ 'managers.skill.nameHint' | translate: translationRevision }}</p>
             }
           </div>
 
           <div class="field">
-            <label for="skill-desc">Description</label>
+            <label for="skill-desc">{{ 'managers.skill.description' | translate: translationRevision }}</label>
             <input
               id="skill-desc"
               type="text"
               [(ngModel)]="formData.description"
               [readonly]="viewMode"
               autocomplete="off"
-              placeholder="Optional summary"
+              [placeholder]="'managers.skill.descriptionPlaceholder' | translate: translationRevision"
             />
           </div>
 
           <div class="field">
-            <label for="skill-content">Content</label>
+            <label for="skill-content">{{ 'managers.skill.content' | translate: translationRevision }}</label>
             <textarea
               id="skill-content"
               [(ngModel)]="formData.content"
               rows="14"
               [readonly]="viewMode"
               spellcheck="false"
-              placeholder="Prompt text…"
+              [placeholder]="'managers.skill.contentPlaceholder' | translate: translationRevision"
             ></textarea>
           </div>
         </div>
         <div class="form-footer">
           @if (viewMode) {
-            <button type="button" class="btn btn-secondary" (click)="closeForm()">Close</button>
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">{{ 'common.close' | translate: translationRevision }}</button>
           } @else {
-            <button type="button" class="btn btn-secondary" (click)="closeForm()">Cancel</button>
-            <button type="button" class="btn btn-primary" (click)="saveSkill()">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="closeForm()">{{ 'common.cancel' | translate: translationRevision }}</button>
+            <button type="button" class="btn btn-primary" (click)="saveSkill()">{{ 'common.save' | translate: translationRevision }}</button>
           }
         </div>
       </div>

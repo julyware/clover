@@ -52,16 +52,16 @@
           <div class="eval-head">
             <span class="eval-query" [title]="record.query || ''">{{ record.query || '(untitled query)' }}</span>
             @if (record.pending) {
-              <span class="eval-tag pending-tag">running…</span>
+              <span class="eval-tag pending-tag">{{ 'managers.rag.eval.running' | translate: translationRevision }}</span>
             } @else if (record.error) {
-              <span class="eval-tag error-tag">no result</span>
+              <span class="eval-tag error-tag">{{ 'managers.rag.eval.noResult' | translate: translationRevision }}</span>
             } @else if ((record.hits?.length ?? 0) === 0) {
               <span class="eval-tag empty-tag">0 hits</span>
             } @else {
               <span class="eval-tag">{{ record.hits?.length }} hits</span>
             }
             @if (record.cited) {
-              <span class="eval-tag cited-tag">cited</span>
+              <span class="eval-tag cited-tag">{{ 'managers.rag.eval.cited' | translate: translationRevision }}</span>
             }
           </div>
 
@@ -76,11 +76,11 @@
           </div>
 
           <div class="eval-actions">
-            <span class="eval-actions-label">Overall:</span>
-            <button type="button" class="chip" [class.active]="record.feedback === 'relevant'" (click)="setFeedback(record, 'relevant')">Relevant</button>
-            <button type="button" class="chip" [class.active]="record.feedback === 'mixed'" (click)="setFeedback(record, 'mixed')">Mixed</button>
-            <button type="button" class="chip" [class.active]="record.feedback === 'irrelevant'" (click)="setFeedback(record, 'irrelevant')">Irrelevant</button>
-            <button type="button" class="btn btn-ghost btn-danger remove-btn" (click)="remove(record)">Remove</button>
+            <span class="eval-actions-label">{{ 'managers.rag.eval.overall' | translate: translationRevision }}</span>
+            <button type="button" class="chip" [class.active]="record.feedback === 'relevant'" (click)="setFeedback(record, 'relevant')">{{ 'managers.rag.eval.relevant' | translate: translationRevision }}</button>
+            <button type="button" class="chip" [class.active]="record.feedback === 'mixed'" (click)="setFeedback(record, 'mixed')">{{ 'managers.rag.eval.mixed' | translate: translationRevision }}</button>
+            <button type="button" class="chip" [class.active]="record.feedback === 'irrelevant'" (click)="setFeedback(record, 'irrelevant')">{{ 'managers.rag.eval.irrelevant' | translate: translationRevision }}</button>
+            <button type="button" class="btn btn-ghost btn-danger remove-btn" (click)="remove(record)">{{ 'common.remove' | translate: translationRevision }}</button>
           </div>
 
           @if ((record.hits?.length ?? 0) > 0) {
@@ -92,9 +92,9 @@
                   <span class="eval-hit-text">{{ hit.text }}</span>
                   <span class="eval-hit-feedback">
                     <button type="button" class="icon-btn" [class.active]="hitFeedback(citation(hit)) === 'up'"
-                            title="Relevant" (click)="rateHit(citation(hit), 'up')">👍</button>
+                            [title]="'managers.rag.eval.relevant' | translate: translationRevision" (click)="rateHit(citation(hit), 'up')">👍</button>
                     <button type="button" class="icon-btn" [class.active]="hitFeedback(citation(hit)) === 'down'"
-                            title="Irrelevant" (click)="rateHit(citation(hit), 'down')">👎</button>
+                            [title]="'managers.rag.eval.irrelevant' | translate: translationRevision" (click)="rateHit(citation(hit), 'down')">👎</button>
                   </span>
                 </li>
               }

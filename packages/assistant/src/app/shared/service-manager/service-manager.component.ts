@@ -6,15 +6,18 @@ import { ConfigService, CoreService, MicroserviceDataStatus } from '../../core.s
 
 import { FormsModule } from '@angular/forms';
 import { AstModalComponent } from '../ast-modal/ast-modal.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
     selector: 'app-service-manager',
     templateUrl: './service-manager.component.html',
     styleUrls: ['./service-manager.component.css'],
     standalone: true,
-    imports: [AstModalComponent, FormsModule]
+    imports: [AstModalComponent, FormsModule, TranslatePipe]
 })
 export class ServiceManagerComponent implements OnInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   private coreService = inject(CoreService);
   private http = inject(HttpClient);
 

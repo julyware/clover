@@ -7,15 +7,18 @@ import { ServiceManagerComponent } from '../service-manager/service-manager.comp
 import { FormsModule } from '@angular/forms';
 import { AstMenuComponent } from '../ast-menu/ast-menu.component';
 import { AstTreeNode, TreeNodeType } from '../model';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 @Component({
     selector: 'server-tree',
     templateUrl: './server.tree.component.html',
     styleUrls: ['./server.tree.component.css'],
     standalone: true,
-    imports: [AstMenuComponent, AstTreeComponent, FormsModule,  AuthorizeComponent, ServerManagerComponent, ServiceManagerComponent]
+    imports: [AstMenuComponent, AstTreeComponent, FormsModule, AuthorizeComponent, ServerManagerComponent, ServiceManagerComponent, TranslatePipe]
 })
 export class ServerTreeComponent implements OnInit, AfterViewInit {
+  protected readonly translationRevisionSignal = inject(TranslationService).revision;
   readonly serverManagerComponent = viewChild(ServerManagerComponent);
   readonly serviceManagerComponent = viewChild(ServiceManagerComponent);
   coreService = inject(CoreService);
