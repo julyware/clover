@@ -1,12 +1,14 @@
+@let translationRevision = translationRevisionSignal();
+
 <ast-modal
   [visible]="visible()"
-  title="Connect to Server"
+  [title]="'dialogs.remoteServer.title' | translate: translationRevision"
   modalSize="medium"
   [draggable]="false"
   (close)="close.emit()"
 >
   <div class="ast-modal-body remote-server-dialog">
-    <label class="rs-field-label" for="remote-server-url">Server URL</label>
+    <label class="rs-field-label" for="remote-server-url">{{ 'dialogs.remoteServer.serverUrl' | translate: translationRevision }}</label>
     <input
       id="remote-server-url"
       type="text"
@@ -17,15 +19,14 @@
       (keyup.enter)="connect()"
     />
     <div class="rs-hint">
-      URL of the local or remote server to connect to. Use Disconnect to go
-      back to the server that hosts this page.
+      {{ 'dialogs.remoteServer.description' | translate: translationRevision }}
     </div>
 
     <!-- Previously connected servers. Clicking one fills the input; the
          per-row delete button forgets it. -->
     @if (history().length > 0) {
       <div class="rs-history">
-        <div class="rs-history-label">Recent</div>
+        <div class="rs-history-label">{{ 'dialogs.remoteServer.recent' | translate: translationRevision }}</div>
         <div class="rs-history-list">
           @for (entry of history(); track entry) {
             <div class="rs-history-row">
@@ -33,7 +34,7 @@
                 class="rs-history-entry"
                 type="button"
                 (click)="useHistoryEntry(entry)"
-                [title]="'Use ' + entry"
+                [title]="'dialogs.remoteServer.useHistory' | translate: { url: entry }: translationRevision"
               >
                 {{ entry }}
               </button>
@@ -41,8 +42,8 @@
                 class="rs-history-remove"
                 type="button"
                 (click)="removeHistoryEntry(entry, $event)"
-                [title]="'Remove ' + entry"
-                aria-label="Remove history entry"
+                [title]="'dialogs.remoteServer.removeHistory' | translate: { url: entry }: translationRevision"
+                [attr.aria-label]="'dialogs.remoteServer.removeHistoryLabel' | translate: translationRevision"
               >
                 <svg width="12" height="12">
                   <use href="#icon-close-icon"></use>
@@ -59,8 +60,8 @@
     }
 
     <div class="rs-current">
-      <span class="rs-current-label">Current:</span>
-      <span class="rs-current-value">{{ currentUrl() || 'This page\'s own server' }}</span>
+      <span class="rs-current-label">{{ 'dialogs.remoteServer.current' | translate: translationRevision }}</span>
+      <span class="rs-current-value">{{ currentUrl() || ('dialogs.remoteServer.thisPageServer' | translate: translationRevision) }}</span>
     </div>
 
     <div class="rs-footer">
@@ -73,9 +74,9 @@
         (click)="onPrimaryAction()"
         [disabled]="connecting()"
       >
-        {{ connecting() ? 'Connecting...' : isConnected() ? 'Disconnect' : 'Connect' }}
+        {{ (connecting() ? 'dialogs.remoteServer.connecting' : isConnected() ? 'settings.general.disconnect' : 'settings.general.connect') | translate: translationRevision }}
       </button>
-      <button class="btn btn-secondary" type="button" (click)="close.emit()">Cancel</button>
+      <button class="btn btn-secondary" type="button" (click)="close.emit()">{{ 'settings.common.cancel' | translate: translationRevision }}</button>
     </div>
   </div>
 </ast-modal>

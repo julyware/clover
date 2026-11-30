@@ -6,7 +6,7 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="15 18 9 12 15 6"></polyline>
       </svg>
-      <span>Back</span>
+      <span>{{ 'settings.common.back' | translate: translationRevision }}</span>
     </div>
     @for (cat of categories; track cat.id) {
       <div
@@ -19,7 +19,7 @@
             <use [attr.href]="cat.icon"></use>
           </svg>
         }
-        <span>{{ cat.label }}</span>
+        <span>{{ cat.label | translate: translationRevision }}</span>
       </div>
     }
   </div>
@@ -27,7 +27,7 @@
   <div class="settings-content">
     @if (activeCategoryId() === 'general') {
       <div class="settings-section custom-scroll">
-        <h2 class="section-title">General Settings</h2>
+        <h2 class="section-title">{{ 'settings.general.title' | translate: translationRevision }}</h2>
 
         <!-- Language -->
         <div class="setting-item">
@@ -51,8 +51,8 @@
         <!-- Server URL -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="setting-server-url">Server URL</label>
-            <p class="setting-desc">URL address for connecting to a local or remote server</p>
+            <label class="setting-label" for="setting-server-url">{{ 'settings.general.serverUrl.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.general.serverUrl.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <div class="input-row">
@@ -70,7 +70,7 @@
                    app talks to the server that hosts this page, and flips to
                    "Disconnect" once a remote server is in use. -->
               <button class="btn btn btn-secondary" (click)="onPrimaryAction()">
-                {{ isServerConnected() ? 'Disconnect' : 'Connect' }}
+                {{ (isServerConnected() ? 'settings.general.disconnect' : 'settings.general.connect') | translate: translationRevision }}
               </button>
             </div>
             @if (serverUrlToast(); as toast) {
@@ -82,8 +82,8 @@
         <!-- Server Status -->
         <div class="setting-item">
           <div class="setting-info">
-            <span class="setting-label">Server Status</span>
-            <p class="setting-desc">Connection status of the local or remote server</p>
+            <span class="setting-label">{{ 'settings.general.serverStatus.label' | translate: translationRevision }}</span>
+            <p class="setting-desc">{{ 'settings.general.serverStatus.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <div class="status-row">
@@ -94,16 +94,16 @@
                 [class.status-unknown]="serverStatus() === 'unknown'"
               ></span>
               <span class="status-text">
-                {{ serverStatus() === 'connected' ? 'Connected'
-                  : serverStatus() === 'disconnected' ? 'Disconnected'
-                  : 'Checking...' }}
+                {{ (serverStatus() === 'connected' ? 'settings.general.status.connected'
+                  : serverStatus() === 'disconnected' ? 'settings.general.status.disconnected'
+                  : 'settings.general.status.checking') | translate: translationRevision }}
               </span>
               <button
                 class="btn btn-secondary"
                 (click)="testServerConnection()"
                 [disabled]="serverTesting()"
               >
-                {{ serverTesting() ? 'Testing...' : 'Test Connection' }}
+                {{ (serverTesting() ? 'settings.general.testing' : 'settings.general.testConnection') | translate: translationRevision }}
               </button>
             </div>
           </div>
@@ -112,15 +112,15 @@
         <!-- Agents -->
         <div class="setting-item agents-item">
           <div class="setting-info">
-            <span class="setting-label">Agents</span>
-            <p class="setting-desc">ACP agents pre-warmed by the local server</p>
+            <span class="setting-label">{{ 'settings.agents.label' | translate: translationRevision }}</span>
+            <p class="setting-desc">{{ 'settings.agents.description' | translate: translationRevision }}</p>
           </div>
           <div class="agents-actions">
             <button
               class="btn btn-secondary"
               (click)="toggleAgentMenu($event)"
             >
-              + Add Agent
+              {{ 'settings.agents.addAgent' | translate: translationRevision }}
             </button>
             <div
               ast-menu
@@ -130,12 +130,12 @@
               class="agent-add-dropdown ast-right-menu"
             >
               <div class="ast-menu-every-item agent-menu-item" (click)="openRegistryDialog()">
-                <div class="agent-menu-title">+ Install From ACP Registry...</div>
-                <div class="agent-menu-desc">Install an agent from the ACP registry</div>
+                <div class="agent-menu-title">{{ 'settings.agents.installFromRegistry' | translate: translationRevision }}</div>
+                <div class="agent-menu-desc">{{ 'settings.agents.installFromRegistryDescription' | translate: translationRevision }}</div>
               </div>
               <div class="ast-menu-every-item agent-menu-item" (click)="onAddAgentFromDisk()">
-                <div class="agent-menu-title">+ Add Agent From Disk...</div>
-                <div class="agent-menu-desc">Add a local agent from the filesystem</div>
+                <div class="agent-menu-title">{{ 'settings.agents.addFromDisk' | translate: translationRevision }}</div>
+                <div class="agent-menu-desc">{{ 'settings.agents.addFromDiskDescription' | translate: translationRevision }}</div>
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@
                     <div class="agent-name-row">
                       <span class="agent-name">{{ agent.name }}</span>
                       @if (agent.version) {
-                        <span class="agent-version" [title]="'Version ' + agent.version">v{{ agent.version }}</span>
+                        <span class="agent-version" [title]="'settings.agents.version' | translate: { version: agent.version }: translationRevision">v{{ agent.version }}</span>
                       }
                     </div>
                     <span class="agent-desc">{{ agent.description }}</span>
@@ -156,7 +156,8 @@
                       [class.agent-path-missing]="!agent.cliPath"
                       [title]="agentRunCommand(agent)"
                     >
-                      CLI: {{ agent.cliPath ? agentRunCommand(agent) : 'not installed' }}
+                      {{ 'settings.agents.cli' | translate: translationRevision }}:
+                      {{ agent.cliPath ? agentRunCommand(agent) : ('settings.agents.notInstalled' | translate: translationRevision) }}
                     </span>
                     @if (agent.error) {
                       <span class="agent-error" [title]="agent.error">{{ agent.error }}</span>
@@ -174,23 +175,23 @@
                     [class.status-unknown]="agent.status === 'unknown'"
                   >
                     <span class="agent-status-dot"></span>
-                    {{ agentStatusLabel(agent.status) }}
+                    {{ agentStatusLabel(agent.status) | translate: translationRevision }}
                   </span>
                   @if (agent.source === 'registry') {
                     <button
                       class="btn btn-secondary agent-uninstall-btn"
                       (click)="uninstallAgent(agent)"
                       [disabled]="uninstallingAgentId() !== null || installingAgentId() !== null || checkingAgentId() === agent.id"
-                      title="Remove this agent's configuration from ~/.clover/acp.json"
+                      [title]="'settings.agents.removeConfiguration' | translate: translationRevision"
                     >
-                      {{ uninstallingAgentId() === agent.id ? 'Uninstalling' : 'Uninstall' }}
+                      {{ (uninstallingAgentId() === agent.id ? 'settings.agents.uninstalling' : 'settings.agents.uninstall') | translate: translationRevision }}
                     </button>
                   } @else if (agent.source === 'disk') {
                     <button
                       class="btn agent-edit-btn"
                       (click)="onEditDiskAgent(agent)"
                       [disabled]="installingAgentId() !== null || uninstallingAgentId() !== null"
-                      title="Edit this agent's executable path and arguments"
+                      [title]="'settings.agents.editConfiguration' | translate: translationRevision"
                     >
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
@@ -207,12 +208,12 @@
                     (click)="checkNow(agent.id)"
                     [disabled]="checkingAgentId() === agent.id || agentsLoading() || installingAgentId() !== null"
                   >
-                    {{ checkingAgentId() === agent.id ? 'Checking...' : 'Check Now' }}
+                    {{ (checkingAgentId() === agent.id ? 'settings.agents.checking' : 'settings.agents.checkNow') | translate: translationRevision }}
                   </button>
                 </div>
               }
               @if (agentsLoading() && acp.installedAgents().length === 0) {
-                <p class="agents-hint">Loading agents...</p>
+                <p class="agents-hint">{{ 'settings.agents.loading' | translate: translationRevision }}</p>
               } @else if (acp.installedAgents().length === 0) {
                 <!-- Only for the empty list: a per-agent failure belongs on its
                      own row (see the agent-meta block above), where it is shown
@@ -220,7 +221,7 @@
                      whole list. What is left here is the list-level case — the
                      fetch itself failed, so there is no row to carry it. -->
                 <p class="agents-hint" [class.agents-error]="agentsError() !== null">
-                  {{ agentsError() ?? 'No agents available' }}
+                  {{ agentsError() ?? ('settings.agents.noneAvailable' | translate: translationRevision) }}
                 </p>
               }
             </div>
@@ -248,8 +249,8 @@
         <!-- Auto Refresh -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="setting-auto-refresh">Auto Refresh</label>
-            <p class="setting-desc">Automatically refresh opened files when changes are detected</p>
+            <label class="setting-label" for="setting-auto-refresh">{{ 'settings.general.autoRefresh.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.general.autoRefresh.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <label class="toggle-switch">
@@ -267,8 +268,8 @@
         <!-- Notification Duration -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="setting-notification-duration">Notification Auto-Close</label>
-            <p class="setting-desc">Time in seconds before notifications auto-dismiss (0 = never)</p>
+            <label class="setting-label" for="setting-notification-duration">{{ 'settings.general.notificationDuration.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.general.notificationDuration.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -287,18 +288,20 @@
 
     @if (activeCategoryId() === 'appearance') {
       <div class="settings-section custom-scroll">
-        <h2 class="section-title">Appearance</h2>
+        <h2 class="section-title">{{ 'settings.appearance.title' | translate: translationRevision }}</h2>
 
         <!-- Theme -->
         <div class="settings-group-header">
-          <h3 class="settings-group-title">Theme</h3>
+          <h3 class="settings-group-title">{{ 'settings.theme.title' | translate: translationRevision }}</h3>
         </div>
 
         <!-- Current Theme (read-only; Light/Dark live in the Built-in group below) -->
         <div class="setting-item">
           <div class="setting-info">
-            <span class="setting-label">Current theme: <span class="current-theme-value">{{ currentThemeTitle() }}</span></span>
-            <p class="setting-desc">Theme currently applied to the app</p>
+            <span class="setting-label">{{ 'settings.theme.currentTheme' | translate: translationRevision }}
+              <span class="current-theme-value">{{ currentThemeTitle() }}</span>
+            </span>
+            <p class="setting-desc">{{ 'settings.theme.currentThemeDescription' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <div class="current-theme">
@@ -313,15 +316,15 @@
         <div class="setting-item setting-item-stack">
           <div class="setting-info">
             <div class="setting-info-header">
-              <span class="setting-label">Theme Library</span>
-              <button class="btn btn-secondary" (click)="onGenerateCustomTheme()">+ Generate themes using AI</button>
+              <span class="setting-label">{{ 'settings.theme.library' | translate: translationRevision }}</span>
+              <button class="btn btn-secondary" (click)="onGenerateCustomTheme()">{{ 'settings.theme.generateWithAi' | translate: translationRevision }}</button>
             </div>
-            <p class="setting-desc">Built-in presets and themes you saved from the generator. Click a theme to preview and apply it</p>
+            <p class="setting-desc">{{ 'settings.theme.libraryDescription' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control setting-control-wide">
             @for (group of themeGroups(); track group.id) {
               <div class="theme-library-group">
-                <h3 class="theme-library-group-title">{{ group.label }}</h3>
+                <h3 class="theme-library-group-title">{{ group.labelKey | translate: translationRevision }}</h3>
                 <div class="theme-library-grid">
                   @for (theme of group.themes; track theme.id) {
                     <div
@@ -329,7 +332,7 @@
                       [class.active]="isThemeCardActive(theme)"
                       role="button"
                       tabindex="0"
-                      [attr.aria-label]="'Preview ' + themeCardTitle(theme)"
+                      [attr.aria-label]="'settings.theme.preview' | translate: { name: themeCardTitle(theme) }: translationRevision"
                       [attr.aria-pressed]="isThemeCardActive(theme)"
                       (click)="openPreview(theme)"
                       (keydown)="onThemeCardKeydown($event, theme)"
@@ -338,8 +341,8 @@
                         <button
                           type="button"
                           class="theme-library-delete"
-                          [attr.aria-label]="'Delete ' + theme.title"
-                          title="Delete theme"
+                          [attr.aria-label]="'settings.theme.deleteNamed' | translate: { name: themeCardTitle(theme) }: translationRevision"
+                          [title]="'settings.theme.delete' | translate: translationRevision"
                           (click)="deleteTheme(theme, $event)"
                         >
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -359,8 +362,8 @@
             }
             @if (themeLibrary.themes().length === 0) {
               <div class="theme-library-empty">
-                <p>No saved themes yet. Generate a theme and click "Add to Theme Library" to save it here.</p>
-                <button class="btn btn-secondary" (click)="onGenerateCustomTheme()">+ Generate themes using AI</button>
+                <p>{{ 'settings.theme.emptyLibrary' | translate: translationRevision }}</p>
+                <button class="btn btn-secondary" (click)="onGenerateCustomTheme()">{{ 'settings.theme.generateWithAi' | translate: translationRevision }}</button>
               </div>
             }
           </div>
@@ -368,20 +371,20 @@
 
         <!-- Editor text settings (UI typography) -->
         <div class="settings-group-header">
-          <h3 class="settings-group-title">Editor</h3>
+          <h3 class="settings-group-title">{{ 'settings.editor.title' | translate: translationRevision }}</h3>
           <button
             type="button"
             class="btn settings-group-reset"
-            aria-label="Reset Editor text settings to defaults"
+            [attr.aria-label]="'settings.common.resetTextSettings' | translate: { section: ('settings.editor.title' | translate: translationRevision) }: translationRevision"
             (click)="resetUiTextDefaults()"
-          >Reset to defaults</button>
+          >{{ 'settings.common.resetDefaults' | translate: translationRevision }}</button>
         </div>
 
         <!-- UI Font Family -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="ui-font-family">UI Font Family</label>
-            <p class="setting-desc">Font used for the application interface</p>
+            <label class="setting-label" for="ui-font-family">{{ 'settings.editor.fontFamily.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.editor.fontFamily.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -398,8 +401,8 @@
         <!-- UI Font Size -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="ui-font-size">UI Font Size</label>
-            <p class="setting-desc">Base font size for the interface (px)</p>
+            <label class="setting-label" for="ui-font-size">{{ 'settings.editor.fontSize.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.editor.fontSize.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -417,8 +420,8 @@
         <!-- UI Line Height -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="ui-line-height">Line Height</label>
-            <p class="setting-desc">Line height multiplier for text content</p>
+            <label class="setting-label" for="ui-line-height">{{ 'settings.editor.lineHeight.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.editor.lineHeight.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -436,20 +439,20 @@
 
         <!-- Terminal text settings -->
         <div class="settings-group-header">
-          <h3 class="settings-group-title">Terminal</h3>
+          <h3 class="settings-group-title">{{ 'settings.terminal.title' | translate: translationRevision }}</h3>
           <button
             type="button"
             class="btn settings-group-reset"
-            aria-label="Reset Terminal text settings to defaults"
+            [attr.aria-label]="'settings.common.resetTextSettings' | translate: { section: ('settings.terminal.title' | translate: translationRevision) }: translationRevision"
             (click)="resetTerminalTextDefaults()"
-          >Reset to defaults</button>
+          >{{ 'settings.common.resetDefaults' | translate: translationRevision }}</button>
         </div>
 
         <!-- Terminal Font Family -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="terminal-font-family">Terminal Font Family</label>
-            <p class="setting-desc">Font used in the integrated terminal</p>
+            <label class="setting-label" for="terminal-font-family">{{ 'settings.terminal.fontFamily.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.terminal.fontFamily.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -466,8 +469,8 @@
         <!-- Terminal Font Size -->
         <div class="setting-item">
           <div class="setting-info">
-            <label class="setting-label" for="terminal-font-size">Terminal Font Size</label>
-            <p class="setting-desc">Font size in the integrated terminal (px)</p>
+            <label class="setting-label" for="terminal-font-size">{{ 'settings.terminal.fontSize.label' | translate: translationRevision }}</label>
+            <p class="setting-desc">{{ 'settings.terminal.fontSize.description' | translate: translationRevision }}</p>
           </div>
           <div class="setting-control">
             <input
@@ -486,7 +489,7 @@
 
     @if (activeCategoryId() === 'advanced') {
       <div class="settings-section">
-        <h2 class="section-title">Advanced Settings</h2>
+        <h2 class="section-title">{{ 'settings.advanced.title' | translate: translationRevision }}</h2>
 
       </div>
     }
@@ -499,7 +502,7 @@
     <button
       type="button"
       class="theme-preview-nav"
-      aria-label="Previous theme"
+      [attr.aria-label]="'settings.theme.previous' | translate: translationRevision"
       (click)="stepPreview(-1, $event)"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -516,26 +519,26 @@
             class="btn btn-ghost"
             [disabled]="previewVariant() === 'welcome'"
             (click)="previewVariant.set('welcome')"
-          >Welcome</button>
+          >{{ 'settings.theme.welcome' | translate: translationRevision }}</button>
           <button
             type="button"
             class="btn btn-ghost"
             [disabled]="previewVariant() === 'chat'"
             (click)="previewVariant.set('chat')"
-          >Chat</button>
+          >{{ 'settings.theme.chat' | translate: translationRevision }}</button>
         </div>
         <div class="theme-preview-buttons theme-preview-cta">
           @if (!theme.builtinKey) {
-            <button type="button" class="btn btn-danger" (click)="deleteTheme(theme, $event)">Delete</button>
+            <button type="button" class="btn btn-danger" (click)="deleteTheme(theme, $event)">{{ 'settings.theme.delete' | translate: translationRevision }}</button>
           }
-          <button type="button" class="btn btn-primary" (click)="applyLibraryTheme(theme)">Apply</button>
+          <button type="button" class="btn btn-primary" (click)="applyLibraryTheme(theme)">{{ 'settings.theme.apply' | translate: translationRevision }}</button>
         </div>
       </div>
     </div>
     <button
       type="button"
       class="theme-preview-nav"
-      aria-label="Next theme"
+      [attr.aria-label]="'settings.theme.next' | translate: translationRevision"
       (click)="stepPreview(1, $event)"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>

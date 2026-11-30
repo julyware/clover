@@ -7,6 +7,8 @@ import {
 } from '../local-server/local-server.service';
 import { AcpService } from '../acp/acp.service';
 import { NotificationService } from '../notification/notification.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 /**
  * Dialog for pointing the app at another (local or remote) server.
@@ -19,11 +21,13 @@ import { NotificationService } from '../notification/notification.service';
 @Component({
   selector: 'app-remote-server-dialog',
   standalone: true,
-  imports: [FormsModule, AstModalComponent],
+  imports: [FormsModule, AstModalComponent, TranslatePipe],
   templateUrl: './remote-server-dialog.component.html',
   styleUrls: ['./remote-server-dialog.component.css'],
 })
 export class RemoteServerDialogComponent {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private localServerService = inject(LocalServerService);
   private acpService = inject(AcpService);
   private notification = inject(NotificationService);
@@ -112,11 +116,11 @@ export class RemoteServerDialogComponent {
 
     const url = this.url().trim();
     if (!url) {
-      this.error.set('Enter the address of the server to connect to.');
+      this.error.set(this.translations.translate('dialogs.remoteServer.errors.enterAddress'));
       return;
     }
     if (!/^https?:\/\//i.test(url)) {
-      this.error.set('The address must start with http:// or https://');
+      this.error.set(this.translations.translate('dialogs.remoteServer.errors.httpOnly'));
       return;
     }
 
@@ -127,7 +131,7 @@ export class RemoteServerDialogComponent {
       // that is not there.
       const reachable = await this.localServerService.checkServerAvailable(url, REMOTE_PROBE_TIMEOUT_MS);
       if (!reachable) {
-        this.error.set(`No server responded at ${url}`);
+        this.error.set(this.translations.translate('dialogs.remoteServer.errors.noResponse', { url }));
         return;
       }
 
@@ -141,11 +145,14 @@ export class RemoteServerDialogComponent {
       // Remember the address so it can be picked again next time.
       this.localServerService.addToHistory(url);
 
-      this.notification.showNotification(`Connected to ${url}`, 'success');
+      this.notification.showNotification(
+        this.translations.translate('dialogs.remoteServer.notifications.connected', { url }),
+        'success',
+      );
       this.connected.emit(url);
       this.close.emit();
     } catch (error) {
-      this.error.set((error as Error).message || 'Failed to connect to the server');
+      this.error.set((error as Error).message || this.translations.translate('dialogs.remoteServer.errors.connectFailed'));
     } finally {
       this.connecting.set(false);
     }
@@ -167,11 +174,14 @@ export class RemoteServerDialogComponent {
       this.localServerService.setServerUrl('');
       await this.acpService.rebindToServer();
 
-      this.notification.showNotification('Switched back to the local server', 'success');
+      this.notification.showNotification(
+        this.translations.translate('dialogs.remoteServer.notifications.switchedToLocal'),
+        'success',
+      );
       this.connected.emit('');
       this.close.emit();
     } catch (error) {
-      this.error.set((error as Error).message || 'Failed to switch to the local server');
+      this.error.set((error as Error).message || this.translations.translate('dialogs.remoteServer.errors.disconnectFailed'));
     } finally {
       this.connecting.set(false);
     }
