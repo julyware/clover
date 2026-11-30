@@ -255,7 +255,7 @@
         }
 
         <!-- Docked Agent panel -->
-        <div *appKeepAlive="agentPanelOpen()" ast-agent [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
+        <div *appKeepAlive="agentPanelOpen()" ast-agent [hasNativeTitleBar]="hasNativeTitleBar()" [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
          [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
          (editorToggle)="toggleAstContentPanel()" 
          (overviewToggle)="onOverviewToggle()" 
@@ -275,7 +275,7 @@
               </div>
 
               <!-- workspace：overview 在 agent-first 下由 content 组件内的分段控件切换，在 content-first 下挂在 agent 面板上 -->
-              <div ast-content [leftOffset]="(dockMode() === 'content-first' || !agentPanelOpen()) ? 0 : agentPanelWidthPx()"
+              <div ast-content [hasNativeTitleBar]="hasNativeTitleBar()" [leftOffset]="(dockMode() === 'content-first' || !agentPanelOpen()) ? 0 : agentPanelWidthPx()"
                 [class.agent-first]="dockMode() === 'agent-first'"
                 (dataListChangeOutput)="onHandleDataListChange($event)" (indicatorDetail)="toggleIndicatorDetailPanel($event)"
                 (agentPanelToggle)="toggleAgentPanel()"
