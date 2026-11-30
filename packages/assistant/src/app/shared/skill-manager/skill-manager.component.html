@@ -1,6 +1,7 @@
+@let translationRevision = translationRevisionSignal();
 <div class="skill-manager">
   <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="Skill sources">
+    <div class="tabs" role="tablist" [attr.aria-label]="'managers.skill.sourcesAria' | translate: translationRevision">
       <button
         type="button"
         role="tab"
@@ -9,7 +10,7 @@
         [attr.aria-selected]="tab === 'configured'"
         (click)="switchTab('configured')"
       >
-        Configured
+        {{ 'managers.skill.configured' | translate: translationRevision }}
       </button>
       <button
         type="button"
@@ -19,26 +20,26 @@
         [attr.aria-selected]="tab === 'catalog'"
         (click)="switchTab('catalog')"
       >
-        HTTP Catalog
+        {{ 'managers.skill.httpCatalog' | translate: translationRevision }}
       </button>
     </div>
     @if (tab === 'configured') {
-      <button type="button" class="btn btn-primary" (click)="openAddForm()">Add Skill</button>
+      <button type="button" class="btn btn-primary" (click)="openAddForm()">{{ 'managers.skill.addSkill' | translate: translationRevision }}</button>
     }
   </div>
 
   @if (error) {
     <div class="error-banner" role="alert">
       <span>{{ error }}</span>
-      <button type="button" class="error-dismiss" (click)="error = null" aria-label="Dismiss">×</button>
+      <button type="button" class="error-dismiss" (click)="error = null" [attr.aria-label]="'common.dismiss' | translate: translationRevision">×</button>
     </div>
   }
 
   @if (tab === 'configured') {
     @if (loading) {
-      <div class="status-line">Loading…</div>
+      <div class="status-line">{{ 'common.loading' | translate: translationRevision }}</div>
     } @else if (skills.length === 0) {
-      <div class="status-line">No skills yet.</div>
+      <div class="status-line">{{ 'managers.skill.noSkills' | translate: translationRevision }}</div>
     } @else {
       <ul class="item-list">
         @for (skill of skills; track skill.name) {
@@ -47,7 +48,7 @@
               <div class="item-name">
                 {{ skill.name }}
                 @if (isBuiltIn(skill.name)) {
-                  <span class="badge-builtin">Built-in</span>
+                  <span class="badge-builtin">{{ 'managers.skill.builtIn' | translate: translationRevision }}</span>
                 }
               </div>
               @if (skill.description) {
@@ -57,13 +58,13 @@
             </div>
             <div class="item-actions">
               @if (isBuiltIn(skill.name)) {
-                <button type="button" class="btn btn-ghost" (click)="openViewForm(skill)">View</button>
+                <button type="button" class="btn btn-ghost" (click)="openViewForm(skill)">{{ 'common.view' | translate: translationRevision }}</button>
               } @else {
-                <button type="button" class="btn btn-ghost" (click)="openEditForm(skill)">Edit</button>
+                <button type="button" class="btn btn-ghost" (click)="openEditForm(skill)">{{ 'common.edit' | translate: translationRevision }}</button>
               }
-              <button type="button" class="btn btn-ghost" (click)="copySkill(skill.name)">Copy</button>
+              <button type="button" class="btn btn-ghost" (click)="copySkill(skill.name)">{{ 'common.copy' | translate: translationRevision }}</button>
               @if (!isBuiltIn(skill.name)) {
-                <button type="button" class="btn btn-ghost btn-danger" (click)="deleteSkill(skill.name)">Delete</button>
+                <button type="button" class="btn btn-ghost btn-danger" (click)="deleteSkill(skill.name)">{{ 'common.delete' | translate: translationRevision }}</button>
               }
             </div>
           </li>
@@ -161,8 +162,8 @@
     <div class="form-overlay">
       <div class="form-panel" role="dialog" aria-modal="true">
         <div class="form-header">
-          <h3>{{ viewMode ? 'View Skill' : (editingSkill ? 'Edit Skill' : 'Add Skill') }}</h3>
-          <button type="button" class="btn-close" (click)="closeForm()" aria-label="Close">×</button>
+          <h3>{{ (viewMode ? 'managers.skill.viewSkill' : (editingSkill ? 'managers.skill.editSkill' : 'managers.skill.addSkill')) | translate: translationRevision }}</h3>
+          <button type="button" class="btn-close" (click)="closeForm()" [attr.aria-label]="'common.close' | translate: translationRevision">×</button>
         </div>
         <div class="form-body">
           <div class="field">

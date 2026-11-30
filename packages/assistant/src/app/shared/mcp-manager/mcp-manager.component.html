@@ -1,6 +1,7 @@
+@let translationRevision = translationRevisionSignal();
 <div class="mcp-manager">
   <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="MCP server sources">
+    <div class="tabs" role="tablist" [attr.aria-label]="'managers.mcp.sourcesAria' | translate: translationRevision">
       <button
         type="button"
         role="tab"
@@ -9,7 +10,7 @@
         [attr.aria-selected]="tab === 'configured'"
         (click)="switchTab('configured')"
       >
-        Configured
+        {{ 'managers.mcp.configured' | translate: translationRevision }}
       </button>
       <button
         type="button"
@@ -19,26 +20,26 @@
         [attr.aria-selected]="tab === 'registry'"
         (click)="switchTab('registry')"
       >
-        Official Registry
+        {{ 'managers.mcp.officialRegistry' | translate: translationRevision }}
       </button>
     </div>
     @if (tab === 'configured') {
-      <button type="button" class="btn btn-primary" (click)="openAddForm()">Add Server</button>
+      <button type="button" class="btn btn-primary" (click)="openAddForm()">{{ 'managers.mcp.addServer' | translate: translationRevision }}</button>
     }
   </div>
 
   @if (error) {
     <div class="error-banner" role="alert">
       <span>{{ error }}</span>
-      <button type="button" class="error-dismiss" (click)="error = null" aria-label="Dismiss">×</button>
+      <button type="button" class="error-dismiss" (click)="error = null" [attr.aria-label]="'common.dismiss' | translate: translationRevision">×</button>
     </div>
   }
 
   @if (tab === 'configured') {
     @if (loading) {
-      <div class="status-line">Loading…</div>
+      <div class="status-line">{{ 'common.loading' | translate: translationRevision }}</div>
     } @else if (servers.length === 0) {
-      <div class="status-line">No MCP servers configured.</div>
+      <div class="status-line">{{ 'managers.mcp.noServers' | translate: translationRevision }}</div>
     } @else {
       <ul class="item-list">
         @for (server of servers; track server.name) {
@@ -58,8 +59,8 @@
               }
             </div>
             <div class="item-actions">
-              <button type="button" class="btn btn-ghost" (click)="openEditForm(server)">Edit</button>
-              <button type="button" class="btn btn-ghost btn-danger" (click)="deleteServer(server.name)">Delete</button>
+              <button type="button" class="btn btn-ghost" (click)="openEditForm(server)">{{ 'common.edit' | translate: translationRevision }}</button>
+              <button type="button" class="btn btn-ghost btn-danger" (click)="deleteServer(server.name)">{{ 'common.delete' | translate: translationRevision }}</button>
             </div>
           </li>
         }
@@ -72,12 +73,12 @@
         <input
           type="search"
           class="registry-search"
-          placeholder="Search official registry (e.g. filesystem)"
+          [placeholder]="'managers.mcp.searchPlaceholder' | translate: translationRevision"
           [ngModel]="registrySearch"
           (ngModelChange)="onRegistrySearchChange($event)"
           autocomplete="off"
           spellcheck="false"
-          aria-label="Search official MCP registry"
+          [attr.aria-label]="'managers.mcp.searchAria' | translate: translationRevision"
         />
       </div>
 
@@ -100,10 +101,10 @@
             </li>
           }
         </ul>
-        <span class="skeleton-sr-only">Loading the official MCP registry…</span>
+        <span class="skeleton-sr-only">{{ 'managers.mcp.loadingRegistry' | translate: translationRevision }}</span>
       } @else if (registryItems.length === 0) {
         <div class="status-line">
-          {{ registryError || 'No servers found in the official registry.' }}
+          {{ registryError || ('managers.mcp.noRegistryServers' | translate: translationRevision) }}
         </div>
       } @else {
         @if (registryError) {
@@ -183,8 +184,8 @@
     <div class="form-overlay">
       <div class="form-panel" role="dialog" aria-modal="true">
         <div class="form-header">
-          <h3>{{ editingServer ? 'Edit Server' : 'Add Server' }}</h3>
-          <button type="button" class="btn-close" (click)="closeForm()" aria-label="Close">×</button>
+          <h3>{{ (editingServer ? 'managers.mcp.editServer' : 'managers.mcp.addServer') | translate: translationRevision }}</h3>
+          <button type="button" class="btn-close" (click)="closeForm()" [attr.aria-label]="'common.close' | translate: translationRevision">×</button>
         </div>
         <div class="form-body">
           <div class="field">

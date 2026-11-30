@@ -11,17 +11,21 @@ import {
   type CatalogSkillItem,
   type CatalogSourceState,
 } from './skill-catalog.service';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { TranslationService } from '../i18n/translation.service';
 
 type ManagerTab = 'configured' | 'catalog';
 
 @Component({
   selector: 'app-skill-manager',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TranslatePipe],
   templateUrl: './skill-manager.component.html',
   styleUrls: ['./skill-manager.component.css'],
 })
 export class SkillManagerComponent implements OnInit, OnDestroy {
+  private readonly translations = inject(TranslationService);
+  protected readonly translationRevisionSignal = this.translations.revision;
   private readonly skillService = inject(SkillService);
   private readonly catalogService = inject(SkillCatalogService);
   private readonly localServer = inject(LocalServerService);
@@ -73,7 +77,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
         this.loading = false;
       })
       .catch(err => {
-        this.error = 'Failed to load skills';
+        this.error = this.translations.translate('managers.skill.errors.loadFailed');
         this.loading = false;
         console.error('Failed to load skills:', err);
       });
@@ -107,7 +111,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
       .catch(err => {
         // error 是普通字段，必须在 signal 写入（触发变更检测）之前赋值，
         // 否则模板可能读到上一轮的旧值。
-        this.error = 'Failed to load skill catalogs';
+        this.error = this.translations.translate('managers.skill.errors.catalogFailed');
         this.catalogLoading.set(false);
         this.finishCatalogSkeleton();
         console.error('Failed to load skill catalogs:', err);
@@ -160,7 +164,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
 
     const localName = sanitizeSkillName(item.name);
     if (localName && this.skills.some(s => s.name === localName)) {
-      if (!confirm(`Skill "${localName}" already exists. Overwrite it?`)) return;
+      if (!confirm(this.translations.translate('managers.skill.confirmOverwrite', { name: localName }))) return;
     }
 
     this.installingKey = item.key;
@@ -181,7 +185,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = err instanceof Error && err.message ? err.message : 'Failed to install skill';
+        this.error = err instanceof Error && err.message ? err.message : this.translations.translate('managers.skill.errors.installFailed');
         console.error('Failed to install skill from catalog:', err);
       })
       .finally(() => {
@@ -242,15 +246,15 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
     const content = this.formData.content || '';
 
     if (!name) {
-      this.nameError = 'Name is required';
+      this.nameError = this.translations.translate('managers.skill.errors.nameRequired');
       return;
     }
     if (!/^[a-zA-Z0-9_-]+$/.test(name)) {
-      this.nameError = 'Name may only contain letters, numbers, hyphens and underscores (no spaces)';
+      this.nameError = this.translations.translate('managers.skill.errors.nameInvalid');
       return;
     }
     if (!content.trim()) {
-      this.error = 'Content is required';
+      this.error = this.translations.translate('managers.skill.errors.contentRequired');
       return;
     }
 
@@ -279,7 +283,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to save skill';
+        this.error = this.translations.translate('managers.skill.errors.saveFailed');
         console.error('Failed to save skill:', err);
       });
   }
@@ -295,13 +299,13 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to copy skill';
+        this.error = this.translations.translate('managers.skill.errors.copyFailed');
         console.error('Failed to copy skill:', err);
       });
   }
 
   deleteSkill(name: string): void {
-    if (!confirm(`Are you sure you want to delete skill "${name}"?`)) {
+    if (!confirm(this.translations.translate('managers.skill.confirmDelete', { name }))) {
       return;
     }
 
@@ -315,7 +319,7 @@ export class SkillManagerComponent implements OnInit, OnDestroy {
         }
       })
       .catch(err => {
-        this.error = 'Failed to delete skill';
+        this.error = this.translations.translate('managers.skill.errors.deleteFailed');
         console.error('Failed to delete skill:', err);
       });
   }

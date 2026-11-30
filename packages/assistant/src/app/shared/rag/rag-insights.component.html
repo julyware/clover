@@ -1,29 +1,30 @@
+@let translationRevision = translationRevisionSignal();
 <div class="panel">
   <div class="insight-cards">
     <div class="card">
       <span class="card-value">{{ summary().searchCount }}</span>
-      <span class="card-label">Searches</span>
-      <span class="card-sub">{{ summary().errorCount }} with no results</span>
+      <span class="card-label">{{ 'managers.rag.insights.searches' | translate: translationRevision }}</span>
+      <span class="card-sub">{{ 'managers.rag.insights.noResultsCount' | translate: { count: summary().errorCount }: translationRevision }}</span>
     </div>
     <div class="card">
       <span class="card-value">{{ summary().indexCount }}</span>
-      <span class="card-label">Index runs</span>
-      <span class="card-sub">{{ summary().totalChunks }} chunks</span>
+      <span class="card-label">{{ 'managers.rag.insights.indexRuns' | translate: translationRevision }}</span>
+      <span class="card-sub">{{ 'managers.rag.insights.chunksCount' | translate: { count: summary().totalChunks }: translationRevision }}</span>
     </div>
     <div class="card">
       <span class="card-value">{{ latency(summary().avgLatencyMs) }}</span>
-      <span class="card-label">Avg latency</span>
+      <span class="card-label">{{ 'managers.rag.insights.avgLatency' | translate: translationRevision }}</span>
       <span class="card-sub">p95 {{ latency(summary().p95LatencyMs) }}</span>
     </div>
     <div class="card">
       <span class="card-value">{{ percent(summary().avgTopScore, 0) }}</span>
-      <span class="card-label">Avg top score</span>
-      <span class="card-sub">Mean of top relevance scores</span>
+      <span class="card-label">{{ 'managers.rag.insights.avgTopScore' | translate: translationRevision }}</span>
+      <span class="card-sub">{{ 'managers.rag.eval.meanTopScore' | translate: translationRevision }}</span>
     </div>
   </div>
 
   <div class="section-head">
-    <h4>Quality rates</h4>
+    <h4>{{ 'managers.rag.insights.qualityRates' | translate: translationRevision }}</h4>
   </div>
   <ul class="bar-list">
     @for (bar of rateBars(); track bar.label) {
@@ -38,8 +39,8 @@
   </ul>
 
   <div class="section-head">
-    <h4>Latency</h4>
-    <span class="hint">dispatch → result</span>
+    <h4>{{ 'managers.rag.insights.latency' | translate: translationRevision }}</h4>
+    <span class="hint">{{ 'managers.rag.insights.dispatchToResult' | translate: translationRevision }}</span>
   </div>
   <ul class="bar-list">
     @for (bar of latencyBars(); track bar.label) {
@@ -54,14 +55,14 @@
   </ul>
 
   <div class="section-head">
-    <h4>Recent operations</h4>
+    <h4>{{ 'managers.rag.insights.recentOperations' | translate: translationRevision }}</h4>
     <button type="button" class="btn btn-ghost btn-danger" [disabled]="operations().length === 0" (click)="clear()">
-      Clear
+      {{ 'common.clear' | translate: translationRevision }}
     </button>
   </div>
 
   @if (operations().length === 0) {
-    <div class="status-line">No operations recorded yet.</div>
+    <div class="status-line">{{ 'managers.rag.insights.noOperations' | translate: translationRevision }}</div>
   } @else {
     <table class="op-table">
       <thead>

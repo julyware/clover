@@ -4,7 +4,11 @@
         "hello": "hello {{value}}",
         "title": "Translation Demo",
         "common": {
-            "close": "Close"
+            "close": "Close",
+            "export": "Export",
+            "import": "Import",
+            "clear": "Clear",
+            "remove": "Remove"
         },
         "layout": {
             "agentFirst": "Agent First",
@@ -754,6 +758,157 @@
             "loadFailed": "Failed to load session",
             "copyFailed": "Failed to copy the session ID to the clipboard."
         }
+    },
+    "common": {
+        "loading": "Loading…",
+        "loadingEllipsis": "Loading...",
+        "dismiss": "Dismiss",
+        "edit": "Edit",
+        "delete": "Delete",
+        "view": "View",
+        "copy": "Copy",
+        "open": "Open",
+        "cancel": "Cancel",
+        "refresh": "Refresh",
+        "close": "Close",
+        "export": "Export",
+        "import": "Import",
+        "clear": "Clear",
+        "remove": "Remove"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP server sources",
+            "configured": "Configured",
+            "officialRegistry": "Official Registry",
+            "addServer": "Add Server",
+            "noServers": "No MCP servers configured.",
+            "searchPlaceholder": "Search official registry (e.g. filesystem)",
+            "searchAria": "Search official MCP registry",
+            "loadingRegistry": "Loading the official MCP registry…",
+            "noRegistryServers": "No servers found in the official registry.",
+            "editServer": "Edit Server",
+            "confirmDelete": "Are you sure you want to delete server \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Failed to load servers",
+                "nameConflict": "\"{{name}}\" conflicts with an existing server name",
+                "cannotInstall": "\"{{name}}\" cannot be installed locally (no runnable package or remote transport)",
+                "installFailed": "Failed to install server from registry",
+                "nameRequired": "Name is required",
+                "nameInvalid": "Name may only contain letters, numbers, hyphens and underscores (no spaces)",
+                "saveFailed": "Failed to save server",
+                "deleteFailed": "Failed to delete server"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Skill sources",
+            "configured": "Configured",
+            "httpCatalog": "HTTP Catalog",
+            "addSkill": "Add Skill",
+            "noSkills": "No skills yet.",
+            "builtIn": "Built-in",
+            "editSkill": "Edit Skill",
+            "viewSkill": "View Skill",
+            "confirmOverwrite": "Skill \"{{name}}\" already exists. Overwrite it?",
+            "confirmDelete": "Are you sure you want to delete skill \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Failed to load skills",
+                "catalogFailed": "Failed to load skill catalogs",
+                "installFailed": "Failed to install skill",
+                "nameRequired": "Name is required",
+                "nameInvalid": "Name may only contain letters, numbers, hyphens and underscores (no spaces)",
+                "contentRequired": "Content is required",
+                "saveFailed": "Failed to save skill",
+                "copyFailed": "Failed to copy skill",
+                "deleteFailed": "Failed to delete skill"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG knowledge base sections",
+            "errors": {
+                "unsupportedFiles": "Unsupported file type: {{files}}. Text-based documents only."
+            },
+            "tabs": {
+                "knowledge": "Knowledge Base",
+                "search": "Search",
+                "evaluate": "Evaluate",
+                "insights": "Insights",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "Drop text documents here, or",
+                "chooseFiles": "Choose files",
+                "unsupportedFormats": "PDF and DOCX are not supported yet.",
+                "write": "Write to knowledge base",
+                "indexedDocuments": "Indexed documents",
+                "empty": "The knowledge base is empty."
+            },
+            "search": {
+                "query": "Query",
+                "queryPlaceholder": "What are you looking for?",
+                "topK": "Top K",
+                "limitDocument": "Limit to document (optional)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agent is searching…",
+                "noMatches": "No matching documents.",
+                "noResultsYet": "No results yet. Run a search to populate this list."
+            },
+            "eval": {
+                "hitRate": "Hit rate",
+                "retrievals": "{{count}} retrievals",
+                "citedRate": "Cited rate",
+                "proportionCited": "Proportion cited",
+                "avgTopScore": "Avg top score",
+                "meanTopScore": "Mean of top relevance scores",
+                "relevantRate": "Relevant rate",
+                "rated": "{{count}} rated",
+                "history": "Retrieval history",
+                "empty": "No retrievals recorded yet."
+            },
+            "insights": {
+                "searches": "Searches",
+                "noResultsCount": "{{count}} with no results",
+                "indexRuns": "Index runs",
+                "chunksCount": "{{count}} chunks",
+                "avgLatency": "Avg latency",
+                "avgTopScore": "Avg top score",
+                "qualityRates": "Quality rates",
+                "latency": "Latency",
+                "dispatchToResult": "dispatch → result",
+                "recentOperations": "Recent operations",
+                "noOperations": "No operations recorded yet."
+            },
+            "agent": {
+                "profile": "RAG agent profile",
+                "notConfigured": "Not configured",
+                "newProfile": "New profile",
+                "activeProfile": "Active profile",
+                "name": "Name",
+                "dataSources": "Data sources",
+                "reload": "Reload",
+                "retrievalStrategy": "Retrieval strategy",
+                "defaultTopK": "Default Top K",
+                "minScore": "Min score (0–1)",
+                "citationStyle": "Citation style",
+                "answerInstruction": "Answer instruction",
+                "allowedTools": "Allowed tools",
+                "attachAutomatically": "Attach automatically"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Select Folder",
+        "openFolder": "Open Folder",
+        "openFile": "Open File",
+        "goUp": "Go up",
+        "refresh": "Refresh",
+        "thisPc": "This PC",
+        "enterPath": "Enter path...",
+        "treeView": "Tree view",
+        "iconView": "Icon view",
+        "emptyFolder": "This folder is empty",
+        "selected": "Selected: {{path}}",
+        "localFiles": "Local Files"
     },
     "dialogs": {
         "importProject": {
