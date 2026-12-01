@@ -104,7 +104,8 @@
             "signOut": "退出登录",
             "skills": "技能",
             "terminal": "终端",
-            "view": "视图"
+            "view": "视图",
+            "shareFeedback": "フィードバックを送信"
         },
         "notifications": {
             "empty": "暂无通知",
@@ -340,7 +341,8 @@
             "failedToAddProject": "添加项目失败：{{detail}}",
             "failedToLoadSession": "加载会话失败",
             "failedToResumeSession": "恢复会话失败",
-            "unknownError": "未知错误"
+            "unknownError": "未知错误",
+            "closeChat": "チャットを閉じる"
         },
         "content": {
             "workspace": "工作区",
@@ -402,6 +404,27 @@
                 "created": "已创建：{{name}}",
                 "createFailed": "创建失败：{{detail}}",
                 "externalFileUpdated": "文件已在外部更改，内容已更新。"
+            },
+            "openTerminal": "ターミナルを開く",
+            "openChat": "チャットを開く",
+            "start": "開始",
+            "recent": "最近使った項目",
+            "more": "その他…",
+            "welcomeTagline": "明るく、創造しよう",
+            "walkthroughs": "ガイド",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "フォルダーを開く",
+                    "description": "ローカルフォルダーを参照して、ファイルの編集を始めましょう。"
+                },
+                "chat": {
+                    "title": "エージェントに質問",
+                    "description": "エージェントとチャットして、コードの作成、リファクタリング、説明を行えます。"
+                },
+                "terminal": {
+                    "title": "ターミナルを開く",
+                    "description": "ホームディレクトリからシェルコマンドを実行できます。"
+                }
             }
         },
         "overview": {
@@ -1154,6 +1177,18 @@
                 "connected": "已连接到 {{url}}",
                 "switchedToLocal": "已切换回本地服务器"
             }
+        },
+        "about": {
+            "version": "バージョン {{version}}",
+            "description": "Clover は、コード編集、エージェントとの共同作業、ツールの利用をひとつの環境にまとめた、開発者向けのオールインワン AI ワークスペースです。",
+            "license": "ライセンス",
+            "repository": "リポジトリ",
+            "checkUpdate": "更新を確認",
+            "checking": "確認中…",
+            "upToDate": "最新バージョンです",
+            "available": "バージョン {{version}} が利用可能です",
+            "download": "ダウンロード",
+            "checkFailed": "更新を確認できませんでした。後でもう一度お試しください。"
         }
     }
 }

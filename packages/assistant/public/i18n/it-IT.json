@@ -104,7 +104,8 @@
       "signOut": "Esci",
       "skills": "Competenze",
       "terminal": "Terminale",
-      "view": "Visualizza"
+      "view": "Visualizza",
+      "shareFeedback": "Invia feedback"
     },
     "notifications": {
       "empty": "Nessuna notifica",
@@ -340,7 +341,8 @@
       "failedToAddProject": "non riuscito a aggiungi progetto: {{detail}}",
       "failedToLoadSession": "Impossibile load sessione",
       "failedToResumeSession": "Impossibile resume sessione",
-      "unknownError": "sconosciuto errore"
+      "unknownError": "sconosciuto errore",
+      "closeChat": "Chiudi chat"
     },
     "content": {
       "workspace": "Workspace",
@@ -402,6 +404,27 @@
         "created": "Created: {{name}}",
         "createFailed": "non riuscito a create: {{detail}}",
         "externalFileUpdated": "file changed externally. contenuto updated."
+      },
+      "openTerminal": "Apri terminale",
+      "openChat": "Apri chat",
+      "start": "Inizia",
+      "recent": "Recenti",
+      "more": "Altro…",
+      "welcomeTagline": "Crea con chiarezza",
+      "walkthroughs": "Guide",
+      "walkthrough": {
+        "openFolder": {
+          "title": "Apri una cartella",
+          "description": "Esplora una cartella locale e inizia a modificare i file al suo interno."
+        },
+        "chat": {
+          "title": "Chiedi all’agente",
+          "description": "Chatta con l’agente per creare, rifattorizzare e spiegare il codice."
+        },
+        "terminal": {
+          "title": "Apri un terminale",
+          "description": "Esegui comandi nella shell, partendo dalla tua cartella home."
+        }
       }
     },
     "overview": {
@@ -1154,6 +1177,18 @@
         "connected": "connesso a {{url}}",
         "switchedToLocal": "Switched indietro a the locale server"
       }
+    },
+    "about": {
+      "version": "Versione {{version}}",
+      "description": "Clover è un ambiente di lavoro AI completo per sviluppatori che riunisce modifica del codice, collaborazione tra agenti e uso di strumenti.",
+      "license": "Licenza",
+      "repository": "Repository",
+      "checkUpdate": "Controlla gli aggiornamenti",
+      "checking": "Controllo in corso…",
+      "upToDate": "La versione è aggiornata",
+      "available": "È disponibile la versione {{version}}",
+      "download": "Scarica",
+      "checkFailed": "Impossibile controllare gli aggiornamenti. Riprova più tardi."
     }
   }
 }

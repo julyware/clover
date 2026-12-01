@@ -104,7 +104,8 @@
             "signOut": "Sign Out",
             "skills": "Skills",
             "terminal": "Terminal",
-            "view": "View"
+            "view": "View",
+            "shareFeedback": "Share Feedback"
         },
         "notifications": {
             "empty": "No notifications",
@@ -340,7 +341,8 @@
             "failedToAddProject": "Failed to add project: {{detail}}",
             "failedToLoadSession": "Failed to load session",
             "failedToResumeSession": "Failed to resume session",
-            "unknownError": "Unknown error"
+            "unknownError": "Unknown error",
+            "closeChat": "Close Chat"
         },
         "content": {
             "workspace": "Workspace",
@@ -402,6 +404,27 @@
                 "created": "Created: {{name}}",
                 "createFailed": "Failed to create: {{detail}}",
                 "externalFileUpdated": "File changed externally. Content updated."
+            },
+            "openTerminal": "Open Terminal",
+            "openChat": "Open Chat",
+            "start": "Start",
+            "recent": "Recent",
+            "more": "More…",
+            "welcomeTagline": "Do in the light",
+            "walkthroughs": "Walkthroughs",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Open a folder",
+                    "description": "Browse a local folder and start editing its files."
+                },
+                "chat": {
+                    "title": "Ask the agent",
+                    "description": "Chat with the agent to build, refactor and explain code."
+                },
+                "terminal": {
+                    "title": "Open a terminal",
+                    "description": "Run commands in your shell, starting from your home directory."
+                }
             }
         },
         "overview": {
@@ -1154,6 +1177,18 @@
                 "connected": "Connected to {{url}}",
                 "switchedToLocal": "Switched back to the local server"
             }
+        },
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover is an all-in-one AI workspace for developers, bringing code editing, agent collaboration and tool use together in a single workspace.",
+            "license": "Licence",
+            "repository": "Repository",
+            "checkUpdate": "Check for updates",
+            "checking": "Checking…",
+            "upToDate": "You are up to date",
+            "available": "Version {{version}} is available",
+            "download": "Download",
+            "checkFailed": "Check failed, please try again later"
         }
     }
 }

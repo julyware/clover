@@ -104,7 +104,8 @@
       "signOut": "Sair",
       "skills": "Habilidades",
       "terminal": "Terminal",
-      "view": "Visualizar"
+      "view": "Visualizar",
+      "shareFeedback": "Enviar comentários"
     },
     "notifications": {
       "empty": "Nenhum notificação",
@@ -340,7 +341,8 @@
       "failedToAddProject": "falhou para adicionar projeto: {{detail}}",
       "failedToLoadSession": "Falha ao load sessão",
       "failedToResumeSession": "Falha ao resume sessão",
-      "unknownError": "desconhecido erro"
+      "unknownError": "desconhecido erro",
+      "closeChat": "Fechar conversa"
     },
     "content": {
       "workspace": "Workspace",
@@ -402,6 +404,27 @@
         "created": "Created: {{name}}",
         "createFailed": "falhou para Criar: {{detail}}",
         "externalFileUpdated": "arquivo changed externally. conteúdo updated."
+      },
+      "openTerminal": "Abrir terminal",
+      "openChat": "Abrir conversa",
+      "start": "Começar",
+      "recent": "Recentes",
+      "more": "Mais…",
+      "welcomeTagline": "Crie com clareza",
+      "walkthroughs": "Tutoriais",
+      "walkthrough": {
+        "openFolder": {
+          "title": "Abrir uma pasta",
+          "description": "Explore uma pasta local e comece a editar os arquivos."
+        },
+        "chat": {
+          "title": "Pergunte ao agente",
+          "description": "Converse com o agente para criar, refatorar e explicar código."
+        },
+        "terminal": {
+          "title": "Abrir um terminal",
+          "description": "Execute comandos no seu shell, começando pelo diretório inicial."
+        }
       }
     },
     "overview": {
@@ -1154,6 +1177,18 @@
         "connected": "conectado para {{url}}",
         "switchedToLocal": "Switched voltar para the local servidor"
       }
+    },
+    "about": {
+      "version": "Versão {{version}}",
+      "description": "O Clover é um espaço de trabalho de IA completo para desenvolvedores, que reúne edição de código, colaboração entre agentes e uso de ferramentas.",
+      "license": "Licença",
+      "repository": "Repositório",
+      "checkUpdate": "Verificar atualizações",
+      "checking": "Verificando…",
+      "upToDate": "Você está com a versão mais recente",
+      "available": "A versão {{version}} está disponível",
+      "download": "Baixar",
+      "checkFailed": "Falha ao verificar atualizações. Tente novamente mais tarde."
     }
   }
 }
