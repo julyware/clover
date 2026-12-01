@@ -152,6 +152,8 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   readonly version = APP_VERSION;
   /** 是否存在原生窗口装饰（原生标题栏）。默认 true，避免加载时闪烁。 */
   protected readonly hasNativeTitleBar = signal<boolean>(true);
+  /** 是否运行在 Tauri 桌面壳内（启动时用与标题栏相同的探测方式解析一次）。 */
+  private readonly isDesktopShell = signal<boolean>(false);
   cloverAppTabId: any;
   textArr: Array<String> = []
 
@@ -190,6 +192,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     'https://api.github.com/repos/zhangcongmr/clover/releases/latest';
   private static readonly RELEASES_PAGE_URL =
     'https://github.com/zhangcongmr/clover/releases/latest';
+  /** 反馈入口：GitHub 新建 issue 页面。 */
+  private static readonly FEEDBACK_URL =
+    'https://github.com/zhangcongmr/clover/issues/new';
 
   /** 检查更新状态：idle / checking / upToDate / available / error。 */
   updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
@@ -374,6 +379,10 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     // 判断是否存在原生窗口装饰（原生标题栏），决定是否显示自定义标题栏
     // 仅在浏览器环境下执行；Tauri 无边框窗口（decorations: false）时 isDecorated() 返回 false
     if (typeof window !== 'undefined') {
+      // 探测与标题栏共用一次：纯浏览器下没有 Tauri 运行时，这个标记保持 false
+      this.isDesktopShell.set(
+        Boolean((window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__),
+      );
       void (async () => {
         try {
           const decorated = await getCurrentWindow().isDecorated();
@@ -1111,6 +1120,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         break;
       case 'help':
         break;
+      case 'share-feedback':
+        this.openFeedbackPage();
+        break;
       case 'about':
         this.openAbout();
         break;
@@ -1455,9 +1467,36 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     this.showAbout.set(false);
   }
 
+  /** Open the GitHub new-issue page so users can share feedback. */
+  openFeedbackPage(): void {
+    void this.openExternalUrl(AppComponent.FEEDBACK_URL);
+  }
+
   /** 在浏览器中打开 GitHub Releases 页面以下载新版本。 */
   openReleasesPage(): void {
-    window.open(AppComponent.RELEASES_PAGE_URL, '_blank', 'noopener,noreferrer');
+    void this.openExternalUrl(AppComponent.RELEASES_PAGE_URL);
+  }
+
+  /**
+   * Open an external URL in the user's default browser.
+   *
+   * Inside the desktop shell the webview ignores the usual `target="_blank"`
+   * contract, so `window.open` would spawn another app window instead of
+   * handing the link to the system browser. The opener plugin does the handoff;
+   * a plain browser build keeps using `window.open`.
+   */
+  private async openExternalUrl(url: string): Promise<void> {
+    if (typeof window === 'undefined') return;
+    if (this.isDesktopShell()) {
+      try {
+        const { invoke } = await import('@tauri-apps/api/core');
+        await invoke('plugin:opener|open_url', { url });
+        return;
+      } catch (error) {
+        console.error('Failed to open the URL in the system browser:', error);
+      }
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
   }
 
   /**
