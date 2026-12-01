@@ -2,12 +2,1193 @@
     "File": "ไฟล์",
     "app": {
         "hello": "สวัสดี {{value}}",
-        "title": "ตัวอย่างการแปล"
+        "title": "เดโมการแปล",
+        "apiEditor": {
+            "editTitle": "เปิดข้อมูล API ในตัวแก้ไข",
+            "editApi": "แก้ไข API",
+            "send": "ส่ง",
+            "none": "ไม่มี",
+            "key": "คีย์",
+            "value": "ค่า",
+            "noParameters": "ไม่มีพารามิเตอร์ที่ใช้ได้",
+            "addNew": "เพิ่มใหม่",
+            "authorizationType": "ประเภทการอนุญาต",
+            "username": "ชื่อผู้ใช้",
+            "password": "รหัสผ่าน",
+            "token": "โทเค็น",
+            "grantType": "ประเภทการให้สิทธิ์",
+            "authorizationEndpoint": "ปลายทางการอนุญาต",
+            "redirectUrl": "URL เปลี่ยนเส้นทาง",
+            "tokenEndpoint": "ปลายทางโทเค็น",
+            "clientId": "Client ID",
+            "clientSecret": "Client Secret",
+            "scopes": "ขอบเขต",
+            "generateToken": "สร้างโทเค็น",
+            "contentType": "Content-Type",
+            "sendingRequest": "กำลังส่งคำขอ...",
+            "cancel": "ยกเลิก",
+            "responseBody": "เนื้อหา",
+            "status": "สถานะ",
+            "time": "เวลา",
+            "back": "กลับ",
+            "save": "บันทึก",
+            "escapeHint": "กดปุ่ม ESC เพื่อออก",
+            "tabs": {
+                "parameters": "พารามิเตอร์",
+                "headers": "ส่วนหัว",
+                "auth": "การยืนยันตัวตน",
+                "body": "เนื้อหา"
+            },
+            "auth": {
+                "noAuth": "ไม่มีการยืนยันตัวตน",
+                "basicAuth": "Basic Auth",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Authorization Code",
+                "implicit": "Implicit",
+                "passwordCredentials": "Resource Owner Password Credentials",
+                "clientCredentials": "Client Credentials"
+            },
+            "clientAuthentication": {
+                "label": "การยืนยันตัวตนไคลเอนต์",
+                "headers": "ส่งข้อมูลรับรองในส่วนหัว",
+                "body": "ส่งข้อมูลรับรองในเนื้อหา"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "ป้อนคีย์เวิร์ดเพื่อกรอง",
+            "newApi": "API ใหม่",
+            "newFile": "ไฟล์ใหม่",
+            "newFolder": "โฟลเดอร์ใหม่",
+            "openInFileExplorer": "เปิดใน File Explorer",
+            "delete": "ลบ",
+            "rename": "เปลี่ยนชื่อ",
+            "duplicate": "ทำสำเนา",
+            "shareOnCommunity": "แชร์ในชุมชน"
+        },
+        "tabs": {
+            "newTab": "แท็บใหม่",
+            "closeAll": "ปิดทั้งหมด",
+            "closeOthers": "ปิดแท็บอื่น"
+        },
+        "common": {
+            "close": "ปิด",
+            "export": "ส่งออก",
+            "import": "นำเข้า",
+            "clear": "ล้าง",
+            "remove": "นำออก",
+            "selectValue": "เลือกหรือป้อนค่า"
+        },
+        "layout": {
+            "agentFirst": "เอเจนต์ก่อน",
+            "contentFirst": "เนื้อหาก่อน"
+        },
+        "menu": {
+            "aboutClover": "เกี่ยวกับ Clover",
+            "closeFolder": "ปิดโฟลเดอร์",
+            "community": "ชุมชน",
+            "file": "ไฟล์",
+            "help": "ช่วยเหลือ",
+            "home": "หน้าแรก",
+            "importApi": "นำเข้า API",
+            "knowledgeBase": "ฐานความรู้",
+            "mcpServers": "เซิร์ฟเวอร์ MCP",
+            "newFile": "ไฟล์ใหม่",
+            "openFile": "เปิดไฟล์",
+            "openFolder": "เปิดโฟลเดอร์",
+            "profile": "โปรไฟล์",
+            "search": "ค้นหา",
+            "settings": "การตั้งค่า",
+            "shareFeedback": "แชร์ข้อเสนอแนะ",
+            "signIn": "ลงชื่อเข้าใช้",
+            "signOut": "ออกจากระบบ",
+            "skills": "ทักษะ",
+            "terminal": "เทอร์มินัล",
+            "view": "มุมมอง"
+        },
+        "notifications": {
+            "empty": "ไม่มีการแจ้งเตือน",
+            "title": "การแจ้งเตือน"
+        },
+        "overview": {
+            "title": "ภาพรวม"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "ฐานความรู้ · อัตราการจับคู่ {{hitRate}} · ค้นหา {{count}} ครั้ง"
+        },
+        "sidebar": {
+            "collapse": "ย่อแถบด้านข้าง",
+            "expand": "ขยายแถบด้านข้าง",
+            "indexingDocuments": "กำลังจัดทำดัชนีเอกสาร"
+        },
+        "status": {
+            "forking": "กำลัง Fork...",
+            "label": "สถานะ",
+            "saving": "กำลังบันทึก..."
+        }
     },
     "settings": {
         "language": {
             "label": "ภาษา",
-            "description": "เปลี่ยนภาษาที่แสดงของแอป"
+            "description": "เปลี่ยนภาษาที่แสดง"
+        },
+        "categories": {
+            "advanced": "ขั้นสูง",
+            "appearance": "รูปลักษณ์",
+            "general": "ทั่วไป"
+        },
+        "advanced": {
+            "title": "การตั้งค่าขั้นสูง"
+        },
+        "common": {
+            "back": "กลับ",
+            "cancel": "ยกเลิก",
+            "delete": "ลบ",
+            "ok": "ตกลง",
+            "resetDefaults": "รีเซ็ตเป็นค่าเริ่มต้น",
+            "resetTextSettings": "รีเซ็ตการตั้งค่าข้อความของ {{section}} เป็นค่าเริ่มต้น"
+        },
+        "confirm": {
+            "deleteTheme": "ลบ “{{name}}” ออกจากคลังธีมหรือไม่?",
+            "deleteAgent": "ลบ “{{name}}” หรือไม่ การกำหนดค่าจะถูกลบออกจาก ~/.clover/acp.json",
+            "uninstallAgent": "ถอนการติดตั้ง “{{name}}” หรือไม่ การกำหนดค่าจะถูกลบออกจาก ~/.clover/acp.json"
+        },
+        "general": {
+            "title": "การตั้งค่าทั่วไป",
+            "serverUrl": {
+                "label": "URL เซิร์ฟเวอร์",
+                "description": "ที่อยู่ URL สำหรับเชื่อมต่อกับเซิร์ฟเวอร์ภายในเครื่องหรือระยะไกล"
+            },
+            "connect": "เชื่อมต่อ",
+            "disconnect": "ยกเลิกการเชื่อมต่อ",
+            "serverStatus": {
+                "label": "สถานะเซิร์ฟเวอร์",
+                "description": "สถานะการเชื่อมต่อของเซิร์ฟเวอร์ภายในเครื่องหรือระยะไกล"
+            },
+            "status": {
+                "connected": "เชื่อมต่อแล้ว",
+                "disconnected": "ไม่ได้เชื่อมต่อ",
+                "checking": "กำลังตรวจสอบ..."
+            },
+            "testing": "กำลังทดสอบ...",
+            "testConnection": "ทดสอบการเชื่อมต่อ",
+            "autoRefresh": {
+                "label": "รีเฟรชอัตโนมัติ",
+                "description": "รีเฟรชไฟล์ที่เปิดอยู่โดยอัตโนมัติเมื่อตรวจพบการเปลี่ยนแปลง"
+            },
+            "notificationDuration": {
+                "label": "ปิดการแจ้งเตือนอัตโนมัติ",
+                "description": "เวลาเป็นวินาทีก่อนการแจ้งเตือนจะปิดอัตโนมัติ (0 = ไม่ปิด)"
+            }
+        },
+        "agents": {
+            "label": "เอเจนต์",
+            "description": "เอเจนต์ ACP ที่เซิร์ฟเวอร์โลคัลเตรียมพร้อมไว้ล่วงหน้า",
+            "addAgent": "+ เพิ่มเอเจนต์",
+            "installFromRegistry": "+ ติดตั้งจาก ACP Registry...",
+            "installFromRegistryDescription": "ติดตั้งเอเจนต์จาก ACP Registry",
+            "addFromDisk": "+ เพิ่มเอเจนต์จากดิสก์...",
+            "addFromDiskDescription": "เพิ่มเอเจนต์โลคัลจากระบบไฟล์",
+            "version": "เวอร์ชัน {{version}}",
+            "cli": "CLI",
+            "notInstalled": "ยังไม่ได้ติดตั้ง",
+            "removeConfiguration": "ลบการกำหนดค่าของเอเจนต์นี้ออกจาก ~/.clover/acp.json",
+            "editConfiguration": "แก้ไขพาธไฟล์เรียกใช้งานและอาร์กิวเมนต์ของเอเจนต์นี้",
+            "uninstalling": "กำลังถอนการติดตั้ง",
+            "uninstall": "ถอนการติดตั้ง",
+            "checking": "กำลังตรวจสอบ...",
+            "checkNow": "ตรวจสอบตอนนี้",
+            "loading": "กำลังโหลดเอเจนต์...",
+            "noneAvailable": "ไม่มีเอเจนต์ที่ใช้งานได้",
+            "status": {
+                "connected": "เชื่อมต่อแล้ว",
+                "starting": "กำลังเริ่ม...",
+                "unavailable": "ไม่พร้อมใช้งาน",
+                "offline": "ออฟไลน์",
+                "available": "พร้อมใช้งาน",
+                "checking": "กำลังตรวจสอบ..."
+            }
+        },
+        "appearance": {
+            "title": "รูปลักษณ์"
+        },
+        "theme": {
+            "title": "ธีม",
+            "currentTheme": "ธีมปัจจุบัน:",
+            "currentThemeDescription": "ธีมที่แอปใช้อยู่ในปัจจุบัน",
+            "library": "คลังธีม",
+            "generateWithAi": "+ สร้างธีมด้วย AI",
+            "libraryDescription": "พรีเซ็ตในตัวและธีมที่คุณบันทึกจากตัวสร้าง คลิกธีมเพื่อดูตัวอย่างและใช้งาน",
+            "emptyLibrary": "ยังไม่มีธีมที่บันทึกไว้ สร้างธีมแล้วคลิก \"เพิ่มลงในคลังธีม\" เพื่อบันทึกไว้ที่นี่",
+            "preview": "ดูตัวอย่าง {{name}}",
+            "deleteNamed": "ลบ {{name}}",
+            "delete": "ลบธีม",
+            "previous": "ธีมก่อนหน้า",
+            "next": "ธีมถัดไป",
+            "welcome": "ยินดีต้อนรับ",
+            "chat": "แชต",
+            "apply": "ใช้"
+        },
+        "themeGroups": {
+            "builtIn": "ในตัว"
+        },
+        "themeNames": {
+            "light": "สว่าง",
+            "dark": "มืด",
+            "custom": "ธีมกำหนดเอง"
+        },
+        "themeCategories": {
+            "cartoon": "การ์ตูน",
+            "anime": "อนิเมะ",
+            "dominant": "โดดเด่น",
+            "anime-2d": "อนิเมะ 2D",
+            "solid": "สีทึบ",
+            "guofeng": "จีนคลาสสิก",
+            "clear": "คมชัด",
+            "aesthetic": "สวยงาม",
+            "inspiring": "สร้างแรงบันดาลใจ",
+            "individual": "มีสไตล์",
+            "scenery": "ทิวทัศน์",
+            "fresh": "สดชื่น",
+            "animal": "สัตว์",
+            "art": "ศิลปะและการออกแบบ",
+            "car": "รถยนต์",
+            "color": "สี",
+            "entertainment": "บันเทิง",
+            "game": "เกม",
+            "nature": "ธรรมชาติและทิวทัศน์",
+            "other": "อื่นๆ"
+        },
+        "editor": {
+            "title": "ตัวแก้ไข",
+            "fontFamily": {
+                "label": "ตระกูลฟอนต์ UI",
+                "description": "ฟอนต์ที่ใช้สำหรับอินเทอร์เฟซแอปพลิเคชัน"
+            },
+            "fontSize": {
+                "label": "ขนาดฟอนต์ UI",
+                "description": "ขนาดฟอนต์พื้นฐานสำหรับอินเทอร์เฟซ (px)"
+            },
+            "lineHeight": {
+                "label": "ความสูงบรรทัด",
+                "description": "ตัวคูณความสูงบรรทัดสำหรับเนื้อหาข้อความ"
+            }
+        },
+        "terminal": {
+            "title": "เทอร์มินัล",
+            "fontFamily": {
+                "label": "ตระกูลฟอนต์เทอร์มินัล",
+                "description": "ฟอนต์ที่ใช้ในเทอร์มินัลในตัว"
+            },
+            "fontSize": {
+                "label": "ขนาดฟอนต์เทอร์มินัล",
+                "description": "ขนาดฟอนต์ในเทอร์มินัลในตัว (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "ใช้ \"{{theme}}\" แล้ว",
+            "themeDeleted": "ลบ \"{{theme}}\" แล้ว",
+            "editorDefaultsRestored": "คืนค่าการตั้งค่าข้อความของตัวแก้ไขเป็นค่าเริ่มต้นแล้ว",
+            "terminalDefaultsRestored": "คืนค่าการตั้งค่าข้อความของเทอร์มินัลเป็นค่าเริ่มต้นแล้ว",
+            "serverConnected": "เชื่อมต่อกับ {{url}} แล้ว",
+            "serverConnectedLocal": "เชื่อมต่อแล้ว",
+            "serverDisconnected": "ตัดการเชื่อมต่อแล้ว",
+            "languageChangeFailed": "เปลี่ยนภาษาไม่สำเร็จ: {{detail}}",
+            "agentUninstalled": "ถอนการติดตั้ง \"{{name}}\" แล้ว",
+            "agentUninstallFailed": "ถอนการติดตั้งไม่สำเร็จ: {{detail}}",
+            "agentInstalled": "ติดตั้ง \"{{name}}\" แล้ว",
+            "agentInstallFailed": "ติดตั้งไม่สำเร็จ: {{detail}}",
+            "agentDeleted": "ลบ \"{{name}}\" แล้ว",
+            "agentDeleteFailed": "ลบไม่สำเร็จ: {{detail}}",
+            "agentUpdated": "อัปเดต \"{{name}}\" แล้ว",
+            "agentUpdateFailed": "อัปเดตไม่สำเร็จ: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "ค้นหาเซสชัน",
+            "newTask": "งานใหม่",
+            "remoteServer": "เซิร์ฟเวอร์ระยะไกล",
+            "remoteBadge": "ระยะไกล",
+            "tasks": "งาน ({{count}})",
+            "untitled": "ไม่มีชื่อ",
+            "deleteTask": "ลบงาน",
+            "projects": "โปรเจกต์",
+            "addProject": "เพิ่มโปรเจกต์",
+            "moreActions": "การดำเนินการเพิ่มเติม",
+            "untitledSession": "เซสชันไม่มีชื่อ",
+            "loadSession": "โหลดเซสชัน",
+            "resumeSession": "ดำเนินเซสชันต่อ",
+            "deleteSession": "ลบเซสชัน",
+            "expandProject": "ขยายโปรเจกต์",
+            "collapseProject": "ยุบโปรเจกต์",
+            "multiAgentCollaboration": "การทำงานร่วมกันแบบหลายเอเจนต์",
+            "deleteProject": "ลบโปรเจกต์",
+            "sessions": "เซสชัน",
+            "noSessions": "ไม่มีเซสชัน",
+            "backToSessions": "กลับไปที่เซสชัน",
+            "closeChat": "ปิดแชต",
+            "overview": "ภาพรวม",
+            "skills": "ทักษะ",
+            "mcpServers": "เซิร์ฟเวอร์ MCP",
+            "connectToServer": "เชื่อมต่อกับเซิร์ฟเวอร์ภายในเครื่องหรือระยะไกล",
+            "connectedToServer": "เชื่อมต่อกับ {{url}} แล้ว",
+            "knowledgeBase": "ฐานความรู้",
+            "knowledgeBaseSummary": "ฐานความรู้ · อัตราการเข้าถึง {{hitRate}} · การค้นหา {{count}} ครั้ง",
+            "confirmDeleteSession": "คุณแน่ใจหรือไม่ว่าต้องการลบเซสชันนี้?",
+            "confirmDeleteTask": "คุณแน่ใจหรือไม่ว่าต้องการลบงานนี้?",
+            "confirmDeleteProject": "ลบโปรเจกต์ \"{{name}}\"?",
+            "failedToAddProject": "ไม่สามารถเพิ่มโปรเจกต์: {{detail}}",
+            "failedToLoadSession": "ไม่สามารถโหลดเซสชัน",
+            "failedToResumeSession": "ไม่สามารถดำเนินเซสชันต่อ",
+            "unknownError": "เกิดข้อผิดพลาดที่ไม่รู้จัก"
+        },
+        "content": {
+            "workspace": "เวิร์กสเปซ",
+            "overview": "ภาพรวม",
+            "openFolder": "เปิดโฟลเดอร์",
+            "openFile": "เปิดไฟล์",
+            "openTerminal": "เปิดเทอร์มินัล",
+            "openChat": "เปิดแชต",
+            "start": "เริ่ม",
+            "recent": "ล่าสุด",
+            "more": "เพิ่มเติม…",
+            "welcomeTagline": "ลงมือทำในที่แจ้ง",
+            "walkthroughs": "คำแนะนำการใช้งาน",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "เปิดโฟลเดอร์",
+                    "description": "เรียกดูโฟลเดอร์ภายในเครื่องและเริ่มแก้ไขไฟล์"
+                },
+                "chat": {
+                    "title": "สอบถามเอเจนต์",
+                    "description": "แชตกับเอเจนต์เพื่อสร้าง รีแฟกเตอร์ และอธิบายโค้ด"
+                },
+                "terminal": {
+                    "title": "เปิดเทอร์มินัล",
+                    "description": "เรียกใช้คำสั่งในเชลล์ โดยเริ่มจากไดเรกทอรีโฮมของคุณ"
+                }
+            },
+            "empty": {
+                "title": "ยังไม่ได้เปิดโฟลเดอร์/ไฟล์",
+                "description": "คุณยังไม่ได้เปิดโฟลเดอร์หรือไฟล์",
+                "browseHint": "คลิกเพื่อเรียกดูและเลือกโฟลเดอร์หรือไฟล์ภายในเครื่อง",
+                "projectHint": "เลือกโปรเจกต์ในแผงเอเจนต์เพื่อเรียกดูไฟล์ที่นี่"
+            },
+            "fork": "Fork",
+            "collapseAll": "ยุบทั้งหมด",
+            "shareOnCommunity": "แชร์บน Community",
+            "confirmShare": "คุณแน่ใจหรือไม่ว่าต้องการแชร์บน Community?",
+            "share": "แชร์",
+            "duplicateEntry": "รายการซ้ำ",
+            "duplicateEntryDescription": "ชื่อและชื่อผู้ใช้นี้มีอยู่แล้ว ไปยังโปรเจกต์ที่มีอยู่หรือไม่?",
+            "jumpToProject": "ไปยังโปรเจกต์",
+            "selectSaveLocation": "เลือกตำแหน่งบันทึก",
+            "selectSaveLocationDescription": "โปรดเลือกโฟลเดอร์ในต้นไม้ด้านล่างเพื่อบันทึกไฟล์/โฟลเดอร์ที่นำเข้า",
+            "saveHere": "บันทึกที่นี่",
+            "search": "ค้นหา",
+            "searchKeywords": "ป้อนคำค้นหา",
+            "plugins": "ปลั๊กอิน",
+            "underDevelopment": "ฟีเจอร์นี้อยู่ระหว่างการพัฒนา",
+            "hideAgent": "ซ่อนเอเจนต์",
+            "showAgent": "แสดงเอเจนต์",
+            "newTab": "แท็บใหม่",
+            "noTabsOpen": "ไม่มีแท็บที่เปิดอยู่",
+            "untitledFile": "ไม่มีชื่อ",
+            "binaryFileNotLoaded": "ไฟล์ไบนารี - ไม่ได้โหลดเนื้อหา",
+            "confirmDeleteProject": "คุณแน่ใจหรือไม่ว่าต้องการลบโปรเจกต์นี้? การกระทำนี้ไม่สามารถย้อนกลับได้",
+            "notifications": {
+                "localFileAccessUnavailable": "ไม่สามารถเข้าถึงระบบไฟล์ภายในเครื่องได้ กำหนดค่า Server URL ในการตั้งค่า",
+                "projectFilesUpdated": "อัปเดตไฟล์โปรเจกต์แล้ว",
+                "forkSuccessful": "Fork สำเร็จ",
+                "forkFailed": "Fork ล้มเหลว",
+                "saveFailed": "บันทึกไม่สำเร็จ",
+                "saveError": "เกิดข้อผิดพลาดขณะบันทึก",
+                "noProjectToDelete": "ไม่มีโปรเจกต์ให้ลบ",
+                "projectDeleted": "ลบโปรเจกต์สำเร็จ",
+                "projectDeleteFailed": "ไม่สามารถลบโปรเจกต์",
+                "folderOpenedNotAdded": "เปิดโฟลเดอร์แล้ว แต่ไม่สามารถเพิ่มไปยังรายการโปรเจกต์ของเอเจนต์ได้: {{detail}}",
+                "unknownError": "เกิดข้อผิดพลาดที่ไม่รู้จัก",
+                "openFolderFailed": "ไม่สามารถเปิดโฟลเดอร์",
+                "openFileFailed": "ไม่สามารถเปิดไฟล์",
+                "noReadPermission": "ไม่มีสิทธิ์อ่านไฟล์นี้ โปรดให้สิทธิ์เพื่อดูเนื้อหา",
+                "selectFolderLocation": "โปรดเลือกตำแหน่งโฟลเดอร์เพื่อบันทึก",
+                "locationUnavailable": "ตำแหน่งที่เลือกไม่พร้อมใช้งานแล้ว",
+                "selectFolder": "โปรดเลือกโฟลเดอร์เพื่อบันทึกไฟล์",
+                "fileSavedLocally": "บันทึกไฟล์ในเครื่องแล้ว",
+                "fileSaveFailed": "บันทึกไม่สำเร็จ: {{detail}}",
+                "fileSavedToServer": "บันทึกไฟล์ไปยังเซิร์ฟเวอร์สำเร็จ",
+                "fileSaveToServerFailed": "บันทึกไฟล์ไม่สำเร็จ: {{detail}}",
+                "deleted": "ลบแล้ว: {{name}}",
+                "deleteFailed": "ลบไม่สำเร็จ: {{detail}}",
+                "created": "สร้างแล้ว: {{name}}",
+                "createFailed": "สร้างไม่สำเร็จ: {{detail}}",
+                "externalFileUpdated": "ไฟล์ถูกเปลี่ยนแปลงจากภายนอก อัปเดตเนื้อหาแล้ว"
+            }
+        },
+        "overview": {
+            "session": "เซสชัน",
+            "agent": "เอเจนต์",
+            "modelMode": "โมเดล / โหมด",
+            "project": "โปรเจกต์",
+            "activity": "กิจกรรม",
+            "tokensAndPlan": "โทเค็นและแผน",
+            "modeValue": "โหมด: {{mode}}",
+            "status": {
+                "error": "ข้อผิดพลาด",
+                "connecting": "กำลังเชื่อมต่อ",
+                "connected": "เชื่อมต่อแล้ว",
+                "agentOffline": "เอเจนต์ออฟไลน์",
+                "disconnected": "ตัดการเชื่อมต่อแล้ว",
+                "idle": "ว่าง"
+            },
+            "noProject": "ไม่มีโปรเจกต์",
+            "processing": "เอเจนต์กำลังทำงาน…",
+            "messageCountOne": "{{count}} ข้อความ",
+            "messageCountOther": "{{count}} ข้อความ",
+            "noMessagesYet": "ยังไม่มีข้อความ",
+            "activeJustNow": "ใช้งานล่าสุดเมื่อสักครู่",
+            "activeAgo": "ใช้งานล่าสุด {{relative}} ที่แล้ว",
+            "tokensValue": "{{count}} โทเค็น",
+            "planProgress": "แผน {{done}}/{{total}} ขั้นตอนเสร็จแล้ว",
+            "noUsageYet": "ยังไม่มีการใช้งาน",
+            "inputOutput": "↑ {{input}} เข้า · ↓ {{output}} ออก",
+            "relativeTime": {
+                "justNow": "เมื่อสักครู่",
+                "minutes": "{{count}} นาที",
+                "hours": "{{count}} ชม.",
+                "days": "{{count}} วัน"
+            },
+            "projectType": {
+                "project": "โปรเจกต์",
+                "task": "งาน"
+            }
+        }
+    },
+    "profile": {
+        "back": "กลับ",
+        "avatarAlt": "อวาตาร์",
+        "user": "ผู้ใช้",
+        "notSignedIn": "ยังไม่ได้ลงชื่อเข้าใช้",
+        "categories": {
+            "profile": "โปรไฟล์",
+            "overview": "ภาพรวม",
+            "activity": "กิจกรรม",
+            "account": "บัญชี"
+        },
+        "profile": {
+            "title": "โปรไฟล์",
+            "username": "ชื่อผู้ใช้",
+            "email": "อีเมล",
+            "phone": "โทรศัพท์",
+            "userId": "รหัสผู้ใช้",
+            "memberSince": "สมาชิกตั้งแต่",
+            "signInToView": "ลงชื่อเข้าใช้เพื่อดูรายละเอียดโปรไฟล์ของคุณ"
+        },
+        "overview": {
+            "title": "ภาพรวม",
+            "connectedServers": "เซิร์ฟเวอร์ที่เชื่อมต่อ",
+            "authStatus": "สถานะการยืนยันตัวตน",
+            "signedIn": "ลงชื่อเข้าใช้แล้ว",
+            "guest": "ผู้เยี่ยมชม"
+        },
+        "activity": {
+            "title": "กิจกรรม",
+            "comingSoon": "การติดตามกิจกรรมจะพร้อมใช้งานเร็ว ๆ นี้",
+            "description": "คุณจะเห็นไฟล์ที่แก้ไขล่าสุด การเรียก API และเซสชันเทอร์มินัลที่นี่"
+        },
+        "account": {
+            "title": "บัญชี",
+            "signedIn": "ลงชื่อเข้าใช้แล้ว",
+            "signOut": "ออกจากระบบ",
+            "notSignedIn": "คุณยังไม่ได้ลงชื่อเข้าใช้"
+        },
+        "notifications": {
+            "signedOut": "ออกจากระบบสำเร็จ"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "วันนี้ฉันช่วยคุณอะไรได้บ้าง",
+            "toggleEditor": "สลับตัวแก้ไข",
+            "overview": "ภาพรวม",
+            "recent": "ล่าสุด",
+            "untitledSession": "เซสชันไม่มีชื่อ",
+            "sessionFallback": "เซสชัน {{id}}",
+            "tabs": {
+                "working": "การทำงาน",
+                "coding": "การเขียนโค้ด",
+                "design": "การออกแบบ"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "เอกสารประกอบ",
+                    "prompt": "ช่วยฉันเขียนเอกสารทางเทคนิคสำหรับโปรเจกต์ของฉัน ถามฉันก่อนว่าควรจัดทำเอกสารส่วนใดของโค้ดเบสหรือฟีเจอร์ใด แล้วร่างเป็น Markdown"
+                },
+                "financialServices": {
+                    "label": "บริการทางการเงิน",
+                    "prompt": "ช่วยฉันสร้างฟีเจอร์ด้านบริการทางการเงิน (เช่น การจัดทำงบประมาณ การออกใบแจ้งหนี้ หรือการรายงานการชำระเงิน) ถามว่าควรเริ่มจากโมเดลข้อมูลและสูตรคำนวณใด"
+                },
+                "visualization": {
+                    "label": "การแสดงภาพข้อมูล",
+                    "prompt": "ช่วยฉันแสดงภาพข้อมูลในโปรเจกต์ ถามว่าจะสร้างแผนภูมิจากชุดข้อมูลหรือเมตริกใด และในรูปแบบใด (แท่ง เส้น วงกลม ตาราง) จากนั้นเสนอวิธีนำไปใช้"
+                },
+                "personalWorkspace": {
+                    "label": "เวิร์กสเปซส่วนตัว",
+                    "prompt": "ช่วยฉันตั้งค่าเวิร์กสเปซส่วนตัวสำหรับโน้ตและงานในโปรเจกต์นี้ ถามว่าควรเริ่มจากโครงสร้างและฟีเจอร์ใด"
+                },
+                "fixBug": {
+                    "label": "แก้ไขบั๊ก",
+                    "prompt": "ฉันมีบั๊กที่ต้องแก้ไข ถามฉันเกี่ยวกับข้อความแสดงข้อผิดพลาดหรือขั้นตอนการทำให้เกิดซ้ำ จากนั้นค้นหาสาเหตุในโค้ดเบสและเสนอวิธีแก้ไขขั้นต่ำ"
+                },
+                "writeTests": {
+                    "label": "เขียนเทสต์",
+                    "prompt": "ช่วยฉันเพิ่มการทดสอบสำหรับโค้ดที่มีอยู่ ถามว่าควรครอบคลุมโมดูลหรือฟังก์ชันใดก่อน จากนั้นเขียนการทดสอบตามแนวทางของโปรเจกต์นี้"
+                },
+                "refactor": {
+                    "label": "รีแฟกเตอร์โค้ด",
+                    "prompt": "ช่วยฉันรีแฟกเตอร์ส่วนหนึ่งของโค้ดเบสนี้ ถามว่าควรเน้นไฟล์หรือพื้นที่ใดและเป้าหมายคืออะไร (ความอ่านง่าย ประสิทธิภาพ โครงสร้าง) จากนั้นเสนอขั้นตอนแบบค่อยเป็นค่อยไป"
+                },
+                "reviewChanges": {
+                    "label": "ตรวจทานการเปลี่ยนแปลง",
+                    "prompt": "ตรวจสอบการเปลี่ยนแปลงปัจจุบันในรีโพซิทอรีนี้ด้านความถูกต้องและสไตล์ ถามว่าต้องการโฟกัสที่ไฟล์หรือฟีเจอร์ใดโดยเฉพาะ จากนั้นรายงานปัญหาพร้อมอ้างอิงไฟล์"
+                },
+                "generateTheme": {
+                    "label": "สร้างธีม"
+                },
+                "landingPage": {
+                    "label": "แลนดิ้งเพจ",
+                    "prompt": "ช่วยออกแบบและสร้างแลนดิ้งเพจสำหรับผลิตภัณฑ์ของฉัน ถามเกี่ยวกับผลิตภัณฑ์ กลุ่มเป้าหมาย และส่วนที่ต้องการ จากนั้นเสนอเลย์เอาต์ก่อนลงมือสร้าง"
+                },
+                "dashboard": {
+                    "label": "แดชบอร์ด",
+                    "prompt": "ช่วยออกแบบ UI แดชบอร์ด ถามว่าจะแสดงเมตริกใดและสำหรับผู้ใช้กลุ่มใด จากนั้นเสนอเลย์เอาต์วิดเจ็ตและลงมือสร้าง"
+                },
+                "colorSystem": {
+                    "label": "ระบบสี",
+                    "prompt": "ช่วยสร้างระบบสีสำหรับอินเทอร์เฟซนี้ ถามเกี่ยวกับอารมณ์และสีแบรนด์ที่มีอยู่ จากนั้นสร้างโทเคนสีเชิงความหมายพร้อมคอนทราสต์ที่เข้าถึงได้"
+                },
+                "typography": {
+                    "label": "ไทโปกราฟี",
+                    "prompt": "ช่วยกำหนดสเกลไทโปกราฟีสำหรับโปรเจกต์นี้ ถามเกี่ยวกับแพลตฟอร์มและความหนาแน่นของเนื้อหา จากนั้นเสนอขนาดฟอนต์ น้ำหนัก และความสูงบรรทัด"
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "อธิบายสิ่งที่ต้องการสร้าง",
+            "themePlaceholder": "อธิบายสไตล์หรืออารมณ์ เช่น ท้องฟ้าลาเวนเดอร์ มหาสมุทรมืด ไซเบอร์พังก์",
+            "skill": "สกิล",
+            "client": "ไคลเอนต์",
+            "serverCount": "{{count}} เซิร์ฟเวอร์",
+            "dismiss": "ปิด",
+            "agentDisconnected": "เอเจนต์ตัดการเชื่อมต่อแล้ว การส่งข้อความจะเชื่อมต่อใหม่โดยอัตโนมัติและแชตต่อ",
+            "noMatchingCommands": "ไม่พบคำสั่งที่ตรงกัน",
+            "linkNamePlaceholder": "ชื่อ (ไม่บังคับ)",
+            "linkUriPlaceholder": "URI แบบ file:/// หรือ https://",
+            "add": "เพิ่ม",
+            "cancel": "ยกเลิก",
+            "remove": "นำออก",
+            "themeGenerator": "ตัวสร้างธีม",
+            "exitThemeGenerator": "ออกจากตัวสร้างธีม",
+            "browseChips": "เรียกดูคลังชิปสไตล์ทั้งหมด",
+            "chipsLibrary": "คลังชิปสไตล์",
+            "attach": "แนบ",
+            "addLink": "เพิ่มลิงก์",
+            "agent": "เอเจนต์",
+            "installFromRegistry": "ติดตั้งจาก ACP Registry",
+            "installFromRegistryDescription": "ติดตั้งเอเจนต์จาก ACP Registry",
+            "addAgentFromDisk": "เพิ่มเอเจนต์จากดิสก์",
+            "addAgentFromDiskDescription": "เพิ่มเอเจนต์ภายในเครื่องจากระบบไฟล์",
+            "mcpServers": "เซิร์ฟเวอร์ MCP",
+            "noMcpServers": "ยังไม่ได้กำหนดค่าเซิร์ฟเวอร์ MCP",
+            "settings": "การตั้งค่า",
+            "project": "โปรเจกต์",
+            "selectProject": "เลือกโปรเจกต์",
+            "openLocalFolder": "เปิดโฟลเดอร์ในเครื่อง",
+            "clearWorkspace": "ล้างเวิร์กสเปซ",
+            "all": "ทั้งหมด",
+            "themeSeeds": {
+                "lavender-sky": "ท้องฟ้าลาเวนเดอร์",
+                "dark-ocean": "มหาสมุทรมืด",
+                "cyberpunk-neon": "ไซเบอร์พังก์นีออน",
+                "forest-calm": "ป่าสงบ",
+                "sunset-beach": "ชายหาดยามพระอาทิตย์ตก",
+                "nordic-minimal": "นอร์ดิกมินิมอล"
+            },
+            "themeCategories": {
+                "cartoon": "การ์ตูน",
+                "anime": "อนิเมะ",
+                "dominant": "โดดเด่น",
+                "anime-2d": "อนิเมะ 2D",
+                "solid": "สีทึบ",
+                "guofeng": "จีนคลาสสิก",
+                "clear": "คมชัด",
+                "aesthetic": "สุนทรียะ",
+                "inspiring": "สร้างแรงบันดาลใจ",
+                "individual": "จัดจ้าน",
+                "scenery": "ทิวทัศน์",
+                "fresh": "สดใหม่",
+                "animal": "สัตว์",
+                "art": "ศิลปะและการออกแบบ",
+                "car": "รถยนต์",
+                "color": "สี",
+                "entertainment": "บันเทิง",
+                "game": "เกม",
+                "nature": "ธรรมชาติและทิวทัศน์",
+                "other": "อื่นๆ"
+            },
+            "themeChips": {
+                "super-cartoon": "ซูเปอร์การ์ตูน",
+                "energetic-anime": "อนิเมะพลังเต็ม",
+                "royal-black-gold": "ดำทองหรูหรา",
+                "kawaii-anime": "อนิเมะคาวาอี้",
+                "minimal-solid": "มินิมอลสีทึบ",
+                "ink-wash-classic": "ภาพวาดหมึกจีนคลาสสิก",
+                "imperial-cinnabar": "ชาดจักรพรรดิ",
+                "translucent-blue-white": "ฟ้า-ขาวโปร่งแสง",
+                "dreamy-aesthetic": "สุนทรียะชวนฝัน",
+                "motivation-orange": "ส้มสร้างแรงบันดาลใจ",
+                "edgy-black": "ดำจัดจ้าน",
+                "landscape-scroll": "ม้วนภาพทิวทัศน์",
+                "mint-breeze": "สายลมมิ้นต์",
+                "jungle-animals": "สัตว์ในป่า",
+                "pet-companions": "สัตว์เลี้ยงคู่ใจ",
+                "bauhaus": "เบาเฮาส์",
+                "mondrian": "มอนเดรียน",
+                "sports-car-metal": "โลหะรถสปอร์ต",
+                "rainbow-gradient": "ไล่เฉดสีรุ้ง",
+                "morandi-grey": "เทาโมรันดี",
+                "showtime-neon": "นีออนโชว์ไทม์",
+                "esports-rgb": "อีสปอร์ต RGB",
+                "pixel-retro": "พิกเซลย้อนยุค",
+                "misty-forest": "ป่าหมอก",
+                "sunset-coast": "ชายฝั่งยามพระอาทิตย์ตก",
+                "vintage-film": "ฟิล์มวินเทจ",
+                "future-tech": "เทคโนโลยีแห่งอนาคต"
+            },
+            "errors": {
+                "unknown": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
+                "projectAddFailed": "เพิ่มโปรเจกต์ไม่สำเร็จ: {{error}}",
+                "fileTooLarge": "\"{{name}}\" มีขนาดเกินขีดจำกัด 10MB",
+                "fileAttachFailed": "แนบ \"{{name}}\" ไม่สำเร็จ",
+                "unsupportedImage": "Agent ไม่รองรับเนื้อหารูปภาพ",
+                "unsupportedAudio": "Agent ไม่รองรับเนื้อหาเสียง",
+                "unsupportedResources": "Agent ไม่รองรับทรัพยากรที่ฝังอยู่"
+            },
+            "notifications": {
+                "agentUpdated": "อัปเดต \"{{name}}\" แล้ว",
+                "agentUpdateFailed": "อัปเดตไม่สำเร็จ: {{error}}",
+                "agentInstalled": "ติดตั้ง \"{{name}}\" แล้ว",
+                "agentInstallFailed": "ติดตั้ง {{name}} ไม่สำเร็จ",
+                "agentInstallError": "ติดตั้งไม่สำเร็จ: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "ยุบทุกขั้นตอนแล้ว",
+            "allStepsExpanded": "ขยายทุกขั้นตอนแล้ว",
+            "interrupted": "ถูกขัดจังหวะ",
+            "fileChanged": "{{count}} ไฟล์เปลี่ยนแปลง",
+            "filesChanged": "{{count}} ไฟล์เปลี่ยนแปลง",
+            "unmodifiedLine": "{{count}} บรรทัดที่ไม่เปลี่ยนแปลง",
+            "unmodifiedLines": "{{count}} บรรทัดที่ไม่เปลี่ยนแปลง",
+            "clickToEnlarge": "คลิกเพื่อขยาย",
+            "enlargeImage": "ขยายรูปภาพ",
+            "image": "รูปภาพ",
+            "download": "ดาวน์โหลด",
+            "scrollToBottom": "เลื่อนไปด้านล่าง",
+            "tasksCompleted": "ทำเสร็จ {{done}} จาก {{total}} งาน",
+            "questionsCancelled": "ยกเลิกคำถามแล้ว",
+            "questionsAnswered": "ตอบคำถามแล้ว",
+            "searchCompleted": "ค้นหาเสร็จสิ้น",
+            "searchMatches": "พบ {{count}}{{suffix}} รายการที่ตรงกัน",
+            "searchFailed": "ค้นหาไม่สำเร็จ",
+            "shell": "Shell",
+            "exploredWithRead": "สำรวจด้วยการอ่าน 1 ครั้ง",
+            "read": "อ่าน",
+            "file": "ไฟล์",
+            "imagePreview": "ตัวอย่างรูปภาพ",
+            "close": "ปิด",
+            "closeImagePreview": "ปิดตัวอย่างรูปภาพ",
+            "status": {
+                "waiting": "กำลังรอ",
+                "inProgress": "กำลังดำเนินการ",
+                "completed": "เสร็จสิ้น",
+                "failed": "ล้มเหลว",
+                "unknown": "ไม่ทราบ"
+            }
+        },
+        "question": {
+            "counter": "คำถาม {{current}}/{{total}}",
+            "selectAnswer": "เลือกคำตอบ",
+            "customAnswer": "พิมพ์คำตอบของคุณเอง",
+            "answerPlaceholder": "พิมพ์คำตอบของคุณ...",
+            "ignore": "ไม่สนใจ",
+            "next": "ถัดไป",
+            "submit": "ส่ง"
+        },
+        "permission": {
+            "title": "ต้องได้รับอนุญาต",
+            "toolExecution": "การเรียกใช้เครื่องมือ",
+            "toolId": "ID",
+            "description": "Agent ต้องการเรียกใช้เครื่องมือที่ต้องได้รับอนุญาตจากคุณ",
+            "cancel": "ยกเลิก"
+        },
+        "plan": {
+            "title": "แผนการดำเนินการ",
+            "priority": {
+                "high": "สูง",
+                "medium": "ปานกลาง",
+                "low": "ต่ำ"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "การทำงานร่วมกันแบบหลาย Agent",
+        "close": "ปิด",
+        "dismiss": "ปิด",
+        "configureTitle": "กำหนดค่า Session การทำงานร่วมกัน",
+        "intro": "Session คือคีย์หลัก: แต่ละ Session เป็นผู้เข้าร่วมอิสระที่ผูกกับการใช้งาน Agent ใดก็ได้ และ Agent เดียวกันสามารถใช้ร่วมกันได้หลาย Session แต่ละ Session มีบทบาทและหน้าที่ของตัวเอง Session หนึ่งสามารถกำหนดให้เป็น orchestrator ซึ่งจะได้รับแต่ละข้อความก่อนและตัดสินใจว่า Session ใดจะตอบ",
+        "sessionNumber": "Session {{id}}",
+        "selectAgent": "เลือก Agent",
+        "roleOptional": "บทบาท (ไม่บังคับ)",
+        "responsibilitiesPlaceholder": "หน้าที่ความรับผิดชอบ เช่น ค้นหาความเสี่ยงด้านความปลอดภัยและปัญหาประสิทธิภาพ",
+        "orchestrator": "Orchestrator",
+        "orchestratorDescription": "Session นี้จะได้รับแต่ละข้อความก่อนและตัดสินใจว่า Session ใดจะตอบ",
+        "removeSession": "ลบ Session นี้",
+        "noSessions": "ยังไม่มี Session คลิก \"+ Add Session\" ด้านล่าง",
+        "filterAgents": "กรองตามชื่อหรือ id…",
+        "available": "พร้อมใช้งาน",
+        "unavailable": "ไม่พร้อมใช้งาน",
+        "cannotSelect": "{{status}} — ไม่สามารถเลือกได้",
+        "noAgentsMatch": "ไม่มี Agent ที่ตรงกับ “{{query}}”",
+        "addSession": "เพิ่ม Session",
+        "refresh": "รีเฟรช",
+        "creatingSpace": "กำลังสร้างพื้นที่…",
+        "createSpace": "สร้างพื้นที่การทำงานร่วมกัน",
+        "sessions": "Session",
+        "sessionSettings": "การตั้งค่าโหมด / โมเดลของ Session",
+        "orchestration": "การประสานงาน",
+        "fixedOrder": "ลำดับคงที่",
+        "orchestratorDecides": "Orchestrator ตัดสินใจ",
+        "maxTurns": "จำนวนรอบสูงสุด",
+        "executionOrder": "ลำดับการดำเนินการ",
+        "moveUp": "เลื่อนขึ้น",
+        "moveDown": "เลื่อนลง",
+        "subTaskPrompt": "พรอมต์งานย่อย",
+        "byKeyword": "ตามคีย์เวิร์ด",
+        "deleteSubTask": "ลบงานย่อย",
+        "addSubTask": "งานย่อย",
+        "aggregation": "การรวมผล",
+        "none": "ไม่มี",
+        "concurrency": "การทำงานพร้อมกัน",
+        "conflictResolution": "การแก้ไขความขัดแย้ง",
+        "firstCome": "มาก่อนได้ก่อน",
+        "memberPriority": "ตามลำดับความสำคัญของสมาชิก",
+        "random": "สุ่ม",
+        "routing": "การกำหนดเส้นทาง",
+        "auto": "อัตโนมัติ",
+        "byRole": "ตามบทบาท",
+        "specificSession": "Session ที่ระบุ",
+        "autoHint": "อัตโนมัติ = Orchestrator ตัดสินใจ → จับคู่คีย์เวิร์ด; เมื่อระบุไว้ จะเปลี่ยนเส้นทางไปยังเป้าหมายที่เลือกก่อน",
+        "noConfigurableOptions": "ไม่มีตัวเลือกที่กำหนดค่าได้",
+        "you": "คุณ",
+        "session": "Session",
+        "turn": "รอบที่ {{turn}}",
+        "subTask": "งานย่อย {{id}}",
+        "handedOffFrom": "ส่งต่อมาจาก {{session}}",
+        "viewSessionConversation": "ดูบทสนทนาทั้งหมดของ Session นี้ (รวมถึงการคิดและการเรียกใช้เครื่องมือ)",
+        "sessionDetails": "รายละเอียด Session",
+        "openSessionConversation": "เปิดการสนทนาทั้งหมดของเซสชันนี้",
+        "claimed": "อ้างสิทธิ์แล้ว",
+        "relinquished": "สละสิทธิ์แล้ว",
+        "emptyMessages": "ส่งพรอมป์ต์เพื่อเริ่มการทำงานร่วมกัน ระบบจัดการจะกำหนดเส้นทางไปยังเซสชันใดเซสชันหนึ่ง",
+        "askSessions": "ถามเซสชัน…",
+        "stop": "หยุด",
+        "send": "ส่ง",
+        "modes": {
+            "single": "เดี่ยว",
+            "pipeline": "ไปป์ไลน์",
+            "parallel": "ขนาน",
+            "voluntary": "อ้างสิทธิ์โดยสมัครใจ"
+        },
+        "modeHints": {
+            "single": "พรอมป์ต์หนึ่งรายการจะถูกส่งไปยังเซสชันเดียวเท่านั้น เสร็จสิ้นเมื่อเซสชันนั้นทำงานเสร็จ",
+            "pipeline": "เซสชันส่งต่องานตามลำดับ เอาต์พุตไหลผ่านแต่ละขั้นตอน",
+            "parallel": "เซสชันจัดการงานย่อยที่ไม่ขึ้นต่อกันพร้อมกัน",
+            "voluntary": "เมื่อเสร็จสิ้นจะประกาศให้ทราบ เซสชันที่เหลือจะตัดสินใจว่าจะรับช่วงต่อหรือไม่"
+        },
+        "agentStatus": {
+            "connected": "เชื่อมต่อแล้ว",
+            "starting": "กำลังเริ่ม...",
+            "available": "พร้อมใช้งาน",
+            "unknown": "ไม่ทราบสถานะ",
+            "unavailable": "ไม่พร้อมใช้งาน",
+            "offline": "ออฟไลน์"
+        },
+        "roles": {
+            "codeReview": "ผู้เชี่ยวชาญด้านการรีวิวโค้ด",
+            "documentationWriter": "ผู้เขียนเอกสาร",
+            "documentationReviewer": "ผู้ตรวจทานเอกสาร"
+        },
+        "responsibilities": {
+            "codeReview": "ตรวจสอบการเปลี่ยนแปลงโค้ดเพื่อความถูกต้อง ความปลอดภัย และประสิทธิภาพ: ตรวจสอบกรณีขอบและการจัดการข้อผิดพลาด ค้นหาข้อบกพร่องและความเสี่ยงด้านความปลอดภัยที่อาจเกิดขึ้น ชี้ให้เห็นคอขวดด้านประสิทธิภาพ และให้คำแนะนำการแก้ไขที่นำไปปฏิบัติได้พร้อมลำดับความสำคัญ",
+            "documentationWriter": "เขียนและดูแลเอกสารให้ชัดเจนและถูกต้อง: จัดโครงสร้างและลำดับชั้นข้อมูล เพิ่มตัวอย่างการใช้งานและบันทึกการกำหนดค่า รักษาความสอดคล้องของคำศัพท์และสไตล์การเขียน และดูแลให้เอกสารตรงกับการนำไปใช้งาน",
+            "documentationReviewer": "ตรวจทานเอกสารเพื่อความถูกต้องและอ่านง่าย: ตรวจสอบว่าเนื้อหาตรงกับการนำไปใช้งาน ตรวจสอบว่าขั้นตอนการทำซ้ำและตัวอย่างถูกต้องและคำศัพท์สอดคล้องกัน และระบุข้อมูลที่ขาดหายพร้อมข้อเสนอแนะที่ชัดเจน"
+        },
+        "errors": {
+            "createSpace": "สร้างพื้นที่ทำงานร่วมกันไม่สำเร็จ",
+            "createSpaceStatus": "สร้างพื้นที่ไม่สำเร็จ ({{status}})",
+            "updateConfig": "อัปเดต {{config}} ไม่สำเร็จ"
+        },
+        "detail": {
+            "copySessionId": "คัดลอก Session ID: {{id}}",
+            "agent": "เอเจนต์ {{id}}",
+            "loading": "กำลังโหลด…",
+            "retry": "ลองใหม่",
+            "deferred": "รอบการทำงานร่วมกันกำลังดำเนินอยู่ การโหลดประวัติของเซสชันนี้อัตโนมัติจะถูกเลื่อนออกไปเพื่อหลีกเลี่ยงการขัดแย้งกับพรอมป์ต์ที่กำลังทำงาน",
+            "loadNow": "โหลดเลย",
+            "loadFailed": "โหลดเซสชันไม่สำเร็จ",
+            "copyFailed": "คัดลอกรหัสเซสชันไปยังคลิปบอร์ดไม่สำเร็จ"
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "ให้สิทธิ์",
+            "username": "ชื่อผู้ใช้",
+            "password": "รหัสผ่าน",
+            "login": "เข้าสู่ระบบ",
+            "signOut": "ออกจากระบบ"
+        },
+        "service": {
+            "addTitle": "เพิ่มบริการ",
+            "deleteTitle": "ลบบริการ",
+            "resetTitle": "ยืนยันการรีเซ็ตบริการ",
+            "name": "ชื่อบริการ",
+            "namePlaceholder": "ServiceName",
+            "routeName": "ชื่อเส้นทาง",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "พอร์ตที่เผยแพร่",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "URL ที่เผยแพร่",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "URL สเปก",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "เพิ่มบริการ",
+            "deleteService": "ลบบริการ",
+            "resetService": "รีเซ็ตบริการ"
+        },
+        "server": {
+            "environment": "สภาพแวดล้อม:",
+            "addTitle": "เพิ่มเซิร์ฟเวอร์",
+            "deleteTitle": "ลบเซิร์ฟเวอร์",
+            "scheme": "Scheme",
+            "ip": "IP",
+            "port": "พอร์ต",
+            "noServers": "ไม่มีเซิร์ฟเวอร์",
+            "addServer": "เพิ่มเซิร์ฟเวอร์",
+            "deleteServer": "ลบเซิร์ฟเวอร์"
+        },
+        "fileInput": {
+            "dropHint": "ลากและวางโฟลเดอร์หรือไฟล์ของคุณที่นี่",
+            "or": "หรือ",
+            "openFolder": "เปิดโฟลเดอร์",
+            "browseFiles": "เรียกดูไฟล์",
+            "clearSelection": "ล้างการเลือก",
+            "noFileSelected": "ยังไม่ได้เลือกไฟล์",
+            "apiUnsupported": "เบราว์เซอร์นี้ไม่รองรับ File System Access API"
+        },
+        "privacy": {
+            "title": "คำแนะนำ: การเชื่อมต่อของคุณไม่เป็นส่วนตัว และไม่สามารถเรียก API ได้",
+            "description": "เซิร์ฟเวอร์นี้ไม่สามารถพิสูจน์ได้ว่าเป็น {{host}}; ระบบปฏิบัติการของคอมพิวเตอร์ของคุณไม่เชื่อถือใบรับรองความปลอดภัยของเซิร์ฟเวอร์นี้ สาเหตุอาจเกิดจากการกำหนดค่าที่ผิดพลาดหรือผู้โจมตีดักจับการเชื่อมต่อของคุณ คลิกปุ่มหน้ารายละเอียดข้อผิดพลาดความเป็นส่วนตัวเพื่อดำเนินการต่อ",
+            "visitPage": "ไปที่หน้ารายละเอียดข้อผิดพลาดความเป็นส่วนตัว"
+        },
+        "preview": {
+            "previous": "ตัวอย่างก่อนหน้า",
+            "next": "ตัวอย่างถัดไป"
+        },
+        "rag": {
+            "searchResults": "ผลการค้นหา",
+            "hitCount": "{{count}} รายการที่พบ",
+            "insertCitation": "แทรกการอ้างอิงลงในแชท",
+            "cite": "อ้างอิง",
+            "relevanceFeedback": "ความคิดเห็นเกี่ยวกับความเกี่ยวข้อง",
+            "relevant": "ผลลัพธ์นี้เกี่ยวข้อง",
+            "irrelevant": "ผลลัพธ์นี้ไม่เกี่ยวข้อง",
+            "showFullText": "แสดงข้อความเต็ม",
+            "collapse": "ย่อ",
+            "indexed": "จัดทำดัชนีในฐานความรู้แล้ว",
+            "chunkCount": "{{count}} ชิ้นข้อมูล",
+            "documents": "เอกสารฐานความรู้",
+            "docCount": "{{count}} เอกสาร",
+            "deleted": "ลบออกจากฐานความรู้แล้ว",
+            "documentNotFound": "ไม่พบเอกสารในฐานความรู้"
+        }
+    },
+    "common": {
+        "loading": "กำลังโหลด…",
+        "loadingEllipsis": "กำลังโหลด...",
+        "dismiss": "ปิด",
+        "edit": "แก้ไข",
+        "delete": "ลบ",
+        "view": "ดู",
+        "copy": "คัดลอก",
+        "open": "เปิด",
+        "cancel": "ยกเลิก",
+        "confirm": "ยืนยัน",
+        "refresh": "รีเฟรช",
+        "close": "ปิด",
+        "export": "ส่งออก",
+        "import": "นำเข้า",
+        "clear": "ล้าง",
+        "remove": "นำออก",
+        "save": "บันทึก"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "แหล่งเซิร์ฟเวอร์ MCP",
+            "deprecated": "เลิกใช้แล้ว",
+            "deprecatedTitle": "เซิร์ฟเวอร์เวอร์ชันนี้เลิกใช้แล้ว",
+            "installed": "ติดตั้งแล้ว",
+            "installedTitle": "มีเซิร์ฟเวอร์ภายในเครื่องชื่อนี้อยู่แล้ว",
+            "openProject": "เปิด",
+            "openProjectPage": "เปิดหน้าโปรเจกต์",
+            "officialRegistryLink": "registry MCP อย่างเป็นทางการ",
+            "type": "ประเภท",
+            "name": "ชื่อ",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "ใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดกลาง และขีดล่าง",
+            "description": "คำอธิบาย",
+            "descriptionPlaceholder": "สรุป (ไม่บังคับ)",
+            "command": "คำสั่ง",
+            "arguments": "อาร์กิวเมนต์",
+            "commaSeparated": "คั่นด้วยเครื่องหมายจุลภาค",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "กำหนดค่าแล้ว",
+            "officialRegistry": "Registry อย่างเป็นทางการ",
+            "addServer": "เพิ่มเซิร์ฟเวอร์",
+            "noServers": "ยังไม่มีเซิร์ฟเวอร์ MCP ที่กำหนดค่าไว้",
+            "searchPlaceholder": "ค้นหาใน registry อย่างเป็นทางการ (เช่น filesystem)",
+            "searchAria": "ค้นหา registry MCP อย่างเป็นทางการ",
+            "loadingRegistry": "กำลังโหลด registry MCP อย่างเป็นทางการ…",
+            "noRegistryServers": "ไม่พบเซิร์ฟเวอร์ใน registry อย่างเป็นทางการ",
+            "editServer": "แก้ไขเซิร์ฟเวอร์",
+            "confirmDelete": "คุณแน่ใจหรือไม่ว่าต้องการลบเซิร์ฟเวอร์ \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "โหลดเซิร์ฟเวอร์ไม่สำเร็จ",
+                "nameConflict": "\"{{name}}\" ซ้ำกับชื่อเซิร์ฟเวอร์ที่มีอยู่",
+                "cannotInstall": "\"{{name}}\" ไม่สามารถติดตั้งภายในเครื่องได้ (ไม่มีแพ็กเกจที่เรียกใช้ได้หรือ remote transport)",
+                "installFailed": "ติดตั้งเซิร์ฟเวอร์จาก registry ไม่สำเร็จ",
+                "nameRequired": "ต้องระบุชื่อ",
+                "nameInvalid": "ชื่อใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดกลาง และขีดล่าง (ไม่มีช่องว่าง)",
+                "saveFailed": "บันทึกเซิร์ฟเวอร์ไม่สำเร็จ",
+                "deleteFailed": "ลบเซิร์ฟเวอร์ไม่สำเร็จ"
+            }
+        },
+        "skill": {
+            "sourcesAria": "แหล่งสกิล",
+            "filterPlaceholder": "กรองสกิลตามชื่อหรือคำอธิบาย…",
+            "filterAria": "กรองสกิลในแค็ตตาล็อก",
+            "loadingCatalogs": "กำลังโหลดแค็ตตาล็อกสกิล…",
+            "name": "ชื่อ",
+            "namePlaceholder": "my-skill",
+            "nameHint": "ใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดกลาง และขีดล่าง",
+            "description": "คำอธิบาย",
+            "descriptionPlaceholder": "สรุป (ไม่บังคับ)",
+            "content": "เนื้อหา",
+            "contentPlaceholder": "ข้อความพรอมต์…",
+            "installed": "ติดตั้งแล้ว",
+            "installedTitle": "มีสกิลภายในเครื่องชื่อนี้อยู่แล้ว",
+            "configured": "กำหนดค่าแล้ว",
+            "httpCatalog": "แค็ตตาล็อก HTTP",
+            "addSkill": "เพิ่มสกิล",
+            "noSkills": "ยังไม่มีสกิล",
+            "builtIn": "ในตัว",
+            "editSkill": "แก้ไขสกิล",
+            "viewSkill": "ดูสกิล",
+            "confirmOverwrite": "สกิล \"{{name}}\" มีอยู่แล้ว ต้องการเขียนทับหรือไม่?",
+            "confirmDelete": "คุณแน่ใจหรือไม่ว่าต้องการลบสกิล \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "โหลดสกิลไม่สำเร็จ",
+                "catalogFailed": "โหลดแค็ตตาล็อกสกิลไม่สำเร็จ",
+                "installFailed": "ติดตั้งสกิลไม่สำเร็จ",
+                "nameRequired": "ต้องระบุชื่อ",
+                "nameInvalid": "ชื่อใช้ได้เฉพาะตัวอักษร ตัวเลข ขีดกลาง และขีดล่าง (ไม่มีช่องว่าง)",
+                "contentRequired": "ต้องระบุเนื้อหา",
+                "saveFailed": "บันทึกสกิลไม่สำเร็จ",
+                "copyFailed": "คัดลอกสกิลไม่สำเร็จ",
+                "deleteFailed": "ลบสกิลไม่สำเร็จ"
+            }
+        },
+        "rag": {
+            "sectionsAria": "ส่วนฐานความรู้ RAG",
+            "errors": {
+                "unsupportedFiles": "ประเภทไฟล์ไม่รองรับ: {{files}} รองรับเฉพาะเอกสารข้อความเท่านั้น"
+            },
+            "tabs": {
+                "knowledge": "ฐานความรู้",
+                "search": "ค้นหา",
+                "evaluate": "ประเมิน",
+                "insights": "ข้อมูลเชิงลึก",
+                "agent": "เอเจนต์"
+            },
+            "knowledge": {
+                "dropHint": "ลากเอกสารข้อความมาวางที่นี่ หรือ",
+                "chooseFiles": "เลือกไฟล์",
+                "unsupportedFormats": "ยังไม่รองรับ PDF และ DOCX",
+                "write": "เขียนลงฐานความรู้",
+                "indexedDocuments": "เอกสารที่ทำดัชนีแล้ว",
+                "empty": "ฐานความรู้ว่างเปล่า"
+            },
+            "search": {
+                "query": "คำค้นหา",
+                "queryPlaceholder": "คุณกำลังมองหาอะไร?",
+                "topK": "Top K",
+                "limitDocument": "จำกัดเฉพาะเอกสาร (ไม่บังคับ)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "เอเจนต์กำลังค้นหา…",
+                "noMatches": "ไม่พบเอกสารที่ตรงกัน",
+                "noResultsYet": "ยังไม่มีผลลัพธ์ เริ่มค้นหาเพื่อแสดงรายการนี้"
+            },
+            "eval": {
+                "hitRate": "อัตราการพบ",
+                "running": "กำลังทำงาน…",
+                "noResult": "ไม่มีผลลัพธ์",
+                "cited": "อ้างอิงแล้ว",
+                "overall": "โดยรวม:",
+                "relevant": "เกี่ยวข้อง",
+                "mixed": "ผสม",
+                "irrelevant": "ไม่เกี่ยวข้อง",
+                "retrievals": "การดึงข้อมูล {{count}} ครั้ง",
+                "citedRate": "อัตราการอ้างอิง",
+                "proportionCited": "สัดส่วนที่ถูกอ้างอิง",
+                "avgTopScore": "คะแนนสูงสุดเฉลี่ย",
+                "meanTopScore": "ค่าเฉลี่ยของคะแนนความเกี่ยวข้องสูงสุด",
+                "relevantRate": "อัตราความเกี่ยวข้อง",
+                "rated": "ให้คะแนนแล้ว {{count}} รายการ",
+                "history": "ประวัติการดึงข้อมูล",
+                "empty": "ยังไม่มีการบันทึกการดึงข้อมูล"
+            },
+            "insights": {
+                "searches": "การค้นหา",
+                "noResultsCount": "{{count}} รายการไม่พบผลลัพธ์",
+                "indexRuns": "การรันดัชนี",
+                "chunksCount": "{{count}} ชังก์",
+                "avgLatency": "เวลาแฝงเฉลี่ย",
+                "avgTopScore": "คะแนนสูงสุดเฉลี่ย",
+                "qualityRates": "อัตราคุณภาพ",
+                "latency": "เวลาแฝง",
+                "dispatchToResult": "dispatch → ผลลัพธ์",
+                "recentOperations": "การดำเนินการล่าสุด",
+                "noOperations": "ยังไม่มีการบันทึกการดำเนินการ"
+            },
+            "agent": {
+                "profile": "โปรไฟล์เอเจนต์ RAG",
+                "notConfigured": "ยังไม่ได้กำหนดค่า",
+                "newProfile": "โปรไฟล์ใหม่",
+                "activeProfile": "โปรไฟล์ที่ใช้งานอยู่",
+                "name": "ชื่อ",
+                "dataSources": "แหล่งข้อมูล",
+                "reload": "โหลดใหม่",
+                "retrievalStrategy": "กลยุทธ์การดึงข้อมูล",
+                "defaultTopK": "Top K เริ่มต้น",
+                "minScore": "คะแนนขั้นต่ำ (0–1)",
+                "citationStyle": "รูปแบบการอ้างอิง",
+                "answerInstruction": "คำสั่งสำหรับคำตอบ",
+                "allowedTools": "เครื่องมือที่อนุญาต",
+                "attachAutomatically": "แนบโดยอัตโนมัติ"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "เลือกโฟลเดอร์",
+        "openFolder": "เปิดโฟลเดอร์",
+        "openFile": "เปิดไฟล์",
+        "goUp": "ขึ้นหนึ่งระดับ",
+        "refresh": "รีเฟรช",
+        "thisPc": "พีซีเครื่องนี้",
+        "enterPath": "ป้อนพาธ...",
+        "treeView": "มุมมองแบบทรี",
+        "iconView": "มุมมองแบบไอคอน",
+        "emptyFolder": "โฟลเดอร์นี้ว่างเปล่า",
+        "selected": "เลือกแล้ว: {{path}}",
+        "localFiles": "ไฟล์ในเครื่อง"
+    },
+    "dialogs": {
+        "about": {
+            "version": "เวอร์ชัน {{version}}",
+            "description": "Clover เป็นเวิร์กสเปซ AI แบบครบวงจรสำหรับนักพัฒนา รวมการแก้ไขโค้ด การทำงานร่วมกันของเอเจนต์ และการใช้เครื่องมือไว้ในเวิร์กสเปซเดียว",
+            "license": "สัญญาอนุญาต",
+            "repository": "รีโพซิทอรี",
+            "checkUpdate": "ตรวจสอบอัปเดต",
+            "checking": "กำลังตรวจสอบ…",
+            "upToDate": "คุณเป็นเวอร์ชันล่าสุดแล้ว",
+            "available": "มีเวอร์ชัน {{version}} ให้ใช้งาน",
+            "download": "ดาวน์โหลด",
+            "checkFailed": "ตรวจสอบไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
+        },
+        "importProject": {
+            "title": "นำเข้า API",
+            "fromApiDefinition": "จากคำจำกัดความ API",
+            "fromLocal": "จากในเครื่อง",
+            "apiDefinitionInstruction": "วาง URL ของคำจำกัดความ OpenAPI 2.0, OpenAPI 3.0+ หรือ cURL ลงในช่องป้อนข้อมูลด้านล่าง",
+            "apiDefinitionUrlPlaceholder": "ป้อน URL ของคำจำกัดความ API เพื่อดึงข้อมูล API",
+            "import": "นำเข้า",
+            "openFile": "เปิดไฟล์:"
+        },
+        "addAgent": {
+            "addTitle": "เพิ่มเอเจนต์จากดิสก์",
+            "editTitle": "แก้ไขเอเจนต์ (จากดิสก์)",
+            "path": "พาธของเอเจนต์ ACP",
+            "pathPlaceholder": "พาธไปยังไฟล์เรียกทำงานหรือ shim ของเอเจนต์",
+            "browse": "เรียกดู...",
+            "displayName": "ชื่อที่แสดง",
+            "displayNamePlaceholder": "ค่าเริ่มต้นคือชื่อไฟล์",
+            "arguments": "อาร์กิวเมนต์",
+            "optional": "(ไม่บังคับ)",
+            "argumentsPlaceholder": "เช่น --acp | -y @scope/pkg --acp | (ไม่บังคับ)",
+            "argumentsHint": "ไม่บังคับ คั่นด้วยช่องว่าง หากค่ามีช่องว่างให้ใส่เครื่องหมายคำพูด",
+            "environmentVariables": "ตัวแปรสภาพแวดล้อม",
+            "environmentPlaceholder": "เช่น API_KEY=abc123, DEBUG=1 | (ไม่บังคับ)",
+            "environmentHint": "ไม่บังคับ คู่ KEY=value คั่นด้วยจุลภาค โดยเครื่องหมาย = ตัวแรกใช้แยก",
+            "deleteTitle": "ลบเอเจนต์นี้และนำการกำหนดค่าออก",
+            "saveChanges": "บันทึกการเปลี่ยนแปลง",
+            "addButton": "เพิ่มเอเจนต์"
+        },
+        "acpRegistry": {
+            "title": "ติดตั้งจาก ACP Registry",
+            "searchPlaceholder": "ค้นหาเอเจนต์...",
+            "loading": "กำลังโหลดเอเจนต์จาก ACP Registry…",
+            "installing": "กำลังติดตั้ง...",
+            "install": "ติดตั้ง",
+            "noAgents": "ไม่พบเอเจนต์",
+            "passMcpServers": "ส่งเซิร์ฟเวอร์ MCP ที่กำหนดเอง"
+        },
+        "remoteServer": {
+            "title": "เชื่อมต่อกับเซิร์ฟเวอร์",
+            "serverUrl": "URL ของเซิร์ฟเวอร์",
+            "description": "URL ของเซิร์ฟเวอร์ในเครื่องหรือระยะไกลที่ต้องการเชื่อมต่อ ใช้ Disconnect เพื่อกลับไปยังเซิร์ฟเวอร์ที่โฮสต์หน้านี้",
+            "recent": "ล่าสุด",
+            "useHistory": "ใช้ {{url}}",
+            "removeHistory": "ลบ {{url}}",
+            "removeHistoryLabel": "ลบรายการประวัติ",
+            "current": "ปัจจุบัน:",
+            "thisPageServer": "เซิร์ฟเวอร์ของหน้านี้",
+            "connecting": "กำลังเชื่อมต่อ...",
+            "errors": {
+                "enterAddress": "ป้อนที่อยู่ของเซิร์ฟเวอร์ที่ต้องการเชื่อมต่อ",
+                "httpOnly": "ที่อยู่ต้องขึ้นต้นด้วย http:// หรือ https://",
+                "noResponse": "ไม่มีเซิร์ฟเวอร์ตอบสนองที่ {{url}}",
+                "connectFailed": "เชื่อมต่อกับเซิร์ฟเวอร์ไม่สำเร็จ",
+                "disconnectFailed": "สลับไปยังเซิร์ฟเวอร์ภายในเครื่องไม่สำเร็จ"
+            },
+            "notifications": {
+                "connected": "เชื่อมต่อกับ {{url}} แล้ว",
+                "switchedToLocal": "สลับกลับไปยังเซิร์ฟเวอร์ภายในเครื่องแล้ว"
+            }
         }
     }
 }

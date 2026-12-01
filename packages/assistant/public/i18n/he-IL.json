@@ -2,12 +2,1193 @@
     "File": "קובץ",
     "app": {
         "hello": "שלום {{value}}",
-        "title": "הדגמת תרגום"
+        "title": "הדגמת תרגום",
+        "apiEditor": {
+            "editTitle": "פתיחת נתוני API בעורך",
+            "editApi": "עריכת API",
+            "send": "שליחה",
+            "none": "ללא",
+            "key": "מפתח",
+            "value": "ערך",
+            "noParameters": "אין פרמטרים זמינים.",
+            "addNew": "הוספה",
+            "authorizationType": "סוג הרשאה",
+            "username": "שם משתמש",
+            "password": "סיסמה",
+            "token": "טוקן",
+            "grantType": "סוג הענקה",
+            "authorizationEndpoint": "נקודת קצה להרשאה",
+            "redirectUrl": "כתובת URL להפניה מחדש",
+            "tokenEndpoint": "נקודת קצה לטוקן",
+            "clientId": "מזהה לקוח",
+            "clientSecret": "סוד לקוח",
+            "scopes": "היקפי הרשאה",
+            "generateToken": "יצירת טוקן",
+            "contentType": "Content-Type",
+            "sendingRequest": "שולח בקשה...",
+            "cancel": "ביטול",
+            "responseBody": "גוף",
+            "status": "סטטוס",
+            "time": "זמן",
+            "back": "חזרה",
+            "save": "שמירה",
+            "escapeHint": "לחצו על מקש ESC כדי לצאת",
+            "tabs": {
+                "parameters": "פרמטרים",
+                "headers": "כותרות",
+                "auth": "אימות",
+                "body": "גוף"
+            },
+            "auth": {
+                "noAuth": "ללא אימות",
+                "basicAuth": "אימות בסיסי",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "קוד הרשאה",
+                "implicit": "מרומז",
+                "passwordCredentials": "פרטי גישה של בעל המשאב",
+                "clientCredentials": "פרטי גישה של לקוח"
+            },
+            "clientAuthentication": {
+                "label": "אימות לקוח",
+                "headers": "שליחת פרטי גישה בכותרות",
+                "body": "שליחת פרטי גישה בגוף"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "סינון לפי מילות מפתח",
+            "newApi": "API חדש",
+            "newFile": "קובץ חדש",
+            "newFolder": "תיקייה חדשה",
+            "openInFileExplorer": "פתיחה בסייר הקבצים",
+            "delete": "מחיקה",
+            "rename": "שינוי שם",
+            "duplicate": "שכפול",
+            "shareOnCommunity": "שיתוף בקהילה"
+        },
+        "tabs": {
+            "newTab": "לשונית חדשה",
+            "closeAll": "סגירת הכול",
+            "closeOthers": "סגירת האחרות"
+        },
+        "common": {
+            "close": "סגירה",
+            "export": "ייצוא",
+            "import": "ייבוא",
+            "clear": "ניקוי",
+            "remove": "הסרה",
+            "selectValue": "בחרו או הזינו ערך"
+        },
+        "layout": {
+            "agentFirst": "סוכן תחילה",
+            "contentFirst": "תוכן תחילה"
+        },
+        "menu": {
+            "aboutClover": "אודות Clover",
+            "closeFolder": "סגירת תיקייה",
+            "community": "קהילה",
+            "file": "קובץ",
+            "help": "עזרה",
+            "home": "בית",
+            "importApi": "ייבוא API",
+            "knowledgeBase": "בסיס ידע",
+            "mcpServers": "שרתי MCP",
+            "newFile": "קובץ חדש",
+            "openFile": "פתיחת קובץ",
+            "openFolder": "פתיחת תיקייה",
+            "profile": "פרופיל",
+            "search": "חיפוש",
+            "settings": "הגדרות",
+            "shareFeedback": "שיתוף משוב",
+            "signIn": "התחברות",
+            "signOut": "התנתקות",
+            "skills": "כישורים",
+            "terminal": "מסוף",
+            "view": "תצוגה"
+        },
+        "notifications": {
+            "empty": "אין התראות",
+            "title": "התראות"
+        },
+        "overview": {
+            "title": "סקירה"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "בסיס ידע · שיעור פגיעות {{hitRate}} · {{count}} חיפושים"
+        },
+        "sidebar": {
+            "collapse": "כיווץ סרגל הצד",
+            "expand": "הרחבת סרגל הצד",
+            "indexingDocuments": "מאנדקס מסמכים"
+        },
+        "status": {
+            "forking": "מבצע fork...",
+            "label": "סטטוס",
+            "saving": "שומר..."
+        }
     },
     "settings": {
         "language": {
             "label": "שפה",
-            "description": "שינוי שפת התצוגה של האפליקציה"
+            "description": "שינוי שפת התצוגה"
+        },
+        "categories": {
+            "advanced": "מתקדם",
+            "appearance": "מראה",
+            "general": "כללי"
+        },
+        "advanced": {
+            "title": "הגדרות מתקדמות"
+        },
+        "common": {
+            "back": "חזרה",
+            "cancel": "ביטול",
+            "delete": "מחיקה",
+            "ok": "אישור",
+            "resetDefaults": "איפוס לברירות המחדל",
+            "resetTextSettings": "איפוס הגדרות הטקסט של {{section}} לברירות המחדל"
+        },
+        "confirm": {
+            "deleteTheme": "למחוק את \"{{name}}\" מספריית ערכות הנושא?",
+            "deleteAgent": "למחוק את \"{{name}}\"? התצורה שלו תוסר מ־~/.clover/acp.json.",
+            "uninstallAgent": "להסיר את \"{{name}}\"? התצורה שלו תוסר מ־~/.clover/acp.json."
+        },
+        "general": {
+            "title": "הגדרות כלליות",
+            "serverUrl": {
+                "label": "כתובת URL של השרת",
+                "description": "כתובת URL לחיבור לשרת מקומי או מרוחק"
+            },
+            "connect": "התחברות",
+            "disconnect": "התנתקות",
+            "serverStatus": {
+                "label": "מצב השרת",
+                "description": "מצב החיבור של השרת המקומי או המרוחק"
+            },
+            "status": {
+                "connected": "מחובר",
+                "disconnected": "מנותק",
+                "checking": "בודק..."
+            },
+            "testing": "בבדיקה...",
+            "testConnection": "בדיקת חיבור",
+            "autoRefresh": {
+                "label": "רענון אוטומטי",
+                "description": "רענון אוטומטי של קבצים פתוחים כשמזוהים שינויים"
+            },
+            "notificationDuration": {
+                "label": "סגירה אוטומטית של התראות",
+                "description": "זמן בשניות עד שההתראות נסגרות אוטומטית (0 = אף פעם)"
+            }
+        },
+        "agents": {
+            "label": "סוכנים",
+            "description": "סוכני ACP שנטענים מראש על ידי השרת המקומי",
+            "addAgent": "+ הוספת סוכן",
+            "installFromRegistry": "+ התקנה מ-ACP Registry...",
+            "installFromRegistryDescription": "התקנת סוכן מ-ACP Registry",
+            "addFromDisk": "+ הוספת סוכן מהדיסק...",
+            "addFromDiskDescription": "הוספת סוכן מקומי ממערכת הקבצים",
+            "version": "גרסה {{version}}",
+            "cli": "CLI",
+            "notInstalled": "לא מותקן",
+            "removeConfiguration": "הסרת התצורה של סוכן זה מ-~/.clover/acp.json",
+            "editConfiguration": "עריכת נתיב קובץ ההרצה והארגומנטים של סוכן זה",
+            "uninstalling": "מסיר התקנה",
+            "uninstall": "הסרת התקנה",
+            "checking": "בודק...",
+            "checkNow": "בדוק עכשיו",
+            "loading": "טוען סוכנים...",
+            "noneAvailable": "אין סוכנים זמינים",
+            "status": {
+                "connected": "מחובר",
+                "starting": "מתחיל...",
+                "unavailable": "לא זמין",
+                "offline": "לא מקוון",
+                "available": "זמין",
+                "checking": "בודק..."
+            }
+        },
+        "appearance": {
+            "title": "מראה"
+        },
+        "theme": {
+            "title": "ערכת נושא",
+            "currentTheme": "ערכת הנושא הנוכחית:",
+            "currentThemeDescription": "ערכת הנושא שמוחלת כרגע על האפליקציה",
+            "library": "ספריית ערכות נושא",
+            "generateWithAi": "+ יצירת ערכות נושא באמצעות AI",
+            "libraryDescription": "ערכות נושא מובנות וערכות ששמרת מהמחולל. לחץ על ערכת נושא לתצוגה מקדימה ולהחלה",
+            "emptyLibrary": "אין עדיין ערכות נושא שמורות. צור ערכת נושא ולחץ על “הוספה לספריית ערכות נושא” כדי לשמור אותה כאן.",
+            "preview": "תצוגה מקדימה של {{name}}",
+            "deleteNamed": "מחיקת {{name}}",
+            "delete": "מחיקת ערכת נושא",
+            "previous": "ערכת הנושא הקודמת",
+            "next": "ערכת הנושא הבאה",
+            "welcome": "ברוך הבא",
+            "chat": "צ'אט",
+            "apply": "החלה"
+        },
+        "themeGroups": {
+            "builtIn": "מובנות"
+        },
+        "themeNames": {
+            "light": "בהירה",
+            "dark": "כהה",
+            "custom": "ערכת נושא מותאמת אישית"
+        },
+        "themeCategories": {
+            "cartoon": "מצוירת",
+            "anime": "אנימה",
+            "dominant": "נועז",
+            "anime-2d": "אנימה 2D",
+            "solid": "אחיד",
+            "guofeng": "סיני קלאסי",
+            "clear": "צלול",
+            "aesthetic": "אסתטי",
+            "inspiring": "מעורר השראה",
+            "individual": "אוונגרדי",
+            "scenery": "נוף",
+            "fresh": "רענן",
+            "animal": "בעלי חיים",
+            "art": "אמנות ועיצוב",
+            "car": "מכוניות",
+            "color": "צבעים",
+            "entertainment": "בידור",
+            "game": "משחקים",
+            "nature": "טבע ונוף",
+            "other": "אחר"
+        },
+        "editor": {
+            "title": "עורך",
+            "fontFamily": {
+                "label": "משפחת גופנים לממשק",
+                "description": "הגופן שבו נעשה שימוש בממשק האפליקציה"
+            },
+            "fontSize": {
+                "label": "גודל גופן לממשק",
+                "description": "גודל גופן בסיסי לממשק (px)"
+            },
+            "lineHeight": {
+                "label": "גובה שורה",
+                "description": "מכפיל גובה השורה לתוכן טקסט"
+            }
+        },
+        "terminal": {
+            "title": "מסוף",
+            "fontFamily": {
+                "label": "משפחת גופנים למסוף",
+                "description": "הגופן שבו נעשה שימוש במסוף המשולב"
+            },
+            "fontSize": {
+                "label": "גודל גופן למסוף",
+                "description": "גודל הגופן במסוף המשולב (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "“{{theme}}” הוחלה",
+            "themeDeleted": "“{{theme}}” נמחקה",
+            "editorDefaultsRestored": "הגדרות הטקסט של העורך שוחזרו לברירת המחדל",
+            "terminalDefaultsRestored": "הגדרות הטקסט של המסוף שוחזרו לברירת המחדל",
+            "serverConnected": "מחובר אל {{url}}",
+            "serverConnectedLocal": "מחובר",
+            "serverDisconnected": "מנותק",
+            "languageChangeFailed": "שינוי השפה נכשל: {{detail}}",
+            "agentUninstalled": "“{{name}}” הוסר",
+            "agentUninstallFailed": "הסרת ההתקנה נכשלה: {{detail}}",
+            "agentInstalled": "“{{name}}” הותקן",
+            "agentInstallFailed": "ההתקנה נכשלה: {{detail}}",
+            "agentDeleted": "“{{name}}” נמחק",
+            "agentDeleteFailed": "המחיקה נכשלה: {{detail}}",
+            "agentUpdated": "“{{name}}” עודכן",
+            "agentUpdateFailed": "העדכון נכשל: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "חיפוש סשנים",
+            "newTask": "משימה חדשה",
+            "remoteServer": "שרת מרוחק",
+            "remoteBadge": "מרוחק",
+            "tasks": "משימות ({{count}})",
+            "untitled": "ללא שם",
+            "deleteTask": "מחק משימה",
+            "projects": "פרויקטים",
+            "addProject": "הוסף פרויקט",
+            "moreActions": "פעולות נוספות",
+            "untitledSession": "סשן ללא שם",
+            "loadSession": "טען סשן",
+            "resumeSession": "המשך סשן",
+            "deleteSession": "מחק סשן",
+            "expandProject": "הרחב פרויקט",
+            "collapseProject": "כווץ פרויקט",
+            "multiAgentCollaboration": "שיתוף פעולה בין סוכנים",
+            "deleteProject": "מחק פרויקט",
+            "sessions": "סשנים",
+            "noSessions": "אין סשנים",
+            "backToSessions": "חזרה לסשנים",
+            "closeChat": "סגור צ׳אט",
+            "overview": "סקירה",
+            "skills": "מיומנויות",
+            "mcpServers": "שרתי MCP",
+            "connectToServer": "התחבר לשרת מקומי או מרוחק",
+            "connectedToServer": "מחובר אל {{url}}",
+            "knowledgeBase": "בסיס ידע",
+            "knowledgeBaseSummary": "בסיס ידע · שיעור פגיעות {{hitRate}} · {{count}} חיפושים",
+            "confirmDeleteSession": "האם למחוק את הסשן הזה?",
+            "confirmDeleteTask": "האם למחוק את המשימה הזו?",
+            "confirmDeleteProject": "למחוק את הפרויקט \"{{name}}\"?",
+            "failedToAddProject": "הוספת הפרויקט נכשלה: {{detail}}",
+            "failedToLoadSession": "טעינת הסשן נכשלה",
+            "failedToResumeSession": "המשך הסשן נכשל",
+            "unknownError": "שגיאה לא ידועה"
+        },
+        "content": {
+            "workspace": "סביבת עבודה",
+            "overview": "סקירה",
+            "openFolder": "פתח תיקייה",
+            "openFile": "פתח קובץ",
+            "openTerminal": "פתח מסוף",
+            "openChat": "פתח צ׳אט",
+            "start": "התחל",
+            "recent": "אחרונים",
+            "more": "עוד…",
+            "welcomeTagline": "פעל באור",
+            "walkthroughs": "סיורים",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "פתח תיקייה",
+                    "description": "עיין בתיקייה מקומית והתחל לערוך את הקבצים שבה."
+                },
+                "chat": {
+                    "title": "שאל את הסוכן",
+                    "description": "שוחח עם הסוכן כדי לבנות, לשכתב ולהסביר קוד."
+                },
+                "terminal": {
+                    "title": "פתח מסוף",
+                    "description": "הרץ פקודות ב-shell, מתוך תיקיית הבית שלך."
+                }
+            },
+            "empty": {
+                "title": "לא נפתחה תיקייה/קובץ",
+                "description": "עדיין לא פתחת תיקייה או קובץ.",
+                "browseHint": "לחץ כדי לעיין ולבחור תיקייה או קובץ מקומיים.",
+                "projectHint": "בחר פרויקט בחלונית הסוכן כדי לעיין בקבציו כאן."
+            },
+            "fork": "פצל",
+            "collapseAll": "כווץ הכול",
+            "shareOnCommunity": "שתף בקהילה",
+            "confirmShare": "האם לשתף בקהילה?",
+            "share": "שתף",
+            "duplicateEntry": "רשומה כפולה",
+            "duplicateEntryDescription": "שילוב השם ושם המשתמש הזה כבר קיים. לעבור לפרויקט הקיים?",
+            "jumpToProject": "עבור לפרויקט",
+            "selectSaveLocation": "בחר מיקום לשמירה",
+            "selectSaveLocationDescription": "בחר תיקייה בעץ שלמטה כדי לשמור את הקבצים/התיקיות המיובאים.",
+            "saveHere": "שמור כאן",
+            "search": "חיפוש",
+            "searchKeywords": "הזן מילות מפתח",
+            "plugins": "תוספים",
+            "underDevelopment": "תכונה זו נמצאת בפיתוח.",
+            "hideAgent": "הסתר סוכן",
+            "showAgent": "הצג סוכן",
+            "newTab": "לשונית חדשה",
+            "noTabsOpen": "אין לשוניות פתוחות",
+            "untitledFile": "ללא שם",
+            "binaryFileNotLoaded": "קובץ בינארי - התוכן לא נטען",
+            "confirmDeleteProject": "האם למחוק את הפרויקט הזה? לא ניתן לבטל פעולה זו.",
+            "notifications": {
+                "localFileAccessUnavailable": "גישה למערכת הקבצים המקומית אינה זמינה. הגדר את Server URL בהגדרות.",
+                "projectFilesUpdated": "קבצי הפרויקט עודכנו",
+                "forkSuccessful": "הפיצול הצליח",
+                "forkFailed": "הפיצול נכשל",
+                "saveFailed": "השמירה נכשלה",
+                "saveError": "אירעה שגיאה בזמן השמירה.",
+                "noProjectToDelete": "אין פרויקט למחיקה",
+                "projectDeleted": "הפרויקט נמחק בהצלחה",
+                "projectDeleteFailed": "מחיקת הפרויקט נכשלה",
+                "folderOpenedNotAdded": "התיקייה נפתחה, אך לא ניתן היה להוסיף אותה לרשימת הפרויקטים של הסוכן: {{detail}}",
+                "unknownError": "שגיאה לא ידועה",
+                "openFolderFailed": "פתיחת התיקייה נכשלה",
+                "openFileFailed": "פתיחת הקובץ נכשלה",
+                "noReadPermission": "אין הרשאת קריאה לקובץ הזה. יש להעניק הרשאה כדי להציג את תוכנו.",
+                "selectFolderLocation": "בחר מיקום תיקייה לשמירה.",
+                "locationUnavailable": "המיקום שנבחר אינו זמין עוד.",
+                "selectFolder": "יש לבחור תיקייה לשמירת הקבצים.",
+                "fileSavedLocally": "הקובץ נשמר מקומית",
+                "fileSaveFailed": "שמירה נכשלה: {{detail}}",
+                "fileSavedToServer": "הקובץ נשמר בשרת בהצלחה",
+                "fileSaveToServerFailed": "שמירת הקובץ נכשלה: {{detail}}",
+                "deleted": "נמחק: {{name}}",
+                "deleteFailed": "מחיקה נכשלה: {{detail}}",
+                "created": "נוצר: {{name}}",
+                "createFailed": "יצירה נכשלה: {{detail}}",
+                "externalFileUpdated": "הקובץ השתנה מחוץ לאפליקציה. התוכן עודכן."
+            }
+        },
+        "overview": {
+            "session": "סשן",
+            "agent": "סוכן",
+            "modelMode": "מודל / מצב",
+            "project": "פרויקט",
+            "activity": "פעילות",
+            "tokensAndPlan": "טוקנים ותוכנית",
+            "modeValue": "מצב: {{mode}}",
+            "status": {
+                "error": "שגיאה",
+                "connecting": "מתחבר",
+                "connected": "מחובר",
+                "agentOffline": "הסוכן לא מקוון",
+                "disconnected": "מנותק",
+                "idle": "לא פעיל"
+            },
+            "noProject": "ללא פרויקט",
+            "processing": "הסוכן עובד…",
+            "messageCountOne": "{{count}} הודעה",
+            "messageCountOther": "{{count}} הודעות",
+            "noMessagesYet": "אין הודעות עדיין",
+            "activeJustNow": "פעיל ממש עכשיו",
+            "activeAgo": "פעיל לפני {{relative}}",
+            "tokensValue": "{{count}} טוקנים",
+            "planProgress": "תוכנית: {{done}}/{{total}} שלבים הושלמו",
+            "noUsageYet": "אין שימוש עדיין",
+            "inputOutput": "↑ {{input}} קלט · ↓ {{output}} פלט",
+            "relativeTime": {
+                "justNow": "ממש עכשיו",
+                "minutes": "{{count}} דק׳",
+                "hours": "{{count}} שע׳",
+                "days": "{{count}} ימים"
+            },
+            "projectType": {
+                "project": "פרויקט",
+                "task": "משימה"
+            }
+        }
+    },
+    "profile": {
+        "back": "חזרה",
+        "avatarAlt": "תמונת פרופיל",
+        "user": "משתמש",
+        "notSignedIn": "לא מחובר",
+        "categories": {
+            "profile": "פרופיל",
+            "overview": "סקירה",
+            "activity": "פעילות",
+            "account": "חשבון"
+        },
+        "profile": {
+            "title": "פרופיל",
+            "username": "שם משתמש",
+            "email": "דוא״ל",
+            "phone": "טלפון",
+            "userId": "מזהה משתמש",
+            "memberSince": "חבר מאז",
+            "signInToView": "התחבר כדי להציג את פרטי הפרופיל שלך."
+        },
+        "overview": {
+            "title": "סקירה",
+            "connectedServers": "שרתים מחוברים",
+            "authStatus": "מצב אימות",
+            "signedIn": "מחובר",
+            "guest": "אורח"
+        },
+        "activity": {
+            "title": "פעילות",
+            "comingSoon": "מעקב פעילות בקרוב",
+            "description": "כאן יוצגו קבצים שנערכו לאחרונה, קריאות API וסשנים של מסוף."
+        },
+        "account": {
+            "title": "חשבון",
+            "signedIn": "מחובר",
+            "signOut": "התנתק",
+            "notSignedIn": "אינך מחובר."
+        },
+        "notifications": {
+            "signedOut": "התנתקת בהצלחה"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "במה אוכל לעזור לך היום?",
+            "toggleEditor": "הצג/הסתר עורך",
+            "overview": "סקירה",
+            "recent": "אחרונים",
+            "untitledSession": "סשן ללא שם",
+            "sessionFallback": "סשן {{id}}",
+            "tabs": {
+                "working": "עבודה",
+                "coding": "קידוד",
+                "design": "עיצוב"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "תיעוד",
+                    "prompt": "עזור לי לכתוב תיעוד טכני לפרויקט שלי. שאל אותי איזה חלק מקוד המקור או איזו תכונה לתעד קודם, ואז נסח זאת ב-Markdown."
+                },
+                "financialServices": {
+                    "label": "שירותים פיננסיים",
+                    "prompt": "עזור לי לבנות תכונת שירותים פיננסיים (למשל תקצוב, חיוב או דיווח תשלומים). שאל מאיזה מודל נתונים וחישובים להתחיל."
+                },
+                "visualization": {
+                    "label": "ויזואליזציה",
+                    "prompt": "עזור לי להציג נתונים בפרויקט שלי באופן חזותי. שאל איזו קבוצת נתונים או מדד להציג בגרף ובאיזו צורה (עמודות, קו, עוגה, טבלה), ואז הצע מימוש."
+                },
+                "personalWorkspace": {
+                    "label": "סביבת עבודה אישית",
+                    "prompt": "עזור לי להגדיר סביבת עבודה אישית להערות ומשימות בפרויקט הזה. שאל באיזה מבנה ותכונות להתחיל."
+                },
+                "fixBug": {
+                    "label": "תיקון באג",
+                    "prompt": "יש לי באג לתקן. בקש ממני את הודעת השגיאה או שלבי שחזור, ואז אתר את הסיבה בקוד המקור והצע תיקון מינימלי."
+                },
+                "writeTests": {
+                    "label": "כתיבת בדיקות",
+                    "prompt": "עזור לי להוסיף בדיקות לקוד קיים. שאל איזה מודול או פונקציה לכסות קודם, ואז כתוב בדיקות לפי המוסכמות של הפרויקט הזה."
+                },
+                "refactor": {
+                    "label": "ריפקטור קוד",
+                    "prompt": "עזור לי לבצע ריפקטור לחלק מקוד המקור. שאל על איזה קובץ או אזור להתמקד ומה המטרה (קריאות, ביצועים, מבנה), ואז הצע צעדים הדרגתיים."
+                },
+                "reviewChanges": {
+                    "label": "סקירת שינויים",
+                    "prompt": "סקור את השינויים הנוכחיים במאגר זה מבחינת נכונות וסגנון. שאל אם יש קובץ או תכונה ספציפיים שעליהם להתמקד, ולאחר מכן דווח על בעיות עם הפניות לקבצים."
+                },
+                "generateTheme": {
+                    "label": "צור ערכת נושא"
+                },
+                "landingPage": {
+                    "label": "דף נחיתה",
+                    "prompt": "עזור לי לעצב ולבנות דף נחיתה למוצר שלי. שאל על המוצר, הקהל והאזורים הרצויים, ואז הצע פריסה לפני המימוש."
+                },
+                "dashboard": {
+                    "label": "לוח בקרה",
+                    "prompt": "עזור לי לעצב ממשק לוח בקרה. שאל אילו מדדים להציג ולמי, ואז הצע פריסת וידג'טים ויישם אותה."
+                },
+                "colorSystem": {
+                    "label": "מערכת צבעים",
+                    "prompt": "עזור לי ליצור מערכת צבעים לממשק הזה. שאל על האווירה וצבעי המותג הקיימים, ואז הפק טוקנים סמנטיים של צבעים עם ניגודיות נגישה."
+                },
+                "typography": {
+                    "label": "טיפוגרפיה",
+                    "prompt": "עזור לי להגדיר סקאלת טיפוגרפיה לפרויקט הזה. שאל על הפלטפורמות וצפיפות התוכן, ואז הצע גדלי גופן, משקלים וגבהי שורה."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "תאר מה לבנות",
+            "themePlaceholder": "תאר סגנון או אווירה — למשל שמיים לבנדר, אוקיינוס כהה, סייברפאנק",
+            "skill": "מיומנות",
+            "client": "לקוח",
+            "serverCount": "{{count}} שרתים",
+            "dismiss": "סגור",
+            "agentDisconnected": "הסוכן התנתק. שליחה תתחבר מחדש אוטומטית ותמשיך את הצ'אט.",
+            "noMatchingCommands": "אין פקודות תואמות",
+            "linkNamePlaceholder": "שם (אופציונלי)",
+            "linkUriPlaceholder": "URI של file:/// או https://",
+            "add": "הוסף",
+            "cancel": "ביטול",
+            "remove": "הסר",
+            "themeGenerator": "מחולל ערכות נושא",
+            "exitThemeGenerator": "צא ממחולל ערכות הנושא",
+            "browseChips": "עיין בספריית צ'יפי הסגנון המלאה",
+            "chipsLibrary": "ספריית צ'יפים",
+            "attach": "צרף",
+            "addLink": "הוסף קישור",
+            "agent": "סוכן",
+            "installFromRegistry": "התקן מ-ACP Registry",
+            "installFromRegistryDescription": "התקן סוכן מ-ACP Registry",
+            "addAgentFromDisk": "הוסף סוכן מהדיסק",
+            "addAgentFromDiskDescription": "הוסף סוכן מקומי ממערכת הקבצים",
+            "mcpServers": "שרתי MCP",
+            "noMcpServers": "לא הוגדרו שרתי MCP",
+            "settings": "הגדרות",
+            "project": "פרויקט",
+            "selectProject": "בחר פרויקט",
+            "openLocalFolder": "פתח תיקייה מקומית",
+            "clearWorkspace": "נקה מרחב עבודה",
+            "all": "הכול",
+            "themeSeeds": {
+                "lavender-sky": "שמיים לבנדר",
+                "dark-ocean": "אוקיינוס כהה",
+                "cyberpunk-neon": "נאון סייברפאנק",
+                "forest-calm": "יער רגוע",
+                "sunset-beach": "חוף שקיעה",
+                "nordic-minimal": "מינימליזם נורדי"
+            },
+            "themeCategories": {
+                "cartoon": "קריקטורה",
+                "anime": "אנימה",
+                "dominant": "נועז",
+                "anime-2d": "אנימה 2D",
+                "solid": "אחיד",
+                "guofeng": "סיני קלאסי",
+                "clear": "צלול",
+                "aesthetic": "אסתטי",
+                "inspiring": "מעורר השראה",
+                "individual": "מרדני",
+                "scenery": "נוף",
+                "fresh": "רענן",
+                "animal": "בעלי חיים",
+                "art": "אמנות ועיצוב",
+                "car": "מכוניות",
+                "color": "צבעים",
+                "entertainment": "בידור",
+                "game": "משחקים",
+                "nature": "טבע ונוף",
+                "other": "אחר"
+            },
+            "themeChips": {
+                "super-cartoon": "סופר קריקטורה",
+                "energetic-anime": "אנימה אנרגטית",
+                "royal-black-gold": "שחור וזהב מלכותי",
+                "kawaii-anime": "אנימה קוואי",
+                "minimal-solid": "מינימלי ואחיד",
+                "ink-wash-classic": "דיו קלאסי",
+                "imperial-cinnabar": "צינובר קיסרי",
+                "translucent-blue-white": "כחול־לבן שקוף",
+                "dreamy-aesthetic": "אסתטיקה חלומית",
+                "motivation-orange": "כתום מעורר מוטיבציה",
+                "edgy-black": "שחור מרדני",
+                "landscape-scroll": "מגילת נוף",
+                "mint-breeze": "משב מנטה",
+                "jungle-animals": "בעלי חיים בג'ונגל",
+                "pet-companions": "חיות מחמד",
+                "bauhaus": "באוהאוס",
+                "mondrian": "מונדריאן",
+                "sports-car-metal": "מתכת מכונית ספורט",
+                "rainbow-gradient": "גרדיאנט קשת",
+                "morandi-grey": "אפור מוראנדי",
+                "showtime-neon": "נאון הופעה",
+                "esports-rgb": "ספורט אלקטרוני RGB",
+                "pixel-retro": "פיקסל רטרו",
+                "misty-forest": "יער ערפילי",
+                "sunset-coast": "קו חוף שקיעה",
+                "vintage-film": "פילם וינטג'",
+                "future-tech": "טכנולוגיה עתידית"
+            },
+            "errors": {
+                "unknown": "שגיאה לא ידועה",
+                "projectAddFailed": "הוספת הפרויקט נכשלה: {{error}}",
+                "fileTooLarge": "\"{{name}}\" חורג ממגבלת הגודל של 10MB",
+                "fileAttachFailed": "לא ניתן לצרף את \"{{name}}\"",
+                "unsupportedImage": "הסוכן אינו תומך בתוכן תמונה",
+                "unsupportedAudio": "הסוכן אינו תומך בתוכן אודיו",
+                "unsupportedResources": "הסוכן אינו תומך במשאבים מוטמעים"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" עודכן",
+                "agentUpdateFailed": "העדכון נכשל: {{error}}",
+                "agentInstalled": "\"{{name}}\" הותקן",
+                "agentInstallFailed": "ההתקנה של {{name}} נכשלה",
+                "agentInstallError": "ההתקנה נכשלה: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "כל השלבים מקופלים",
+            "allStepsExpanded": "כל השלבים פרוסים",
+            "interrupted": "הופסק",
+            "fileChanged": "{{count}} קובץ השתנה",
+            "filesChanged": "{{count}} קבצים השתנו",
+            "unmodifiedLine": "{{count}} שורה ללא שינוי",
+            "unmodifiedLines": "{{count}} שורות ללא שינוי",
+            "clickToEnlarge": "לחץ להגדלה",
+            "enlargeImage": "הגדל תמונה",
+            "image": "תמונה",
+            "download": "הורדה",
+            "scrollToBottom": "גלול לתחתית",
+            "tasksCompleted": "הושלמו {{done}} מתוך {{total}} משימות",
+            "questionsCancelled": "השאלות בוטלו",
+            "questionsAnswered": "השאלות נענו",
+            "searchCompleted": "החיפוש הושלם",
+            "searchMatches": "{{count}}{{suffix}} התאמות",
+            "searchFailed": "החיפוש נכשל",
+            "shell": "Shell",
+            "exploredWithRead": "נחקר בקריאה אחת",
+            "read": "קריאה",
+            "file": "קובץ",
+            "imagePreview": "תצוגה מקדימה של תמונה",
+            "close": "סגור",
+            "closeImagePreview": "סגור תצוגה מקדימה של תמונה",
+            "status": {
+                "waiting": "ממתין",
+                "inProgress": "בביצוע",
+                "completed": "הושלם",
+                "failed": "נכשל",
+                "unknown": "לא ידוע"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} שאלות",
+            "selectAnswer": "בחר תשובה",
+            "customAnswer": "הקלד תשובה משלך",
+            "answerPlaceholder": "הקלד את התשובה שלך...",
+            "ignore": "התעלם",
+            "next": "הבא",
+            "submit": "שלח"
+        },
+        "permission": {
+            "title": "נדרשת הרשאה",
+            "toolExecution": "הפעלת כלי",
+            "toolId": "מזהה",
+            "description": "הסוכן מבקש להפעיל כלי שנדרשת עבורו הרשאתך.",
+            "cancel": "ביטול"
+        },
+        "plan": {
+            "title": "תוכנית ביצוע",
+            "priority": {
+                "high": "גבוהה",
+                "medium": "בינונית",
+                "low": "נמוכה"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "שיתוף פעולה בין סוכנים",
+        "close": "סגור",
+        "dismiss": "התעלם",
+        "configureTitle": "הגדרת סשנים לשיתוף פעולה",
+        "intro": "הסשן הוא המפתח הראשי: כל סשן הוא משתתף עצמאי שיכול להתחבר לכל מימוש של סוכן, ואותו סוכן יכול לשמש מספר סשנים. לכל סשן יש תפקיד ואחריות משלו. ניתן למנות סשן כמתזמר, שמקבל כל הודעה ראשון ומחליט איזה סשן יגיב.",
+        "sessionNumber": "סשן {{id}}",
+        "selectAgent": "בחר סוכן",
+        "roleOptional": "תפקיד (אופציונלי)",
+        "responsibilitiesPlaceholder": "אחריות, למשל איתור סיכוני אבטחה ובעיות ביצועים",
+        "orchestrator": "מתזמר",
+        "orchestratorDescription": "הסשן הזה מקבל כל הודעה ראשון ומחליט איזה סשן יגיב",
+        "removeSession": "הסר את הסשן הזה",
+        "noSessions": "אין סשנים עדיין. לחץ על \"+ הוסף סשן\" למטה.",
+        "filterAgents": "סינון לפי שם או id…",
+        "available": "זמין",
+        "unavailable": "לא זמין",
+        "cannotSelect": "{{status}} — לא ניתן לבחור",
+        "noAgentsMatch": "אין סוכנים שמתאימים ל־“{{query}}”",
+        "addSession": "הוסף סשן",
+        "refresh": "רענן",
+        "creatingSpace": "יוצר מרחב…",
+        "createSpace": "צור מרחב שיתוף פעולה",
+        "sessions": "סשנים",
+        "sessionSettings": "מצב סשן / הגדרות מודל",
+        "orchestration": "תזמור",
+        "fixedOrder": "סדר קבוע",
+        "orchestratorDecides": "המתזמר מחליט",
+        "maxTurns": "מקסימום תורות",
+        "executionOrder": "סדר ביצוע",
+        "moveUp": "העבר למעלה",
+        "moveDown": "העבר למטה",
+        "subTaskPrompt": "הנחיית תת־משימה",
+        "byKeyword": "לפי מילת מפתח",
+        "deleteSubTask": "מחק תת־משימה",
+        "addSubTask": "תת־משימה",
+        "aggregation": "צבירה",
+        "none": "ללא",
+        "concurrency": "מקביליות",
+        "conflictResolution": "פתרון התנגשויות",
+        "firstCome": "לפי סדר הגעה",
+        "memberPriority": "עדיפות חבר",
+        "random": "אקראי",
+        "routing": "ניתוב",
+        "auto": "אוטומטי",
+        "byRole": "לפי תפקיד",
+        "specificSession": "סשן מסוים",
+        "autoHint": "אוטומטי = המתזמר מחליט → התאמת מילות מפתח; כשמוגדר, מנתב קודם ליעד שנבחר",
+        "noConfigurableOptions": "אין אפשרויות ניתנות להגדרה",
+        "you": "אתה",
+        "session": "סשן",
+        "turn": "תור {{turn}}",
+        "subTask": "תת־משימה {{id}}",
+        "handedOffFrom": "הועבר מ־{{session}}",
+        "viewSessionConversation": "הצג את השיחה המלאה של סשן זה (כולל חשיבה וקריאות לכלים)",
+        "sessionDetails": "פרטי סשן",
+        "openSessionConversation": "פתח את השיחה המלאה של הסשן הזה",
+        "claimed": "נתפס",
+        "relinquished": "שוחרר",
+        "emptyMessages": "שלח פרומפט כדי להתחיל את שיתוף הפעולה. המתזמר מנתב אותו לאחד מהסשנים.",
+        "askSessions": "שאל את הסשנים…",
+        "stop": "עצור",
+        "send": "שלח",
+        "modes": {
+            "single": "בודד",
+            "pipeline": "צינור",
+            "parallel": "מקבילי",
+            "voluntary": "נטילה מרצון"
+        },
+        "modeHints": {
+            "single": "פרומפט אחד מנותב לסשן אחד בדיוק; המשימה מסתיימת כשהוא מסיים",
+            "pipeline": "הסשנים מעבירים ביניהם לפי סדר; הפלט זורם שלב אחר שלב",
+            "parallel": "סשנים מטפלים במקביל בתתי-משימות בלתי תלויות",
+            "voluntary": "בסיום הוא משדר הודעה; הסשנים הנותרים מחליטים אם להשתלט"
+        },
+        "agentStatus": {
+            "connected": "מחובר",
+            "starting": "מתחיל...",
+            "available": "זמין",
+            "unknown": "סטטוס לא ידוע",
+            "unavailable": "לא זמין",
+            "offline": "לא מקוון"
+        },
+        "roles": {
+            "codeReview": "מומחה סקירת קוד",
+            "documentationWriter": "כותב תיעוד",
+            "documentationReviewer": "סוקר תיעוד"
+        },
+        "responsibilities": {
+            "codeReview": "סקירת שינויי קוד לבדיקת תקינות, אבטחה וביצועים: בדיקת מקרי קצה וטיפול בשגיאות, איתור פגמים וסיכוני אבטחה פוטנציאליים, הצבעה על צווארי בקבוק בביצועים, ומתן הצעות תיקון מעשיות עם עדיפויות.",
+            "documentationWriter": "כתיבה ותחזוקה של תיעוד ברור ומדויק: ארגון מבנה והיררכיית מידע, הוספת דוגמאות שימוש והערות תצורה, שמירה על אחידות במונחים ובסגנון הכתיבה, והבטחה שהתיעוד יישאר מסונכרן עם המימוש.",
+            "documentationReviewer": "סקירת תיעוד לדיוק וקריאות: אימות שהתוכן תואם למימוש, בדיקה ששלבי השחזור והדוגמאות נכונים ושהמונחים אחידים, והצבעה על מידע חסר עם הצעות קונקרטיות."
+        },
+        "errors": {
+            "createSpace": "יצירת מרחב שיתוף הפעולה נכשלה",
+            "createSpaceStatus": "יצירת המרחב נכשלה ({{status}})",
+            "updateConfig": "עדכון {{config}} נכשל"
+        },
+        "detail": {
+            "copySessionId": "העתק מזהה סשן: {{id}}",
+            "agent": "סוכן {{id}}",
+            "loading": "טוען…",
+            "retry": "נסה שוב",
+            "deferred": "סבב שיתוף פעולה נמצא בתהליך. טעינה אוטומטית של היסטוריית הסשן הזה נדחתה כדי למנוע התנגשות עם הפרומפט הפעיל.",
+            "loadNow": "טען עכשיו",
+            "loadFailed": "טעינת הסשן נכשלה",
+            "copyFailed": "העתקת מזהה הסשן ללוח נכשלה."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "אישור",
+            "username": "שם משתמש",
+            "password": "סיסמה",
+            "login": "התחברות",
+            "signOut": "התנתקות"
+        },
+        "service": {
+            "addTitle": "הוסף שירות",
+            "deleteTitle": "מחק שירות",
+            "resetTitle": "אישור לאיפוס השירות",
+            "name": "שם השירות",
+            "namePlaceholder": "ServiceName",
+            "routeName": "שם הנתיב",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "פורט פרסום",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "כתובת URL לפרסום",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "כתובת URL של מפרט",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "הוסף שירות",
+            "deleteService": "מחק שירות",
+            "resetService": "אפס שירות"
+        },
+        "server": {
+            "environment": "סביבה:",
+            "addTitle": "הוסף שרת",
+            "deleteTitle": "מחק שרת",
+            "scheme": "פרוטוקול",
+            "ip": "IP",
+            "port": "פורט",
+            "noServers": "אין שרתים.",
+            "addServer": "הוסף שרת",
+            "deleteServer": "מחק שרת"
+        },
+        "fileInput": {
+            "dropHint": "גרור ושחרר את התיקייה או הקובץ שלך כאן",
+            "or": "או",
+            "openFolder": "פתח תיקייה",
+            "browseFiles": "עיין בקבצים",
+            "clearSelection": "נקה בחירה",
+            "noFileSelected": "לא נבחר קובץ",
+            "apiUnsupported": "ה-API של File System Access אינו נתמך בדפדפן זה."
+        },
+        "privacy": {
+            "title": "טיפים: החיבור שלך אינו פרטי, ולא ניתן לאחזר API",
+            "description": "השרת הזה לא הצליח להוכיח שהוא {{host}}; תעודת האבטחה שלו אינה מהימנה עבור מערכת ההפעלה של המחשב שלך. ייתכן שהדבר נובע מתצורה שגויה או מתוקף שמיירט את החיבור שלך. לחץ על כפתור דף שגיאת הפרטיות כדי להמשיך.",
+            "visitPage": "בקר בדף שגיאת הפרטיות"
+        },
+        "preview": {
+            "previous": "תצוגה מקדימה קודמת",
+            "next": "תצוגה מקדימה הבאה"
+        },
+        "rag": {
+            "searchResults": "תוצאות חיפוש",
+            "hitCount": "{{count}} התאמות",
+            "insertCitation": "הוסף ציטוט לצ'אט",
+            "cite": "צטט",
+            "relevanceFeedback": "משוב רלוונטיות",
+            "relevant": "תוצאה זו רלוונטית",
+            "irrelevant": "תוצאה זו אינה רלוונטית",
+            "showFullText": "הצג טקסט מלא",
+            "collapse": "כווץ",
+            "indexed": "אונדקס בבסיס הידע",
+            "chunkCount": "{{count}} מקטעים",
+            "documents": "מסמכי בסיס הידע",
+            "docCount": "{{count}} מסמכים",
+            "deleted": "נמחק מבסיס הידע",
+            "documentNotFound": "המסמך לא נמצא בבסיס הידע"
+        }
+    },
+    "common": {
+        "loading": "טוען…",
+        "loadingEllipsis": "טוען...",
+        "dismiss": "סגור",
+        "edit": "ערוך",
+        "delete": "מחק",
+        "view": "הצג",
+        "copy": "העתק",
+        "open": "פתח",
+        "cancel": "ביטול",
+        "confirm": "אישור",
+        "refresh": "רענן",
+        "close": "סגור",
+        "export": "ייצוא",
+        "import": "ייבוא",
+        "clear": "נקה",
+        "remove": "הסר",
+        "save": "שמור"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "מקורות שרתי MCP",
+            "deprecated": "מיושן",
+            "deprecatedTitle": "גרסת שרת זו מיושנת",
+            "installed": "מותקן",
+            "installedTitle": "כבר קיים שרת מקומי בשם זה",
+            "openProject": "פתח",
+            "openProjectPage": "פתח דף פרויקט",
+            "officialRegistryLink": "מאגר MCP הרשמי",
+            "type": "סוג",
+            "name": "שם",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "אותיות, ספרות, מקפים וקווים תחתונים בלבד",
+            "description": "תיאור",
+            "descriptionPlaceholder": "תקציר אופציונלי",
+            "command": "פקודה",
+            "arguments": "ארגומנטים",
+            "commaSeparated": "מופרד בפסיקים.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "מוגדר",
+            "officialRegistry": "מאגר רשמי",
+            "addServer": "הוסף שרת",
+            "noServers": "לא הוגדרו שרתי MCP.",
+            "searchPlaceholder": "חפש במאגר הרשמי (למשל filesystem)",
+            "searchAria": "חפש במאגר MCP הרשמי",
+            "loadingRegistry": "טוען את מאגר MCP הרשמי…",
+            "noRegistryServers": "לא נמצאו שרתים במאגר הרשמי.",
+            "editServer": "ערוך שרת",
+            "confirmDelete": "האם למחוק את השרת \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "טעינת השרתים נכשלה",
+                "nameConflict": "\"{{name}}\" מתנגש עם שם שרת קיים",
+                "cannotInstall": "\"{{name}}\" לא ניתן להתקין מקומית (אין חבילה ניתנת להרצה או תעבורה מרחוק)",
+                "installFailed": "התקנת השרת מהמאגר נכשלה",
+                "nameRequired": "יש להזין שם",
+                "nameInvalid": "השם יכול להכיל רק אותיות, ספרות, מקפים וקווים תחתונים (ללא רווחים)",
+                "saveFailed": "שמירת השרת נכשלה",
+                "deleteFailed": "מחיקת השרת נכשלה"
+            }
+        },
+        "skill": {
+            "sourcesAria": "מקורות מיומנויות",
+            "filterPlaceholder": "סנן מיומנויות לפי שם או תיאור…",
+            "filterAria": "סנן מיומנויות בקטלוג",
+            "loadingCatalogs": "טוען קטלוגי מיומנויות…",
+            "name": "שם",
+            "namePlaceholder": "my-skill",
+            "nameHint": "אותיות, ספרות, מקפים וקווים תחתונים בלבד",
+            "description": "תיאור",
+            "descriptionPlaceholder": "תקציר אופציונלי",
+            "content": "תוכן",
+            "contentPlaceholder": "טקסט פרומפט…",
+            "installed": "מותקנת",
+            "installedTitle": "כבר קיימת מיומנות מקומית בשם זה",
+            "configured": "מוגדרת",
+            "httpCatalog": "קטלוג HTTP",
+            "addSkill": "הוסף מיומנות",
+            "noSkills": "אין עדיין מיומנויות.",
+            "builtIn": "מובנית",
+            "editSkill": "ערוך מיומנות",
+            "viewSkill": "הצג מיומנות",
+            "confirmOverwrite": "המיומנות \"{{name}}\" כבר קיימת. להחליף אותה?",
+            "confirmDelete": "האם למחוק את המיומנות \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "טעינת המיומנויות נכשלה",
+                "catalogFailed": "טעינת קטלוגי המיומנויות נכשלה",
+                "installFailed": "התקנת המיומנות נכשלה",
+                "nameRequired": "יש להזין שם",
+                "nameInvalid": "השם יכול להכיל רק אותיות, ספרות, מקפים וקווים תחתונים (ללא רווחים)",
+                "contentRequired": "יש להזין תוכן",
+                "saveFailed": "שמירת המיומנות נכשלה",
+                "copyFailed": "העתקת המיומנות נכשלה",
+                "deleteFailed": "מחיקת המיומנות נכשלה"
+            }
+        },
+        "rag": {
+            "sectionsAria": "מקטעי בסיס הידע של RAG",
+            "errors": {
+                "unsupportedFiles": "סוג קובץ לא נתמך: {{files}}. מסמכי טקסט בלבד."
+            },
+            "tabs": {
+                "knowledge": "בסיס ידע",
+                "search": "חיפוש",
+                "evaluate": "הערכה",
+                "insights": "תובנות",
+                "agent": "סוכן"
+            },
+            "knowledge": {
+                "dropHint": "שחרר מסמכי טקסט כאן, או",
+                "chooseFiles": "בחר קבצים",
+                "unsupportedFormats": "PDF ו-DOCX עדיין לא נתמכים.",
+                "write": "כתוב לבסיס הידע",
+                "indexedDocuments": "מסמכים באינדקס",
+                "empty": "בסיס הידע ריק."
+            },
+            "search": {
+                "query": "שאילתה",
+                "queryPlaceholder": "מה אתה מחפש?",
+                "topK": "Top K",
+                "limitDocument": "הגבל למסמך (אופציונלי)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "הסוכן מחפש…",
+                "noMatches": "לא נמצאו מסמכים תואמים.",
+                "noResultsYet": "אין תוצאות עדיין. הרץ חיפוש כדי למלא את הרשימה."
+            },
+            "eval": {
+                "hitRate": "שיעור התאמות",
+                "running": "בהרצה…",
+                "noResult": "אין תוצאה",
+                "cited": "מצוטט",
+                "overall": "סה״כ:",
+                "relevant": "רלוונטי",
+                "mixed": "מעורב",
+                "irrelevant": "לא רלוונטי",
+                "retrievals": "{{count}} שליפות",
+                "citedRate": "שיעור ציטוט",
+                "proportionCited": "שיעור מצוטטים",
+                "avgTopScore": "ממוצע ציון עליון",
+                "meanTopScore": "ממוצע ציוני הרלוונטיות הגבוהים",
+                "relevantRate": "שיעור רלוונטיים",
+                "rated": "{{count}} דורגו",
+                "history": "היסטוריית שליפות",
+                "empty": "עדיין לא נרשמו שליפות."
+            },
+            "insights": {
+                "searches": "חיפושים",
+                "noResultsCount": "{{count}} ללא תוצאות",
+                "indexRuns": "ריצות אינדוקס",
+                "chunksCount": "{{count}} מקטעים",
+                "avgLatency": "השהיה ממוצעת",
+                "avgTopScore": "ממוצע ציון עליון",
+                "qualityRates": "שיעורי איכות",
+                "latency": "השהיה",
+                "dispatchToResult": "שיגור → תוצאה",
+                "recentOperations": "פעולות אחרונות",
+                "noOperations": "עדיין לא נרשמו פעולות."
+            },
+            "agent": {
+                "profile": "פרופיל סוכן RAG",
+                "notConfigured": "לא מוגדר",
+                "newProfile": "פרופיל חדש",
+                "activeProfile": "פרופיל פעיל",
+                "name": "שם",
+                "dataSources": "מקורות נתונים",
+                "reload": "טען מחדש",
+                "retrievalStrategy": "אסטרטגיית שליפה",
+                "defaultTopK": "Top K ברירת מחדל",
+                "minScore": "ציון מינימלי (0–1)",
+                "citationStyle": "סגנון ציטוט",
+                "answerInstruction": "הנחיית תשובה",
+                "allowedTools": "כלים מותרים",
+                "attachAutomatically": "צרף אוטומטית"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "בחר תיקייה",
+        "openFolder": "פתח תיקייה",
+        "openFile": "פתח קובץ",
+        "goUp": "עלה רמה",
+        "refresh": "רענן",
+        "thisPc": "מחשב זה",
+        "enterPath": "הזן נתיב...",
+        "treeView": "תצוגת עץ",
+        "iconView": "תצוגת סמלים",
+        "emptyFolder": "תיקייה זו ריקה",
+        "selected": "נבחר: {{path}}",
+        "localFiles": "קבצים מקומיים"
+    },
+    "dialogs": {
+        "about": {
+            "version": "גרסה {{version}}",
+            "description": "Clover היא סביבת עבודה AI מקיפה למפתחים, המשלבת עריכת קוד, שיתוף פעולה עם סוכנים ושימוש בכלים בסביבת עבודה אחת.",
+            "license": "רישיון",
+            "repository": "מאגר",
+            "checkUpdate": "בדוק עדכונים",
+            "checking": "בודק…",
+            "upToDate": "הגרסה מעודכנת",
+            "available": "גרסה {{version}} זמינה",
+            "download": "הורד",
+            "checkFailed": "הבדיקה נכשלה, נסה שוב מאוחר יותר"
+        },
+        "importProject": {
+            "title": "ייבוא API",
+            "fromApiDefinition": "מהגדרת API",
+            "fromLocal": "מקומי",
+            "apiDefinitionInstruction": "הדבק את ה-URL של הגדרת OpenAPI 2.0, OpenAPI 3.0+ או cURL בתיבת הקלט שלהלן.",
+            "apiDefinitionUrlPlaceholder": "הזן את ה-URL של הגדרת ה-API כדי לאחזר נתוני API.",
+            "import": "ייבא",
+            "openFile": "פתח קובץ:"
+        },
+        "addAgent": {
+            "addTitle": "הוסף סוכן מהדיסק",
+            "editTitle": "ערוך סוכן (מהדיסק)",
+            "path": "נתיב סוכן ACP",
+            "pathPlaceholder": "נתיב לקובץ ההרצה או ל-shim של הסוכן",
+            "browse": "עיין...",
+            "displayName": "שם תצוגה",
+            "displayNamePlaceholder": "ברירת מחדל: שם הקובץ",
+            "arguments": "ארגומנטים",
+            "optional": "(אופציונלי)",
+            "argumentsPlaceholder": "למשל --acp | -y @scope/pkg --acp | (אופציונלי)",
+            "argumentsHint": "אופציונלי. מופרד ברווחים; יש לשים מרכאות בערכים המכילים רווחים.",
+            "environmentVariables": "משתני סביבה",
+            "environmentPlaceholder": "למשל API_KEY=abc123, DEBUG=1 | (אופציונלי)",
+            "environmentHint": "אופציונלי. זוגות KEY=value מופרדים בפסיקים; ה-= הראשון משמש כמפריד.",
+            "deleteTitle": "מחק סוכן זה והסר את הגדרתו",
+            "saveChanges": "שמור שינויים",
+            "addButton": "הוסף סוכן"
+        },
+        "acpRegistry": {
+            "title": "התקן ממאגר ACP",
+            "searchPlaceholder": "חפש סוכנים...",
+            "loading": "טוען סוכנים ממאגר ACP…",
+            "installing": "מתקין...",
+            "install": "התקן",
+            "noAgents": "לא נמצאו סוכנים",
+            "passMcpServers": "העבר שרתי MCP מותאמים אישית"
+        },
+        "remoteServer": {
+            "title": "התחבר לשרת",
+            "serverUrl": "URL של השרת",
+            "description": "ה-URL של השרת המקומי או המרוחק שאליו יש להתחבר. השתמש באפשרות התנתק כדי לחזור לשרת שמארח דף זה.",
+            "recent": "אחרונים",
+            "useHistory": "השתמש ב-{{url}}",
+            "removeHistory": "הסר את {{url}}",
+            "removeHistoryLabel": "הסר רשומת היסטוריה",
+            "current": "נוכחי:",
+            "thisPageServer": "השרת של דף זה",
+            "connecting": "מתחבר...",
+            "errors": {
+                "enterAddress": "הזן את כתובת השרת שאליו יש להתחבר.",
+                "httpOnly": "הכתובת חייבת להתחיל ב-http:// או https://",
+                "noResponse": "אף שרת לא הגיב בכתובת {{url}}",
+                "connectFailed": "החיבור לשרת נכשל",
+                "disconnectFailed": "המעבר לשרת המקומי נכשל"
+            },
+            "notifications": {
+                "connected": "מחובר אל {{url}}",
+                "switchedToLocal": "חזרת לשרת המקומי"
+            }
         }
     }
 }

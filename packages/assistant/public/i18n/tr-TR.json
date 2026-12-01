@@ -1,13 +1,1194 @@
 {
     "File": "Dosya",
     "app": {
-        "hello": "Merhaba {{value}}",
-        "title": "Çeviri demosu"
+        "hello": "merhaba {{value}}",
+        "title": "Çeviri Demosu",
+        "apiEditor": {
+            "editTitle": "API verilerini düzenleyicide aç",
+            "editApi": "API'yi düzenle",
+            "send": "Gönder",
+            "none": "Yok",
+            "key": "Anahtar",
+            "value": "Değer",
+            "noParameters": "Kullanılabilir parametre yok.",
+            "addNew": "Yeni Ekle",
+            "authorizationType": "Yetkilendirme Türü",
+            "username": "Kullanıcı Adı",
+            "password": "Parola",
+            "token": "Token",
+            "grantType": "Yetki Türü",
+            "authorizationEndpoint": "Yetkilendirme Uç Noktası",
+            "redirectUrl": "Yönlendirme URL'si",
+            "tokenEndpoint": "Token Uç Noktası",
+            "clientId": "İstemci Kimliği",
+            "clientSecret": "İstemci Gizli Anahtarı",
+            "scopes": "Kapsamlar",
+            "generateToken": "Token Oluştur",
+            "contentType": "Content-Type",
+            "sendingRequest": "İstek gönderiliyor...",
+            "cancel": "İptal",
+            "responseBody": "Gövde",
+            "status": "Durum",
+            "time": "Süre",
+            "back": "Geri",
+            "save": "Kaydet",
+            "escapeHint": "Çıkmak için ESC tuşuna basın",
+            "tabs": {
+                "parameters": "Parametreler",
+                "headers": "Başlıklar",
+                "auth": "Kimlik Doğrulama",
+                "body": "Gövde"
+            },
+            "auth": {
+                "noAuth": "Kimlik Doğrulama Yok",
+                "basicAuth": "Temel Kimlik Doğrulama",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Yetkilendirme Kodu",
+                "implicit": "Örtük",
+                "passwordCredentials": "Kaynak Sahibi Parola Kimlik Bilgileri",
+                "clientCredentials": "İstemci Kimlik Bilgileri"
+            },
+            "clientAuthentication": {
+                "label": "İstemci Kimlik Doğrulaması",
+                "headers": "Kimlik bilgilerini başlıklarda gönder",
+                "body": "Kimlik bilgilerini gövdede gönder"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Filtrelemek için anahtar kelime girin",
+            "newApi": "Yeni API",
+            "newFile": "Yeni Dosya",
+            "newFolder": "Yeni Klasör",
+            "openInFileExplorer": "Dosya Gezgini'nde Aç",
+            "delete": "Sil",
+            "rename": "Yeniden Adlandır",
+            "duplicate": "Çoğalt",
+            "shareOnCommunity": "Toplulukta Paylaş"
+        },
+        "tabs": {
+            "newTab": "Yeni Sekme",
+            "closeAll": "Tümünü Kapat",
+            "closeOthers": "Diğerlerini Kapat"
+        },
+        "common": {
+            "close": "Kapat",
+            "export": "Dışa Aktar",
+            "import": "İçe Aktar",
+            "clear": "Temizle",
+            "remove": "Kaldır",
+            "selectValue": "Bir değer seçin veya girin"
+        },
+        "layout": {
+            "agentFirst": "Ajan Öncelikli",
+            "contentFirst": "İçerik Öncelikli"
+        },
+        "menu": {
+            "aboutClover": "Clover Hakkında",
+            "closeFolder": "Klasörü Kapat",
+            "community": "Topluluk",
+            "file": "Dosya",
+            "help": "Yardım",
+            "home": "Ana Sayfa",
+            "importApi": "API İçe Aktar",
+            "knowledgeBase": "Bilgi Tabanı",
+            "mcpServers": "MCP Sunucuları",
+            "newFile": "Yeni Dosya",
+            "openFile": "Dosya Aç",
+            "openFolder": "Klasör Aç",
+            "profile": "Profil",
+            "search": "Ara",
+            "settings": "Ayarlar",
+            "shareFeedback": "Geri Bildirim Paylaş",
+            "signIn": "Oturum Aç",
+            "signOut": "Oturumu Kapat",
+            "skills": "Beceriler",
+            "terminal": "Terminal",
+            "view": "Görünüm"
+        },
+        "notifications": {
+            "empty": "Bildirim yok",
+            "title": "Bildirimler"
+        },
+        "overview": {
+            "title": "Genel Bakış"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Bilgi Tabanı · isabet oranı {{hitRate}} · {{count}} arama"
+        },
+        "sidebar": {
+            "collapse": "Kenar Çubuğunu Daralt",
+            "expand": "Kenar Çubuğunu Genişlet",
+            "indexingDocuments": "Belgeler dizinleniyor"
+        },
+        "status": {
+            "forking": "Forklanıyor...",
+            "label": "Durum",
+            "saving": "Kaydediliyor..."
+        }
     },
     "settings": {
         "language": {
             "label": "Dil",
-            "description": "Uygulamanın görüntüleme dilini değiştirin"
+            "description": "Görüntüleme dilini değiştir"
+        },
+        "categories": {
+            "advanced": "Gelişmiş",
+            "appearance": "Görünüm",
+            "general": "Genel"
+        },
+        "advanced": {
+            "title": "Gelişmiş Ayarlar"
+        },
+        "common": {
+            "back": "Geri",
+            "cancel": "İptal",
+            "delete": "Sil",
+            "ok": "Tamam",
+            "resetDefaults": "Varsayılanlara sıfırla",
+            "resetTextSettings": "{{section}} metin ayarlarını varsayılanlara sıfırla"
+        },
+        "confirm": {
+            "deleteTheme": "\"{{name}}\" tema kitaplığından silinsin mi?",
+            "deleteAgent": "\"{{name}}\" silinsin mi? Yapılandırması ~/.clover/acp.json dosyasından kaldırılacak.",
+            "uninstallAgent": "\"{{name}}\" kaldırılsın mı? Yapılandırması ~/.clover/acp.json dosyasından kaldırılacak."
+        },
+        "general": {
+            "title": "Genel Ayarlar",
+            "serverUrl": {
+                "label": "Sunucu URL'si",
+                "description": "Yerel veya uzak sunucuya bağlanmak için URL adresi"
+            },
+            "connect": "Bağlan",
+            "disconnect": "Bağlantıyı Kes",
+            "serverStatus": {
+                "label": "Sunucu Durumu",
+                "description": "Yerel veya uzak sunucunun bağlantı durumu"
+            },
+            "status": {
+                "connected": "Bağlı",
+                "disconnected": "Bağlantı kesildi",
+                "checking": "Kontrol ediliyor..."
+            },
+            "testing": "Test ediliyor...",
+            "testConnection": "Bağlantıyı Test Et",
+            "autoRefresh": {
+                "label": "Otomatik Yenile",
+                "description": "Değişiklik algılandığında açık dosyaları otomatik yenile"
+            },
+            "notificationDuration": {
+                "label": "Bildirimlerin Otomatik Kapanması",
+                "description": "Bildirimler otomatik kapanmadan önce geçen süre (saniye) (0 = hiçbir zaman)"
+            }
+        },
+        "agents": {
+            "label": "Ajanlar",
+            "description": "Yerel sunucu tarafından önceden hazırlanan ACP ajanları",
+            "addAgent": "+ Ajan Ekle",
+            "installFromRegistry": "+ ACP Kayıt Deposundan Yükle...",
+            "installFromRegistryDescription": "ACP kayıt deposundan bir ajan yükle",
+            "addFromDisk": "+ Diskten Ajan Ekle...",
+            "addFromDiskDescription": "Dosya sisteminden yerel bir ajan ekle",
+            "version": "Sürüm {{version}}",
+            "cli": "CLI",
+            "notInstalled": "yüklü değil",
+            "removeConfiguration": "Bu ajanın yapılandırmasını ~/.clover/acp.json dosyasından kaldır",
+            "editConfiguration": "Bu ajanın yürütülebilir dosya yolunu ve bağımsız değişkenlerini düzenle",
+            "uninstalling": "Kaldırılıyor",
+            "uninstall": "Kaldır",
+            "checking": "Kontrol ediliyor...",
+            "checkNow": "Şimdi Kontrol Et",
+            "loading": "Ajanlar yükleniyor...",
+            "noneAvailable": "Kullanılabilir ajan yok",
+            "status": {
+                "connected": "Bağlı",
+                "starting": "Başlatılıyor...",
+                "unavailable": "Kullanılamıyor",
+                "offline": "Çevrimdışı",
+                "available": "Kullanılabilir",
+                "checking": "Kontrol ediliyor..."
+            }
+        },
+        "appearance": {
+            "title": "Görünüm"
+        },
+        "theme": {
+            "title": "Tema",
+            "currentTheme": "Geçerli tema:",
+            "currentThemeDescription": "Uygulamada şu anda kullanılan tema",
+            "library": "Tema Kitaplığı",
+            "generateWithAi": "+ Yapay zekâ ile tema oluştur",
+            "libraryDescription": "Yerleşik ön ayarlar ve oluşturucudan kaydettiğiniz temalar. Önizlemek ve uygulamak için bir temaya tıklayın",
+            "emptyLibrary": "Henüz kaydedilmiş tema yok. Bir tema oluşturun ve buraya kaydetmek için \"Tema Kitaplığına Ekle\" seçeneğine tıklayın.",
+            "preview": "{{name}} önizle",
+            "deleteNamed": "{{name}} öğesini sil",
+            "delete": "Temayı sil",
+            "previous": "Önceki tema",
+            "next": "Sonraki tema",
+            "welcome": "Hoş geldiniz",
+            "chat": "Sohbet",
+            "apply": "Uygula"
+        },
+        "themeGroups": {
+            "builtIn": "Yerleşik"
+        },
+        "themeNames": {
+            "light": "Açık",
+            "dark": "Koyu",
+            "custom": "Özel Tema"
+        },
+        "themeCategories": {
+            "cartoon": "Çizgi Film",
+            "anime": "Anime",
+            "dominant": "Cesur",
+            "anime-2d": "Anime 2D",
+            "solid": "Düz",
+            "guofeng": "Klasik Çin",
+            "clear": "Net",
+            "aesthetic": "Estetik",
+            "inspiring": "Motive Edici",
+            "individual": "Sıra Dışı",
+            "scenery": "Manzara",
+            "fresh": "Ferah",
+            "animal": "Hayvanlar",
+            "art": "Sanat ve Tasarım",
+            "car": "Arabalar",
+            "color": "Renkler",
+            "entertainment": "Eğlence",
+            "game": "Oyunlar",
+            "nature": "Doğa ve Manzara",
+            "other": "Diğer"
+        },
+        "editor": {
+            "title": "Editör",
+            "fontFamily": {
+                "label": "Arayüz Yazı Tipi Ailesi",
+                "description": "Uygulama arayüzü için kullanılan yazı tipi"
+            },
+            "fontSize": {
+                "label": "Arayüz Yazı Tipi Boyutu",
+                "description": "Arayüz için temel yazı tipi boyutu (px)"
+            },
+            "lineHeight": {
+                "label": "Satır Yüksekliği",
+                "description": "Metin içeriği için satır yüksekliği çarpanı"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Terminal Yazı Tipi Ailesi",
+                "description": "Entegre terminalde kullanılan yazı tipi"
+            },
+            "fontSize": {
+                "label": "Terminal Yazı Tipi Boyutu",
+                "description": "Entegre terminaldeki yazı tipi boyutu (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" uygulandı",
+            "themeDeleted": "\"{{theme}}\" silindi",
+            "editorDefaultsRestored": "Editör metin ayarları varsayılanlara geri yüklendi",
+            "terminalDefaultsRestored": "Terminal metin ayarları varsayılanlara geri yüklendi",
+            "serverConnected": "{{url}} adresine bağlanıldı",
+            "serverConnectedLocal": "Bağlandı",
+            "serverDisconnected": "Bağlantı kesildi",
+            "languageChangeFailed": "Dil değiştirilemedi: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" kaldırıldı",
+            "agentUninstallFailed": "Kaldırma başarısız: {{detail}}",
+            "agentInstalled": "\"{{name}}\" yüklendi",
+            "agentInstallFailed": "Yükleme başarısız: {{detail}}",
+            "agentDeleted": "\"{{name}}\" silindi",
+            "agentDeleteFailed": "Silme başarısız: {{detail}}",
+            "agentUpdated": "\"{{name}}\" güncellendi",
+            "agentUpdateFailed": "Güncelleme başarısız: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Oturumlarda ara",
+            "newTask": "Yeni Görev",
+            "remoteServer": "Uzak Sunucu",
+            "remoteBadge": "uzak",
+            "tasks": "Görevler ({{count}})",
+            "untitled": "Başlıksız",
+            "deleteTask": "Görevi Sil",
+            "projects": "Projeler",
+            "addProject": "Proje ekle",
+            "moreActions": "Daha fazla işlem",
+            "untitledSession": "Başlıksız Oturum",
+            "loadSession": "Oturumu Yükle",
+            "resumeSession": "Oturuma Devam Et",
+            "deleteSession": "Oturumu Sil",
+            "expandProject": "Projeyi Genişlet",
+            "collapseProject": "Projeyi Daralt",
+            "multiAgentCollaboration": "Çoklu Aracı İş Birliği",
+            "deleteProject": "Projeyi Sil",
+            "sessions": "Oturumlar",
+            "noSessions": "Oturum yok",
+            "backToSessions": "Oturumlara dön",
+            "closeChat": "Sohbeti Kapat",
+            "overview": "Genel Bakış",
+            "skills": "Beceriler",
+            "mcpServers": "MCP Sunucuları",
+            "connectToServer": "Yerel veya uzak bir sunucuya bağlan",
+            "connectedToServer": "{{url}} adresine bağlandı",
+            "knowledgeBase": "Bilgi Bankası",
+            "knowledgeBaseSummary": "Bilgi Bankası · isabet oranı {{hitRate}} · {{count}} arama",
+            "confirmDeleteSession": "Bu oturumu silmek istediğinizden emin misiniz?",
+            "confirmDeleteTask": "Bu görevi silmek istediğinizden emin misiniz?",
+            "confirmDeleteProject": "\"{{name}}\" projesi silinsin mi?",
+            "failedToAddProject": "Proje eklenemedi: {{detail}}",
+            "failedToLoadSession": "Oturum yüklenemedi",
+            "failedToResumeSession": "Oturum sürdürülemedi",
+            "unknownError": "Bilinmeyen hata"
+        },
+        "content": {
+            "workspace": "Çalışma Alanı",
+            "overview": "Genel Bakış",
+            "openFolder": "Klasör Aç",
+            "openFile": "Dosya Aç",
+            "openTerminal": "Terminal Aç",
+            "openChat": "Sohbeti Aç",
+            "start": "Başla",
+            "recent": "Son Kullanılanlar",
+            "more": "Daha fazla…",
+            "welcomeTagline": "Işıkta yap",
+            "walkthroughs": "Kılavuzlar",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Klasör aç",
+                    "description": "Yerel bir klasöre göz atın ve dosyalarını düzenlemeye başlayın."
+                },
+                "chat": {
+                    "title": "Aracıya sorun",
+                    "description": "Kod oluşturmak, yeniden düzenlemek ve açıklamak için aracıyla sohbet edin."
+                },
+                "terminal": {
+                    "title": "Terminal aç",
+                    "description": "Komutlarınızı ana dizininizden başlayarak kabuğunuzda çalıştırın."
+                }
+            },
+            "empty": {
+                "title": "KLASÖR/DOSYA AÇILMADI",
+                "description": "Henüz bir klasör veya dosya açmadınız.",
+                "browseHint": "Yerel bir klasör veya dosyaya göz atmak ve seçmek için tıklayın.",
+                "projectHint": "Dosyalarına burada göz atmak için Aracı panelinden bir proje seçin."
+            },
+            "fork": "Çatalla",
+            "collapseAll": "Tümünü Daralt",
+            "shareOnCommunity": "Toplulukta Paylaş",
+            "confirmShare": "Toplulukta paylaşmak istediğinizden emin misiniz?",
+            "share": "Paylaş",
+            "duplicateEntry": "Yinelenen Giriş",
+            "duplicateEntryDescription": "Bu ad ve kullanıcı adı kombinasyonu zaten mevcut. Mevcut projeye gitmek ister misiniz?",
+            "jumpToProject": "Projeye Git",
+            "selectSaveLocation": "Kayıt Konumu Seç",
+            "selectSaveLocationDescription": "İçe aktarılan dosya/klasörleri kaydetmek için lütfen aşağıdaki ağaçta bir klasör seçin.",
+            "saveHere": "Buraya Kaydet",
+            "search": "Ara",
+            "searchKeywords": "Anahtar sözcükleri girin",
+            "plugins": "Eklentiler",
+            "underDevelopment": "Bu özellik geliştirme aşamasındadır.",
+            "hideAgent": "Aracıyı Gizle",
+            "showAgent": "Aracıyı Göster",
+            "newTab": "Yeni Sekme",
+            "noTabsOpen": "Açık sekme yok",
+            "untitledFile": "Başlıksız",
+            "binaryFileNotLoaded": "İkili dosya - içerik yüklenmedi",
+            "confirmDeleteProject": "Bu projeyi silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+            "notifications": {
+                "localFileAccessUnavailable": "Yerel dosya sistemi erişimi kullanılamıyor. Sunucu URL'sini Ayarlar'dan yapılandırın.",
+                "projectFilesUpdated": "Proje dosyaları güncellendi",
+                "forkSuccessful": "Çatallama başarılı",
+                "forkFailed": "Çatallama başarısız",
+                "saveFailed": "Kaydetme başarısız",
+                "saveError": "Kaydederken bir hata oluştu.",
+                "noProjectToDelete": "Silinecek proje yok",
+                "projectDeleted": "Proje başarıyla silindi",
+                "projectDeleteFailed": "Proje silinemedi",
+                "folderOpenedNotAdded": "Klasör açıldı ancak Aracı proje listesine eklenemedi: {{detail}}",
+                "unknownError": "Bilinmeyen hata",
+                "openFolderFailed": "Klasör açılamadı",
+                "openFileFailed": "Dosya açılamadı",
+                "noReadPermission": "Bu dosya için okuma izni yok. İçeriğini görüntülemek için lütfen izin verin.",
+                "selectFolderLocation": "Lütfen kaydetmek için bir klasör konumu seçin.",
+                "locationUnavailable": "Seçilen konum artık kullanılamıyor.",
+                "selectFolder": "Lütfen dosyaları kaydetmek için bir klasör seçin.",
+                "fileSavedLocally": "Dosya yerel olarak kaydedildi",
+                "fileSaveFailed": "Kaydetme başarısız: {{detail}}",
+                "fileSavedToServer": "Dosya sunucuya başarıyla kaydedildi",
+                "fileSaveToServerFailed": "Dosya kaydedilemedi: {{detail}}",
+                "deleted": "Silindi: {{name}}",
+                "deleteFailed": "Silinemedi: {{detail}}",
+                "created": "Oluşturuldu: {{name}}",
+                "createFailed": "Oluşturulamadı: {{detail}}",
+                "externalFileUpdated": "Dosya harici olarak değiştirildi. İçerik güncellendi."
+            }
+        },
+        "overview": {
+            "session": "Oturum",
+            "agent": "Ajan",
+            "modelMode": "Model / Mod",
+            "project": "Proje",
+            "activity": "Etkinlik",
+            "tokensAndPlan": "Tokenlar ve Plan",
+            "modeValue": "Mod: {{mode}}",
+            "status": {
+                "error": "Hata",
+                "connecting": "Bağlanıyor",
+                "connected": "Bağlı",
+                "agentOffline": "Ajan Çevrimdışı",
+                "disconnected": "Bağlantı kesildi",
+                "idle": "Boşta"
+            },
+            "noProject": "Proje yok",
+            "processing": "Ajan çalışıyor…",
+            "messageCountOne": "{{count}} mesaj",
+            "messageCountOther": "{{count}} mesaj",
+            "noMessagesYet": "Henüz mesaj yok",
+            "activeJustNow": "Az önce etkin",
+            "activeAgo": "{{relative}} önce etkin",
+            "tokensValue": "{{count}} token",
+            "planProgress": "Plan {{done}}/{{total}} adım tamamlandı",
+            "noUsageYet": "Henüz kullanım yok",
+            "inputOutput": "↑ {{input}} giriş · ↓ {{output}} çıkış",
+            "relativeTime": {
+                "justNow": "az önce",
+                "minutes": "{{count}}dk",
+                "hours": "{{count}}sa",
+                "days": "{{count}}g"
+            },
+            "projectType": {
+                "project": "proje",
+                "task": "görev"
+            }
+        }
+    },
+    "profile": {
+        "back": "Geri",
+        "avatarAlt": "Avatar",
+        "user": "Kullanıcı",
+        "notSignedIn": "Oturum açılmadı",
+        "categories": {
+            "profile": "Profil",
+            "overview": "Genel Bakış",
+            "activity": "Etkinlik",
+            "account": "Hesap"
+        },
+        "profile": {
+            "title": "Profil",
+            "username": "Kullanıcı adı",
+            "email": "E-posta",
+            "phone": "Telefon",
+            "userId": "Kullanıcı Kimliği",
+            "memberSince": "Üyelik tarihi",
+            "signInToView": "Profil ayrıntılarınızı görüntülemek için oturum açın."
+        },
+        "overview": {
+            "title": "Genel Bakış",
+            "connectedServers": "Bağlı Sunucular",
+            "authStatus": "Kimlik Doğrulama Durumu",
+            "signedIn": "Oturum açıldı",
+            "guest": "Misafir"
+        },
+        "activity": {
+            "title": "Etkinlik",
+            "comingSoon": "Etkinlik takibi yakında",
+            "description": "Son düzenlenen dosyaları, API çağrılarını ve terminal oturumlarını burada göreceksiniz."
+        },
+        "account": {
+            "title": "Hesap",
+            "signedIn": "Oturum açıldı",
+            "signOut": "Oturumu Kapat",
+            "notSignedIn": "Oturum açmadınız."
+        },
+        "notifications": {
+            "signedOut": "Oturum başarıyla kapatıldı"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Bugün size nasıl yardımcı olabilirim?",
+            "toggleEditor": "Düzenleyiciyi Aç/Kapat",
+            "overview": "Genel Bakış",
+            "recent": "Son",
+            "untitledSession": "Başlıksız Oturum",
+            "sessionFallback": "Oturum {{id}}",
+            "tabs": {
+                "working": "Çalışma",
+                "coding": "Kodlama",
+                "design": "Tasarım"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Dokümantasyon",
+                    "prompt": "Projem için teknik dokümantasyon yazmama yardımcı ol. Önce kod tabanının hangi bölümünü veya özelliği belgeleyeceğimizi sor, ardından Markdown olarak taslakla."
+                },
+                "financialServices": {
+                    "label": "Finansal Hizmetler",
+                    "prompt": "Finansal hizmetler özelliği (ör. bütçeleme, faturalama veya ödeme raporlama) geliştirmeme yardımcı ol. Hangi veri modeli ve hesaplamalardan başlaman gerektiğini sor."
+                },
+                "visualization": {
+                    "label": "Görselleştirme",
+                    "prompt": "Projemdeki verileri görselleştirmeme yardımcı ol. Hangi veri kümesi veya metriğin hangi biçimde (çubuk, çizgi, pasta, tablo) grafiklenmesini istediğimi sor, ardından uygulamayı öner."
+                },
+                "personalWorkspace": {
+                    "label": "Kişisel Çalışma Alanı",
+                    "prompt": "Bu projede notlar ve görevler için kişisel bir çalışma alanı kurmama yardımcı ol. Hangi yapı ve özelliklerden başlaman gerektiğini sor."
+                },
+                "fixBug": {
+                    "label": "Hata Düzelt",
+                    "prompt": "Düzeltilecek bir hatam var. Bana hata mesajını veya yeniden üretme adımlarını sor, ardından kod tabanında nedeni bul ve minimal bir düzeltme öner."
+                },
+                "writeTests": {
+                    "label": "Test Yaz",
+                    "prompt": "Mevcut kod için test eklememe yardımcı ol. Önce hangi modül veya işlevin kapsanacağını sor, ardından bu projenin kurallarına uygun testler yaz."
+                },
+                "refactor": {
+                    "label": "Kodu Yeniden Düzenle",
+                    "prompt": "Bu kod tabanının bir bölümünü yeniden düzenlememe yardımcı ol. Hangi dosya veya alana odaklanacağımızı ve hedefin ne olduğunu (okunabilirlik, performans, yapı) sor, ardından artımlı adımlar öner."
+                },
+                "reviewChanges": {
+                    "label": "Değişiklikleri İncele",
+                    "prompt": "Bu depodaki mevcut değişiklikleri doğruluk ve stil açısından gözden geçir. Belirli bir dosya veya özelliğe odaklanmak isteyip istemediğini sor, ardından sorunları dosya referanslarıyla bildir."
+                },
+                "generateTheme": {
+                    "label": "Tema Oluştur"
+                },
+                "landingPage": {
+                    "label": "Açılış Sayfası",
+                    "prompt": "Ürünüm için bir açılış sayfası tasarlayıp oluşturmama yardımcı ol. Ürünü, hedef kitleyi ve istediğim bölümleri sor, ardından uygulamadan önce bir düzen öner."
+                },
+                "dashboard": {
+                    "label": "Gösterge Paneli",
+                    "prompt": "Bir gösterge paneli arayüzü tasarlamama yardımcı ol. Hangi metriklerin gösterileceğini ve hangi kullanıcılara yönelik olduğunu sor, ardından widget düzenini öner ve uygula."
+                },
+                "colorSystem": {
+                    "label": "Renk Sistemi",
+                    "prompt": "Bu arayüz için bir renk sistemi oluşturmama yardımcı ol. Ruh halini ve mevcut marka renklerini sor, ardından erişilebilir kontrastlara sahip anlamsal renk belirteçleri üret."
+                },
+                "typography": {
+                    "label": "Tipografi",
+                    "prompt": "Bu proje için bir tipografi ölçeği tanımlamama yardımcı ol. Platformları ve içerik yoğunluğunu sor, ardından yazı tipi boyutlarını, ağırlıklarını ve satır yüksekliklerini öner."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Ne oluşturulacağını açıklayın",
+            "themePlaceholder": "Bir stil veya ruh hali tanımlayın — örn. lavanta gökyüzü, karanlık okyanus, siberpunk",
+            "skill": "Beceri",
+            "client": "İstemci",
+            "serverCount": "{{count}} sunucu",
+            "dismiss": "Kapat",
+            "agentDisconnected": "Aracı bağlantısı kesildi. Gönderim otomatik olarak yeniden bağlanıp sohbeti sürdürecek.",
+            "noMatchingCommands": "Eşleşen komut yok",
+            "linkNamePlaceholder": "Ad (isteğe bağlı)",
+            "linkUriPlaceholder": "file:/// veya https:// URI",
+            "add": "Ekle",
+            "cancel": "İptal",
+            "remove": "Kaldır",
+            "themeGenerator": "Tema Oluşturucu",
+            "exitThemeGenerator": "Tema oluşturucudan çık",
+            "browseChips": "Tüm stil çipleri kitaplığına göz at",
+            "chipsLibrary": "Çip Kitaplığı",
+            "attach": "İliştir",
+            "addLink": "Bağlantı ekle",
+            "agent": "Aracı",
+            "installFromRegistry": "ACP Registry'den Yükle",
+            "installFromRegistryDescription": "ACP Registry'den bir aracı yükleyin",
+            "addAgentFromDisk": "Diskten Aracı Ekle",
+            "addAgentFromDiskDescription": "Dosya sisteminden yerel bir aracı ekleyin",
+            "mcpServers": "MCP Sunucuları",
+            "noMcpServers": "Yapılandırılmış MCP sunucusu yok",
+            "settings": "Ayarlar",
+            "project": "Proje",
+            "selectProject": "Proje Seç",
+            "openLocalFolder": "Yerel klasörü aç",
+            "clearWorkspace": "Çalışma alanını temizle",
+            "all": "Tümü",
+            "themeSeeds": {
+                "lavender-sky": "Lavanta Gökyüzü",
+                "dark-ocean": "Karanlık Okyanus",
+                "cyberpunk-neon": "Siberpunk Neon",
+                "forest-calm": "Sakin Orman",
+                "sunset-beach": "Gün Batımı Plajı",
+                "nordic-minimal": "İskandinav Minimal"
+            },
+            "themeCategories": {
+                "cartoon": "Çizgi Film",
+                "anime": "Anime",
+                "dominant": "Cesur",
+                "anime-2d": "2D Anime",
+                "solid": "Düz",
+                "guofeng": "Klasik Çin",
+                "clear": "Net",
+                "aesthetic": "Estetik",
+                "inspiring": "Motive Edici",
+                "individual": "Sıra Dışı",
+                "scenery": "Manzara",
+                "fresh": "Ferah",
+                "animal": "Hayvanlar",
+                "art": "Sanat ve Tasarım",
+                "car": "Arabalar",
+                "color": "Renkler",
+                "entertainment": "Eğlence",
+                "game": "Oyunlar",
+                "nature": "Doğa ve Manzara",
+                "other": "Diğer"
+            },
+            "themeChips": {
+                "super-cartoon": "Süper Çizgi Film",
+                "energetic-anime": "Enerjik Anime",
+                "royal-black-gold": "Kraliyet Siyah Altın",
+                "kawaii-anime": "Kawaii Anime",
+                "minimal-solid": "Minimal Düz",
+                "ink-wash-classic": "Mürekkep Yıkama Klasik",
+                "imperial-cinnabar": "İmparatorluk Zincifresi",
+                "translucent-blue-white": "Yarı Saydam Mavi-Beyaz",
+                "dreamy-aesthetic": "Rüya Gibi Estetik",
+                "motivation-orange": "Motivasyon Turuncusu",
+                "edgy-black": "Sıra Dışı Siyah",
+                "landscape-scroll": "Manzara Tomarı",
+                "mint-breeze": "Nane Esintisi",
+                "jungle-animals": "Orman Hayvanları",
+                "pet-companions": "Evcil Hayvan Dostları",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Spor Araba Metali",
+                "rainbow-gradient": "Gökkuşağı Degradesi",
+                "morandi-grey": "Morandi Grisi",
+                "showtime-neon": "Gösteri Neonu",
+                "esports-rgb": "Espor RGB",
+                "pixel-retro": "Piksel Retro",
+                "misty-forest": "Sisli Orman",
+                "sunset-coast": "Gün Batımı Kıyısı",
+                "vintage-film": "Vintage Film",
+                "future-tech": "Gelecek Teknolojisi"
+            },
+            "errors": {
+                "unknown": "Bilinmeyen hata",
+                "projectAddFailed": "Proje eklenemedi: {{error}}",
+                "fileTooLarge": "\"{{name}}\" 10MB boyut sınırını aşıyor",
+                "fileAttachFailed": "\"{{name}}\" eklenemedi",
+                "unsupportedImage": "Ajan görsel içeriği desteklemiyor",
+                "unsupportedAudio": "Ajan ses içeriğini desteklemiyor",
+                "unsupportedResources": "Ajan gömülü kaynakları desteklemiyor"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" güncellendi",
+                "agentUpdateFailed": "Güncelleme başarısız: {{error}}",
+                "agentInstalled": "\"{{name}}\" yüklendi",
+                "agentInstallFailed": "{{name}} yüklenemedi",
+                "agentInstallError": "Yükleme başarısız: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Tüm adımlar daraltıldı",
+            "allStepsExpanded": "Tüm adımlar genişletildi",
+            "interrupted": "Kesildi",
+            "fileChanged": "{{count}} dosya değişti",
+            "filesChanged": "{{count}} dosya değişti",
+            "unmodifiedLine": "{{count}} değiştirilmemiş satır",
+            "unmodifiedLines": "{{count}} değiştirilmemiş satır",
+            "clickToEnlarge": "Büyütmek için tıklayın",
+            "enlargeImage": "Görseli büyüt",
+            "image": "Görsel",
+            "download": "İndir",
+            "scrollToBottom": "En alta kaydır",
+            "tasksCompleted": "{{total}} görevden {{done}} tanesi tamamlandı",
+            "questionsCancelled": "Sorular iptal edildi",
+            "questionsAnswered": "Sorular yanıtlandı",
+            "searchCompleted": "Arama tamamlandı",
+            "searchMatches": "{{count}}{{suffix}} eşleşme",
+            "searchFailed": "Arama başarısız",
+            "shell": "Shell",
+            "exploredWithRead": "1 okuma ile incelendi",
+            "read": "Oku",
+            "file": "dosya",
+            "imagePreview": "Görsel önizleme",
+            "close": "Kapat",
+            "closeImagePreview": "Görsel önizlemeyi kapat",
+            "status": {
+                "waiting": "Bekliyor",
+                "inProgress": "Devam ediyor",
+                "completed": "Tamamlandı",
+                "failed": "Başarısız",
+                "unknown": "Bilinmiyor"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} soru",
+            "selectAnswer": "Bir yanıt seçin",
+            "customAnswer": "Kendi yanıtınızı yazın",
+            "answerPlaceholder": "Yanıtınızı yazın...",
+            "ignore": "Yoksay",
+            "next": "Sonraki",
+            "submit": "Gönder"
+        },
+        "permission": {
+            "title": "İzin Gerekli",
+            "toolExecution": "Araç Çalıştırma",
+            "toolId": "ID",
+            "description": "Ajan, izninizi gerektiren bir aracı çalıştırmak istiyor.",
+            "cancel": "İptal"
+        },
+        "plan": {
+            "title": "Yürütme Planı",
+            "priority": {
+                "high": "Yüksek",
+                "medium": "Orta",
+                "low": "Düşük"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Çoklu Ajan İşbirliği",
+        "close": "Kapat",
+        "dismiss": "Yoksay",
+        "configureTitle": "İşbirliği Oturumlarını Yapılandır",
+        "intro": "Oturum birincil anahtardır: her Oturum, herhangi bir Ajan uygulamasına bağlanabilen bağımsız bir katılımcıdır ve aynı Ajan birden fazla Oturum tarafından paylaşılabilir. Her Oturumun kendi rolü ve sorumlulukları vardır. Bir Oturum, her mesajı ilk alan ve hangi Oturumun yanıt vereceğine karar veren orkestratör olarak belirlenebilir.",
+        "sessionNumber": "Oturum {{id}}",
+        "selectAgent": "Ajan Seç",
+        "roleOptional": "Rol (isteğe bağlı)",
+        "responsibilitiesPlaceholder": "Sorumluluklar, ör. güvenlik risklerini ve performans sorunlarını bulun",
+        "orchestrator": "Orkestratör",
+        "orchestratorDescription": "Bu oturum her mesajı ilk alır ve hangi oturumun yanıt vereceğine karar verir",
+        "removeSession": "Bu oturumu kaldır",
+        "noSessions": "Henüz oturum yok. Aşağıdan \"+ Oturum Ekle\" seçeneğine tıklayın.",
+        "filterAgents": "Ada veya kimliğe göre filtrele…",
+        "available": "Kullanılabilir",
+        "unavailable": "Kullanılamıyor",
+        "cannotSelect": "{{status}} — seçilemez",
+        "noAgentsMatch": "“{{query}}” ile eşleşen ajan yok",
+        "addSession": "Oturum Ekle",
+        "refresh": "Yenile",
+        "creatingSpace": "Alan oluşturuluyor…",
+        "createSpace": "İşbirliği Alanı Oluştur",
+        "sessions": "Oturumlar",
+        "sessionSettings": "Oturum modu / model ayarları",
+        "orchestration": "Orkestrasyon",
+        "fixedOrder": "Sabit sıra",
+        "orchestratorDecides": "Orkestratör karar verir",
+        "maxTurns": "Maksimum tur",
+        "executionOrder": "Yürütme sırası",
+        "moveUp": "Yukarı taşı",
+        "moveDown": "Aşağı taşı",
+        "subTaskPrompt": "Alt görev istemi",
+        "byKeyword": "Anahtar kelimeye göre",
+        "deleteSubTask": "Alt görevi sil",
+        "addSubTask": "Alt görev",
+        "aggregation": "Toplama",
+        "none": "Yok",
+        "concurrency": "Eşzamanlılık",
+        "conflictResolution": "Çakışma çözümü",
+        "firstCome": "İlk gelen, ilk alır",
+        "memberPriority": "Üye önceliği",
+        "random": "Rastgele",
+        "routing": "Yönlendirme",
+        "auto": "Otomatik",
+        "byRole": "Role göre",
+        "specificSession": "Belirli oturum",
+        "autoHint": "Otomatik = orkestratör karar verir → anahtar kelime eşleştirme; belirtildiğinde önce seçilen hedefe yönlendirir",
+        "noConfigurableOptions": "Yapılandırılabilir seçenek yok",
+        "you": "Siz",
+        "session": "Oturum",
+        "turn": "Tur {{turn}}",
+        "subTask": "Alt görev {{id}}",
+        "handedOffFrom": "{{session}} oturumundan devredildi",
+        "viewSessionConversation": "Bu oturumun tam konuşmasını görüntüle (düşünme ve araç çağrıları dahil)",
+        "sessionDetails": "Oturum ayrıntıları",
+        "openSessionConversation": "Bu oturumun tüm konuşmasını aç",
+        "claimed": "Sahiplenildi",
+        "relinquished": "Bırakıldı",
+        "emptyMessages": "İşbirliğini başlatmak için bir istem gönderin. Orkestratör bunu oturumlardan birine yönlendirir.",
+        "askSessions": "Oturumlara sor…",
+        "stop": "Durdur",
+        "send": "Gönder",
+        "modes": {
+            "single": "Tek",
+            "pipeline": "Pipeline",
+            "parallel": "Paralel",
+            "voluntary": "Gönüllü sahiplenme"
+        },
+        "modeHints": {
+            "single": "Bir istem tam olarak tek bir oturuma yönlendirilir; oturum bitince tamamlanır",
+            "pipeline": "Oturumlar sırayla birbirine devreder; çıktı aşama aşama ilerler",
+            "parallel": "Oturumlar birbirinden bağımsız alt görevleri eşzamanlı olarak ele alır",
+            "voluntary": "Tamamlandığında yayın yapar; kalan oturumlar devralıp devralmayacaklarına karar verir"
+        },
+        "agentStatus": {
+            "connected": "Bağlı",
+            "starting": "Başlatılıyor...",
+            "available": "Kullanılabilir",
+            "unknown": "Durum bilinmiyor",
+            "unavailable": "Kullanılamıyor",
+            "offline": "Çevrimdışı"
+        },
+        "roles": {
+            "codeReview": "Kod inceleme uzmanı",
+            "documentationWriter": "Dokümantasyon yazarı",
+            "documentationReviewer": "Dokümantasyon inceleyicisi"
+        },
+        "responsibilities": {
+            "codeReview": "Kod değişikliklerini doğruluk, güvenlik ve performans açısından inceleyin: uç durumları ve hata yönetimini kontrol edin, olası kusurları ve güvenlik risklerini bulun, performans darboğazlarına dikkat çekin ve önceliklendirilmiş, uygulanabilir düzeltme önerileri sunun.",
+            "documentationWriter": "Açık ve doğru dokümantasyon yazın ve sürdürün: yapıyı ve bilgi hiyerarşisini düzenleyin, kullanım örnekleri ve yapılandırma notları ekleyin, terminoloji ve yazım stilini tutarlı tutun ve dokümanların uygulamayla uyumlu kalmasını sağlayın.",
+            "documentationReviewer": "Dokümantasyonu doğruluk ve okunabilirlik açısından inceleyin: içeriğin uygulamayla eşleştiğini doğrulayın, yeniden üretme adımlarının ve örneklerin doğru olduğunu ve terminolojinin tutarlı olduğunu kontrol edin, eksik bilgileri somut önerilerle belirtin."
+        },
+        "errors": {
+            "createSpace": "İşbirliği alanı oluşturulamadı",
+            "createSpaceStatus": "Alan oluşturulamadı ({{status}})",
+            "updateConfig": "{{config}} güncellenemedi"
+        },
+        "detail": {
+            "copySessionId": "Oturum Kimliğini kopyala: {{id}}",
+            "agent": "Ajan {{id}}",
+            "loading": "Yükleniyor…",
+            "retry": "Yeniden dene",
+            "deferred": "Bir işbirliği turu sürüyor. Çalışan istemle çakışmaması için bu oturumun geçmişinin otomatik yüklenmesi ertelendi.",
+            "loadNow": "Şimdi yükle",
+            "loadFailed": "Oturum yüklenemedi",
+            "copyFailed": "Oturum kimliği panoya kopyalanamadı."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Yetkilendir",
+            "username": "kullanıcı adı",
+            "password": "şifre",
+            "login": "Giriş yap",
+            "signOut": "Çıkış yap"
+        },
+        "service": {
+            "addTitle": "Hizmet ekle",
+            "deleteTitle": "Hizmeti sil",
+            "resetTitle": "Hizmeti sıfırlamayı onayla",
+            "name": "Hizmet Adı",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Rota Adı",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Yayın portu",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Yayın URL'si",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Spesifikasyon URL'si",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Hizmet Ekle",
+            "deleteService": "Hizmeti Sil",
+            "resetService": "Hizmeti Sıfırla"
+        },
+        "server": {
+            "environment": "Ortam:",
+            "addTitle": "Sunucu ekle",
+            "deleteTitle": "Sunucuyu sil",
+            "scheme": "Şema",
+            "ip": "IP",
+            "port": "Port",
+            "noServers": "Sunucu yok.",
+            "addServer": "Sunucu Ekle",
+            "deleteServer": "Sunucuyu Sil"
+        },
+        "fileInput": {
+            "dropHint": "Klasörünüzü veya dosyanızı buraya sürükleyip bırakın",
+            "or": "veya",
+            "openFolder": "Klasör Aç",
+            "browseFiles": "Dosyalara Göz At",
+            "clearSelection": "Seçimi Temizle",
+            "noFileSelected": "Dosya seçilmedi",
+            "apiUnsupported": "File System Access API bu tarayıcıda desteklenmiyor."
+        },
+        "privacy": {
+            "title": "İpucu: bağlantınız gizli değil ve API alınamıyor",
+            "description": "Bu sunucu {{host}} olduğunu kanıtlayamadı; güvenlik sertifikasına bilgisayarınızın işletim sistemi tarafından güvenilmiyor. Bu, yanlış bir yapılandırmadan veya bağlantınızı ele geçiren bir saldırgandan kaynaklanıyor olabilir. Devam etmek için gizlilik hatası sayfası düğmesine tıklayın.",
+            "visitPage": "Gizlilik hatası sayfasını ziyaret et"
+        },
+        "preview": {
+            "previous": "Önceki önizleme",
+            "next": "Sonraki önizleme"
+        },
+        "rag": {
+            "searchResults": "Arama sonuçları",
+            "hitCount": "{{count}} sonuç",
+            "insertCitation": "Sohbete alıntı ekle",
+            "cite": "Alıntıla",
+            "relevanceFeedback": "İlgi geri bildirimi",
+            "relevant": "Bu sonuç ilgili",
+            "irrelevant": "Bu sonuç ilgisiz",
+            "showFullText": "Tam metni göster",
+            "collapse": "Daralt",
+            "indexed": "Bilgi tabanına dizinlendi",
+            "chunkCount": "{{count}} parça",
+            "documents": "Bilgi tabanı belgeleri",
+            "docCount": "{{count}} belge",
+            "deleted": "Bilgi tabanından silindi",
+            "documentNotFound": "Belge bilgi tabanında bulunamadı"
+        }
+    },
+    "common": {
+        "loading": "Yükleniyor…",
+        "loadingEllipsis": "Yükleniyor...",
+        "dismiss": "Kapat",
+        "edit": "Düzenle",
+        "delete": "Sil",
+        "view": "Görüntüle",
+        "copy": "Kopyala",
+        "open": "Aç",
+        "cancel": "İptal",
+        "confirm": "Onayla",
+        "refresh": "Yenile",
+        "close": "Kapat",
+        "export": "Dışa aktar",
+        "import": "İçe aktar",
+        "clear": "Temizle",
+        "remove": "Kaldır",
+        "save": "Kaydet"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP sunucu kaynakları",
+            "deprecated": "kullanım dışı",
+            "deprecatedTitle": "Bu sunucu sürümü kullanım dışı",
+            "installed": "yüklü",
+            "installedTitle": "Bu ada sahip yerel bir sunucu zaten var",
+            "openProject": "Aç",
+            "openProjectPage": "Proje sayfasını aç",
+            "officialRegistryLink": "resmî MCP kayıt defteri",
+            "type": "Tür",
+            "name": "Ad",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Yalnızca harf, sayı, tire ve alt çizgi",
+            "description": "Açıklama",
+            "descriptionPlaceholder": "İsteğe bağlı özet",
+            "command": "Komut",
+            "arguments": "Argümanlar",
+            "commaSeparated": "Virgülle ayrılmış.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Yapılandırıldı",
+            "officialRegistry": "Resmî Kayıt Defteri",
+            "addServer": "Sunucu Ekle",
+            "noServers": "Yapılandırılmış MCP sunucusu yok.",
+            "searchPlaceholder": "Resmî kayıt defterinde ara (ör. filesystem)",
+            "searchAria": "Resmî MCP kayıt defterinde ara",
+            "loadingRegistry": "Resmî MCP kayıt defteri yükleniyor…",
+            "noRegistryServers": "Resmî kayıt defterinde sunucu bulunamadı.",
+            "editServer": "Sunucuyu Düzenle",
+            "confirmDelete": "\"{{name}}\" sunucusunu silmek istediğinizden emin misiniz?",
+            "errors": {
+                "loadFailed": "Sunucular yüklenemedi",
+                "nameConflict": "\"{{name}}\" mevcut bir sunucu adıyla çakışıyor",
+                "cannotInstall": "\"{{name}}\" yerel olarak yüklenemiyor (çalıştırılabilir paket veya uzak taşıma yok)",
+                "installFailed": "Sunucu kayıt defterinden yüklenemedi",
+                "nameRequired": "Ad gerekli",
+                "nameInvalid": "Ad yalnızca harf, sayı, tire ve alt çizgi içerebilir (boşluk olmaz)",
+                "saveFailed": "Sunucu kaydedilemedi",
+                "deleteFailed": "Sunucu silinemedi"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Beceri kaynakları",
+            "filterPlaceholder": "Becerileri ada veya açıklamaya göre filtrele…",
+            "filterAria": "Katalog becerilerini filtrele",
+            "loadingCatalogs": "Beceri katalogları yükleniyor…",
+            "name": "Ad",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Yalnızca harf, sayı, tire ve alt çizgi",
+            "description": "Açıklama",
+            "descriptionPlaceholder": "İsteğe bağlı özet",
+            "content": "İçerik",
+            "contentPlaceholder": "İstem metni…",
+            "installed": "yüklü",
+            "installedTitle": "Bu ada sahip yerel bir beceri zaten var",
+            "configured": "Yapılandırıldı",
+            "httpCatalog": "HTTP Kataloğu",
+            "addSkill": "Beceri Ekle",
+            "noSkills": "Henüz beceri yok.",
+            "builtIn": "Yerleşik",
+            "editSkill": "Beceriyi Düzenle",
+            "viewSkill": "Beceriyi Görüntüle",
+            "confirmOverwrite": "\"{{name}}\" becerisi zaten var. Üzerine yazılsın mı?",
+            "confirmDelete": "\"{{name}}\" becerisini silmek istediğinizden emin misiniz?",
+            "errors": {
+                "loadFailed": "Beceriler yüklenemedi",
+                "catalogFailed": "Beceri katalogları yüklenemedi",
+                "installFailed": "Beceri yüklenemedi",
+                "nameRequired": "Ad gerekli",
+                "nameInvalid": "Ad yalnızca harf, sayı, tire ve alt çizgi içerebilir (boşluk olmaz)",
+                "contentRequired": "İçerik gerekli",
+                "saveFailed": "Beceri kaydedilemedi",
+                "copyFailed": "Beceri kopyalanamadı",
+                "deleteFailed": "Beceri silinemedi"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG bilgi tabanı bölümleri",
+            "errors": {
+                "unsupportedFiles": "Desteklenmeyen dosya türü: {{files}}. Yalnızca metin tabanlı belgeler."
+            },
+            "tabs": {
+                "knowledge": "Bilgi Tabanı",
+                "search": "Ara",
+                "evaluate": "Değerlendir",
+                "insights": "İçgörüler",
+                "agent": "Ajan"
+            },
+            "knowledge": {
+                "dropHint": "Metin belgelerini buraya bırakın veya",
+                "chooseFiles": "Dosya seç",
+                "unsupportedFormats": "PDF ve DOCX henüz desteklenmiyor.",
+                "write": "Bilgi tabanına yaz",
+                "indexedDocuments": "Dizinlenmiş belgeler",
+                "empty": "Bilgi tabanı boş."
+            },
+            "search": {
+                "query": "Sorgu",
+                "queryPlaceholder": "Ne arıyorsunuz?",
+                "topK": "Top K",
+                "limitDocument": "Belgeyle sınırla (isteğe bağlı)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Ajan arıyor…",
+                "noMatches": "Eşleşen belge yok.",
+                "noResultsYet": "Henüz sonuç yok. Bu listeyi doldurmak için bir arama yapın."
+            },
+            "eval": {
+                "hitRate": "İsabet oranı",
+                "running": "çalışıyor…",
+                "noResult": "sonuç yok",
+                "cited": "atıf yapıldı",
+                "overall": "Genel:",
+                "relevant": "İlgili",
+                "mixed": "Karışık",
+                "irrelevant": "İlgisiz",
+                "retrievals": "{{count}} getirme",
+                "citedRate": "Alıntılanma oranı",
+                "proportionCited": "Alıntılananların oranı",
+                "avgTopScore": "Ort. en yüksek puan",
+                "meanTopScore": "En yüksek alaka puanlarının ortalaması",
+                "relevantRate": "Alakalılık oranı",
+                "rated": "{{count}} puanlandı",
+                "history": "Getirme geçmişi",
+                "empty": "Henüz getirme kaydedilmedi."
+            },
+            "insights": {
+                "searches": "Aramalar",
+                "noResultsCount": "{{count}} sonuçsuz arama",
+                "indexRuns": "Dizin çalıştırmaları",
+                "chunksCount": "{{count}} parça",
+                "avgLatency": "Ort. gecikme",
+                "avgTopScore": "Ort. en yüksek puan",
+                "qualityRates": "Kalite oranları",
+                "latency": "Gecikme",
+                "dispatchToResult": "gönderim → sonuç",
+                "recentOperations": "Son işlemler",
+                "noOperations": "Henüz işlem kaydedilmedi."
+            },
+            "agent": {
+                "profile": "RAG aracı profili",
+                "notConfigured": "Yapılandırılmadı",
+                "newProfile": "Yeni profil",
+                "activeProfile": "Etkin profil",
+                "name": "Ad",
+                "dataSources": "Veri kaynakları",
+                "reload": "Yeniden yükle",
+                "retrievalStrategy": "Getirme stratejisi",
+                "defaultTopK": "Varsayılan Top K",
+                "minScore": "Min. puan (0–1)",
+                "citationStyle": "Atıf stili",
+                "answerInstruction": "Yanıt talimatı",
+                "allowedTools": "İzin verilen araçlar",
+                "attachAutomatically": "Otomatik ekle"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Klasör Seç",
+        "openFolder": "Klasör Aç",
+        "openFile": "Dosya Aç",
+        "goUp": "Yukarı git",
+        "refresh": "Yenile",
+        "thisPc": "Bu Bilgisayar",
+        "enterPath": "Yol girin...",
+        "treeView": "Ağaç görünümü",
+        "iconView": "Simge görünümü",
+        "emptyFolder": "Bu klasör boş",
+        "selected": "Seçili: {{path}}",
+        "localFiles": "Yerel Dosyalar"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Sürüm {{version}}",
+            "description": "Clover, geliştiriciler için hepsi bir arada bir yapay zeka çalışma alanıdır; kod düzenlemeyi, aracı işbirliğini ve araç kullanımını tek bir çalışma alanında bir araya getirir.",
+            "license": "Lisans",
+            "repository": "Depo",
+            "checkUpdate": "Güncellemeleri kontrol et",
+            "checking": "Kontrol ediliyor…",
+            "upToDate": "Güncelsiniz",
+            "available": "{{version}} sürümü mevcut",
+            "download": "İndir",
+            "checkFailed": "Kontrol başarısız oldu, lütfen daha sonra tekrar deneyin"
+        },
+        "importProject": {
+            "title": "API İçe Aktar",
+            "fromApiDefinition": "API Tanımından",
+            "fromLocal": "Yerelden",
+            "apiDefinitionInstruction": "OpenAPI 2.0, OpenAPI 3.0+ veya cURL tanımının URL'sini aşağıdaki giriş alanına yapıştırın.",
+            "apiDefinitionUrlPlaceholder": "API verilerini getirmek için API tanımının URL'sini girin.",
+            "import": "İçe Aktar",
+            "openFile": "Dosya aç:"
+        },
+        "addAgent": {
+            "addTitle": "Diskten Aracı Ekle",
+            "editTitle": "Aracıyı Düzenle (Diskten)",
+            "path": "ACP Aracı Yolu",
+            "pathPlaceholder": "Aracı yürütülebilir dosyasının veya shim'in yolu",
+            "browse": "Gözat...",
+            "displayName": "Görünen Ad",
+            "displayNamePlaceholder": "Varsayılan olarak dosya adı kullanılır",
+            "arguments": "Argümanlar",
+            "optional": "(isteğe bağlı)",
+            "argumentsPlaceholder": "örn. --acp | -y @scope/pkg --acp | (isteğe bağlı)",
+            "argumentsHint": "İsteğe bağlı. Boşlukla ayrılır; boşluk içeren değerleri tırnak içine alın.",
+            "environmentVariables": "Ortam Değişkenleri",
+            "environmentPlaceholder": "örn. API_KEY=abc123, DEBUG=1 | (isteğe bağlı)",
+            "environmentHint": "İsteğe bağlı. Virgülle ayrılmış ANAHTAR=değer çiftleri; ilk = karakteri ayırır.",
+            "deleteTitle": "Bu aracıyı sil ve yapılandırmasını kaldır",
+            "saveChanges": "Değişiklikleri Kaydet",
+            "addButton": "Aracı Ekle"
+        },
+        "acpRegistry": {
+            "title": "ACP Kayıt Defterinden Yükle",
+            "searchPlaceholder": "Aracı ara...",
+            "loading": "ACP kayıt defterinden aracılar yükleniyor…",
+            "installing": "Yükleniyor...",
+            "install": "Yükle",
+            "noAgents": "Aracı bulunamadı",
+            "passMcpServers": "Özel MCP sunucularını ilet"
+        },
+        "remoteServer": {
+            "title": "Sunucuya Bağlan",
+            "serverUrl": "Sunucu URL'si",
+            "description": "Bağlanılacak yerel veya uzak sunucunun URL'si. Bu sayfayı barındıran sunucuya dönmek için Bağlantıyı Kes'i kullanın.",
+            "recent": "Son",
+            "useHistory": "{{url}} kullan",
+            "removeHistory": "{{url}} kaldır",
+            "removeHistoryLabel": "Geçmiş kaydını kaldır",
+            "current": "Geçerli:",
+            "thisPageServer": "Bu sayfanın kendi sunucusu",
+            "connecting": "Bağlanıyor...",
+            "errors": {
+                "enterAddress": "Bağlanılacak sunucunun adresini girin.",
+                "httpOnly": "Adres http:// veya https:// ile başlamalıdır",
+                "noResponse": "{{url}} adresinde yanıt veren sunucu yok",
+                "connectFailed": "Sunucuya bağlanılamadı",
+                "disconnectFailed": "Yerel sunucuya geçilemedi"
+            },
+            "notifications": {
+                "connected": "{{url}} adresine bağlanıldı",
+                "switchedToLocal": "Yerel sunucuya geri dönüldü"
+            }
         }
     }
 }

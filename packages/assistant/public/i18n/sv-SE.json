@@ -2,12 +2,1193 @@
     "File": "Fil",
     "app": {
         "hello": "Hej {{value}}",
-        "title": "Översättningsdemo"
+        "title": "Översättningsdemo",
+        "apiEditor": {
+            "editTitle": "Öppna API-data i redigeraren",
+            "editApi": "Redigera API",
+            "send": "Skicka",
+            "none": "Ingen",
+            "key": "Nyckel",
+            "value": "Värde",
+            "noParameters": "Inga parametrar tillgängliga.",
+            "addNew": "Lägg till",
+            "authorizationType": "Auktoriseringstyp",
+            "username": "Användarnamn",
+            "password": "Lösenord",
+            "token": "Token",
+            "grantType": "Grant-typ",
+            "authorizationEndpoint": "Auktoriseringsslutpunkt",
+            "redirectUrl": "Omdirigerings-URL",
+            "tokenEndpoint": "Tokenslutpunkt",
+            "clientId": "Klient-ID",
+            "clientSecret": "Klienthemlighet",
+            "scopes": "Scopes",
+            "generateToken": "Generera token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Skickar begäran...",
+            "cancel": "Avbryt",
+            "responseBody": "Body",
+            "status": "Status",
+            "time": "Tid",
+            "back": "Tillbaka",
+            "save": "Spara",
+            "escapeHint": "Tryck på ESC för att avsluta",
+            "tabs": {
+                "parameters": "Parametrar",
+                "headers": "Headers",
+                "auth": "Autentisering",
+                "body": "Body"
+            },
+            "auth": {
+                "noAuth": "Ingen autentisering",
+                "basicAuth": "Basic Auth",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Auktoriseringskod",
+                "implicit": "Implicit",
+                "passwordCredentials": "Lösenordsuppgifter för resursägare",
+                "clientCredentials": "Klientuppgifter"
+            },
+            "clientAuthentication": {
+                "label": "Klientautentisering",
+                "headers": "Skicka autentiseringsuppgifter i headers",
+                "body": "Skicka autentiseringsuppgifter i body"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Ange nyckelord för filtrering",
+            "newApi": "Nytt API",
+            "newFile": "Ny fil",
+            "newFolder": "Ny mapp",
+            "openInFileExplorer": "Öppna i Utforskaren",
+            "delete": "Ta bort",
+            "rename": "Byt namn",
+            "duplicate": "Duplicera",
+            "shareOnCommunity": "Dela i Community"
+        },
+        "tabs": {
+            "newTab": "Ny flik",
+            "closeAll": "Stäng alla",
+            "closeOthers": "Stäng andra"
+        },
+        "common": {
+            "close": "Stäng",
+            "export": "Exportera",
+            "import": "Importera",
+            "clear": "Rensa",
+            "remove": "Ta bort",
+            "selectValue": "Välj eller ange ett värde"
+        },
+        "layout": {
+            "agentFirst": "Agent först",
+            "contentFirst": "Innehåll först"
+        },
+        "menu": {
+            "aboutClover": "Om Clover",
+            "closeFolder": "Stäng mapp",
+            "community": "Community",
+            "file": "Arkiv",
+            "help": "Hjälp",
+            "home": "Hem",
+            "importApi": "Importera API",
+            "knowledgeBase": "Kunskapsbas",
+            "mcpServers": "MCP-servrar",
+            "newFile": "Ny fil",
+            "openFile": "Öppna fil",
+            "openFolder": "Öppna mapp",
+            "profile": "Profil",
+            "search": "Sök",
+            "settings": "Inställningar",
+            "shareFeedback": "Ge feedback",
+            "signIn": "Logga in",
+            "signOut": "Logga ut",
+            "skills": "Färdigheter",
+            "terminal": "Terminal",
+            "view": "Visa"
+        },
+        "notifications": {
+            "empty": "Inga aviseringar",
+            "title": "Aviseringar"
+        },
+        "overview": {
+            "title": "Översikt"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Kunskapsbas · träffrekvens {{hitRate}} · {{count}} sökningar"
+        },
+        "sidebar": {
+            "collapse": "Fäll ihop sidofältet",
+            "expand": "Fäll ut sidofältet",
+            "indexingDocuments": "Indexerar dokument"
+        },
+        "status": {
+            "forking": "Forkar...",
+            "label": "Status",
+            "saving": "Sparar..."
+        }
     },
     "settings": {
         "language": {
             "label": "Språk",
-            "description": "Ändra appens visningsspråk"
+            "description": "Ändra visningsspråk"
+        },
+        "categories": {
+            "advanced": "Avancerat",
+            "appearance": "Utseende",
+            "general": "Allmänt"
+        },
+        "advanced": {
+            "title": "Avancerade inställningar"
+        },
+        "common": {
+            "back": "Tillbaka",
+            "cancel": "Avbryt",
+            "delete": "Ta bort",
+            "ok": "OK",
+            "resetDefaults": "Återställ till standard",
+            "resetTextSettings": "Återställ textinställningarna för {{section}} till standard"
+        },
+        "confirm": {
+            "deleteTheme": "Ta bort \"{{name}}\" från temabiblioteket?",
+            "deleteAgent": "Ta bort \"{{name}}\"? Konfigurationen tas bort från ~/.clover/acp.json.",
+            "uninstallAgent": "Avinstallera \"{{name}}\"? Konfigurationen tas bort från ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Allmänna inställningar",
+            "serverUrl": {
+                "label": "Server-URL",
+                "description": "URL-adress för anslutning till en lokal eller fjärrserver"
+            },
+            "connect": "Anslut",
+            "disconnect": "Koppla från",
+            "serverStatus": {
+                "label": "Serverstatus",
+                "description": "Anslutningsstatus för den lokala eller fjärranslutna servern"
+            },
+            "status": {
+                "connected": "Ansluten",
+                "disconnected": "Frånkopplad",
+                "checking": "Kontrollerar..."
+            },
+            "testing": "Testar...",
+            "testConnection": "Testa anslutning",
+            "autoRefresh": {
+                "label": "Automatisk uppdatering",
+                "description": "Uppdatera öppnade filer automatiskt när ändringar upptäcks"
+            },
+            "notificationDuration": {
+                "label": "Stäng aviseringar automatiskt",
+                "description": "Tid i sekunder innan aviseringar stängs automatiskt (0 = aldrig)"
+            }
+        },
+        "agents": {
+            "label": "Agenter",
+            "description": "ACP-agenter som förvärms av den lokala servern",
+            "addAgent": "+ Lägg till agent",
+            "installFromRegistry": "+ Installera från ACP-registret...",
+            "installFromRegistryDescription": "Installera en agent från ACP-registret",
+            "addFromDisk": "+ Lägg till agent från disk...",
+            "addFromDiskDescription": "Lägg till en lokal agent från filsystemet",
+            "version": "Version {{version}}",
+            "cli": "CLI",
+            "notInstalled": "inte installerad",
+            "removeConfiguration": "Ta bort agentens konfiguration från ~/.clover/acp.json",
+            "editConfiguration": "Redigera agentens sökväg till körbar fil och argument",
+            "uninstalling": "Avinstallerar",
+            "uninstall": "Avinstallera",
+            "checking": "Kontrollerar...",
+            "checkNow": "Kontrollera nu",
+            "loading": "Läser in agenter...",
+            "noneAvailable": "Inga agenter tillgängliga",
+            "status": {
+                "connected": "Ansluten",
+                "starting": "Startar...",
+                "unavailable": "Inte tillgänglig",
+                "offline": "Offline",
+                "available": "Tillgänglig",
+                "checking": "Kontrollerar..."
+            }
+        },
+        "appearance": {
+            "title": "Utseende"
+        },
+        "theme": {
+            "title": "Tema",
+            "currentTheme": "Aktuellt tema:",
+            "currentThemeDescription": "Temat som används i appen",
+            "library": "Temabibliotek",
+            "generateWithAi": "+ Generera teman med AI",
+            "libraryDescription": "Inbyggda förval och teman som du har sparat från generatorn. Klicka på ett tema för att förhandsgranska och använda det",
+            "emptyLibrary": "Inga sparade teman ännu. Generera ett tema och klicka på \"Lägg till i temabiblioteket\" för att spara det här.",
+            "preview": "Förhandsgranska {{name}}",
+            "deleteNamed": "Ta bort {{name}}",
+            "delete": "Ta bort tema",
+            "previous": "Föregående tema",
+            "next": "Nästa tema",
+            "welcome": "Välkommen",
+            "chat": "Chatt",
+            "apply": "Använd"
+        },
+        "themeGroups": {
+            "builtIn": "Inbyggda"
+        },
+        "themeNames": {
+            "light": "Ljust",
+            "dark": "Mörkt",
+            "custom": "Anpassat tema"
+        },
+        "themeCategories": {
+            "cartoon": "Tecknad",
+            "anime": "Anime",
+            "dominant": "Djärv",
+            "anime-2d": "Anime 2D",
+            "solid": "Enfärgad",
+            "guofeng": "Klassisk kinesisk",
+            "clear": "Tydlig",
+            "aesthetic": "Estetisk",
+            "inspiring": "Motiverande",
+            "individual": "Vågad",
+            "scenery": "Landskap",
+            "fresh": "Fräsch",
+            "animal": "Djur",
+            "art": "Konst och design",
+            "car": "Bilar",
+            "color": "Färger",
+            "entertainment": "Underhållning",
+            "game": "Spel",
+            "nature": "Natur och landskap",
+            "other": "Övrigt"
+        },
+        "editor": {
+            "title": "Redigerare",
+            "fontFamily": {
+                "label": "Teckensnitt för gränssnitt",
+                "description": "Teckensnitt som används i programmets gränssnitt"
+            },
+            "fontSize": {
+                "label": "Teckenstorlek för gränssnitt",
+                "description": "Grundläggande teckenstorlek för gränssnittet (px)"
+            },
+            "lineHeight": {
+                "label": "Radhöjd",
+                "description": "Radhöjdsmultiplikator för textinnehåll"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Teckensnitt för terminal",
+                "description": "Teckensnitt som används i den integrerade terminalen"
+            },
+            "fontSize": {
+                "label": "Teckenstorlek i terminal",
+                "description": "Teckenstorlek i den integrerade terminalen (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" används",
+            "themeDeleted": "\"{{theme}}\" har tagits bort",
+            "editorDefaultsRestored": "Redigerarens textinställningar har återställts till standard",
+            "terminalDefaultsRestored": "Terminalens textinställningar har återställts till standard",
+            "serverConnected": "Ansluten till {{url}}",
+            "serverConnectedLocal": "Ansluten",
+            "serverDisconnected": "Frånkopplad",
+            "languageChangeFailed": "Det gick inte att ändra språk: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" avinstallerades",
+            "agentUninstallFailed": "Avinstallationen misslyckades: {{detail}}",
+            "agentInstalled": "\"{{name}}\" installerades",
+            "agentInstallFailed": "Installationen misslyckades: {{detail}}",
+            "agentDeleted": "\"{{name}}\" har tagits bort",
+            "agentDeleteFailed": "Borttagningen misslyckades: {{detail}}",
+            "agentUpdated": "\"{{name}}\" uppdaterades",
+            "agentUpdateFailed": "Uppdateringen misslyckades: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Sök sessioner",
+            "newTask": "Ny uppgift",
+            "remoteServer": "Fjärrserver",
+            "remoteBadge": "fjärr",
+            "tasks": "Uppgifter ({{count}})",
+            "untitled": "Namnlös",
+            "deleteTask": "Ta bort uppgift",
+            "projects": "Projekt",
+            "addProject": "Lägg till projekt",
+            "moreActions": "Fler åtgärder",
+            "untitledSession": "Namnlös session",
+            "loadSession": "Läs in session",
+            "resumeSession": "Återuppta session",
+            "deleteSession": "Ta bort session",
+            "expandProject": "Expandera projekt",
+            "collapseProject": "Fäll ihop projekt",
+            "multiAgentCollaboration": "Samarbete mellan flera agenter",
+            "deleteProject": "Ta bort projekt",
+            "sessions": "Sessioner",
+            "noSessions": "Inga sessioner",
+            "backToSessions": "Tillbaka till sessioner",
+            "closeChat": "Stäng chatt",
+            "overview": "Översikt",
+            "skills": "Färdigheter",
+            "mcpServers": "MCP-servrar",
+            "connectToServer": "Anslut till en lokal eller fjärransluten server",
+            "connectedToServer": "Ansluten till {{url}}",
+            "knowledgeBase": "Kunskapsbas",
+            "knowledgeBaseSummary": "Kunskapsbas · träfffrekvens {{hitRate}} · {{count}} sökningar",
+            "confirmDeleteSession": "Är du säker på att du vill ta bort den här sessionen?",
+            "confirmDeleteTask": "Är du säker på att du vill ta bort den här uppgiften?",
+            "confirmDeleteProject": "Ta bort projektet \"{{name}}\"?",
+            "failedToAddProject": "Det gick inte att lägga till projektet: {{detail}}",
+            "failedToLoadSession": "Det gick inte att läsa in sessionen",
+            "failedToResumeSession": "Det gick inte att återuppta sessionen",
+            "unknownError": "Okänt fel"
+        },
+        "content": {
+            "workspace": "Arbetsyta",
+            "overview": "Översikt",
+            "openFolder": "Öppna mapp",
+            "openFile": "Öppna fil",
+            "openTerminal": "Öppna terminal",
+            "openChat": "Öppna chatt",
+            "start": "Starta",
+            "recent": "Senaste",
+            "more": "Mer…",
+            "welcomeTagline": "Gör det i ljuset",
+            "walkthroughs": "Genomgångar",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Öppna en mapp",
+                    "description": "Bläddra bland en lokal mapp och börja redigera dess filer."
+                },
+                "chat": {
+                    "title": "Fråga agenten",
+                    "description": "Chatta med agenten för att bygga, refaktorisera och förklara kod."
+                },
+                "terminal": {
+                    "title": "Öppna en terminal",
+                    "description": "Kör kommandon i ditt shell, med start i din hemkatalog."
+                }
+            },
+            "empty": {
+                "title": "INGEN MAPP/FIL ÖPPNAD",
+                "description": "Du har inte öppnat någon mapp eller fil ännu.",
+                "browseHint": "Klicka för att bläddra och välja en lokal mapp eller fil.",
+                "projectHint": "Välj ett projekt i Agent-panelen för att bläddra bland dess filer här."
+            },
+            "fork": "Fork",
+            "collapseAll": "Fäll ihop alla",
+            "shareOnCommunity": "Dela i Community",
+            "confirmShare": "Är du säker på att du vill dela i Community?",
+            "share": "Dela",
+            "duplicateEntry": "Dubblettpost",
+            "duplicateEntryDescription": "Den här kombinationen av namn och användarnamn finns redan. Vill du gå till det befintliga projektet?",
+            "jumpToProject": "Gå till projekt",
+            "selectSaveLocation": "Välj plats att spara på",
+            "selectSaveLocationDescription": "Välj en mapp i trädet nedan för att spara de importerade filerna/mapparna.",
+            "saveHere": "Spara här",
+            "search": "Sök",
+            "searchKeywords": "Ange nyckelord",
+            "plugins": "Plugin",
+            "underDevelopment": "Den här funktionen är under utveckling.",
+            "hideAgent": "Dölj agent",
+            "showAgent": "Visa agent",
+            "newTab": "Ny flik",
+            "noTabsOpen": "Inga flikar öppna",
+            "untitledFile": "Namnlös",
+            "binaryFileNotLoaded": "Binär fil – innehållet har inte lästs in",
+            "confirmDeleteProject": "Är du säker på att du vill ta bort det här projektet? Åtgärden kan inte ångras.",
+            "notifications": {
+                "localFileAccessUnavailable": "Åtkomst till det lokala filsystemet är inte tillgänglig. Konfigurera serveradressen i inställningarna.",
+                "projectFilesUpdated": "Projektfilerna har uppdaterats",
+                "forkSuccessful": "Fork lyckades",
+                "forkFailed": "Fork misslyckades",
+                "saveFailed": "Sparandet misslyckades",
+                "saveError": "Ett fel uppstod vid sparandet.",
+                "noProjectToDelete": "Det finns inget projekt att ta bort",
+                "projectDeleted": "Projektet har tagits bort",
+                "projectDeleteFailed": "Det gick inte att ta bort projektet",
+                "folderOpenedNotAdded": "Mappen öppnades, men kunde inte läggas till i agentens projektlista: {{detail}}",
+                "unknownError": "Okänt fel",
+                "openFolderFailed": "Det gick inte att öppna mappen",
+                "openFileFailed": "Det gick inte att öppna filen",
+                "noReadPermission": "Du har inte läsbehörighet för den här filen. Bevilja behörighet för att visa innehållet.",
+                "selectFolderLocation": "Välj en mapp att spara i.",
+                "locationUnavailable": "Den valda platsen är inte längre tillgänglig.",
+                "selectFolder": "Välj en mapp för att spara filerna.",
+                "fileSavedLocally": "Filen har sparats lokalt.",
+                "fileSaveFailed": "Det gick inte att spara: {{detail}}",
+                "fileSavedToServer": "Filen har sparats på servern.",
+                "fileSaveToServerFailed": "Det gick inte att spara filen: {{detail}}",
+                "deleted": "Borttagen: {{name}}",
+                "deleteFailed": "Det gick inte att ta bort: {{detail}}",
+                "created": "Skapad: {{name}}",
+                "createFailed": "Det gick inte att skapa: {{detail}}",
+                "externalFileUpdated": "Filen har ändrats externt. Innehållet har uppdaterats."
+            }
+        },
+        "overview": {
+            "session": "Session",
+            "agent": "Agent",
+            "modelMode": "Modell / läge",
+            "project": "Projekt",
+            "activity": "Aktivitet",
+            "tokensAndPlan": "Token och plan",
+            "modeValue": "Läge: {{mode}}",
+            "status": {
+                "error": "Fel",
+                "connecting": "Ansluter",
+                "connected": "Ansluten",
+                "agentOffline": "Agenten är offline",
+                "disconnected": "Frånkopplad",
+                "idle": "Inaktiv"
+            },
+            "noProject": "Inget projekt",
+            "processing": "Agenten arbetar…",
+            "messageCountOne": "{{count}} meddelande",
+            "messageCountOther": "{{count}} meddelanden",
+            "noMessagesYet": "Inga meddelanden ännu",
+            "activeJustNow": "Aktiv nyss",
+            "activeAgo": "Aktiv för {{relative}} sedan",
+            "tokensValue": "{{count}} token",
+            "planProgress": "Plan {{done}}/{{total}} steg klara",
+            "noUsageYet": "Ingen användning ännu",
+            "inputOutput": "↑ {{input}} in · ↓ {{output}} ut",
+            "relativeTime": {
+                "justNow": "nyss",
+                "minutes": "{{count}}m",
+                "hours": "{{count}}h",
+                "days": "{{count}}d"
+            },
+            "projectType": {
+                "project": "projekt",
+                "task": "uppgift"
+            }
+        }
+    },
+    "profile": {
+        "back": "Tillbaka",
+        "avatarAlt": "Avatar",
+        "user": "Användare",
+        "notSignedIn": "Inte inloggad",
+        "categories": {
+            "profile": "Profil",
+            "overview": "Översikt",
+            "activity": "Aktivitet",
+            "account": "Konto"
+        },
+        "profile": {
+            "title": "Profil",
+            "username": "Användarnamn",
+            "email": "E-post",
+            "phone": "Telefon",
+            "userId": "Användar-ID",
+            "memberSince": "Medlem sedan",
+            "signInToView": "Logga in för att visa dina profiluppgifter."
+        },
+        "overview": {
+            "title": "Översikt",
+            "connectedServers": "Anslutna servrar",
+            "authStatus": "Autentiseringsstatus",
+            "signedIn": "Inloggad",
+            "guest": "Gäst"
+        },
+        "activity": {
+            "title": "Aktivitet",
+            "comingSoon": "Aktivitetsspårning kommer snart",
+            "description": "Här ser du nyligen redigerade filer, API-anrop och terminalsessioner."
+        },
+        "account": {
+            "title": "Konto",
+            "signedIn": "Inloggad",
+            "signOut": "Logga ut",
+            "notSignedIn": "Du är inte inloggad."
+        },
+        "notifications": {
+            "signedOut": "Du har loggats ut."
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Vad kan jag hjälpa dig med i dag?",
+            "toggleEditor": "Växla redigerare",
+            "overview": "Översikt",
+            "recent": "Senaste",
+            "untitledSession": "Namnlös session",
+            "sessionFallback": "Session {{id}}",
+            "tabs": {
+                "working": "Arbete",
+                "coding": "Kodning",
+                "design": "Design"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Dokumentation",
+                    "prompt": "Hjälp mig skriva teknisk dokumentation för mitt projekt. Fråga mig vilken del av kodbasen eller vilken funktion som ska dokumenteras först och skriv sedan ett utkast i Markdown."
+                },
+                "financialServices": {
+                    "label": "Finansiella tjänster",
+                    "prompt": "Hjälp mig bygga en funktion för finansiella tjänster (t.ex. budgetering, fakturering eller betalningsrapportering). Fråga vilken datamodell och vilka beräkningar du ska utgå från."
+                },
+                "visualization": {
+                    "label": "Visualisering",
+                    "prompt": "Hjälp mig visualisera data i mitt projekt. Fråga vilken datamängd eller vilket mått som ska visas i diagram och i vilken form (stapel, linje, cirkel, tabell) och föreslå sedan implementeringen."
+                },
+                "personalWorkspace": {
+                    "label": "Personlig arbetsyta",
+                    "prompt": "Hjälp mig skapa en personlig arbetsyta för anteckningar och uppgifter i det här projektet. Fråga vilken struktur och vilka funktioner du ska börja med."
+                },
+                "fixBug": {
+                    "label": "Åtgärda en bugg",
+                    "prompt": "Jag har en bugg att åtgärda. Fråga mig efter felmeddelandet eller stegen för att återskapa felet, lokalisera sedan orsaken i kodbasen och föreslå en minimal åtgärd."
+                },
+                "writeTests": {
+                    "label": "Skriv tester",
+                    "prompt": "Hjälp mig lägga till tester för befintlig kod. Fråga vilken modul eller funktion som ska täckas först och skriv sedan tester enligt projektets konventioner."
+                },
+                "refactor": {
+                    "label": "Refaktorisera kod",
+                    "prompt": "Hjälp mig refaktorisera en del av den här kodbasen. Fråga vilken fil eller vilket område som ska fokuseras på och vad målet är (läsbarhet, prestanda, struktur) och föreslå sedan stegvisa åtgärder."
+                },
+                "reviewChanges": {
+                    "label": "Granska ändringar",
+                    "prompt": "Granska de aktuella ändringarna i det här repot för korrekthet och stil. Fråga om en specifik fil eller funktion ska vara i fokus och rapportera sedan problem med filreferenser."
+                },
+                "generateTheme": {
+                    "label": "Generera tema"
+                },
+                "landingPage": {
+                    "label": "Landningssida",
+                    "prompt": "Hjälp mig att designa och bygga en landningssida för min produkt. Fråga om produkten, målgruppen och önskade avsnitt och föreslå sedan en layout innan du implementerar."
+                },
+                "dashboard": {
+                    "label": "Instrumentpanel",
+                    "prompt": "Hjälp mig att designa ett gränssnitt för en instrumentpanel. Fråga vilka mätvärden som ska visas och för vilka användare och föreslå sedan layouten för widgetarna och implementera den."
+                },
+                "colorSystem": {
+                    "label": "Färgsystem",
+                    "prompt": "Hjälp mig att skapa ett färgsystem för det här gränssnittet. Fråga om känslan och befintliga varumärkesfärger och ta sedan fram semantiska färgtoken med tillgängliga kontraster."
+                },
+                "typography": {
+                    "label": "Typografi",
+                    "prompt": "Hjälp mig att definiera en typografisk skala för det här projektet. Fråga om plattformarna och innehållstätheten och föreslå sedan teckenstorlekar, vikter och radhöjder."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Beskriv vad som ska byggas",
+            "themePlaceholder": "Beskriv en stil eller känsla – t.ex. lavendelhimmel, mörkt hav, cyberpunk",
+            "skill": "Färdighet",
+            "client": "Klient",
+            "serverCount": "{{count}} servrar",
+            "dismiss": "Avfärda",
+            "agentDisconnected": "Agenten är frånkopplad. Om du skickar något återansluts den automatiskt och chatten återupptas.",
+            "noMatchingCommands": "Inga matchande kommandon",
+            "linkNamePlaceholder": "Namn (valfritt)",
+            "linkUriPlaceholder": "URI för file:/// eller https://",
+            "add": "Lägg till",
+            "cancel": "Avbryt",
+            "remove": "Ta bort",
+            "themeGenerator": "Temagenerator",
+            "exitThemeGenerator": "Avsluta temageneratorn",
+            "browseChips": "Bläddra i hela biblioteket med stilchips",
+            "chipsLibrary": "Chipsbibliotek",
+            "attach": "Bifoga",
+            "addLink": "Lägg till länk",
+            "agent": "Agent",
+            "installFromRegistry": "Installera från ACP-registret",
+            "installFromRegistryDescription": "Installera en agent från ACP-registret",
+            "addAgentFromDisk": "Lägg till agent från disk",
+            "addAgentFromDiskDescription": "Lägg till en lokal agent från filsystemet",
+            "mcpServers": "MCP-servrar",
+            "noMcpServers": "Inga MCP-servrar är konfigurerade",
+            "settings": "Inställningar",
+            "project": "Projekt",
+            "selectProject": "Välj projekt",
+            "openLocalFolder": "Öppna lokal mapp",
+            "clearWorkspace": "Töm arbetsytan",
+            "all": "Alla",
+            "themeSeeds": {
+                "lavender-sky": "Lavendelhimmel",
+                "dark-ocean": "Mörkt hav",
+                "cyberpunk-neon": "Cyberpunkneon",
+                "forest-calm": "Skogsro",
+                "sunset-beach": "Solnedgångsstrand",
+                "nordic-minimal": "Nordisk minimal"
+            },
+            "themeCategories": {
+                "cartoon": "Tecknat",
+                "anime": "Anime",
+                "dominant": "Djärv",
+                "anime-2d": "Anime 2D",
+                "solid": "Enfärgad",
+                "guofeng": "Klassisk kinesisk",
+                "clear": "Skarpt",
+                "aesthetic": "Estetisk",
+                "inspiring": "Motiverande",
+                "individual": "Kaxig",
+                "scenery": "Landskap",
+                "fresh": "Fräsch",
+                "animal": "Djur",
+                "art": "Konst och design",
+                "car": "Bilar",
+                "color": "Färger",
+                "entertainment": "Underhållning",
+                "game": "Spel",
+                "nature": "Natur och landskap",
+                "other": "Övrigt"
+            },
+            "themeChips": {
+                "super-cartoon": "Supertecknat",
+                "energetic-anime": "Energisk anime",
+                "royal-black-gold": "Kungligt svartguld",
+                "kawaii-anime": "Kawaii-anime",
+                "minimal-solid": "Minimal enfärgad",
+                "ink-wash-classic": "Klassisk tuschmålning",
+                "imperial-cinnabar": "Kejserlig cinnober",
+                "translucent-blue-white": "Genomskinligt blåvitt",
+                "dreamy-aesthetic": "Drömsk estetik",
+                "motivation-orange": "Motivationsorange",
+                "edgy-black": "Kaxigt svart",
+                "landscape-scroll": "Landskapsrulle",
+                "mint-breeze": "Mintbris",
+                "jungle-animals": "Djungeldjur",
+                "pet-companions": "Husdjurskompisar",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Sportbilsmetall",
+                "rainbow-gradient": "Regnbågsgradient",
+                "morandi-grey": "Morandigrå",
+                "showtime-neon": "Showtime-neon",
+                "esports-rgb": "E-sport-RGB",
+                "pixel-retro": "Pixelretro",
+                "misty-forest": "Dimskog",
+                "sunset-coast": "Solnedgångskust",
+                "vintage-film": "Vintagefilm",
+                "future-tech": "Framtidsteknik"
+            },
+            "errors": {
+                "unknown": "Okänt fel",
+                "projectAddFailed": "Det gick inte att lägga till projektet: {{error}}",
+                "fileTooLarge": "\"{{name}}\" överskrider storleksgränsen på 10MB",
+                "fileAttachFailed": "Det gick inte att bifoga \"{{name}}\"",
+                "unsupportedImage": "Agenten stöder inte bildinnehåll",
+                "unsupportedAudio": "Agenten stöder inte ljudinnehåll",
+                "unsupportedResources": "Agenten stöder inte inbäddade resurser"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" har uppdaterats",
+                "agentUpdateFailed": "Uppdateringen misslyckades: {{error}}",
+                "agentInstalled": "\"{{name}}\" har installerats",
+                "agentInstallFailed": "Installationen misslyckades för {{name}}",
+                "agentInstallError": "Installationen misslyckades: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Alla steg ihopfällda",
+            "allStepsExpanded": "Alla steg utfällda",
+            "interrupted": "Avbruten",
+            "fileChanged": "{{count}} fil ändrad",
+            "filesChanged": "{{count}} filer ändrade",
+            "unmodifiedLine": "{{count}} oförändrad rad",
+            "unmodifiedLines": "{{count}} oförändrade rader",
+            "clickToEnlarge": "Klicka för att förstora",
+            "enlargeImage": "Förstora bild",
+            "image": "Bild",
+            "download": "Ladda ned",
+            "scrollToBottom": "Rulla till botten",
+            "tasksCompleted": "{{done}} av {{total}} uppgifter slutförda",
+            "questionsCancelled": "Frågor avbrutna",
+            "questionsAnswered": "Frågor besvarade",
+            "searchCompleted": "Sökningen slutförd",
+            "searchMatches": "{{count}}{{suffix}} träffar",
+            "searchFailed": "Sökningen misslyckades",
+            "shell": "Shell",
+            "exploredWithRead": "Utforskade med 1 läsning",
+            "read": "Läs",
+            "file": "fil",
+            "imagePreview": "Bildförhandsvisning",
+            "close": "Stäng",
+            "closeImagePreview": "Stäng bildförhandsvisning",
+            "status": {
+                "waiting": "Väntar",
+                "inProgress": "Pågår",
+                "completed": "Slutförd",
+                "failed": "Misslyckad",
+                "unknown": "Okänd"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} frågor",
+            "selectAnswer": "Välj ett svar",
+            "customAnswer": "Skriv ditt eget svar",
+            "answerPlaceholder": "Skriv ditt svar...",
+            "ignore": "Ignorera",
+            "next": "Nästa",
+            "submit": "Skicka"
+        },
+        "permission": {
+            "title": "Behörighet krävs",
+            "toolExecution": "Verktygskörning",
+            "toolId": "ID",
+            "description": "Agenten vill köra ett verktyg som kräver din behörighet.",
+            "cancel": "Avbryt"
+        },
+        "plan": {
+            "title": "Körningsplan",
+            "priority": {
+                "high": "Hög",
+                "medium": "Medel",
+                "low": "Låg"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Samarbete mellan flera agenter",
+        "close": "Stäng",
+        "dismiss": "Avfärda",
+        "configureTitle": "Konfigurera samarbetssessioner",
+        "intro": "Session är den primära nyckeln: varje session är en oberoende deltagare som kan kopplas till valfri agentimplementation, och samma agent kan användas av flera sessioner. Varje session har sin egen roll och sina egna ansvarsområden. En session kan utses till orkestrator, som tar emot varje meddelande först och avgör vilken session som ska svara.",
+        "sessionNumber": "Session {{id}}",
+        "selectAgent": "Välj agent",
+        "roleOptional": "Roll (valfritt)",
+        "responsibilitiesPlaceholder": "Ansvarsområden, t.ex. hitta säkerhetsrisker och prestandaproblem",
+        "orchestrator": "Orkestrator",
+        "orchestratorDescription": "Den här sessionen tar emot varje meddelande först och avgör vilken session som svarar",
+        "removeSession": "Ta bort den här sessionen",
+        "noSessions": "Inga sessioner ännu. Klicka på \"+ Lägg till session\" nedan.",
+        "filterAgents": "Filtrera efter namn eller id…",
+        "available": "Tillgänglig",
+        "unavailable": "Otillgänglig",
+        "cannotSelect": "{{status}} – kan inte väljas",
+        "noAgentsMatch": "Inga agenter matchar “{{query}}”",
+        "addSession": "Lägg till session",
+        "refresh": "Uppdatera",
+        "creatingSpace": "Skapar samarbetsyta…",
+        "createSpace": "Skapa samarbetsyta",
+        "sessions": "Sessioner",
+        "sessionSettings": "Inställningar för sessionsläge / modell",
+        "orchestration": "Orkestrering",
+        "fixedOrder": "Fast ordning",
+        "orchestratorDecides": "Orkestratorn bestämmer",
+        "maxTurns": "Max antal turer",
+        "executionOrder": "Körningsordning",
+        "moveUp": "Flytta upp",
+        "moveDown": "Flytta ned",
+        "subTaskPrompt": "Prompt för deluppgift",
+        "byKeyword": "Efter nyckelord",
+        "deleteSubTask": "Ta bort deluppgift",
+        "addSubTask": "Deluppgift",
+        "aggregation": "Aggregering",
+        "none": "Ingen",
+        "concurrency": "Samtidighet",
+        "conflictResolution": "Konfliktlösning",
+        "firstCome": "Först till kvarn",
+        "memberPriority": "Medlemsprioritet",
+        "random": "Slumpmässig",
+        "routing": "Routing",
+        "auto": "Auto",
+        "byRole": "Efter roll",
+        "specificSession": "Specifik session",
+        "autoHint": "Auto = orkestratorn bestämmer → nyckelordsmatchning; om det är angivet dirigeras meddelandet först till det valda målet",
+        "noConfigurableOptions": "Inga konfigurerbara alternativ",
+        "you": "Du",
+        "session": "Session",
+        "turn": "Tur {{turn}}",
+        "subTask": "Deluppgift {{id}}",
+        "handedOffFrom": "Överlämnad från {{session}}",
+        "viewSessionConversation": "Visa hela konversationen för den här sessionen (inkl. tänkande och verktygsanrop)",
+        "sessionDetails": "Sessionsinformation",
+        "openSessionConversation": "Öppna hela konversationen för den här sessionen",
+        "claimed": "Övertagen",
+        "relinquished": "Frisläppt",
+        "emptyMessages": "Skicka en prompt för att starta samarbetet. Orchestratorn dirigerar den till en av sessionerna.",
+        "askSessions": "Fråga sessionerna…",
+        "stop": "Stoppa",
+        "send": "Skicka",
+        "modes": {
+            "single": "Enkel",
+            "pipeline": "Pipeline",
+            "parallel": "Parallell",
+            "voluntary": "Frivilligt övertagande"
+        },
+        "modeHints": {
+            "single": "En prompt dirigeras till exakt en session; klar när sessionen är klar",
+            "pipeline": "Sessioner lämnar över i tur och ordning; utdata flödar steg för steg",
+            "parallel": "Sessioner hanterar ömsesidigt oberoende deluppgifter samtidigt",
+            "voluntary": "Vid slutförande sänder den ut ett meddelande; återstående sessioner avgör om de tar över"
+        },
+        "agentStatus": {
+            "connected": "Ansluten",
+            "starting": "Startar...",
+            "available": "Tillgänglig",
+            "unknown": "Status okänd",
+            "unavailable": "Otillgänglig",
+            "offline": "Offline"
+        },
+        "roles": {
+            "codeReview": "Kodgranskningsexpert",
+            "documentationWriter": "Dokumentationsskribent",
+            "documentationReviewer": "Dokumentationsgranskare"
+        },
+        "responsibilities": {
+            "codeReview": "Granska kodändringar för korrekthet, säkerhet och prestanda: kontrollera gränsfall och felhantering, hitta potentiella defekter och säkerhetsrisker, peka ut prestandaflaskhalsar och ge konkreta åtgärdsförslag med prioriteringar.",
+            "documentationWriter": "Skriv och underhåll tydlig, korrekt dokumentation: organisera struktur och informationshierarki, lägg till användningsexempel och konfigurationsanteckningar, håll terminologi och skrivstil konsekvent och se till att dokumentationen förblir synkroniserad med implementeringen.",
+            "documentationReviewer": "Granska dokumentation för korrekthet och läsbarhet: verifiera att innehållet stämmer med implementeringen, validera att återskapandesteg och exempel är korrekta och att terminologin är konsekvent, och peka ut saknad information med konkreta förslag."
+        },
+        "errors": {
+            "createSpace": "Det gick inte att skapa samarbetsytan",
+            "createSpaceStatus": "Det gick inte att skapa samarbetsytan ({{status}})",
+            "updateConfig": "Det gick inte att uppdatera {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Kopiera sessions-ID: {{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "Läser in…",
+            "retry": "Försök igen",
+            "deferred": "En samarbetsomgång pågår. Automatisk inläsning av den här sessionens historik skjuts upp för att undvika konflikt med den pågående prompten.",
+            "loadNow": "Läs in nu",
+            "loadFailed": "Det gick inte att läsa in sessionen",
+            "copyFailed": "Det gick inte att kopiera sessions-ID:t till urklipp."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Auktorisera",
+            "username": "användarnamn",
+            "password": "lösenord",
+            "login": "Logga in",
+            "signOut": "Logga ut"
+        },
+        "service": {
+            "addTitle": "Lägg till tjänst",
+            "deleteTitle": "Ta bort tjänst",
+            "resetTitle": "Bekräfta återställning av tjänsten",
+            "name": "Tjänstens namn",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Routens namn",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Publiceringsport",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Publicerings-URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Spec-URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Lägg till tjänst",
+            "deleteService": "Ta bort tjänst",
+            "resetService": "Återställ tjänst"
+        },
+        "server": {
+            "environment": "Miljö:",
+            "addTitle": "Lägg till server",
+            "deleteTitle": "Ta bort server",
+            "scheme": "Schema",
+            "ip": "IP",
+            "port": "Port",
+            "noServers": "Inga servrar.",
+            "addServer": "Lägg till server",
+            "deleteServer": "Ta bort server"
+        },
+        "fileInput": {
+            "dropHint": "Dra och släpp din mapp eller fil här",
+            "or": "eller",
+            "openFolder": "Öppna mapp",
+            "browseFiles": "Bläddra bland filer",
+            "clearSelection": "Rensa val",
+            "noFileSelected": "Ingen fil vald",
+            "apiUnsupported": "File System Access API stöds inte i den här webbläsaren."
+        },
+        "privacy": {
+            "title": "Tips: anslutningen är inte privat och kan inte hämta API:et",
+            "description": "Den här servern kunde inte bevisa att den är {{host}}; dess säkerhetscertifikat är inte betrott av datorns operativsystem. Det kan bero på en felaktig konfiguration eller att en angripare avlyssnar anslutningen. Klicka på knappen för sekretessfelssidan för att fortsätta.",
+            "visitPage": "Besök sekretessfelssidan"
+        },
+        "preview": {
+            "previous": "Föregående förhandsgranskning",
+            "next": "Nästa förhandsgranskning"
+        },
+        "rag": {
+            "searchResults": "Sökresultat",
+            "hitCount": "{{count}} träffar",
+            "insertCitation": "Infoga citat i chatten",
+            "cite": "Citera",
+            "relevanceFeedback": "Relevansåterkoppling",
+            "relevant": "Det här resultatet är relevant",
+            "irrelevant": "Det här resultatet är irrelevant",
+            "showFullText": "Visa fullständig text",
+            "collapse": "Fäll ihop",
+            "indexed": "Indexerad i kunskapsbasen",
+            "chunkCount": "{{count}} segment",
+            "documents": "Dokument i kunskapsbasen",
+            "docCount": "{{count}} dokument",
+            "deleted": "Borttagen från kunskapsbasen",
+            "documentNotFound": "Dokumentet hittades inte i kunskapsbasen"
+        }
+    },
+    "common": {
+        "loading": "Läser in…",
+        "loadingEllipsis": "Läser in...",
+        "dismiss": "Stäng",
+        "edit": "Redigera",
+        "delete": "Ta bort",
+        "view": "Visa",
+        "copy": "Kopiera",
+        "open": "Öppna",
+        "cancel": "Avbryt",
+        "confirm": "Bekräfta",
+        "refresh": "Uppdatera",
+        "close": "Stäng",
+        "export": "Exportera",
+        "import": "Importera",
+        "clear": "Rensa",
+        "remove": "Ta bort",
+        "save": "Spara"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP-serverkällor",
+            "deprecated": "föråldrad",
+            "deprecatedTitle": "Den här serverversionen är föråldrad",
+            "installed": "installerad",
+            "installedTitle": "En lokal server med det här namnet finns redan",
+            "openProject": "Öppna",
+            "openProjectPage": "Öppna projektsidan",
+            "officialRegistryLink": "officiella MCP-registret",
+            "type": "Typ",
+            "name": "Namn",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Endast bokstäver, siffror, bindestreck och understreck",
+            "description": "Beskrivning",
+            "descriptionPlaceholder": "Valfri sammanfattning",
+            "command": "Kommando",
+            "arguments": "Argument",
+            "commaSeparated": "Kommaseparerade.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Konfigurerade",
+            "officialRegistry": "Officiellt register",
+            "addServer": "Lägg till server",
+            "noServers": "Inga MCP-servrar är konfigurerade.",
+            "searchPlaceholder": "Sök i det officiella registret (t.ex. filesystem)",
+            "searchAria": "Sök i det officiella MCP-registret",
+            "loadingRegistry": "Läser in det officiella MCP-registret…",
+            "noRegistryServers": "Inga servrar hittades i det officiella registret.",
+            "editServer": "Redigera server",
+            "confirmDelete": "Är du säker på att du vill ta bort servern \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Det gick inte att läsa in servrar",
+                "nameConflict": "\"{{name}}\" krockar med ett befintligt servernamn",
+                "cannotInstall": "\"{{name}}\" kan inte installeras lokalt (inget körbart paket eller fjärrtransport)",
+                "installFailed": "Det gick inte att installera servern från registret",
+                "nameRequired": "Namn krävs",
+                "nameInvalid": "Namnet får endast innehålla bokstäver, siffror, bindestreck och understreck (inga mellanslag)",
+                "saveFailed": "Det gick inte att spara servern",
+                "deleteFailed": "Det gick inte att ta bort servern"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Skill-källor",
+            "filterPlaceholder": "Filtrera skills efter namn eller beskrivning…",
+            "filterAria": "Filtrera skills i katalogen",
+            "loadingCatalogs": "Läser in skill-kataloger…",
+            "name": "Namn",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Endast bokstäver, siffror, bindestreck och understreck",
+            "description": "Beskrivning",
+            "descriptionPlaceholder": "Valfri sammanfattning",
+            "content": "Innehåll",
+            "contentPlaceholder": "Prompttext…",
+            "installed": "installerad",
+            "installedTitle": "En lokal skill med det här namnet finns redan",
+            "configured": "Konfigurerade",
+            "httpCatalog": "HTTP-katalog",
+            "addSkill": "Lägg till skill",
+            "noSkills": "Inga skills ännu.",
+            "builtIn": "Inbyggd",
+            "editSkill": "Redigera skill",
+            "viewSkill": "Visa skill",
+            "confirmOverwrite": "Skillen \"{{name}}\" finns redan. Vill du skriva över den?",
+            "confirmDelete": "Är du säker på att du vill ta bort skillen \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Det gick inte att läsa in skills",
+                "catalogFailed": "Det gick inte att läsa in skill-kataloger",
+                "installFailed": "Det gick inte att installera skillen",
+                "nameRequired": "Namn krävs",
+                "nameInvalid": "Namnet får endast innehålla bokstäver, siffror, bindestreck och understreck (inga mellanslag)",
+                "contentRequired": "Innehåll krävs",
+                "saveFailed": "Det gick inte att spara skillen",
+                "copyFailed": "Det gick inte att kopiera skillen",
+                "deleteFailed": "Det gick inte att ta bort skillen"
+            }
+        },
+        "rag": {
+            "sectionsAria": "Avsnitt i RAG-kunskapsbasen",
+            "errors": {
+                "unsupportedFiles": "Filtypen stöds inte: {{files}}. Endast textbaserade dokument."
+            },
+            "tabs": {
+                "knowledge": "Kunskapsbas",
+                "search": "Sök",
+                "evaluate": "Utvärdera",
+                "insights": "Insikter",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "Släpp textdokument här, eller",
+                "chooseFiles": "Välj filer",
+                "unsupportedFormats": "PDF och DOCX stöds inte ännu.",
+                "write": "Skriv till kunskapsbasen",
+                "indexedDocuments": "Indexerade dokument",
+                "empty": "Kunskapsbasen är tom."
+            },
+            "search": {
+                "query": "Fråga",
+                "queryPlaceholder": "Vad letar du efter?",
+                "topK": "Top K",
+                "limitDocument": "Begränsa till dokument (valfritt)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agenten söker…",
+                "noMatches": "Inga matchande dokument.",
+                "noResultsYet": "Inga resultat ännu. Kör en sökning för att fylla listan."
+            },
+            "eval": {
+                "hitRate": "Träffkvot",
+                "running": "körs…",
+                "noResult": "inget resultat",
+                "cited": "citerad",
+                "overall": "Totalt:",
+                "relevant": "Relevant",
+                "mixed": "Blandat",
+                "irrelevant": "Irrelevant",
+                "retrievals": "{{count}} hämtningar",
+                "citedRate": "Citeringsgrad",
+                "proportionCited": "Andel citerade",
+                "avgTopScore": "Genomsnittlig toppoäng",
+                "meanTopScore": "Medelvärde för högsta relevanspoäng",
+                "relevantRate": "Relevansgrad",
+                "rated": "{{count}} betygsatta",
+                "history": "Hämtningshistorik",
+                "empty": "Inga hämtningar har registrerats ännu."
+            },
+            "insights": {
+                "searches": "Sökningar",
+                "noResultsCount": "{{count}} utan resultat",
+                "indexRuns": "Indexkörningar",
+                "chunksCount": "{{count}} chunkar",
+                "avgLatency": "Genomsnittlig latens",
+                "avgTopScore": "Genomsnittlig toppoäng",
+                "qualityRates": "Kvalitetsmått",
+                "latency": "Latens",
+                "dispatchToResult": "dispatch → resultat",
+                "recentOperations": "Senaste åtgärder",
+                "noOperations": "Inga åtgärder har registrerats ännu."
+            },
+            "agent": {
+                "profile": "RAG-agentprofil",
+                "notConfigured": "Inte konfigurerad",
+                "newProfile": "Ny profil",
+                "activeProfile": "Aktiv profil",
+                "name": "Namn",
+                "dataSources": "Datakällor",
+                "reload": "Läs in igen",
+                "retrievalStrategy": "Hämtningsstrategi",
+                "defaultTopK": "Standard för Top K",
+                "minScore": "Minimipoäng (0–1)",
+                "citationStyle": "Citeringsstil",
+                "answerInstruction": "Svarsinstruktion",
+                "allowedTools": "Tillåtna verktyg",
+                "attachAutomatically": "Bifoga automatiskt"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Välj mapp",
+        "openFolder": "Öppna mapp",
+        "openFile": "Öppna fil",
+        "goUp": "Gå upp",
+        "refresh": "Uppdatera",
+        "thisPc": "Den här datorn",
+        "enterPath": "Ange sökväg...",
+        "treeView": "Trädvy",
+        "iconView": "Ikonvy",
+        "emptyFolder": "Den här mappen är tom",
+        "selected": "Vald: {{path}}",
+        "localFiles": "Lokala filer"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover är en allt-i-ett-arbetsyta med AI för utvecklare, som samlar kodredigering, agentsamarbete och verktygsanvändning på en och samma plats.",
+            "license": "Licens",
+            "repository": "Kodförråd",
+            "checkUpdate": "Sök efter uppdateringar",
+            "checking": "Söker…",
+            "upToDate": "Du har den senaste versionen",
+            "available": "Version {{version}} är tillgänglig",
+            "download": "Ladda ner",
+            "checkFailed": "Kontrollen misslyckades, försök igen senare"
+        },
+        "importProject": {
+            "title": "Importera API",
+            "fromApiDefinition": "Från API-definition",
+            "fromLocal": "Från lokalt",
+            "apiDefinitionInstruction": "Klistra in URL:en för en OpenAPI 2.0-, OpenAPI 3.0+- eller cURL-definition i inmatningsfältet nedan.",
+            "apiDefinitionUrlPlaceholder": "Ange URL:en för API-definitionen för att hämta API-data.",
+            "import": "Importera",
+            "openFile": "Öppna fil:"
+        },
+        "addAgent": {
+            "addTitle": "Lägg till agent från disk",
+            "editTitle": "Redigera agent (från disk)",
+            "path": "Sökväg till ACP-agent",
+            "pathPlaceholder": "Sökväg till agentens körbara fil eller shim",
+            "browse": "Bläddra...",
+            "displayName": "Visningsnamn",
+            "displayNamePlaceholder": "Standard är filnamnet",
+            "arguments": "Argument",
+            "optional": "(valfritt)",
+            "argumentsPlaceholder": "t.ex. --acp | -y @scope/pkg --acp | (valfritt)",
+            "argumentsHint": "Valfritt. Separera med mellanslag; sätt citattecken runt värden som innehåller mellanslag.",
+            "environmentVariables": "Miljövariabler",
+            "environmentPlaceholder": "t.ex. API_KEY=abc123, DEBUG=1 | (valfritt)",
+            "environmentHint": "Valfritt. Kommaseparerade KEY=value-par; det första = avgränsar.",
+            "deleteTitle": "Ta bort den här agenten och dess konfiguration",
+            "saveChanges": "Spara ändringar",
+            "addButton": "Lägg till agent"
+        },
+        "acpRegistry": {
+            "title": "Installera från ACP-registret",
+            "searchPlaceholder": "Sök agenter...",
+            "loading": "Läser in agenter från ACP-registret…",
+            "installing": "Installerar...",
+            "install": "Installera",
+            "noAgents": "Inga agenter hittades",
+            "passMcpServers": "Skicka med anpassade MCP-servrar"
+        },
+        "remoteServer": {
+            "title": "Anslut till server",
+            "serverUrl": "Server-URL",
+            "description": "URL till den lokala eller fjärranslutna servern som du vill ansluta till. Använd Koppla från för att gå tillbaka till servern som är värd för den här sidan.",
+            "recent": "Senaste",
+            "useHistory": "Använd {{url}}",
+            "removeHistory": "Ta bort {{url}}",
+            "removeHistoryLabel": "Ta bort historikpost",
+            "current": "Aktuell:",
+            "thisPageServer": "Den här sidans egen server",
+            "connecting": "Ansluter...",
+            "errors": {
+                "enterAddress": "Ange adressen till servern som du vill ansluta till.",
+                "httpOnly": "Adressen måste börja med http:// eller https://",
+                "noResponse": "Ingen server svarade på {{url}}",
+                "connectFailed": "Det gick inte att ansluta till servern",
+                "disconnectFailed": "Det gick inte att växla till den lokala servern"
+            },
+            "notifications": {
+                "connected": "Ansluten till {{url}}",
+                "switchedToLocal": "Växlade tillbaka till den lokala servern"
+            }
         }
     }
 }

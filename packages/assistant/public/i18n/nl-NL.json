@@ -1,13 +1,1194 @@
 {
     "File": "Bestand",
     "app": {
-        "hello": "Hallo {{value}}",
-        "title": "Vertalingsdemo"
+        "hello": "hallo {{value}}",
+        "title": "Vertaaldemo",
+        "apiEditor": {
+            "editTitle": "API-gegevens openen in editor",
+            "editApi": "API bewerken",
+            "send": "Verzenden",
+            "none": "Geen",
+            "key": "Sleutel",
+            "value": "Waarde",
+            "noParameters": "Geen parameters beschikbaar.",
+            "addNew": "Nieuwe toevoegen",
+            "authorizationType": "Autorisatietype",
+            "username": "Gebruikersnaam",
+            "password": "Wachtwoord",
+            "token": "Token",
+            "grantType": "Granttype",
+            "authorizationEndpoint": "Autorisatie-endpoint",
+            "redirectUrl": "Omleidings-URL",
+            "tokenEndpoint": "Token-endpoint",
+            "clientId": "Client-ID",
+            "clientSecret": "Clientgeheim",
+            "scopes": "Scopes",
+            "generateToken": "Token genereren",
+            "contentType": "Content-Type",
+            "sendingRequest": "Verzoek verzenden...",
+            "cancel": "Annuleren",
+            "responseBody": "Body",
+            "status": "Status",
+            "time": "Tijd",
+            "back": "Terug",
+            "save": "Opslaan",
+            "escapeHint": "Druk op ESC om af te sluiten",
+            "tabs": {
+                "parameters": "Parameters",
+                "headers": "Headers",
+                "auth": "Auth",
+                "body": "Body"
+            },
+            "auth": {
+                "noAuth": "Geen authenticatie",
+                "basicAuth": "Basic Auth",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Autorisatiecode",
+                "implicit": "Impliciet",
+                "passwordCredentials": "Wachtwoordreferenties van resource-eigenaar",
+                "clientCredentials": "Clientreferenties"
+            },
+            "clientAuthentication": {
+                "label": "Clientauthenticatie",
+                "headers": "Inloggegevens in headers verzenden",
+                "body": "Inloggegevens in body verzenden"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Trefwoorden invoeren om te filteren",
+            "newApi": "Nieuwe API",
+            "newFile": "Nieuw bestand",
+            "newFolder": "Nieuwe map",
+            "openInFileExplorer": "Openen in Verkenner",
+            "delete": "Verwijderen",
+            "rename": "Naam wijzigen",
+            "duplicate": "Dupliceren",
+            "shareOnCommunity": "Delen in Community"
+        },
+        "tabs": {
+            "newTab": "Nieuw tabblad",
+            "closeAll": "Alles sluiten",
+            "closeOthers": "Overige sluiten"
+        },
+        "common": {
+            "close": "Sluiten",
+            "export": "Exporteren",
+            "import": "Importeren",
+            "clear": "Wissen",
+            "remove": "Verwijderen",
+            "selectValue": "Selecteer of voer een waarde in"
+        },
+        "layout": {
+            "agentFirst": "Agent eerst",
+            "contentFirst": "Inhoud eerst"
+        },
+        "menu": {
+            "aboutClover": "Over Clover",
+            "closeFolder": "Map sluiten",
+            "community": "Community",
+            "file": "Bestand",
+            "help": "Help",
+            "home": "Start",
+            "importApi": "API importeren",
+            "knowledgeBase": "Kennisbank",
+            "mcpServers": "MCP-servers",
+            "newFile": "Nieuw bestand",
+            "openFile": "Bestand openen",
+            "openFolder": "Map openen",
+            "profile": "Profiel",
+            "search": "Zoeken",
+            "settings": "Instellingen",
+            "shareFeedback": "Feedback delen",
+            "signIn": "Aanmelden",
+            "signOut": "Afmelden",
+            "skills": "Vaardigheden",
+            "terminal": "Terminal",
+            "view": "Beeld"
+        },
+        "notifications": {
+            "empty": "Geen meldingen",
+            "title": "Meldingen"
+        },
+        "overview": {
+            "title": "Overzicht"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Kennisbank · trefferpercentage {{hitRate}} · {{count}} zoekopdrachten"
+        },
+        "sidebar": {
+            "collapse": "Zijbalk samenvouwen",
+            "expand": "Zijbalk uitvouwen",
+            "indexingDocuments": "Documenten indexeren"
+        },
+        "status": {
+            "forking": "Forken...",
+            "label": "Status",
+            "saving": "Opslaan..."
+        }
     },
     "settings": {
         "language": {
             "label": "Taal",
-            "description": "De weergavetaal van de app wijzigen"
+            "description": "De weergavetaal wijzigen"
+        },
+        "categories": {
+            "advanced": "Geavanceerd",
+            "appearance": "Weergave",
+            "general": "Algemeen"
+        },
+        "advanced": {
+            "title": "Geavanceerde instellingen"
+        },
+        "common": {
+            "back": "Terug",
+            "cancel": "Annuleren",
+            "delete": "Verwijderen",
+            "ok": "OK",
+            "resetDefaults": "Standaardwaarden herstellen",
+            "resetTextSettings": "Tekstinstellingen van {{section}} naar standaardwaarden herstellen"
+        },
+        "confirm": {
+            "deleteTheme": "\"{{name}}\" uit de themabibliotheek verwijderen?",
+            "deleteAgent": "\"{{name}}\" verwijderen? De configuratie ervan wordt verwijderd uit ~/.clover/acp.json.",
+            "uninstallAgent": "\"{{name}}\" deïnstalleren? De configuratie ervan wordt verwijderd uit ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Algemene instellingen",
+            "serverUrl": {
+                "label": "Server-URL",
+                "description": "URL-adres om verbinding te maken met een lokale of externe server"
+            },
+            "connect": "Verbinden",
+            "disconnect": "Verbreken",
+            "serverStatus": {
+                "label": "Serverstatus",
+                "description": "Verbindingsstatus van de lokale of externe server"
+            },
+            "status": {
+                "connected": "Verbonden",
+                "disconnected": "Verbroken",
+                "checking": "Controleren..."
+            },
+            "testing": "Testen...",
+            "testConnection": "Verbinding testen",
+            "autoRefresh": {
+                "label": "Automatisch vernieuwen",
+                "description": "Geopende bestanden automatisch vernieuwen wanneer wijzigingen worden gedetecteerd"
+            },
+            "notificationDuration": {
+                "label": "Meldingen automatisch sluiten",
+                "description": "Tijd in seconden voordat meldingen automatisch verdwijnen (0 = nooit)"
+            }
+        },
+        "agents": {
+            "label": "Agenten",
+            "description": "ACP-agenten die de lokale server vooraf opwarmt",
+            "addAgent": "+ Agent toevoegen",
+            "installFromRegistry": "+ Installeren uit ACP-register...",
+            "installFromRegistryDescription": "Een agent installeren uit het ACP-register",
+            "addFromDisk": "+ Agent vanaf schijf toevoegen...",
+            "addFromDiskDescription": "Een lokale agent vanaf het bestandssysteem toevoegen",
+            "version": "Versie {{version}}",
+            "cli": "CLI",
+            "notInstalled": "niet geïnstalleerd",
+            "removeConfiguration": "De configuratie van deze agent verwijderen uit ~/.clover/acp.json",
+            "editConfiguration": "Het uitvoerbare pad en de argumenten van deze agent bewerken",
+            "uninstalling": "Bezig met verwijderen",
+            "uninstall": "Verwijderen",
+            "checking": "Controleren...",
+            "checkNow": "Nu controleren",
+            "loading": "Agenten laden...",
+            "noneAvailable": "Geen agenten beschikbaar",
+            "status": {
+                "connected": "Verbonden",
+                "starting": "Starten...",
+                "unavailable": "Niet beschikbaar",
+                "offline": "Offline",
+                "available": "Beschikbaar",
+                "checking": "Controleren..."
+            }
+        },
+        "appearance": {
+            "title": "Weergave"
+        },
+        "theme": {
+            "title": "Thema",
+            "currentTheme": "Huidig thema:",
+            "currentThemeDescription": "Thema dat momenteel op de app is toegepast",
+            "library": "Themabibliotheek",
+            "generateWithAi": "+ Thema's genereren met AI",
+            "libraryDescription": "Ingebouwde voorinstellingen en thema's die je met de generator hebt opgeslagen. Klik op een thema om een voorbeeld te bekijken en het toe te passen",
+            "emptyLibrary": "Nog geen opgeslagen thema's. Genereer een thema en klik op \"Toevoegen aan themabibliotheek\" om het hier op te slaan.",
+            "preview": "Voorbeeld van {{name}}",
+            "deleteNamed": "{{name}} verwijderen",
+            "delete": "Thema verwijderen",
+            "previous": "Vorig thema",
+            "next": "Volgend thema",
+            "welcome": "Welkom",
+            "chat": "Chat",
+            "apply": "Toepassen"
+        },
+        "themeGroups": {
+            "builtIn": "Ingebouwd"
+        },
+        "themeNames": {
+            "light": "Licht",
+            "dark": "Donker",
+            "custom": "Aangepast thema"
+        },
+        "themeCategories": {
+            "cartoon": "Cartoon",
+            "anime": "Anime",
+            "dominant": "Gedurfd",
+            "anime-2d": "Anime 2D",
+            "solid": "Effen",
+            "guofeng": "Klassiek Chinees",
+            "clear": "Helder",
+            "aesthetic": "Esthetisch",
+            "inspiring": "Motiverend",
+            "individual": "Stoer",
+            "scenery": "Landschap",
+            "fresh": "Fris",
+            "animal": "Dieren",
+            "art": "Kunst en design",
+            "car": "Auto's",
+            "color": "Kleuren",
+            "entertainment": "Entertainment",
+            "game": "Games",
+            "nature": "Natuur en landschap",
+            "other": "Overig"
+        },
+        "editor": {
+            "title": "Editor",
+            "fontFamily": {
+                "label": "Lettertypefamilie van de interface",
+                "description": "Lettertype voor de toepassingsinterface"
+            },
+            "fontSize": {
+                "label": "Lettergrootte van de interface",
+                "description": "Basislettergrootte voor de interface (px)"
+            },
+            "lineHeight": {
+                "label": "Regelhoogte",
+                "description": "Regelhoogtefactor voor tekstinhoud"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Lettertypefamilie van terminal",
+                "description": "Lettertype voor de geïntegreerde terminal"
+            },
+            "fontSize": {
+                "label": "Lettergrootte van terminal",
+                "description": "Lettergrootte in de geïntegreerde terminal (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" toegepast",
+            "themeDeleted": "\"{{theme}}\" verwijderd",
+            "editorDefaultsRestored": "Tekstinstellingen van editor hersteld naar standaardwaarden",
+            "terminalDefaultsRestored": "Tekstinstellingen van terminal hersteld naar standaardwaarden",
+            "serverConnected": "Verbonden met {{url}}",
+            "serverConnectedLocal": "Verbonden",
+            "serverDisconnected": "Verbinding verbroken",
+            "languageChangeFailed": "Taal wijzigen mislukt: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" verwijderd",
+            "agentUninstallFailed": "Verwijderen mislukt: {{detail}}",
+            "agentInstalled": "\"{{name}}\" geïnstalleerd",
+            "agentInstallFailed": "Installeren mislukt: {{detail}}",
+            "agentDeleted": "\"{{name}}\" verwijderd",
+            "agentDeleteFailed": "Verwijderen mislukt: {{detail}}",
+            "agentUpdated": "\"{{name}}\" bijgewerkt",
+            "agentUpdateFailed": "Bijwerken mislukt: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Sessies zoeken",
+            "newTask": "Nieuwe taak",
+            "remoteServer": "Externe server",
+            "remoteBadge": "extern",
+            "tasks": "Taken ({{count}})",
+            "untitled": "Naamloos",
+            "deleteTask": "Taak verwijderen",
+            "projects": "Projecten",
+            "addProject": "Project toevoegen",
+            "moreActions": "Meer acties",
+            "untitledSession": "Naamloze sessie",
+            "loadSession": "Sessie laden",
+            "resumeSession": "Sessie hervatten",
+            "deleteSession": "Sessie verwijderen",
+            "expandProject": "Project uitvouwen",
+            "collapseProject": "Project samenvouwen",
+            "multiAgentCollaboration": "Samenwerking tussen meerdere agents",
+            "deleteProject": "Project verwijderen",
+            "sessions": "Sessies",
+            "noSessions": "Geen sessies",
+            "backToSessions": "Terug naar sessies",
+            "closeChat": "Chat sluiten",
+            "overview": "Overzicht",
+            "skills": "Vaardigheden",
+            "mcpServers": "MCP-servers",
+            "connectToServer": "Verbinding maken met een lokale of externe server",
+            "connectedToServer": "Verbonden met {{url}}",
+            "knowledgeBase": "Kennisbank",
+            "knowledgeBaseSummary": "Kennisbank · trefferpercentage {{hitRate}} · {{count}} zoekopdrachten",
+            "confirmDeleteSession": "Weet je zeker dat je deze sessie wilt verwijderen?",
+            "confirmDeleteTask": "Weet je zeker dat je deze taak wilt verwijderen?",
+            "confirmDeleteProject": "Project \"{{name}}\" verwijderen?",
+            "failedToAddProject": "Kan project niet toevoegen: {{detail}}",
+            "failedToLoadSession": "Kan sessie niet laden",
+            "failedToResumeSession": "Kan sessie niet hervatten",
+            "unknownError": "Onbekende fout"
+        },
+        "content": {
+            "workspace": "Werkruimte",
+            "overview": "Overzicht",
+            "openFolder": "Map openen",
+            "openFile": "Bestand openen",
+            "openTerminal": "Terminal openen",
+            "openChat": "Chat openen",
+            "start": "Start",
+            "recent": "Recent",
+            "more": "Meer…",
+            "welcomeTagline": "Doe het in het licht",
+            "walkthroughs": "Rondleidingen",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Een map openen",
+                    "description": "Kies een lokale map en begin de bestanden ervan te bewerken."
+                },
+                "chat": {
+                    "title": "Vraag het de agent",
+                    "description": "Chat met de agent om code te bouwen, te refactoren en uit te leggen."
+                },
+                "terminal": {
+                    "title": "Een terminal openen",
+                    "description": "Voer opdrachten uit in je shell, vanaf je thuismap."
+                }
+            },
+            "empty": {
+                "title": "GEEN MAP/BESTAND GEOPEND",
+                "description": "Je hebt nog geen map of bestand geopend.",
+                "browseHint": "Klik om een lokale map of een bestand te kiezen.",
+                "projectHint": "Kies een project in het Agent-paneel om de bestanden hier te bekijken."
+            },
+            "fork": "Fork",
+            "collapseAll": "Alles samenvouwen",
+            "shareOnCommunity": "Delen op Community",
+            "confirmShare": "Weet je zeker dat je wilt delen op Community?",
+            "share": "Delen",
+            "duplicateEntry": "Dubbele vermelding",
+            "duplicateEntryDescription": "Deze combinatie van naam en gebruikersnaam bestaat al. Naar het bestaande project gaan?",
+            "jumpToProject": "Naar project gaan",
+            "selectSaveLocation": "Opslaglocatie selecteren",
+            "selectSaveLocationDescription": "Selecteer een map in de structuur hieronder om de geïmporteerde bestanden/mappen op te slaan.",
+            "saveHere": "Hier opslaan",
+            "search": "Zoeken",
+            "searchKeywords": "Voer trefwoorden in",
+            "plugins": "Plug-ins",
+            "underDevelopment": "Deze functie is in ontwikkeling.",
+            "hideAgent": "Agent verbergen",
+            "showAgent": "Agent tonen",
+            "newTab": "Nieuw tabblad",
+            "noTabsOpen": "Geen tabbladen geopend",
+            "untitledFile": "Naamloos",
+            "binaryFileNotLoaded": "Binair bestand - inhoud niet geladen",
+            "confirmDeleteProject": "Weet je zeker dat je dit project wilt verwijderen? Deze actie kan niet ongedaan worden gemaakt.",
+            "notifications": {
+                "localFileAccessUnavailable": "Toegang tot het lokale bestandssysteem is niet beschikbaar. Configureer de Server-URL in Instellingen.",
+                "projectFilesUpdated": "Projectbestanden bijgewerkt",
+                "forkSuccessful": "Forken geslaagd",
+                "forkFailed": "Forken mislukt",
+                "saveFailed": "Opslaan mislukt",
+                "saveError": "Er is een fout opgetreden bij het opslaan.",
+                "noProjectToDelete": "Geen project om te verwijderen",
+                "projectDeleted": "Project verwijderd",
+                "projectDeleteFailed": "Kan project niet verwijderen",
+                "folderOpenedNotAdded": "Map geopend, maar kon niet worden toegevoegd aan de projectlijst van de Agent: {{detail}}",
+                "unknownError": "Onbekende fout",
+                "openFolderFailed": "Kan map niet openen",
+                "openFileFailed": "Kan bestand niet openen",
+                "noReadPermission": "Geen leesrechten voor dit bestand. Geef toestemming om de inhoud te bekijken.",
+                "selectFolderLocation": "Selecteer een maplocatie om op te slaan.",
+                "locationUnavailable": "De geselecteerde locatie is niet meer beschikbaar.",
+                "selectFolder": "Selecteer een map om de bestanden op te slaan.",
+                "fileSavedLocally": "Bestand lokaal opgeslagen",
+                "fileSaveFailed": "Opslaan mislukt: {{detail}}",
+                "fileSavedToServer": "Bestand succesvol naar de server opgeslagen",
+                "fileSaveToServerFailed": "Opslaan van bestand mislukt: {{detail}}",
+                "deleted": "Verwijderd: {{name}}",
+                "deleteFailed": "Verwijderen mislukt: {{detail}}",
+                "created": "Aangemaakt: {{name}}",
+                "createFailed": "Aanmaken mislukt: {{detail}}",
+                "externalFileUpdated": "Bestand extern gewijzigd. Inhoud bijgewerkt."
+            }
+        },
+        "overview": {
+            "session": "Sessie",
+            "agent": "Agent",
+            "modelMode": "Model / Modus",
+            "project": "Project",
+            "activity": "Activiteit",
+            "tokensAndPlan": "Tokens & Plan",
+            "modeValue": "Modus: {{mode}}",
+            "status": {
+                "error": "Fout",
+                "connecting": "Verbinden",
+                "connected": "Verbonden",
+                "agentOffline": "Agent offline",
+                "disconnected": "Verbinding verbroken",
+                "idle": "Inactief"
+            },
+            "noProject": "Geen project",
+            "processing": "Agent is bezig…",
+            "messageCountOne": "{{count}} bericht",
+            "messageCountOther": "{{count}} berichten",
+            "noMessagesYet": "Nog geen berichten",
+            "activeJustNow": "Nu actief",
+            "activeAgo": "{{relative}} geleden actief",
+            "tokensValue": "{{count}} tokens",
+            "planProgress": "Plan {{done}}/{{total}} stappen voltooid",
+            "noUsageYet": "Nog geen gebruik",
+            "inputOutput": "↑ {{input}} in · ↓ {{output}} uit",
+            "relativeTime": {
+                "justNow": "zojuist",
+                "minutes": "{{count}}m",
+                "hours": "{{count}}u",
+                "days": "{{count}}d"
+            },
+            "projectType": {
+                "project": "project",
+                "task": "taak"
+            }
+        }
+    },
+    "profile": {
+        "back": "Terug",
+        "avatarAlt": "Avatar",
+        "user": "Gebruiker",
+        "notSignedIn": "Niet aangemeld",
+        "categories": {
+            "profile": "Profiel",
+            "overview": "Overzicht",
+            "activity": "Activiteit",
+            "account": "Account"
+        },
+        "profile": {
+            "title": "Profiel",
+            "username": "Gebruikersnaam",
+            "email": "E-mail",
+            "phone": "Telefoon",
+            "userId": "Gebruikers-ID",
+            "memberSince": "Lid sinds",
+            "signInToView": "Meld je aan om je profielgegevens te bekijken."
+        },
+        "overview": {
+            "title": "Overzicht",
+            "connectedServers": "Verbonden servers",
+            "authStatus": "Aanmeldstatus",
+            "signedIn": "Aangemeld",
+            "guest": "Gast"
+        },
+        "activity": {
+            "title": "Activiteit",
+            "comingSoon": "Activiteitsregistratie volgt binnenkort",
+            "description": "Hier zie je recent bewerkte bestanden, API-aanroepen en terminalsessies."
+        },
+        "account": {
+            "title": "Account",
+            "signedIn": "Aangemeld",
+            "signOut": "Afmelden",
+            "notSignedIn": "Je bent niet aangemeld."
+        },
+        "notifications": {
+            "signedOut": "Succesvol afgemeld"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Waarmee kan ik je vandaag helpen?",
+            "toggleEditor": "Editor in-/uitschakelen",
+            "overview": "Overzicht",
+            "recent": "Recent",
+            "untitledSession": "Naamloze sessie",
+            "sessionFallback": "Sessie {{id}}",
+            "tabs": {
+                "working": "Werken",
+                "coding": "Coderen",
+                "design": "Ontwerpen"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Documentatie",
+                    "prompt": "Help me technische documentatie voor mijn project te schrijven. Vraag me eerst welk onderdeel van de codebase of welke functie gedocumenteerd moet worden en stel het daarna op in Markdown."
+                },
+                "financialServices": {
+                    "label": "Financiële diensten",
+                    "prompt": "Help me een functionaliteit voor financiële diensten te bouwen (bijv. budgettering, facturering of betalingsrapportage). Vraag me eerst welk datamodel en welke berekeningen als uitgangspunt moeten dienen."
+                },
+                "visualization": {
+                    "label": "Visualisatie",
+                    "prompt": "Help me data in mijn project te visualiseren. Vraag welke dataset of metriek ik in een grafiek wil zetten en in welke vorm (staaf, lijn, cirkel, tabel), en stel daarna de implementatie voor."
+                },
+                "personalWorkspace": {
+                    "label": "Persoonlijke werkruimte",
+                    "prompt": "Help me een persoonlijke werkruimte voor notities en taken in dit project in te richten. Vraag eerst welke structuur en functies als uitgangspunt moeten dienen."
+                },
+                "fixBug": {
+                    "label": "Een bug oplossen",
+                    "prompt": "Ik heb een bug die opgelost moet worden. Vraag me naar de foutmelding of stappen om het probleem te reproduceren, lokaliseer vervolgens de oorzaak in de codebase en stel een minimale oplossing voor."
+                },
+                "writeTests": {
+                    "label": "Tests schrijven",
+                    "prompt": "Help me tests toe te voegen voor bestaande code. Vraag eerst welke module of functie als eerste gedekt moet worden en schrijf daarna tests volgens de conventies van dit project."
+                },
+                "refactor": {
+                    "label": "Code refactoren",
+                    "prompt": "Help me een deel van deze codebase te refactoren. Vraag eerst op welk bestand of gebied de focus moet liggen en wat het doel is (leesbaarheid, prestaties, structuur), en stel daarna incrementele stappen voor."
+                },
+                "reviewChanges": {
+                    "label": "Wijzigingen beoordelen",
+                    "prompt": "Controleer de huidige wijzigingen in deze repository op juistheid en stijl. Vraag of een specifiek bestand of functie de focus moet zijn en rapporteer daarna problemen met bestandsverwijzingen."
+                },
+                "generateTheme": {
+                    "label": "Thema genereren"
+                },
+                "landingPage": {
+                    "label": "Landingspagina",
+                    "prompt": "Help me een landingspagina voor mijn product te ontwerpen en bouwen. Vraag naar het product, de doelgroep en gewenste secties en stel eerst een lay-out voor voordat je gaat implementeren."
+                },
+                "dashboard": {
+                    "label": "Dashboard",
+                    "prompt": "Help me een dashboard-UI te ontwerpen. Vraag welke statistieken je wilt tonen en voor welke gebruikers, stel daarna de widgetindeling voor en implementeer deze."
+                },
+                "colorSystem": {
+                    "label": "Kleurensysteem",
+                    "prompt": "Help me een kleurensysteem voor deze interface te maken. Vraag naar de sfeer en bestaande merkkleuren en produceer daarna semantische kleurtokens met toegankelijke contrasten."
+                },
+                "typography": {
+                    "label": "Typografie",
+                    "prompt": "Help me een typografische schaal voor dit project te definiëren. Vraag naar de platforms en contentdichtheid en stel daarna lettergroottes, gewichten en regelhoogtes voor."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Beschrijf wat je wilt bouwen",
+            "themePlaceholder": "Beschrijf een stijl of sfeer — bijv. lavendelhemel, donkere oceaan, cyberpunk",
+            "skill": "Skill",
+            "client": "Client",
+            "serverCount": "{{count}} servers",
+            "dismiss": "Sluiten",
+            "agentDisconnected": "Agent losgekoppeld. Bij verzenden wordt automatisch opnieuw verbonden en wordt de chat hervat.",
+            "noMatchingCommands": "Geen overeenkomende opdrachten",
+            "linkNamePlaceholder": "Naam (optioneel)",
+            "linkUriPlaceholder": "file:/// of https:// URI",
+            "add": "Toevoegen",
+            "cancel": "Annuleren",
+            "remove": "Verwijderen",
+            "themeGenerator": "Themagenerator",
+            "exitThemeGenerator": "Themagenerator sluiten",
+            "browseChips": "Blader door de volledige bibliotheek met stijlchips",
+            "chipsLibrary": "Chipsbibliotheek",
+            "attach": "Bijvoegen",
+            "addLink": "Link toevoegen",
+            "agent": "Agent",
+            "installFromRegistry": "Installeren vanuit ACP Registry",
+            "installFromRegistryDescription": "Een agent installeren vanuit ACP Registry",
+            "addAgentFromDisk": "Agent vanaf schijf toevoegen",
+            "addAgentFromDiskDescription": "Een lokale agent vanaf het bestandssysteem toevoegen",
+            "mcpServers": "MCP-servers",
+            "noMcpServers": "Geen MCP-servers geconfigureerd",
+            "settings": "Instellingen",
+            "project": "Project",
+            "selectProject": "Project selecteren",
+            "openLocalFolder": "Lokale map openen",
+            "clearWorkspace": "Werkruimte wissen",
+            "all": "Alle",
+            "themeSeeds": {
+                "lavender-sky": "Lavendelhemel",
+                "dark-ocean": "Donkere oceaan",
+                "cyberpunk-neon": "Cyberpunk Neon",
+                "forest-calm": "Bosrust",
+                "sunset-beach": "Zonsondergangstrand",
+                "nordic-minimal": "Scandinavisch minimalistisch"
+            },
+            "themeCategories": {
+                "cartoon": "Cartoon",
+                "anime": "Anime",
+                "dominant": "Gedurfd",
+                "anime-2d": "Anime 2D",
+                "solid": "Effen",
+                "guofeng": "Klassiek Chinees",
+                "clear": "Helder",
+                "aesthetic": "Esthetisch",
+                "inspiring": "Motiverend",
+                "individual": "Pittig",
+                "scenery": "Landschap",
+                "fresh": "Fris",
+                "animal": "Dieren",
+                "art": "Kunst en design",
+                "car": "Auto's",
+                "color": "Kleuren",
+                "entertainment": "Entertainment",
+                "game": "Games",
+                "nature": "Natuur en landschap",
+                "other": "Overig"
+            },
+            "themeChips": {
+                "super-cartoon": "Supercartoon",
+                "energetic-anime": "Energieke anime",
+                "royal-black-gold": "Koninklijk zwart-goud",
+                "kawaii-anime": "Kawaii-anime",
+                "minimal-solid": "Minimalistisch effen",
+                "ink-wash-classic": "Klassieke inktwassing",
+                "imperial-cinnabar": "Keizerlijk vermiljoen",
+                "translucent-blue-white": "Doorschijnend blauw-wit",
+                "dreamy-aesthetic": "Dromerige esthetiek",
+                "motivation-orange": "Motiverend oranje",
+                "edgy-black": "Pittig zwart",
+                "landscape-scroll": "Landschapsrol",
+                "mint-breeze": "Muntbriesje",
+                "jungle-animals": "Oerwouddieren",
+                "pet-companions": "Gezelschapsdieren",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondriaan",
+                "sports-car-metal": "Sportwagenmetaal",
+                "rainbow-gradient": "Regenboogverloop",
+                "morandi-grey": "Morandigrijs",
+                "showtime-neon": "Showtime Neon",
+                "esports-rgb": "Esports RGB",
+                "pixel-retro": "Pixel-retro",
+                "misty-forest": "Nevelwoud",
+                "sunset-coast": "Zonsondergangskust",
+                "vintage-film": "Vintagefilm",
+                "future-tech": "Toekomsttechnologie"
+            },
+            "errors": {
+                "unknown": "Onbekende fout",
+                "projectAddFailed": "Project toevoegen mislukt: {{error}}",
+                "fileTooLarge": "\"{{name}}\" overschrijdt de limiet van 10 MB",
+                "fileAttachFailed": "Bijvoegen van \"{{name}}\" mislukt",
+                "unsupportedImage": "De agent ondersteunt geen afbeeldingsinhoud",
+                "unsupportedAudio": "De agent ondersteunt geen audio-inhoud",
+                "unsupportedResources": "De agent ondersteunt geen ingesloten resources"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" bijgewerkt",
+                "agentUpdateFailed": "Bijwerken mislukt: {{error}}",
+                "agentInstalled": "\"{{name}}\" geïnstalleerd",
+                "agentInstallFailed": "Installatie mislukt voor {{name}}",
+                "agentInstallError": "Installatie mislukt: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Alle stappen ingeklapt",
+            "allStepsExpanded": "Alle stappen uitgeklapt",
+            "interrupted": "Onderbroken",
+            "fileChanged": "{{count}} bestand gewijzigd",
+            "filesChanged": "{{count}} bestanden gewijzigd",
+            "unmodifiedLine": "{{count}} ongewijzigde regel",
+            "unmodifiedLines": "{{count}} ongewijzigde regels",
+            "clickToEnlarge": "Klik om te vergroten",
+            "enlargeImage": "Afbeelding vergroten",
+            "image": "Afbeelding",
+            "download": "Downloaden",
+            "scrollToBottom": "Naar beneden scrollen",
+            "tasksCompleted": "{{done}} van {{total}} taken voltooid",
+            "questionsCancelled": "Vragen geannuleerd",
+            "questionsAnswered": "Vragen beantwoord",
+            "searchCompleted": "Zoeken voltooid",
+            "searchMatches": "{{count}}{{suffix}} overeenkomsten",
+            "searchFailed": "Zoeken mislukt",
+            "shell": "Shell",
+            "exploredWithRead": "Verkend met 1 leesactie",
+            "read": "Lezen",
+            "file": "bestand",
+            "imagePreview": "Afbeeldingsvoorbeeld",
+            "close": "Sluiten",
+            "closeImagePreview": "Afbeeldingsvoorbeeld sluiten",
+            "status": {
+                "waiting": "In afwachting",
+                "inProgress": "In uitvoering",
+                "completed": "Voltooid",
+                "failed": "Mislukt",
+                "unknown": "Onbekend"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} vragen",
+            "selectAnswer": "Selecteer een antwoord",
+            "customAnswer": "Typ je eigen antwoord",
+            "answerPlaceholder": "Typ je antwoord...",
+            "ignore": "Negeren",
+            "next": "Volgende",
+            "submit": "Verzenden"
+        },
+        "permission": {
+            "title": "Toestemming vereist",
+            "toolExecution": "Tooluitvoering",
+            "toolId": "ID",
+            "description": "De agent wil een tool uitvoeren waarvoor je toestemming nodig is.",
+            "cancel": "Annuleren"
+        },
+        "plan": {
+            "title": "Uitvoeringsplan",
+            "priority": {
+                "high": "Hoog",
+                "medium": "Gemiddeld",
+                "low": "Laag"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Samenwerking tussen meerdere agents",
+        "close": "Sluiten",
+        "dismiss": "Sluiten",
+        "configureTitle": "Samenwerkingssessies configureren",
+        "intro": "Sessie is de primaire sleutel: elke sessie is een onafhankelijke deelnemer die aan elke agentimplementatie kan worden gekoppeld, en dezelfde agent kan door meerdere sessies worden gedeeld. Elke sessie heeft een eigen rol en verantwoordelijkheden. Een sessie kan als orchestrator worden aangewezen; die ontvangt elk bericht eerst en bepaalt welke sessie reageert.",
+        "sessionNumber": "Sessie {{id}}",
+        "selectAgent": "Agent selecteren",
+        "roleOptional": "Rol (optioneel)",
+        "responsibilitiesPlaceholder": "Verantwoordelijkheden, bijv. beveiligingsrisico's en prestatieproblemen opsporen",
+        "orchestrator": "Orchestrator",
+        "orchestratorDescription": "Deze sessie ontvangt elk bericht als eerste en bepaalt welke sessie reageert",
+        "removeSession": "Deze sessie verwijderen",
+        "noSessions": "Nog geen sessies. Klik hieronder op \"+ Sessie toevoegen\".",
+        "filterAgents": "Filteren op naam of id…",
+        "available": "Beschikbaar",
+        "unavailable": "Niet beschikbaar",
+        "cannotSelect": "{{status}} — kan niet worden geselecteerd",
+        "noAgentsMatch": "Geen agents gevonden voor “{{query}}”",
+        "addSession": "Sessie toevoegen",
+        "refresh": "Vernieuwen",
+        "creatingSpace": "Samenwerkingsruimte maken…",
+        "createSpace": "Samenwerkingsruimte maken",
+        "sessions": "Sessies",
+        "sessionSettings": "Sessiemodus / modelinstellingen",
+        "orchestration": "Orkestratie",
+        "fixedOrder": "Vaste volgorde",
+        "orchestratorDecides": "Orchestrator beslist",
+        "maxTurns": "Max. beurten",
+        "executionOrder": "Uitvoeringsvolgorde",
+        "moveUp": "Omhoog verplaatsen",
+        "moveDown": "Omlaag verplaatsen",
+        "subTaskPrompt": "Subtaakprompt",
+        "byKeyword": "Op trefwoord",
+        "deleteSubTask": "Subtaak verwijderen",
+        "addSubTask": "Subtaak",
+        "aggregation": "Aggregatie",
+        "none": "Geen",
+        "concurrency": "Gelijktijdigheid",
+        "conflictResolution": "Conflictoplossing",
+        "firstCome": "Op volgorde van binnenkomst",
+        "memberPriority": "Lidprioriteit",
+        "random": "Willekeurig",
+        "routing": "Routering",
+        "auto": "Automatisch",
+        "byRole": "Op rol",
+        "specificSession": "Specifieke sessie",
+        "autoHint": "Automatisch = orchestrator beslist → trefwoordmatching; indien opgegeven, wordt eerst naar het geselecteerde doel gerouteerd",
+        "noConfigurableOptions": "Geen configureerbare opties",
+        "you": "Jij",
+        "session": "Sessie",
+        "turn": "Beurt {{turn}}",
+        "subTask": "Subtaak {{id}}",
+        "handedOffFrom": "Overgedragen van {{session}}",
+        "viewSessionConversation": "Volledige gesprek van deze sessie bekijken (incl. denkproces en toolaanroepen)",
+        "sessionDetails": "Sessiedetails",
+        "openSessionConversation": "Open het volledige gesprek van deze sessie",
+        "claimed": "Geclaimd",
+        "relinquished": "Afgestaan",
+        "emptyMessages": "Stuur een prompt om de samenwerking te starten. De orchestrator stuurt deze naar een van de sessies.",
+        "askSessions": "Vraag het aan de sessies…",
+        "stop": "Stoppen",
+        "send": "Verzenden",
+        "modes": {
+            "single": "Enkelvoudig",
+            "pipeline": "Pijplijn",
+            "parallel": "Parallel",
+            "voluntary": "Vrijwillig claimen"
+        },
+        "modeHints": {
+            "single": "Eén prompt wordt naar precies één sessie gestuurd; klaar wanneer deze is afgerond",
+            "pipeline": "Sessies geven de beurt opeenvolgend door; de uitvoer stroomt fase voor fase door",
+            "parallel": "Sessies behandelen gelijktijdig onderling onafhankelijke subtaken",
+            "voluntary": "Bij voltooiing wordt dit uitgezonden; de overige sessies beslissen of ze overnemen"
+        },
+        "agentStatus": {
+            "connected": "Verbonden",
+            "starting": "Wordt gestart...",
+            "available": "Beschikbaar",
+            "unknown": "Status onbekend",
+            "unavailable": "Niet beschikbaar",
+            "offline": "Offline"
+        },
+        "roles": {
+            "codeReview": "Code-reviewexpert",
+            "documentationWriter": "Documentatieschrijver",
+            "documentationReviewer": "Documentatiereviewer"
+        },
+        "responsibilities": {
+            "codeReview": "Controleer codewijzigingen op correctheid, beveiliging en prestaties: check randgevallen en foutafhandeling, vind mogelijke defecten en beveiligingsrisico's, wijs prestatieknelpunten aan en geef bruikbare oplossingssuggesties met prioriteiten.",
+            "documentationWriter": "Schrijf en onderhoud duidelijke, nauwkeurige documentatie: organiseer structuur en informatiehiërarchie, voeg gebruiksvoorbeelden en configuratienotities toe, houd terminologie en schrijfstijl consistent en zorg dat de documentatie synchroon blijft met de implementatie.",
+            "documentationReviewer": "Controleer documentatie op nauwkeurigheid en leesbaarheid: verifieer dat de inhoud overeenkomt met de implementatie, valideer dat reproductiestappen en voorbeelden correct zijn en terminologie consistent is, en wijs ontbrekende informatie aan met concrete suggesties."
+        },
+        "errors": {
+            "createSpace": "Kan samenwerkingsruimte niet aanmaken",
+            "createSpaceStatus": "Ruimte aanmaken mislukt ({{status}})",
+            "updateConfig": "Kan {{config}} niet bijwerken"
+        },
+        "detail": {
+            "copySessionId": "Sessie-ID kopiëren: {{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "Laden…",
+            "retry": "Opnieuw proberen",
+            "deferred": "Er is een samenwerkingsronde bezig. Het automatisch laden van de geschiedenis van deze sessie is uitgesteld om conflicten met de actieve prompt te voorkomen.",
+            "loadNow": "Nu laden",
+            "loadFailed": "Kan sessie niet laden",
+            "copyFailed": "Kan het sessie-ID niet naar het klembord kopiëren."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Autoriseren",
+            "username": "gebruikersnaam",
+            "password": "wachtwoord",
+            "login": "Inloggen",
+            "signOut": "Afmelden"
+        },
+        "service": {
+            "addTitle": "Service toevoegen",
+            "deleteTitle": "Service verwijderen",
+            "resetTitle": "Resetten van service bevestigen",
+            "name": "Servicenaam",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Routenaam",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Publicatiepoort",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Publicatie-URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Spec-URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Service toevoegen",
+            "deleteService": "Service verwijderen",
+            "resetService": "Service resetten"
+        },
+        "server": {
+            "environment": "Omgeving:",
+            "addTitle": "Server toevoegen",
+            "deleteTitle": "Server verwijderen",
+            "scheme": "Schema",
+            "ip": "IP",
+            "port": "Poort",
+            "noServers": "Geen servers.",
+            "addServer": "Server toevoegen",
+            "deleteServer": "Server verwijderen"
+        },
+        "fileInput": {
+            "dropHint": "Sleep je map of bestand hierheen",
+            "or": "of",
+            "openFolder": "Map openen",
+            "browseFiles": "Bestanden kiezen",
+            "clearSelection": "Selectie wissen",
+            "noFileSelected": "Geen bestand geselecteerd",
+            "apiUnsupported": "De File System Access API wordt niet ondersteund in deze browser."
+        },
+        "privacy": {
+            "title": "Tips: je verbinding is niet privé en kan de API niet ophalen",
+            "description": "Deze server kon niet bewijzen dat hij {{host}} is; het beveiligingscertificaat wordt niet vertrouwd door het besturingssysteem van je computer. Dit kan komen door een verkeerde configuratie of doordat een aanvaller je verbinding onderschept. Klik op de knop van de privacyfoutpagina om door te gaan.",
+            "visitPage": "Privacyfoutpagina bezoeken"
+        },
+        "preview": {
+            "previous": "Vorige preview",
+            "next": "Volgende preview"
+        },
+        "rag": {
+            "searchResults": "Zoekresultaten",
+            "hitCount": "{{count}} treffers",
+            "insertCitation": "Citatie in de chat invoegen",
+            "cite": "Citeren",
+            "relevanceFeedback": "Relevantiefeedback",
+            "relevant": "Dit resultaat is relevant",
+            "irrelevant": "Dit resultaat is niet relevant",
+            "showFullText": "Volledige tekst tonen",
+            "collapse": "Inklappen",
+            "indexed": "Geïndexeerd in de kennisbank",
+            "chunkCount": "{{count}} chunks",
+            "documents": "Documenten in de kennisbank",
+            "docCount": "{{count}} documenten",
+            "deleted": "Verwijderd uit de kennisbank",
+            "documentNotFound": "Document niet gevonden in de kennisbank"
+        }
+    },
+    "common": {
+        "loading": "Laden…",
+        "loadingEllipsis": "Laden...",
+        "dismiss": "Sluiten",
+        "edit": "Bewerken",
+        "delete": "Verwijderen",
+        "view": "Bekijken",
+        "copy": "Kopiëren",
+        "open": "Openen",
+        "cancel": "Annuleren",
+        "confirm": "Bevestigen",
+        "refresh": "Vernieuwen",
+        "close": "Sluiten",
+        "export": "Exporteren",
+        "import": "Importeren",
+        "clear": "Wissen",
+        "remove": "Verwijderen",
+        "save": "Opslaan"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "Bronnen voor MCP-servers",
+            "deprecated": "verouderd",
+            "deprecatedTitle": "Deze serverversie is verouderd",
+            "installed": "geïnstalleerd",
+            "installedTitle": "Er bestaat al een lokale server met deze naam",
+            "openProject": "Openen",
+            "openProjectPage": "Projectpagina openen",
+            "officialRegistryLink": "officieel MCP-register",
+            "type": "Type",
+            "name": "Naam",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Alleen letters, cijfers, koppeltekens en underscores",
+            "description": "Beschrijving",
+            "descriptionPlaceholder": "Optionele samenvatting",
+            "command": "Opdracht",
+            "arguments": "Argumenten",
+            "commaSeparated": "Door komma's gescheiden.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Geconfigureerd",
+            "officialRegistry": "Officieel register",
+            "addServer": "Server toevoegen",
+            "noServers": "Er zijn geen MCP-servers geconfigureerd.",
+            "searchPlaceholder": "Officieel register doorzoeken (bijv. filesystem)",
+            "searchAria": "Officieel MCP-register doorzoeken",
+            "loadingRegistry": "Officieel MCP-register wordt geladen…",
+            "noRegistryServers": "Geen servers gevonden in het officiële register.",
+            "editServer": "Server bewerken",
+            "confirmDelete": "Weet je zeker dat je server \"{{name}}\" wilt verwijderen?",
+            "errors": {
+                "loadFailed": "Kan servers niet laden",
+                "nameConflict": "\"{{name}}\" conflicteert met een bestaande servernaam",
+                "cannotInstall": "\"{{name}}\" kan niet lokaal worden geïnstalleerd (geen uitvoerbaar pakket of externe transportmethode)",
+                "installFailed": "Kan server niet vanuit het register installeren",
+                "nameRequired": "Naam is verplicht",
+                "nameInvalid": "Naam mag alleen letters, cijfers, koppeltekens en underscores bevatten (geen spaties)",
+                "saveFailed": "Kan server niet opslaan",
+                "deleteFailed": "Kan server niet verwijderen"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Bronnen voor skills",
+            "filterPlaceholder": "Filter skills op naam of beschrijving…",
+            "filterAria": "Skills in catalogus filteren",
+            "loadingCatalogs": "Skillcatalogi worden geladen…",
+            "name": "Naam",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Alleen letters, cijfers, koppeltekens en underscores",
+            "description": "Beschrijving",
+            "descriptionPlaceholder": "Optionele samenvatting",
+            "content": "Inhoud",
+            "contentPlaceholder": "Prompttekst…",
+            "installed": "geïnstalleerd",
+            "installedTitle": "Er bestaat al een lokale skill met deze naam",
+            "configured": "Geconfigureerd",
+            "httpCatalog": "HTTP-catalogus",
+            "addSkill": "Skill toevoegen",
+            "noSkills": "Nog geen skills.",
+            "builtIn": "Ingebouwd",
+            "editSkill": "Skill bewerken",
+            "viewSkill": "Skill bekijken",
+            "confirmOverwrite": "Skill \"{{name}}\" bestaat al. Overschrijven?",
+            "confirmDelete": "Weet je zeker dat je skill \"{{name}}\" wilt verwijderen?",
+            "errors": {
+                "loadFailed": "Kan skills niet laden",
+                "catalogFailed": "Kan skillcatalogi niet laden",
+                "installFailed": "Kan skill niet installeren",
+                "nameRequired": "Naam is verplicht",
+                "nameInvalid": "Naam mag alleen letters, cijfers, koppeltekens en underscores bevatten (geen spaties)",
+                "contentRequired": "Inhoud is verplicht",
+                "saveFailed": "Kan skill niet opslaan",
+                "copyFailed": "Kan skill niet kopiëren",
+                "deleteFailed": "Kan skill niet verwijderen"
+            }
+        },
+        "rag": {
+            "sectionsAria": "Secties van de RAG-kennisbank",
+            "errors": {
+                "unsupportedFiles": "Niet-ondersteund bestandstype: {{files}}. Alleen tekstgebaseerde documenten."
+            },
+            "tabs": {
+                "knowledge": "Kennisbank",
+                "search": "Zoeken",
+                "evaluate": "Evalueren",
+                "insights": "Inzichten",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "Sleep hier tekstdocumenten naartoe, of",
+                "chooseFiles": "Bestanden kiezen",
+                "unsupportedFormats": "PDF en DOCX worden nog niet ondersteund.",
+                "write": "Naar kennisbank schrijven",
+                "indexedDocuments": "Geïndexeerde documenten",
+                "empty": "De kennisbank is leeg."
+            },
+            "search": {
+                "query": "Zoekopdracht",
+                "queryPlaceholder": "Waar zoek je naar?",
+                "topK": "Top K",
+                "limitDocument": "Beperken tot document (optioneel)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agent zoekt…",
+                "noMatches": "Geen overeenkomende documenten.",
+                "noResultsYet": "Nog geen resultaten. Voer een zoekopdracht uit om deze lijst te vullen."
+            },
+            "eval": {
+                "hitRate": "Trefferspercentage",
+                "running": "bezig…",
+                "noResult": "geen resultaat",
+                "cited": "geciteerd",
+                "overall": "Totaal:",
+                "relevant": "Relevant",
+                "mixed": "Gemengd",
+                "irrelevant": "Niet relevant",
+                "retrievals": "{{count}} ophaalacties",
+                "citedRate": "Citatieratio",
+                "proportionCited": "Aandeel geciteerd",
+                "avgTopScore": "Gem. topscore",
+                "meanTopScore": "Gemiddelde van hoogste relevantiescores",
+                "relevantRate": "Relevantieratio",
+                "rated": "{{count}} beoordeeld",
+                "history": "Ophaalgeschiedenis",
+                "empty": "Nog geen ophaalacties geregistreerd."
+            },
+            "insights": {
+                "searches": "Zoekopdrachten",
+                "noResultsCount": "{{count}} zonder resultaten",
+                "indexRuns": "Indexruns",
+                "chunksCount": "{{count}} chunks",
+                "avgLatency": "Gem. latentie",
+                "avgTopScore": "Gem. topscore",
+                "qualityRates": "Kwaliteitsratio's",
+                "latency": "Latentie",
+                "dispatchToResult": "dispatch → resultaat",
+                "recentOperations": "Recente bewerkingen",
+                "noOperations": "Nog geen bewerkingen geregistreerd."
+            },
+            "agent": {
+                "profile": "RAG-agentprofiel",
+                "notConfigured": "Niet geconfigureerd",
+                "newProfile": "Nieuw profiel",
+                "activeProfile": "Actief profiel",
+                "name": "Naam",
+                "dataSources": "Databronnen",
+                "reload": "Opnieuw laden",
+                "retrievalStrategy": "Ophaalstrategie",
+                "defaultTopK": "Standaard Top K",
+                "minScore": "Min. score (0–1)",
+                "citationStyle": "Citatiestijl",
+                "answerInstruction": "Antwoordinstructie",
+                "allowedTools": "Toegestane tools",
+                "attachAutomatically": "Automatisch koppelen"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Map selecteren",
+        "openFolder": "Map openen",
+        "openFile": "Bestand openen",
+        "goUp": "Omhoog",
+        "refresh": "Vernieuwen",
+        "thisPc": "Deze pc",
+        "enterPath": "Pad invoeren...",
+        "treeView": "Boomweergave",
+        "iconView": "Pictogramweergave",
+        "emptyFolder": "Deze map is leeg",
+        "selected": "Geselecteerd: {{path}}",
+        "localFiles": "Lokale bestanden"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Versie {{version}}",
+            "description": "Clover is een alles-in-één AI-werkruimte voor ontwikkelaars, waarin codebewerking, samenwerking met agents en toolgebruik samenkomen in één werkruimte.",
+            "license": "Licentie",
+            "repository": "Repository",
+            "checkUpdate": "Controleren op updates",
+            "checking": "Controleren…",
+            "upToDate": "Je bent up-to-date",
+            "available": "Versie {{version}} is beschikbaar",
+            "download": "Downloaden",
+            "checkFailed": "Controle mislukt, probeer het later opnieuw"
+        },
+        "importProject": {
+            "title": "API importeren",
+            "fromApiDefinition": "Vanuit API-definitie",
+            "fromLocal": "Vanaf lokaal",
+            "apiDefinitionInstruction": "Plak de URL van een OpenAPI 2.0-, OpenAPI 3.0+- of cURL-definitie in het volgende invoerveld.",
+            "apiDefinitionUrlPlaceholder": "Voer de URL van de API-definitie in om API-gegevens op te halen.",
+            "import": "Importeren",
+            "openFile": "Bestand openen:"
+        },
+        "addAgent": {
+            "addTitle": "Agent vanaf schijf toevoegen",
+            "editTitle": "Agent bewerken (vanaf schijf)",
+            "path": "ACP-agentpad",
+            "pathPlaceholder": "Pad naar de uitvoerbare agent of shim",
+            "browse": "Bladeren...",
+            "displayName": "Weergavenaam",
+            "displayNamePlaceholder": "Standaard: bestandsnaam",
+            "arguments": "Argumenten",
+            "optional": "(optioneel)",
+            "argumentsPlaceholder": "bijv. --acp | -y @scope/pkg --acp | (optioneel)",
+            "argumentsHint": "Optioneel. Door spaties gescheiden; waarden met spaties tussen aanhalingstekens plaatsen.",
+            "environmentVariables": "Omgevingsvariabelen",
+            "environmentPlaceholder": "bijv. API_KEY=abc123, DEBUG=1 | (optioneel)",
+            "environmentHint": "Optioneel. Door komma's gescheiden KEY=waarde-paren; de eerste = splitst.",
+            "deleteTitle": "Deze agent verwijderen en de bijbehorende configuratie wissen",
+            "saveChanges": "Wijzigingen opslaan",
+            "addButton": "Agent toevoegen"
+        },
+        "acpRegistry": {
+            "title": "Installeren vanuit ACP-register",
+            "searchPlaceholder": "Agents zoeken...",
+            "loading": "Agents laden uit ACP-register…",
+            "installing": "Installeren...",
+            "install": "Installeren",
+            "noAgents": "Geen agents gevonden",
+            "passMcpServers": "Aangepaste MCP-servers doorgeven"
+        },
+        "remoteServer": {
+            "title": "Verbinden met server",
+            "serverUrl": "Server-URL",
+            "description": "URL van de lokale of externe server waarmee je wilt verbinden. Gebruik Verbreken om terug te gaan naar de server die deze pagina host.",
+            "recent": "Recent",
+            "useHistory": "{{url}} gebruiken",
+            "removeHistory": "{{url}} verwijderen",
+            "removeHistoryLabel": "Geschiedenisitem verwijderen",
+            "current": "Huidige:",
+            "thisPageServer": "De eigen server van deze pagina",
+            "connecting": "Verbinden...",
+            "errors": {
+                "enterAddress": "Voer het adres in van de server waarmee je wilt verbinden.",
+                "httpOnly": "Het adres moet beginnen met http:// of https://",
+                "noResponse": "Geen server reageerde op {{url}}",
+                "connectFailed": "Kan geen verbinding maken met de server",
+                "disconnectFailed": "Overschakelen naar de lokale server is mislukt"
+            },
+            "notifications": {
+                "connected": "Verbonden met {{url}}",
+                "switchedToLocal": "Teruggeschakeld naar de lokale server"
+            }
         }
     }
 }
