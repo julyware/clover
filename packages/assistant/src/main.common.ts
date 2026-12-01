@@ -15,6 +15,7 @@ import {renderMarkdown} from '@a2ui/markdown-it';
 import { routes } from './app/app.routes';
 import { provideRouter } from '@angular/router';
 import { Injectable } from '@angular/core';
+import { TranslationService } from './app/shared/i18n/translation.service';
 
 // The extension panel is a single page: it never uses routed urls, and any url other
 // than index.html fails to load (extension pages have no server-side fallback). Let
@@ -58,6 +59,11 @@ export function startAngularApp(doc?: DocModelType, fileName?: string) {
   return bootstrapApplication(AppComponent, {
     providers: [
       provideMyConfig(defaultConfig),
+      // Load the saved/browser locale before the first client render so the app
+      // never paints translation keys (or the wrong language) and then swaps them.
+      provideAppInitializer(() => inject(TranslationService).initialize().catch(error => {
+        console.error('Failed to initialize translations:', error);
+      })),
       // Desktop shell: learn the API origin before any view issues a request.
       provideAppInitializer(() => inject(LocalServerService).initFromHost()),
       provideZonelessChangeDetection(),
