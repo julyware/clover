@@ -60,11 +60,15 @@
     }
   </div>
 } @else {
-  <div class="ast-content-main">
+  <div class="ast-content-main" [class.ast-content-main-landing]="isContentLanding()">
     <!-- 文件选择器在空态落地页与常规布局下都要存在：空态卡片同样用它打开文件夹/文件 -->
     <app-file-picker-dialog #filePicker (selected)="onFilePickerSelected($event)"></app-file-picker-dialog>
 
     @if (isContentLanding()) {
+      <!-- 空态页右列被隐藏，无原生标题栏时把标题栏（窗口按钮）回退到这里 -->
+      @if (!hasNativeTitleBar()) {
+        <app-titlebar [showControls]="!layoutService.agentPanelOpen()"></app-titlebar>
+      }
       <!-- 空态落地页：仿 VS Code Welcome，左侧 Start/Recent，右侧 Walkthroughs，底部提示 -->
       <div class="ast-content-landing custom-scroll">
         <div class="ast-content-welcome">
@@ -184,7 +188,7 @@
     @if (sideOpen()) {
       <div class="left-side-section" [style.width]="'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ')'">
       @if(currentDisplayViewId==1) {
-          <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
+          <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers" data-tauri-drag-region>
             <div data-layer="ProjectName-cnr" class="ProjectnameCnr ast-projectname-cnr">
               <!-- <div data-layer="ProjectName" class="Projectname ast-projectname">ProjectName</div> -->
             </div>
