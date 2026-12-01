@@ -260,6 +260,7 @@
         <div *appKeepAlive="agentPanelOpen()" ast-agent [hasNativeTitleBar]="hasNativeTitleBar()" [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
          [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
          (editorToggle)="toggleAstContentPanel()" 
+         (close)="toggleAgentPanel()"
          (overviewToggle)="onOverviewToggle()" 
          (layoutChanged)="onAgentLayoutChanged()" 
          (themeApply)="onA2uiThemeApply($event)" 
@@ -281,6 +282,8 @@
                 [class.agent-first]="dockMode() === 'agent-first'"
                 (dataListChangeOutput)="onHandleDataListChange($event)" (indicatorDetail)="toggleIndicatorDetailPanel($event)"
                 (agentPanelToggle)="toggleAgentPanel()"
+                (openTerminal)="openTerminalAtHome()"
+                (openChat)="openAgentChat()"
                 (disconnectTerminal)="disconnectAllTerminals()" [style.height]="topPct * 100 + '%'">
               </div>
               @if(terminalPanelShow || keepTerminalInstance.value) {
@@ -294,7 +297,7 @@
                         [saved]="openedTab['saved']" [minWidth]="'10rem'" [(isActivated)]="openedTab.isActive" role="tabpanel"
                         aria-hidden="false" [closable]="openedTab.isClosable" (onCloseTab)="onCloseTerminalTab($event)"
                         (onClickTab)="onClickTerminalTab($event)">
-                        <app-terminal [dataList]="dataList" [theme]="themeService.getCurrentTheme()"></app-terminal>
+                        <app-terminal [dataList]="dataList" [cwd]="openedTab.cwd" [theme]="themeService.getCurrentTheme()"></app-terminal>
                       </div>
                     }
                   }

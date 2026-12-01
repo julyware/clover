@@ -327,6 +327,7 @@
             "sessions": "会话",
             "noSessions": "没有会话",
             "backToSessions": "返回会话列表",
+            "closeChat": "关闭聊天框",
             "overview": "概览",
             "skills": "技能",
             "mcpServers": "MCP 服务器",
@@ -347,6 +348,27 @@
             "overview": "概览",
             "openFolder": "打开文件夹",
             "openFile": "打开文件",
+            "openTerminal": "打开终端",
+            "openChat": "打开聊天框",
+            "start": "开始",
+            "recent": "最近",
+            "more": "更多…",
+            "welcomeTagline": "在光中创作",
+            "walkthroughs": "演练场",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "打开文件夹",
+                    "description": "浏览本地文件夹并开始编辑其中的文件。"
+                },
+                "chat": {
+                    "title": "向 Agent 提问",
+                    "description": "与 Agent 对话，构建、重构和解释代码。"
+                },
+                "terminal": {
+                    "title": "打开终端",
+                    "description": "在 Shell 中运行命令，从用户主目录开始。"
+                }
+            },
             "empty": {
                 "title": "尚未打开文件或文件夹",
                 "description": "你还没有打开任何文件或文件夹。",

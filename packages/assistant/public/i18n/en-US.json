@@ -327,6 +327,7 @@
             "sessions": "Sessions",
             "noSessions": "No sessions",
             "backToSessions": "Back to sessions",
+            "closeChat": "Close Chat",
             "overview": "Overview",
             "skills": "Skills",
             "mcpServers": "MCP Servers",
@@ -347,6 +348,27 @@
             "overview": "Overview",
             "openFolder": "Open Folder",
             "openFile": "Open File",
+            "openTerminal": "Open Terminal",
+            "openChat": "Open Chat",
+            "start": "Start",
+            "recent": "Recent",
+            "more": "More…",
+            "welcomeTagline": "Do in the light",
+            "walkthroughs": "Walkthroughs",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Open a folder",
+                    "description": "Browse a local folder and start editing its files."
+                },
+                "chat": {
+                    "title": "Ask the agent",
+                    "description": "Chat with the agent to build, refactor and explain code."
+                },
+                "terminal": {
+                    "title": "Open a terminal",
+                    "description": "Run commands in your shell, starting from your home directory."
+                }
+            },
             "empty": {
                 "title": "NO FOLDER/FILE OPENED",
                 "description": "You have not yet opened a folder or file.",

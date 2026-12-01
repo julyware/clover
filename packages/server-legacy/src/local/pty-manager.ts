@@ -1,5 +1,6 @@
-import { platform } from 'node:os';
+import { homedir, platform } from 'node:os';
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 type NodePty = {
   spawn: (file: string, args: string[], options: {
@@ -47,6 +48,14 @@ export interface PtyInstance {
   createdAt: number;
 }
 
+/** Expand a leading `~` to the user's home directory. */
+function expandHome(input: string): string {
+  if (!input) return input;
+  if (input === '~') return homedir();
+  if (input.startsWith('~/') || input.startsWith('~\\')) return join(homedir(), input.slice(2));
+  return input;
+}
+
 export class PtyManager {
   private instances = new Map<string, PtyInstance>();
   private maxInstances: number;
@@ -66,7 +75,9 @@ export class PtyManager {
     const id = `pty_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
     const shell = platform() === 'win32' ? 'powershell.exe' : (process.env['SHELL'] || '/bin/bash');
 
-    const validCwd = (cwd && existsSync(cwd)) ? cwd : process.cwd();
+    // A leading `~` addresses the user's home directory, like the ACP routes do.
+    const requestedCwd = expandHome(cwd);
+    const validCwd = (requestedCwd && existsSync(requestedCwd)) ? requestedCwd : process.cwd();
     const { spawn } = await loadNodePty();
 
     const pty = spawn(shell, [], {

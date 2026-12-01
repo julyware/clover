@@ -63,6 +63,7 @@
   --vscode-border-color: #e2e2e2;
   --vscode-primary-background: #007acc;
   --vscode-primary-foreground: #ffffff;
+  --vscode-textLink-foreground: #0066cc;
   --vscode-secondary-background: #bcddf3;
 
   /* Unified hover colors per button role */
@@ -244,6 +245,7 @@
   --vscode-editor-selectionForeground: #ffffff;
   --vscode-border-color: #252526;
   --vscode-primary-background: #0078d4;
+  --vscode-textLink-foreground: #3794ff;
   --vscode-primary-foreground: #ffffff;
   --vscode-secondary-background: #252526;
 

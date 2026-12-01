@@ -98,8 +98,11 @@ impl PtyManager {
             anyhow::bail!("Max PTY instances ({MAX_INSTANCES}) reached");
         }
 
-        let working_dir = if PathLike::is_dir(cwd) {
-            cwd.to_string()
+        // A leading `~` addresses the user's home directory, like the ACP
+        // session routes do; a missing cwd still falls back to the process dir.
+        let requested = crate::paths::expand_home(cwd);
+        let working_dir = if requested.is_dir() {
+            requested.to_string_lossy().to_string()
         } else {
             std::env::current_dir()?.to_string_lossy().to_string()
         };
@@ -250,15 +253,6 @@ fn now_millis() -> u128 {
 
 fn short_random() -> String {
     uuid::Uuid::new_v4().simple().to_string()[..6].to_string()
-}
-
-/// Tiny helper so the cwd check reads like the TS version.
-struct PathLike;
-
-impl PathLike {
-    fn is_dir(path: &str) -> bool {
-        !path.is_empty() && std::path::Path::new(path).is_dir()
-    }
 }
 
 #[cfg(test)]

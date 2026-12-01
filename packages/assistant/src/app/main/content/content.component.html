@@ -61,12 +61,116 @@
   </div>
 } @else {
   <div class="ast-content-main">
+    <!-- 文件选择器在空态落地页与常规布局下都要存在：空态卡片同样用它打开文件夹/文件 -->
+    <app-file-picker-dialog #filePicker (selected)="onFilePickerSelected($event)"></app-file-picker-dialog>
+
+    @if (isContentLanding()) {
+      <!-- 空态落地页：仿 VS Code Welcome，左侧 Start/Recent，右侧 Walkthroughs，底部提示 -->
+      <div class="ast-content-landing custom-scroll">
+        <div class="ast-content-welcome">
+          <div class="ast-content-welcome-columns">
+            <!-- 左栏：标题 + Start 入口 + Recent 项目 -->
+            <section class="ast-content-welcome-col">
+              <h1 class="ast-content-welcome-title">Clover Editing</h1>
+              <p class="ast-content-welcome-subtitle">{{ 'workspace.content.welcomeTagline' | translate: translationRevision }}</p>
+
+              <h2 class="ast-content-welcome-heading">{{ 'workspace.content.start' | translate: translationRevision }}</h2>
+              <div class="ast-content-welcome-links">
+                <button type="button" class="ast-content-welcome-link" (click)="openFileInContent()">
+                  <svg class="ast-content-welcome-link-icon" width="20" height="20">
+                    <use href="#icon-file"></use>
+                  </svg>
+                  <span>{{ 'workspace.content.openFile' | translate: translationRevision }}…</span>
+                </button>
+                <button type="button" class="ast-content-welcome-link" (click)="openFolderInContent('readwrite')">
+                  <svg class="ast-content-welcome-link-icon" width="20" height="20">
+                    <use href="#icon-folder"></use>
+                  </svg>
+                  <span>{{ 'workspace.content.openFolder' | translate: translationRevision }}…</span>
+                </button>
+                <button type="button" class="ast-content-welcome-link" (click)="openTerminalInContent()">
+                  <svg class="ast-content-welcome-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                  <span>{{ 'workspace.content.openTerminal' | translate: translationRevision }}…</span>
+                </button>
+                <button type="button" class="ast-content-welcome-link" (click)="openChatInContent()">
+                  <svg class="ast-content-welcome-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>{{ 'workspace.content.openChat' | translate: translationRevision }}…</span>
+                </button>
+              </div>
+
+              @if (recentProjects().length > 0) {
+                <h2 class="ast-content-welcome-heading">{{ 'workspace.content.recent' | translate: translationRevision }}</h2>
+                <div class="ast-content-welcome-recent">
+                  @for (project of visibleRecentProjects(); track project.path) {
+                    <div class="ast-content-welcome-recent-row">
+                      <button type="button" class="ast-content-welcome-recent-name"
+                        (click)="openRecentProject(project)" [title]="project.path">{{ project.name }}</button>
+                      <span class="ast-content-welcome-recent-path" [title]="project.path">{{ project.path }}</span>
+                    </div>
+                  }
+                </div>
+                @if (hasMoreRecent()) {
+                  <button type="button" class="ast-content-welcome-more" (click)="showAllRecent.set(true)">
+                    {{ 'workspace.content.more' | translate: translationRevision }}
+                  </button>
+                }
+              }
+            </section>
+
+            <!-- 右栏：Walkthroughs 卡片，引导打开文件夹 / 聊天 / 终端 -->
+            <section class="ast-content-welcome-col">
+              <h2 class="ast-content-welcome-heading ast-content-welcome-heading--first">
+                {{ 'workspace.content.walkthroughs' | translate: translationRevision }}
+              </h2>
+              <div class="ast-content-welcome-cards">
+                <button type="button" class="ast-content-welcome-card" (click)="openFolderInContent('readwrite')">
+                  <svg class="ast-content-welcome-card-icon" width="22" height="22">
+                    <use href="#icon-folder"></use>
+                  </svg>
+                  <span class="ast-content-welcome-card-text">
+                    <span class="ast-content-welcome-card-title">{{ 'workspace.content.walkthrough.openFolder.title' | translate: translationRevision }}</span>
+                    <span class="ast-content-welcome-card-desc">{{ 'workspace.content.walkthrough.openFolder.description' | translate: translationRevision }}</span>
+                  </span>
+                </button>
+                <button type="button" class="ast-content-welcome-card" (click)="openChatInContent()">
+                  <svg class="ast-content-welcome-card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span class="ast-content-welcome-card-text">
+                    <span class="ast-content-welcome-card-title">{{ 'workspace.content.walkthrough.chat.title' | translate: translationRevision }}</span>
+                    <span class="ast-content-welcome-card-desc">{{ 'workspace.content.walkthrough.chat.description' | translate: translationRevision }}</span>
+                  </span>
+                </button>
+                <button type="button" class="ast-content-welcome-card" (click)="openTerminalInContent()">
+                  <svg class="ast-content-welcome-card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 17 10 11 4 5"></polyline>
+                    <line x1="12" y1="19" x2="20" y2="19"></line>
+                  </svg>
+                  <span class="ast-content-welcome-card-text">
+                    <span class="ast-content-welcome-card-title">{{ 'workspace.content.walkthrough.terminal.title' | translate: translationRevision }}</span>
+                    <span class="ast-content-welcome-card-desc">{{ 'workspace.content.walkthrough.terminal.description' | translate: translationRevision }}</span>
+                  </span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    } @else {
     <div class="ast-content-drag-overlay">
       <div [style.display]="addMarkFile?'block': 'none'" class="new_file ast-content-new-file-popup">
         <input type="text" name="createNewFile" [(ngModel)]="newFileName" (keyup)="newFileKeyUp($event, newFileName)"
         autocomplete="off" required>
       </div>
-      <app-file-picker-dialog #filePicker (selected)="onFilePickerSelected($event)"></app-file-picker-dialog>
     </div>
 
     @if (sideOpen()) {
@@ -80,23 +184,6 @@
     @if (sideOpen()) {
       <div class="left-side-section" [style.width]="'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ')'">
       @if(currentDisplayViewId==1) {
-        @if(showButtonPlaceholder()) {
-          <div class="ast-content-empty-state">
-            <div class="ast-content-empty-card">
-              <div class="ast-content-empty-title">{{ 'workspace.content.empty.title' | translate: translationRevision }}</div>
-              <div class="ast-content-empty-desc">{{ 'workspace.content.empty.description' | translate: translationRevision }}</div>
-              @if (layoutService.dockMode() === 'content-first') {
-                <div class="ast-content-empty-actions">
-                  <button (click)="openFolderInContent('readwrite')" class="ast-content-empty-primary-btn">{{ 'workspace.content.openFolder' | translate: translationRevision }}</button>
-                  <button (click)="openFileInContent()" class="ast-content-empty-secondary-btn">{{ 'workspace.content.openFile' | translate: translationRevision }}</button>
-                </div>
-                <div class="ast-content-empty-hint">{{ 'workspace.content.empty.browseHint' | translate: translationRevision }}</div>
-              } @else {
-                <div class="ast-content-empty-hint">{{ 'workspace.content.empty.projectHint' | translate: translationRevision }}</div>
-              }
-            </div>
-          </div>
-        } @else {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
             <div data-layer="ProjectName-cnr" class="ProjectnameCnr ast-projectname-cnr">
               <!-- <div data-layer="ProjectName" class="Projectname ast-projectname">ProjectName</div> -->
@@ -182,7 +269,6 @@
               </div>
             </div>
           </ast-modal>
-        }
         <app-add-project (apiInfoSelected)="apiSelected($event)" />
       } @else if(currentDisplayViewId==2) {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
@@ -262,5 +348,6 @@
           </div>
         }
     </div><!-- /ast-content-right-col -->
+    }
   </div>
 }

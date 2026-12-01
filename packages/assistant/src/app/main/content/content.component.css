@@ -74,59 +74,204 @@
 .box-base-outflow {
   border-top: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
 }
-.ast-content-empty-state {
-    text-align: center;
+/* ===== 空态欢迎页（content-first 且未打开任何项目）=====
+   仿 VS Code Welcome：左栏标题 + Start/Recent，右栏 Walkthroughs 卡片，底部提示。 */
+.ast-content-landing {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: auto;
+}
+
+.ast-content-welcome {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(40px, 9vh, 110px) 48px 24px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+.ast-content-welcome-columns {
+    display: grid;
+    grid-template-columns: minmax(260px, 380px) minmax(320px, 660px);
+    justify-content: space-between;
+    gap: 40px 64px;
+    align-items: start;
+}
+
+.ast-content-welcome-title {
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.2;
+    font-weight: 700;
     color: var(--vscode-foreground);
 }
 
-.ast-content-empty-card {
-    border: 1px solid var(--vscode-primary-background);
-    padding: 1.25rem;
-    border-radius: 4px;
-    background: var(--vscode-background);
-    display: inline-block;
+.ast-content-welcome-subtitle {
+    margin: 4px 0 0;
+    font-size: 18px;
+    color: var(--vscode-foreground);
 }
 
-.ast-content-empty-title {
+.ast-content-welcome-heading {
+    margin: 26px 0 10px;
+    font-size: 18px;
+    line-height: 1.3;
     font-weight: 600;
-    margin-bottom: 0.5rem;
+    color: var(--vscode-foreground);
 }
 
-.ast-content-empty-desc {
-    margin-bottom: 1rem;
-    color: var(--vscode-border-color);
+.ast-content-welcome-heading--first {
+    margin-top: 0;
 }
 
-.ast-content-empty-actions {
+/* Start 入口：图标 + 链接文字，竖排 */
+.ast-content-welcome-links {
     display: flex;
-    gap: 0.5rem;
-    justify-content: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.ast-content-welcome-link {
+    display: inline-flex;
     align-items: center;
-    margin-bottom: 0.6rem;
-}
-
-.ast-content-empty-primary-btn {
-    background: var(--primary-color, rgb(103, 137, 186));
-    color: #fff;
+    gap: 10px;
+    padding: 5px 0;
     border: none;
-    padding: 0.6rem 1.25rem;
-    border-radius: 4px;
+    background: transparent;
+    color: var(--vscode-textLink-foreground, var(--vscode-primary-background));
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
     cursor: pointer;
 }
 
-.ast-content-empty-secondary-btn {
-    background: #e1e1e1;
-    color: #222;
+.ast-content-welcome-link:hover span {
+    text-decoration: underline;
+}
+
+.ast-content-welcome-link-icon {
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+/* Recent：项目名（链接色）+ 路径（弱化色） */
+.ast-content-welcome-recent {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ast-content-welcome-recent-row {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    min-width: 0;
+}
+
+.ast-content-welcome-recent-name {
+    flex-shrink: 0;
+    padding: 0;
     border: none;
-    padding: 0.6rem 1.25rem;
-    border-radius: 4px;
+    background: transparent;
+    color: var(--vscode-textLink-foreground, var(--vscode-primary-background));
+    font: inherit;
+    font-size: 14px;
     cursor: pointer;
 }
 
-.ast-content-empty-hint {
-    margin-top: 0.2rem;
-    color: var(--vscode-border-color);
-    font-size: 0.9rem;
+.ast-content-welcome-recent-name:hover {
+    text-decoration: underline;
+}
+
+.ast-content-welcome-recent-path {
+    min-width: 0;
+    font-size: 13px;
+    color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ast-content-welcome-more {
+    margin-top: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--vscode-textLink-foreground, var(--vscode-primary-background));
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.ast-content-welcome-more:hover {
+    text-decoration: underline;
+}
+
+/* Walkthroughs：整行卡片，图标 + 标题 + 描述 */
+.ast-content-welcome-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ast-content-welcome-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: var(--vscode-surface-background);
+    color: var(--vscode-foreground);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.ast-content-welcome-card:hover {
+    background: var(--vscode-hover-background);
+}
+
+.ast-content-welcome-card-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    opacity: 0.9;
+}
+
+.ast-content-welcome-card-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ast-content-welcome-card-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.ast-content-welcome-card-desc {
+    font-size: 13px;
+    color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+}
+
+/* 窄窗口：两栏收成一列 */
+@media (max-width: 860px) {
+    .ast-content-welcome {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .ast-content-welcome-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .ast-content-forking-text {

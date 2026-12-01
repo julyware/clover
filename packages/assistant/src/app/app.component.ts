@@ -261,6 +261,13 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         console.error('Failed to initialize translations:', error);
       });
     });
+    // 首次渲染完成后再显示应用外壳：index.html 用 .clover-booting 遮住服务端首屏，
+    // 避免刷新时先闪出默认布局（agent-first）再切到保存的布局（如 content-first）。
+    afterNextRender(() => {
+      if (typeof document !== 'undefined') {
+        document.documentElement.classList.remove('clover-booting');
+      }
+    });
     afterNextRender(() => {
       if (chrome && chrome.tabs) {
         chrome.tabs.getCurrent((val: any) => {
@@ -963,23 +970,60 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       this.terminalPanelShow = false;
       this.topPct = 1;
     } else {
-      this.terminalPanelShow = true;
-      this.topPct = 0.75;
-      if(this.keepTerminalInstance.value) {
-        this.topPct = this.keepTerminalInstance.topPct;
-      }
+      this.showTerminalPanel();
       // 新增：首次打开时自动添加一个终端tab
       if(this.terminalOpenedList.length === 0) {
-        this.terminalOpenedList.push({
-          id: 'terminal-' + Date.now(),
-          title: 'Terminal',
-          isClosable: true,
-          isActive: true,
-          symbol: '>',
-          saved: true
-        });
+        this.addTerminalTab();
       }
     }
+  }
+
+  /**
+   * 空态落地页的“打开终端”：在用户主目录（~）打开终端面板。
+   *
+   * 此时内容区还没有任何项目，终端无法从项目根目录推导 cwd，因此显式传入
+   * `~`，由本地服务端的 PTY 展开为主目录；已经存在主目录终端时只聚焦它。
+   */
+  openTerminalAtHome(): void {
+    const HOME_DIR = '~';
+    this.keepTerminalInstance.value = true;
+    this.showTerminalPanel();
+    const existing = this.terminalOpenedList.find(tab => tab.cwd === HOME_DIR);
+    if (existing) {
+      this.terminalOpenedList.forEach(tab => tab.isActive = tab === existing);
+      return;
+    }
+    this.addTerminalTab(HOME_DIR);
+  }
+
+  /**
+   * 空态落地页的“打开聊天框”：从侧边展开 Agent 面板。
+   *
+   * 面板已展开时保持原状，按钮不做开/关状态切换。
+   */
+  openAgentChat(): void {
+    if (this.layoutService.agentPanelOpen()) return;
+    this.toggleAgentPanel();
+  }
+
+  /** 展开终端面板并恢复上次的高度；不负责创建 tab。 */
+  private showTerminalPanel(): void {
+    this.terminalPanelShow = true;
+    this.topPct = this.keepTerminalInstance.value ? this.keepTerminalInstance.topPct : 0.75;
+  }
+
+  /** 新建一个终端 tab；cwd 为空时跟随当前项目根目录。 */
+  private addTerminalTab(cwd?: string): void {
+    this.terminalOpenedList.forEach(tab => tab.isActive = false);
+    this.terminalOpenedList.push({
+      id: 'terminal-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+      title: 'Terminal',
+      isClosable: true,
+      isActive: true,
+      symbol: '>',
+      saved: true,
+      cwd,
+    });
   }
 
   showUploadProgressDetails(): void {
@@ -1229,18 +1273,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
    * 新建终端Tab
    */
   onAddNewTerminalTab(evt?: any) {
-    // 先全部设为非激活
-    this.terminalOpenedList.forEach(tab => tab.isActive = false);
-    // 新建tab
-    const newTab = {
-      id: 'terminal-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
-      title: 'Terminal',
-      isClosable: true,
-      isActive: true,
-      symbol: '>',
-      saved: true
-    };
-    this.terminalOpenedList.push(newTab);
+    this.addTerminalTab();
   }
 
   /**

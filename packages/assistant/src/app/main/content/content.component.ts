@@ -25,7 +25,7 @@ import { normalizeApiSpec } from "api-render-ui"
 import { LocalServerService } from '../../shared/local-server/local-server.service';
 import { FilePickerDialogComponent } from '../../shared/file-picker-dialog/file-picker-dialog.component';
 import { SettingsService } from '../settings/settings.service';
-import { AcpService } from '../../shared/acp/acp.service';
+import { AcpService, type ProjectInfo } from '../../shared/acp/acp.service';
 import { LayoutService } from '../layout.service';
 import { OverviewComponent } from '../overview/overview.component';
 import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
@@ -143,6 +143,7 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
     // 在构造器注入上下文中创建联动 effect，确保其一定存在且能响应 selectedProjectPath 变化
     this.setupProjectSyncEffect();
     this.setupServerChangeEffect();
+    this.setupLandingChatEffect();
   }
 
   /**
@@ -322,6 +323,85 @@ showButtonPlaceholder = computed(() => {
     return false;
   });
 
+  /**
+   * content-first 且内容区没有任何已打开项目时进入空态欢迎页：
+   * 拖拽覆盖层、文件树左栏与右列都不渲染，只显示欢迎页。
+   */
+  readonly isContentLanding = computed(() =>
+    this.layoutService.dockMode() === 'content-first' && this.showButtonPlaceholder(),
+  );
+
+  /** 空态落地页的“打开终端”意图：由父组件在用户主目录（~）启动终端。 */
+  readonly openTerminal = output<void>();
+
+  /** 空态落地页的“打开聊天框”意图：由父组件从侧边展开 Agent 面板。 */
+  readonly openChat = output<void>();
+
+  /**
+   * 空态欢迎页的 Recent 列表：最近加入项目列表的文件夹，最新的排在最前。
+   * 只取项目（不含 task）。
+   */
+  readonly recentProjects = computed(() => {
+    return this.acpService
+      .projects()
+      .filter(project => project.type === 'project')
+      .slice()
+      .reverse()
+      .slice(0, 50);
+  });
+
+  /** Recent 是否已经全部展开（点击 More… 后）。 */
+  readonly showAllRecent = signal(false);
+
+  /** 当前展示的 Recent 条目：默认 5 条，展开后展示全部。 */
+  readonly visibleRecentProjects = computed(() => {
+    const projects = this.recentProjects();
+    return this.showAllRecent() ? projects : projects.slice(0, 5);
+  });
+
+  readonly hasMoreRecent = computed(() => this.recentProjects().length > 5);
+
+  /** 点击 Recent 项：把它设为当前项目，并在内容区打开该文件夹。 */
+  async openRecentProject(project: ProjectInfo): Promise<void> {
+    await this.acpService.saveSelectedProject(project.path);
+    await this.loadAgentProject(project.path);
+    if (!project.sessions?.length) {
+      await this.acpService.loadSessionsForProject(project.path);
+    }
+  }
+
+  /** 本次空态是否已经强制收起过侧边聊天框，保证用户手动打开后不会被再次关掉。 */
+  private landingChatClosed = false;
+
+  /**
+   * 空态落地页默认收起侧边聊天框。
+   *
+   * Agent 面板的开关由父组件持有，这里通过 agentPanelToggle 请求收起；
+   * 每次进入空态只执行一次，之后用户点 “Open Chat” 打开的面板会保持打开。
+   */
+  private setupLandingChatEffect(): void {
+    effect(() => {
+      if (!this.isContentLanding()) {
+        this.landingChatClosed = false;
+        return;
+      }
+      if (this.landingChatClosed) return;
+      this.landingChatClosed = true;
+      // Recent 列表依赖项目列表：进入空态时刷新一次，避免 Agent 面板未打开时数据缺失
+      void this.acpService.listAll();
+      if (this.layoutService.agentPanelOpen()) {
+        this.agentPanelToggle.emit();
+      }
+    });
+  }
+
+  openTerminalInContent(): void {
+    this.openTerminal.emit();
+  }
+
+  openChatInContent(): void {
+    this.openChat.emit();
+  }
 
   async ngOnInit() {
     // 恢复期间收到的清理请求要挂起到恢复结束后重放，否则恢复会把旧树写回来
