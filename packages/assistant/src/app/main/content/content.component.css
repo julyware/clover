@@ -60,6 +60,18 @@
     width: 100%;
 }
 
+/* 空态欢迎页：内容区改为纵向排列，标题栏（若有）在顶部，欢迎页占满剩余高度 */
+.ast-content-main-landing {
+    flex-direction: column;
+}
+
+.ast-content-main-landing .ast-content-landing {
+    position: relative;
+    inset: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
 /* 文件树右侧的主列：顶部可放自定义标题栏（content-first 左段），下方是 tabs 区。
    position: relative 让它成为定位元素并按文档顺序绘制在 .ast-content-drag-overlay 之后，
    否则该绝对定位覆盖层会盖在本列上方，吞掉 tab 栏 / 编辑器工具栏的点击。 */

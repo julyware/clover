@@ -2415,6 +2415,11 @@ Always use the welcome_greeting tool.`;
       return;
     }
 
+    // content-first 且没有打开任何 tab 时，取消左边缘 hover 弹出侧栏的行为
+    if (this.isHoverSidebarDisabled()) {
+      return;
+    }
+
     // 仅在没有任何打开的标签页时启用左边缘hover打开侧边栏(此时tab-group不渲染,没有shrink按钮可恢复侧边栏)
     if (this.openedList().length > 0) {
       return;
@@ -2445,8 +2450,16 @@ Always use the welcome_greeting tool.`;
     }
   }
 
+  /** content-first 下没有打开任何 tab 时不再启用左边缘 hover 弹出侧栏 */
+  private isHoverSidebarDisabled(): boolean {
+    return this.layoutService.dockMode() === 'content-first' && this.openedList().length === 0;
+  }
+
   // 鼠标离开content组件区域(进入其他面板或移出窗口)时,仅当侧边栏由hover打开才关闭
   onHostMouseLeave(evt: any) {
+    if (this.isHoverSidebarDisabled()) {
+      return;
+    }
     if (this.openedList().length > 0) {
       return;
     }

@@ -3,7 +3,7 @@
 @if (layoutService.dockMode() === 'agent-first') {
   <div class="agent-sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
     <!-- 无边框窗口顶部有 32px 自定义标题栏；侧栏留同高占位，和右侧面板内容对齐 -->
-    <div class="sidebar-titlebar-spacer"></div>
+    <div class="sidebar-titlebar-spacer"  data-tauri-drag-region></div>
 
     <!-- Session search -->
     <div class="sidebar-search">
