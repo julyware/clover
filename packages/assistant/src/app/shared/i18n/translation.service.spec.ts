@@ -38,6 +38,12 @@ describe('TranslationService', () => {
     localStorage.clear();
   });
 
+  it('uses bundled default translations before the locale file loads', () => {
+    // No HTTP flush yet: the first render must show translated text, never raw keys.
+    expect(service.translate('app.hello', { value: 'Clover' })).toBe('hello Clover');
+    expect(service.translate('app.missing')).toBe('app.missing');
+  });
+
   it('loads the selected locale and translates keys with interpolation', async () => {
     const initialized = service.initialize();
     httpTesting.expectOne(request => request.url.endsWith('/i18n/en-US.json')).flush({

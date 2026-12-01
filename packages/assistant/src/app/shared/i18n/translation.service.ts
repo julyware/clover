@@ -8,11 +8,12 @@ import {
   resolveLocale,
   SupportedLocale,
 } from './locale.util';
+import { DEFAULT_TRANSLATIONS } from './default-translations';
 
 export type TranslationParams = Record<string, string | number | boolean>;
 
-type TranslationValue = string | TranslationDictionary;
-interface TranslationDictionary {
+export type TranslationValue = string | TranslationDictionary;
+export interface TranslationDictionary {
   [key: string]: TranslationValue;
 }
 
@@ -30,7 +31,9 @@ export class TranslationService {
   private readonly http = inject(HttpClient);
   private readonly document = inject(DOCUMENT);
   private readonly platformId = inject(PLATFORM_ID);
-  private readonly dictionary = signal<TranslationDictionary>({});
+  // Seeded with the bundled default locale so translate() never falls back to
+  // raw keys on the first render (SSR or before the HTTP locale load finishes).
+  private readonly dictionary = signal<TranslationDictionary>(DEFAULT_TRANSLATIONS);
   private readonly revisionState = signal(0);
   private readonly localeState = signal<SupportedLocale>(DEFAULT_LOCALE);
   readonly locale = this.localeState.asReadonly();
