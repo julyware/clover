@@ -1,13 +1,1194 @@
 {
     "File": "Fil",
     "app": {
-        "hello": "Hei {{value}}",
-        "title": "Oversettelsesdemo"
+        "hello": "hei {{value}}",
+        "title": "Oversettelsesdemo",
+        "apiEditor": {
+            "editTitle": "Åpne API-data i editor",
+            "editApi": "Rediger API",
+            "send": "Send",
+            "none": "Ingen",
+            "key": "Nøkkel",
+            "value": "Verdi",
+            "noParameters": "Ingen parametere tilgjengelig.",
+            "addNew": "Legg til ny",
+            "authorizationType": "Autorisasjonstype",
+            "username": "Brukernavn",
+            "password": "Passord",
+            "token": "Token",
+            "grantType": "Grant-type",
+            "authorizationEndpoint": "Autorisasjonsendepunkt",
+            "redirectUrl": "Omdirigerings-URL",
+            "tokenEndpoint": "Token-endepunkt",
+            "clientId": "Klient-ID",
+            "clientSecret": "Klienthemmelighet",
+            "scopes": "Omfang",
+            "generateToken": "Generer token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Sender forespørsel...",
+            "cancel": "Avbryt",
+            "responseBody": "Body",
+            "status": "Status",
+            "time": "Tid",
+            "back": "Tilbake",
+            "save": "Lagre",
+            "escapeHint": "Trykk ESC for å avslutte",
+            "tabs": {
+                "parameters": "Parametere",
+                "headers": "Headere",
+                "auth": "Autentisering",
+                "body": "Body"
+            },
+            "auth": {
+                "noAuth": "Ingen autentisering",
+                "basicAuth": "Basic Auth",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Autorisasjonskode",
+                "implicit": "Implisitt",
+                "passwordCredentials": "Ressurseierens passordlegitimasjon",
+                "clientCredentials": "Klientlegitimasjon"
+            },
+            "clientAuthentication": {
+                "label": "Klientautentisering",
+                "headers": "Send legitimasjon i headere",
+                "body": "Send legitimasjon i body"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Filtrer med nøkkelord",
+            "newApi": "Nytt API",
+            "newFile": "Ny fil",
+            "newFolder": "Ny mappe",
+            "openInFileExplorer": "Åpne i Filutforsker",
+            "delete": "Slett",
+            "rename": "Gi nytt navn",
+            "duplicate": "Dupliser",
+            "shareOnCommunity": "Del i fellesskapet"
+        },
+        "tabs": {
+            "newTab": "Ny fane",
+            "closeAll": "Lukk alle",
+            "closeOthers": "Lukk andre"
+        },
+        "common": {
+            "close": "Lukk",
+            "export": "Eksporter",
+            "import": "Importer",
+            "clear": "Tøm",
+            "remove": "Fjern",
+            "selectValue": "Velg eller skriv inn en verdi"
+        },
+        "layout": {
+            "agentFirst": "Agent først",
+            "contentFirst": "Innhold først"
+        },
+        "menu": {
+            "aboutClover": "Om Clover",
+            "closeFolder": "Lukk mappe",
+            "community": "Fellesskap",
+            "file": "Fil",
+            "help": "Hjelp",
+            "home": "Hjem",
+            "importApi": "Importer API",
+            "knowledgeBase": "Kunnskapsbase",
+            "mcpServers": "MCP-servere",
+            "newFile": "Ny fil",
+            "openFile": "Åpne fil",
+            "openFolder": "Åpne mappe",
+            "profile": "Profil",
+            "search": "Søk",
+            "settings": "Innstillinger",
+            "shareFeedback": "Del tilbakemelding",
+            "signIn": "Logg inn",
+            "signOut": "Logg ut",
+            "skills": "Ferdigheter",
+            "terminal": "Terminal",
+            "view": "Vis"
+        },
+        "notifications": {
+            "empty": "Ingen varsler",
+            "title": "Varsler"
+        },
+        "overview": {
+            "title": "Oversikt"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Kunnskapsbase · treffrate {{hitRate}} · {{count}} søk"
+        },
+        "sidebar": {
+            "collapse": "Skjul sidepanel",
+            "expand": "Utvid sidepanel",
+            "indexingDocuments": "Indekserer dokumenter"
+        },
+        "status": {
+            "forking": "Oppretter forgrening...",
+            "label": "Status",
+            "saving": "Lagrer..."
+        }
     },
     "settings": {
         "language": {
             "label": "Språk",
-            "description": "Endre appens visningsspråk"
+            "description": "Endre visningsspråket"
+        },
+        "categories": {
+            "advanced": "Avansert",
+            "appearance": "Utseende",
+            "general": "Generelt"
+        },
+        "advanced": {
+            "title": "Avanserte innstillinger"
+        },
+        "common": {
+            "back": "Tilbake",
+            "cancel": "Avbryt",
+            "delete": "Slett",
+            "ok": "OK",
+            "resetDefaults": "Tilbakestill til standardverdier",
+            "resetTextSettings": "Tilbakestill tekstinnstillingene for {{section}} til standardverdier"
+        },
+        "confirm": {
+            "deleteTheme": "Vil du slette \"{{name}}\" fra temabiblioteket?",
+            "deleteAgent": "Vil du slette \"{{name}}\"? Konfigurasjonen blir fjernet fra ~/.clover/acp.json.",
+            "uninstallAgent": "Vil du avinstallere \"{{name}}\"? Konfigurasjonen blir fjernet fra ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Generelle innstillinger",
+            "serverUrl": {
+                "label": "Server-URL",
+                "description": "URL-adresse for tilkobling til en lokal eller ekstern server"
+            },
+            "connect": "Koble til",
+            "disconnect": "Koble fra",
+            "serverStatus": {
+                "label": "Serverstatus",
+                "description": "Tilkoblingsstatus for den lokale eller eksterne serveren"
+            },
+            "status": {
+                "connected": "Tilkoblet",
+                "disconnected": "Frakoblet",
+                "checking": "Sjekker..."
+            },
+            "testing": "Tester...",
+            "testConnection": "Test tilkobling",
+            "autoRefresh": {
+                "label": "Automatisk oppdatering",
+                "description": "Oppdater åpne filer automatisk når endringer oppdages"
+            },
+            "notificationDuration": {
+                "label": "Automatisk lukking av varsler",
+                "description": "Tid i sekunder før varsler lukkes automatisk (0 = aldri)"
+            }
+        },
+        "agents": {
+            "label": "Agenter",
+            "description": "ACP-agenter som forhåndsstartes av den lokale serveren",
+            "addAgent": "+ Legg til agent",
+            "installFromRegistry": "+ Installer fra ACP-registeret...",
+            "installFromRegistryDescription": "Installer en agent fra ACP-registeret",
+            "addFromDisk": "+ Legg til agent fra disk...",
+            "addFromDiskDescription": "Legg til en lokal agent fra filsystemet",
+            "version": "Versjon {{version}}",
+            "cli": "CLI",
+            "notInstalled": "ikke installert",
+            "removeConfiguration": "Fjern konfigurasjonen for denne agenten fra ~/.clover/acp.json",
+            "editConfiguration": "Rediger den kjørbare filbanen og argumentene for denne agenten",
+            "uninstalling": "Avinstallerer",
+            "uninstall": "Avinstaller",
+            "checking": "Sjekker...",
+            "checkNow": "Sjekk nå",
+            "loading": "Laster inn agenter...",
+            "noneAvailable": "Ingen agenter tilgjengelig",
+            "status": {
+                "connected": "Tilkoblet",
+                "starting": "Starter...",
+                "unavailable": "Utilgjengelig",
+                "offline": "Frakoblet",
+                "available": "Tilgjengelig",
+                "checking": "Sjekker..."
+            }
+        },
+        "appearance": {
+            "title": "Utseende"
+        },
+        "theme": {
+            "title": "Tema",
+            "currentTheme": "Gjeldende tema:",
+            "currentThemeDescription": "Temaet som brukes i appen",
+            "library": "Temabibliotek",
+            "generateWithAi": "+ Generer temaer med AI",
+            "libraryDescription": "Innebygde forhåndsinnstillinger og temaer du har lagret fra generatoren. Klikk på et tema for å forhåndsvise og bruke det",
+            "emptyLibrary": "Ingen lagrede temaer ennå. Generer et tema og klikk på «Legg til i temabiblioteket» for å lagre det her.",
+            "preview": "Forhåndsvis {{name}}",
+            "deleteNamed": "Slett {{name}}",
+            "delete": "Slett tema",
+            "previous": "Forrige tema",
+            "next": "Neste tema",
+            "welcome": "Velkommen",
+            "chat": "Chat",
+            "apply": "Bruk"
+        },
+        "themeGroups": {
+            "builtIn": "Innebygd"
+        },
+        "themeNames": {
+            "light": "Lys",
+            "dark": "Mørk",
+            "custom": "Egendefinert tema"
+        },
+        "themeCategories": {
+            "cartoon": "Tegneserie",
+            "anime": "Anime",
+            "dominant": "Dristig",
+            "anime-2d": "Anime 2D",
+            "solid": "Ensfarget",
+            "guofeng": "Klassisk kinesisk",
+            "clear": "Skarp",
+            "aesthetic": "Estetisk",
+            "inspiring": "Motiverende",
+            "individual": "Rå",
+            "scenery": "Landskap",
+            "fresh": "Frisk",
+            "animal": "Dyr",
+            "art": "Kunst og design",
+            "car": "Biler",
+            "color": "Farger",
+            "entertainment": "Underholdning",
+            "game": "Spill",
+            "nature": "Natur og landskap",
+            "other": "Annet"
+        },
+        "editor": {
+            "title": "Redigering",
+            "fontFamily": {
+                "label": "Skriftfamilie for grensesnittet",
+                "description": "Skrift som brukes i programmets grensesnitt"
+            },
+            "fontSize": {
+                "label": "Skriftstørrelse for grensesnittet",
+                "description": "Grunnleggende skriftstørrelse for grensesnittet (px)"
+            },
+            "lineHeight": {
+                "label": "Linjehøyde",
+                "description": "Multiplikator for linjehøyde i tekstinnhold"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Skriftfamilie for terminalen",
+                "description": "Skrift som brukes i den integrerte terminalen"
+            },
+            "fontSize": {
+                "label": "Skriftstørrelse for terminalen",
+                "description": "Skriftstørrelse i den integrerte terminalen (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "«{{theme}}» brukt",
+            "themeDeleted": "«{{theme}}» slettet",
+            "editorDefaultsRestored": "Tekstinnstillingene for redigering er gjenopprettet til standard",
+            "terminalDefaultsRestored": "Tekstinnstillingene for terminalen er gjenopprettet til standard",
+            "serverConnected": "Koblet til {{url}}",
+            "serverConnectedLocal": "Tilkoblet",
+            "serverDisconnected": "Frakoblet",
+            "languageChangeFailed": "Kunne ikke endre språk: {{detail}}",
+            "agentUninstalled": "«{{name}}» avinstallert",
+            "agentUninstallFailed": "Avinstallering mislyktes: {{detail}}",
+            "agentInstalled": "«{{name}}» installert",
+            "agentInstallFailed": "Installasjon mislyktes: {{detail}}",
+            "agentDeleted": "«{{name}}» slettet",
+            "agentDeleteFailed": "Sletting mislyktes: {{detail}}",
+            "agentUpdated": "«{{name}}» oppdatert",
+            "agentUpdateFailed": "Oppdatering mislyktes: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Søk i økter",
+            "newTask": "Ny oppgave",
+            "remoteServer": "Ekstern server",
+            "remoteBadge": "ekstern",
+            "tasks": "Oppgaver ({{count}})",
+            "untitled": "Uten tittel",
+            "deleteTask": "Slett oppgave",
+            "projects": "Prosjekter",
+            "addProject": "Legg til prosjekt",
+            "moreActions": "Flere handlinger",
+            "untitledSession": "Økt uten tittel",
+            "loadSession": "Last inn økt",
+            "resumeSession": "Gjenoppta økt",
+            "deleteSession": "Slett økt",
+            "expandProject": "Utvid prosjekt",
+            "collapseProject": "Fold sammen prosjekt",
+            "multiAgentCollaboration": "Multiagent-samarbeid",
+            "deleteProject": "Slett prosjekt",
+            "sessions": "Økter",
+            "noSessions": "Ingen økter",
+            "backToSessions": "Tilbake til øktene",
+            "closeChat": "Lukk chat",
+            "overview": "Oversikt",
+            "skills": "Ferdigheter",
+            "mcpServers": "MCP-servere",
+            "connectToServer": "Koble til en lokal eller ekstern server",
+            "connectedToServer": "Koblet til {{url}}",
+            "knowledgeBase": "Kunnskapsbase",
+            "knowledgeBaseSummary": "Kunnskapsbase · treffrate {{hitRate}} · {{count}} søk",
+            "confirmDeleteSession": "Er du sikker på at du vil slette denne økten?",
+            "confirmDeleteTask": "Er du sikker på at du vil slette denne oppgaven?",
+            "confirmDeleteProject": "Vil du slette prosjektet «{{name}}»?",
+            "failedToAddProject": "Kunne ikke legge til prosjektet: {{detail}}",
+            "failedToLoadSession": "Kunne ikke laste inn økten",
+            "failedToResumeSession": "Kunne ikke gjenoppta økten",
+            "unknownError": "Ukjent feil"
+        },
+        "content": {
+            "workspace": "Arbeidsområde",
+            "overview": "Oversikt",
+            "openFolder": "Åpne mappe",
+            "openFile": "Åpne fil",
+            "openTerminal": "Åpne terminal",
+            "openChat": "Åpne chat",
+            "start": "Start",
+            "recent": "Nylige",
+            "more": "Mer…",
+            "welcomeTagline": "Gjør det i lyset",
+            "walkthroughs": "Gjennomganger",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Åpne en mappe",
+                    "description": "Bla gjennom en lokal mappe og begynn å redigere filene."
+                },
+                "chat": {
+                    "title": "Spør agenten",
+                    "description": "Chat med agenten for å bygge, refaktorere og forklare kode."
+                },
+                "terminal": {
+                    "title": "Åpne en terminal",
+                    "description": "Kjør kommandoer i skallet ditt, med utgangspunkt i hjemmekatalogen."
+                }
+            },
+            "empty": {
+                "title": "INGEN MAPPE/FIL ÅPNET",
+                "description": "Du har ikke åpnet en mappe eller fil ennå.",
+                "browseHint": "Klikk for å bla gjennom og velge en lokal mappe eller fil.",
+                "projectHint": "Velg et prosjekt i Agent-panelet for å bla gjennom filene her."
+            },
+            "fork": "Fork",
+            "collapseAll": "Fold sammen alle",
+            "shareOnCommunity": "Del på Community",
+            "confirmShare": "Er du sikker på at du vil dele på Community?",
+            "share": "Del",
+            "duplicateEntry": "Duplikatoppføring",
+            "duplicateEntryDescription": "Denne kombinasjonen av navn og brukernavn finnes allerede. Vil du hoppe til det eksisterende prosjektet?",
+            "jumpToProject": "Gå til prosjektet",
+            "selectSaveLocation": "Velg lagringsplass",
+            "selectSaveLocationDescription": "Velg en mappe i treet nedenfor for å lagre de importerte filene/mappene.",
+            "saveHere": "Lagre her",
+            "search": "Søk",
+            "searchKeywords": "Skriv inn søkeord",
+            "plugins": "Programtillegg",
+            "underDevelopment": "Denne funksjonen er under utvikling.",
+            "hideAgent": "Skjul agent",
+            "showAgent": "Vis agent",
+            "newTab": "Ny fane",
+            "noTabsOpen": "Ingen åpne faner",
+            "untitledFile": "Uten tittel",
+            "binaryFileNotLoaded": "Binærfil – innholdet er ikke lastet inn",
+            "confirmDeleteProject": "Er du sikker på at du vil slette dette prosjektet? Denne handlingen kan ikke angres.",
+            "notifications": {
+                "localFileAccessUnavailable": "Tilgang til det lokale filsystemet er utilgjengelig. Konfigurer server-URL-en i Innstillinger.",
+                "projectFilesUpdated": "Prosjektfilene er oppdatert",
+                "forkSuccessful": "Fork fullført",
+                "forkFailed": "Fork mislyktes",
+                "saveFailed": "Lagring mislyktes",
+                "saveError": "Det oppstod en feil under lagring.",
+                "noProjectToDelete": "Ingen prosjekt å slette",
+                "projectDeleted": "Prosjektet er slettet",
+                "projectDeleteFailed": "Kunne ikke slette prosjektet",
+                "folderOpenedNotAdded": "Mappen er åpnet, men kunne ikke legges til i Agent-prosjektlisten: {{detail}}",
+                "unknownError": "Ukjent feil",
+                "openFolderFailed": "Kunne ikke åpne mappen",
+                "openFileFailed": "Kunne ikke åpne filen",
+                "noReadPermission": "Ingen lesetilgang til denne filen. Gi tillatelse til å vise innholdet.",
+                "selectFolderLocation": "Velg en mappeplassering for lagring.",
+                "locationUnavailable": "Den valgte plasseringen er ikke lenger tilgjengelig.",
+                "selectFolder": "Velg en mappe for å lagre filene.",
+                "fileSavedLocally": "Filen er lagret lokalt",
+                "fileSaveFailed": "Kunne ikke lagre: {{detail}}",
+                "fileSavedToServer": "Filen er lagret på serveren",
+                "fileSaveToServerFailed": "Kunne ikke lagre filen: {{detail}}",
+                "deleted": "Slettet: {{name}}",
+                "deleteFailed": "Kunne ikke slette: {{detail}}",
+                "created": "Opprettet: {{name}}",
+                "createFailed": "Kunne ikke opprette: {{detail}}",
+                "externalFileUpdated": "Filen er endret eksternt. Innholdet er oppdatert."
+            }
+        },
+        "overview": {
+            "session": "Økt",
+            "agent": "Agent",
+            "modelMode": "Modell / modus",
+            "project": "Prosjekt",
+            "activity": "Aktivitet",
+            "tokensAndPlan": "Tokens og plan",
+            "modeValue": "Modus: {{mode}}",
+            "status": {
+                "error": "Feil",
+                "connecting": "Kobler til",
+                "connected": "Tilkoblet",
+                "agentOffline": "Agent frakoblet",
+                "disconnected": "Frakoblet",
+                "idle": "Inaktiv"
+            },
+            "noProject": "Ingen prosjekt",
+            "processing": "Agenten arbeider…",
+            "messageCountOne": "{{count}} melding",
+            "messageCountOther": "{{count}} meldinger",
+            "noMessagesYet": "Ingen meldinger ennå",
+            "activeJustNow": "Aktiv akkurat nå",
+            "activeAgo": "Aktiv for {{relative}} siden",
+            "tokensValue": "{{count}} tokens",
+            "planProgress": "Plan: {{done}}/{{total}} trinn fullført",
+            "noUsageYet": "Ingen bruk ennå",
+            "inputOutput": "↑ {{input}} inn · ↓ {{output}} ut",
+            "relativeTime": {
+                "justNow": "akkurat nå",
+                "minutes": "{{count}} min",
+                "hours": "{{count}} t",
+                "days": "{{count}} d"
+            },
+            "projectType": {
+                "project": "prosjekt",
+                "task": "oppgave"
+            }
+        }
+    },
+    "profile": {
+        "back": "Tilbake",
+        "avatarAlt": "Avatar",
+        "user": "Bruker",
+        "notSignedIn": "Ikke pålogget",
+        "categories": {
+            "profile": "Profil",
+            "overview": "Oversikt",
+            "activity": "Aktivitet",
+            "account": "Konto"
+        },
+        "profile": {
+            "title": "Profil",
+            "username": "Brukernavn",
+            "email": "E-post",
+            "phone": "Telefon",
+            "userId": "Bruker-ID",
+            "memberSince": "Medlem siden",
+            "signInToView": "Logg inn for å se profildetaljene dine."
+        },
+        "overview": {
+            "title": "Oversikt",
+            "connectedServers": "Tilkoblede servere",
+            "authStatus": "Autentiseringsstatus",
+            "signedIn": "Pålogget",
+            "guest": "Gjest"
+        },
+        "activity": {
+            "title": "Aktivitet",
+            "comingSoon": "Sporing av aktivitet kommer snart",
+            "description": "Her vil du se nylig redigerte filer, API-kall og terminalsesjoner."
+        },
+        "account": {
+            "title": "Konto",
+            "signedIn": "Pålogget",
+            "signOut": "Logg ut",
+            "notSignedIn": "Du er ikke pålogget."
+        },
+        "notifications": {
+            "signedOut": "Logget ut"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Hva kan jeg hjelpe deg med i dag?",
+            "toggleEditor": "Slå redigeringsprogram av/på",
+            "overview": "Oversikt",
+            "recent": "Nylige",
+            "untitledSession": "Økt uten navn",
+            "sessionFallback": "Økt {{id}}",
+            "tabs": {
+                "working": "Arbeid",
+                "coding": "Koding",
+                "design": "Design"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Dokumentasjon",
+                    "prompt": "Hjelp meg å skrive teknisk dokumentasjon for prosjektet mitt. Spør meg først hvilken del av kodebasen eller hvilken funksjon som skal dokumenteres, og lag deretter et utkast i Markdown."
+                },
+                "financialServices": {
+                    "label": "Finanstjenester",
+                    "prompt": "Hjelp meg å bygge en funksjon for finanstjenester (f.eks. budsjettering, fakturering eller betalingsrapportering). Spør hvilken datamodell og hvilke beregninger du bør ta utgangspunkt i."
+                },
+                "visualization": {
+                    "label": "Visualisering",
+                    "prompt": "Hjelp meg å visualisere data i prosjektet mitt. Spør hvilket datasett eller hvilken metrikk som skal vises i et diagram, og i hvilken form (søyle, linje, kake, tabell), og foreslå deretter implementeringen."
+                },
+                "personalWorkspace": {
+                    "label": "Personlig arbeidsområde",
+                    "prompt": "Hjelp meg å sette opp et personlig arbeidsområde for notater og oppgaver i dette prosjektet. Spør hvilken struktur og hvilke funksjoner du bør starte med."
+                },
+                "fixBug": {
+                    "label": "Rett en feil",
+                    "prompt": "Jeg har en feil som skal rettes. Spør meg om feilmeldingen eller trinnene for å reprodusere den, og finn deretter årsaken i kodebasen og foreslå en minimal rettelse."
+                },
+                "writeTests": {
+                    "label": "Skriv tester",
+                    "prompt": "Hjelp meg å legge til tester for eksisterende kode. Spør hvilken modul eller funksjon som skal dekkes først, og skriv deretter tester i samsvar med prosjektets konvensjoner."
+                },
+                "refactor": {
+                    "label": "Refaktorer kode",
+                    "prompt": "Hjelp meg å refaktorere deler av denne kodebasen. Spør hvilken fil eller hvilket område det skal fokuseres på og hva målet er (lesbarhet, ytelse, struktur), og foreslå deretter trinnvise tiltak."
+                },
+                "reviewChanges": {
+                    "label": "Se gjennom endringer",
+                    "prompt": "Gå gjennom de gjeldende endringene i dette repositoriet for korrekthet og stil. Spør om en bestemt fil eller funksjon skal være i fokus, og rapporter deretter problemer med filreferanser."
+                },
+                "generateTheme": {
+                    "label": "Generer tema"
+                },
+                "landingPage": {
+                    "label": "Landingsside",
+                    "prompt": "Hjelp meg å designe og bygge en landingsside for produktet mitt. Spør om produktet, målgruppen og ønskede seksjoner, og foreslå deretter et oppsett før du implementerer."
+                },
+                "dashboard": {
+                    "label": "Dashbord",
+                    "prompt": "Hjelp meg å designe et dashbordgrensesnitt. Spør hvilke nøkkeltall som skal vises og for hvilke brukere, og foreslå deretter widgetoppsettet og implementer det."
+                },
+                "colorSystem": {
+                    "label": "Fargesystem",
+                    "prompt": "Hjelp meg å lage et fargesystem for dette grensesnittet. Spør om stemningen og eksisterende merkevarefarger, og lag deretter semantiske fargetokens med tilgjengelige kontraster."
+                },
+                "typography": {
+                    "label": "Typografi",
+                    "prompt": "Hjelp meg å definere en typografisk skala for dette prosjektet. Spør om plattformene og innholdstettheten, og foreslå deretter skriftstørrelser, vekter og linjehøyder."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Beskriv hva som skal bygges",
+            "themePlaceholder": "Beskriv en stil eller stemning – f.eks. lavendelhimmel, mørkt hav, cyberpunk",
+            "skill": "Ferdighet",
+            "client": "Klient",
+            "serverCount": "{{count}} servere",
+            "dismiss": "Avvis",
+            "agentDisconnected": "Agenten er frakoblet. Når du sender, kobles den til på nytt automatisk og samtalen fortsetter.",
+            "noMatchingCommands": "Ingen samsvarende kommandoer",
+            "linkNamePlaceholder": "Navn (valgfritt)",
+            "linkUriPlaceholder": "file:/// eller https:// URI",
+            "add": "Legg til",
+            "cancel": "Avbryt",
+            "remove": "Fjern",
+            "themeGenerator": "Temagenerator",
+            "exitThemeGenerator": "Avslutt temageneratoren",
+            "browseChips": "Bla gjennom hele stilchipsbiblioteket",
+            "chipsLibrary": "Chipsbibliotek",
+            "attach": "Legg ved",
+            "addLink": "Legg til lenke",
+            "agent": "Agent",
+            "installFromRegistry": "Installer fra ACP-registeret",
+            "installFromRegistryDescription": "Installer en agent fra ACP-registeret",
+            "addAgentFromDisk": "Legg til agent fra disk",
+            "addAgentFromDiskDescription": "Legg til en lokal agent fra filsystemet",
+            "mcpServers": "MCP-servere",
+            "noMcpServers": "Ingen MCP-servere er konfigurert",
+            "settings": "Innstillinger",
+            "project": "Prosjekt",
+            "selectProject": "Velg prosjekt",
+            "openLocalFolder": "Åpne lokal mappe",
+            "clearWorkspace": "Tøm arbeidsområde",
+            "all": "Alle",
+            "themeSeeds": {
+                "lavender-sky": "Lavendelhimmel",
+                "dark-ocean": "Mørkt hav",
+                "cyberpunk-neon": "Cyberpunk-neon",
+                "forest-calm": "Rolig skog",
+                "sunset-beach": "Solnedgangsstrand",
+                "nordic-minimal": "Nordisk minimalisme"
+            },
+            "themeCategories": {
+                "cartoon": "Tegneserie",
+                "anime": "Anime",
+                "dominant": "Dristig",
+                "anime-2d": "Anime 2D",
+                "solid": "Ensfarget",
+                "guofeng": "Klassisk kinesisk",
+                "clear": "Skarp",
+                "aesthetic": "Estetisk",
+                "inspiring": "Motiverende",
+                "individual": "Kantete",
+                "scenery": "Landskap",
+                "fresh": "Frisk",
+                "animal": "Dyr",
+                "art": "Kunst og design",
+                "car": "Biler",
+                "color": "Farger",
+                "entertainment": "Underholdning",
+                "game": "Spill",
+                "nature": "Natur og landskap",
+                "other": "Annet"
+            },
+            "themeChips": {
+                "super-cartoon": "Supertegneserie",
+                "energetic-anime": "Energisk anime",
+                "royal-black-gold": "Kongelig svart og gull",
+                "kawaii-anime": "Kawaii-anime",
+                "minimal-solid": "Minimalistisk enfarget",
+                "ink-wash-classic": "Klassisk blekkvask",
+                "imperial-cinnabar": "Keiserlig sinober",
+                "translucent-blue-white": "Gjennomskinnelig blåhvitt",
+                "dreamy-aesthetic": "Drømmende estetikk",
+                "motivation-orange": "Motivasjonsoransje",
+                "edgy-black": "Kantete svart",
+                "landscape-scroll": "Landskapsrull",
+                "mint-breeze": "Myntebris",
+                "jungle-animals": "Jungeldyr",
+                "pet-companions": "Kjæledyrkamerater",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Sportsbilmetall",
+                "rainbow-gradient": "Regnbuegradient",
+                "morandi-grey": "Morandi-grå",
+                "showtime-neon": "Showtime-neon",
+                "esports-rgb": "E-sport-RGB",
+                "pixel-retro": "Pikselretro",
+                "misty-forest": "Tåkete skog",
+                "sunset-coast": "Solnedgangskyst",
+                "vintage-film": "Vintagefilm",
+                "future-tech": "Fremtidsteknologi"
+            },
+            "errors": {
+                "unknown": "Ukjent feil",
+                "projectAddFailed": "Kunne ikke legge til prosjektet: {{error}}",
+                "fileTooLarge": "\"{{name}}\" overskrider grensen på 10 MB",
+                "fileAttachFailed": "Kunne ikke legge ved «{{name}}»",
+                "unsupportedImage": "Agenten støtter ikke bildeinnhold",
+                "unsupportedAudio": "Agenten støtter ikke lydinnhold",
+                "unsupportedResources": "Agenten støtter ikke innebygde ressurser"
+            },
+            "notifications": {
+                "agentUpdated": "«{{name}}» oppdatert",
+                "agentUpdateFailed": "Oppdateringen mislyktes: {{error}}",
+                "agentInstalled": "«{{name}}» installert",
+                "agentInstallFailed": "Installasjonen mislyktes for {{name}}",
+                "agentInstallError": "Installasjonen mislyktes: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Alle trinn er minimert",
+            "allStepsExpanded": "Alle trinn er utvidet",
+            "interrupted": "Avbrutt",
+            "fileChanged": "{{count}} fil endret",
+            "filesChanged": "{{count}} filer endret",
+            "unmodifiedLine": "{{count}} uendret linje",
+            "unmodifiedLines": "{{count}} uendrede linjer",
+            "clickToEnlarge": "Klikk for å forstørre",
+            "enlargeImage": "Forstørr bilde",
+            "image": "Bilde",
+            "download": "Last ned",
+            "scrollToBottom": "Rull til bunnen",
+            "tasksCompleted": "Fullført {{done}} av {{total}} oppgaver",
+            "questionsCancelled": "Spørsmål avbrutt",
+            "questionsAnswered": "Spørsmål besvart",
+            "searchCompleted": "Søk fullført",
+            "searchMatches": "{{count}}{{suffix}} treff",
+            "searchFailed": "Søk mislyktes",
+            "shell": "Shell",
+            "exploredWithRead": "Utforsket med 1 lesing",
+            "read": "Les",
+            "file": "fil",
+            "imagePreview": "Forhåndsvisning av bilde",
+            "close": "Lukk",
+            "closeImagePreview": "Lukk bildeforhåndsvisning",
+            "status": {
+                "waiting": "Venter",
+                "inProgress": "Pågår",
+                "completed": "Fullført",
+                "failed": "Mislyktes",
+                "unknown": "Ukjent"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} spørsmål",
+            "selectAnswer": "Velg et svar",
+            "customAnswer": "Skriv ditt eget svar",
+            "answerPlaceholder": "Skriv svaret ditt...",
+            "ignore": "Ignorer",
+            "next": "Neste",
+            "submit": "Send inn"
+        },
+        "permission": {
+            "title": "Tillatelse kreves",
+            "toolExecution": "Verktøykjøring",
+            "toolId": "ID",
+            "description": "Agenten vil kjøre et verktøy som krever tillatelse fra deg.",
+            "cancel": "Avbryt"
+        },
+        "plan": {
+            "title": "Utførelsesplan",
+            "priority": {
+                "high": "Høy",
+                "medium": "Middels",
+                "low": "Lav"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Samarbeid mellom flere agenter",
+        "close": "Lukk",
+        "dismiss": "Avvis",
+        "configureTitle": "Konfigurer samarbeidsøkter",
+        "intro": "Økt er primærnøkkelen: hver økt er en uavhengig deltaker som kan knyttes til hvilken som helst agentimplementasjon, og samme agent kan deles av flere økter. Hver økt har sin egen rolle og sitt eget ansvar. En økt kan utpekes som orkestrator, som mottar hver melding først og avgjør hvilken økt som svarer.",
+        "sessionNumber": "Økt {{id}}",
+        "selectAgent": "Velg agent",
+        "roleOptional": "Rolle (valgfritt)",
+        "responsibilitiesPlaceholder": "Ansvar, f.eks. finn sikkerhetsrisikoer og ytelsesproblemer",
+        "orchestrator": "Orkestrator",
+        "orchestratorDescription": "Denne økten mottar hver melding først og avgjør hvilken økt som svarer",
+        "removeSession": "Fjern denne økten",
+        "noSessions": "Ingen økter ennå. Klikk «+ Legg til økt» nedenfor.",
+        "filterAgents": "Filtrer etter navn eller id…",
+        "available": "Tilgjengelig",
+        "unavailable": "Utilgjengelig",
+        "cannotSelect": "{{status}} – kan ikke velges",
+        "noAgentsMatch": "Ingen agenter samsvarer med «{{query}}»",
+        "addSession": "Legg til økt",
+        "refresh": "Oppdater",
+        "creatingSpace": "Oppretter område…",
+        "createSpace": "Opprett samarbeidsområde",
+        "sessions": "Økter",
+        "sessionSettings": "Øktmodus / modellinnstillinger",
+        "orchestration": "Orkestrering",
+        "fixedOrder": "Fast rekkefølge",
+        "orchestratorDecides": "Orkestratoren bestemmer",
+        "maxTurns": "Maks runder",
+        "executionOrder": "Utføringsrekkefølge",
+        "moveUp": "Flytt opp",
+        "moveDown": "Flytt ned",
+        "subTaskPrompt": "Ledetekst for deloppgave",
+        "byKeyword": "Etter nøkkelord",
+        "deleteSubTask": "Slett deloppgave",
+        "addSubTask": "Deloppgave",
+        "aggregation": "Aggregering",
+        "none": "Ingen",
+        "concurrency": "Samtidighet",
+        "conflictResolution": "Konfliktløsing",
+        "firstCome": "Først til mølla",
+        "memberPriority": "Medlemsprioritet",
+        "random": "Tilfeldig",
+        "routing": "Ruting",
+        "auto": "Auto",
+        "byRole": "Etter rolle",
+        "specificSession": "Spesifikk økt",
+        "autoHint": "Auto = orkestratoren bestemmer → nøkkelordmatch; når angitt, rutes det først til valgt mål",
+        "noConfigurableOptions": "Ingen konfigurerbare alternativer",
+        "you": "Du",
+        "session": "Økt",
+        "turn": "Runde {{turn}}",
+        "subTask": "Deloppgave {{id}}",
+        "handedOffFrom": "Overført fra {{session}}",
+        "viewSessionConversation": "Vis hele samtalen for denne økten (inkl. tenking og verktøykall)",
+        "sessionDetails": "Øktdetaljer",
+        "openSessionConversation": "Åpne hele samtalen for denne økten",
+        "claimed": "Overtatt",
+        "relinquished": "Frigitt",
+        "emptyMessages": "Send en prompt for å starte samarbeidet. Orkestratoren ruter den til en av øktene.",
+        "askSessions": "Spør øktene…",
+        "stop": "Stopp",
+        "send": "Send",
+        "modes": {
+            "single": "Enkel",
+            "pipeline": "Pipeline",
+            "parallel": "Parallell",
+            "voluntary": "Frivillig overtakelse"
+        },
+        "modeHints": {
+            "single": "En prompt rutes til nøyaktig én økt; ferdig når den er fullført",
+            "pipeline": "Øktene overlater arbeidet i rekkefølge; utdata flyter fra trinn til trinn",
+            "parallel": "Øktene håndterer gjensidig uavhengige deloppgaver samtidig",
+            "voluntary": "Når den er ferdig, kringkaster den; gjenværende økter avgjør om de skal overta"
+        },
+        "agentStatus": {
+            "connected": "Tilkoblet",
+            "starting": "Starter...",
+            "available": "Tilgjengelig",
+            "unknown": "Ukjent status",
+            "unavailable": "Utilgjengelig",
+            "offline": "Offline"
+        },
+        "roles": {
+            "codeReview": "Ekspert på kodegjennomgang",
+            "documentationWriter": "Dokumentasjonsforfatter",
+            "documentationReviewer": "Dokumentasjonsvurderer"
+        },
+        "responsibilities": {
+            "codeReview": "Gå gjennom kodeendringer for korrekthet, sikkerhet og ytelse: kontroller kanttilfeller og feilhåndtering, finn potensielle feil og sikkerhetsrisikoer, påpek ytelsesflaskehalser og gi konkrete forslag til rettelser med prioritet.",
+            "documentationWriter": "Skriv og vedlikehold klar og nøyaktig dokumentasjon: organiser struktur og informasjonshierarki, legg til brukseksempler og konfigurasjonsnotater, hold terminologi og skrivestil konsistent, og sørg for at dokumentasjonen holder seg i takt med implementeringen.",
+            "documentationReviewer": "Gå gjennom dokumentasjonen for nøyaktighet og lesbarhet: kontroller at innholdet samsvarer med implementeringen, valider at reproduksjonstrinn og eksempler er korrekte og at terminologien er konsistent, og påpek manglende informasjon med konkrete forslag."
+        },
+        "errors": {
+            "createSpace": "Kunne ikke opprette samarbeidsområde",
+            "createSpaceStatus": "Oppretting av område mislyktes ({{status}})",
+            "updateConfig": "Kunne ikke oppdatere {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Kopier økt-ID: {{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "Laster inn…",
+            "retry": "Prøv igjen",
+            "deferred": "En samarbeidsrunde pågår. Automatisk innlasting av historikken for denne økten er utsatt for å unngå konflikt med prompten som kjører.",
+            "loadNow": "Last inn nå",
+            "loadFailed": "Kunne ikke laste inn økten",
+            "copyFailed": "Kunne ikke kopiere økt-ID-en til utklippstavlen."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Autoriser",
+            "username": "brukernavn",
+            "password": "passord",
+            "login": "Logg inn",
+            "signOut": "Logg ut"
+        },
+        "service": {
+            "addTitle": "Legg til tjeneste",
+            "deleteTitle": "Slett tjeneste",
+            "resetTitle": "Bekreft tilbakestilling av tjeneste",
+            "name": "Tjenestenavn",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Rutenavn",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Publiseringsport",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Publiserings-URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Spesifikasjons-URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Legg til tjeneste",
+            "deleteService": "Slett tjeneste",
+            "resetService": "Tilbakestill tjeneste"
+        },
+        "server": {
+            "environment": "Miljø:",
+            "addTitle": "Legg til server",
+            "deleteTitle": "Slett server",
+            "scheme": "Skjema",
+            "ip": "IP",
+            "port": "Port",
+            "noServers": "Ingen servere.",
+            "addServer": "Legg til server",
+            "deleteServer": "Slett server"
+        },
+        "fileInput": {
+            "dropHint": "Dra og slipp mappen eller filen din her",
+            "or": "eller",
+            "openFolder": "Åpne mappe",
+            "browseFiles": "Bla gjennom filer",
+            "clearSelection": "Fjern valg",
+            "noFileSelected": "Ingen fil valgt",
+            "apiUnsupported": "File System Access API støttes ikke i denne nettleseren."
+        },
+        "privacy": {
+            "title": "Tips: tilkoblingen din er ikke privat, og API-et kan ikke hentes",
+            "description": "Denne serveren kunne ikke bevise at den er {{host}}; sikkerhetssertifikatet er ikke klarert av operativsystemet på datamaskinen din. Dette kan skyldes feil konfigurering eller at en angriper avlytter tilkoblingen. Klikk på knappen for personvernfeilsiden for å fortsette.",
+            "visitPage": "Gå til personvernfeilsiden"
+        },
+        "preview": {
+            "previous": "Forrige forhåndsvisning",
+            "next": "Neste forhåndsvisning"
+        },
+        "rag": {
+            "searchResults": "Søkeresultater",
+            "hitCount": "{{count}} treff",
+            "insertCitation": "Sett inn kildehenvisning i chatten",
+            "cite": "Siter",
+            "relevanceFeedback": "Relevanstilbakemelding",
+            "relevant": "Dette resultatet er relevant",
+            "irrelevant": "Dette resultatet er irrelevant",
+            "showFullText": "Vis fulltekst",
+            "collapse": "Skjul",
+            "indexed": "Indeksert i kunnskapsbasen",
+            "chunkCount": "{{count}} biter",
+            "documents": "Dokumenter i kunnskapsbasen",
+            "docCount": "{{count}} dokumenter",
+            "deleted": "Slettet fra kunnskapsbasen",
+            "documentNotFound": "Fant ikke dokumentet i kunnskapsbasen"
+        }
+    },
+    "common": {
+        "loading": "Laster inn…",
+        "loadingEllipsis": "Laster inn...",
+        "dismiss": "Avvis",
+        "edit": "Rediger",
+        "delete": "Slett",
+        "view": "Vis",
+        "copy": "Kopier",
+        "open": "Åpne",
+        "cancel": "Avbryt",
+        "confirm": "Bekreft",
+        "refresh": "Oppdater",
+        "close": "Lukk",
+        "export": "Eksporter",
+        "import": "Importer",
+        "clear": "Tøm",
+        "remove": "Fjern",
+        "save": "Lagre"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "Kilder for MCP-servere",
+            "deprecated": "utdatert",
+            "deprecatedTitle": "Denne serverversjonen er utdatert",
+            "installed": "installert",
+            "installedTitle": "Det finnes allerede en lokal server med dette navnet",
+            "openProject": "Åpne",
+            "openProjectPage": "Åpne prosjektside",
+            "officialRegistryLink": "offisielt MCP-register",
+            "type": "Type",
+            "name": "Navn",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Kun bokstaver, tall, bindestreker og understreker",
+            "description": "Beskrivelse",
+            "descriptionPlaceholder": "Valgfritt sammendrag",
+            "command": "Kommando",
+            "arguments": "Argumenter",
+            "commaSeparated": "Kommaseparert.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Konfigurert",
+            "officialRegistry": "Offisielt register",
+            "addServer": "Legg til server",
+            "noServers": "Ingen MCP-servere er konfigurert.",
+            "searchPlaceholder": "Søk i offisielt register (f.eks. filesystem)",
+            "searchAria": "Søk i offisielt MCP-register",
+            "loadingRegistry": "Laster inn det offisielle MCP-registeret…",
+            "noRegistryServers": "Fant ingen servere i det offisielle registeret.",
+            "editServer": "Rediger server",
+            "confirmDelete": "Er du sikker på at du vil slette serveren «{{name}}»?",
+            "errors": {
+                "loadFailed": "Kunne ikke laste inn servere",
+                "nameConflict": "«{{name}}» er i konflikt med et eksisterende servernavn",
+                "cannotInstall": "«{{name}}» kan ikke installeres lokalt (ingen kjørbar pakke eller ekstern transport)",
+                "installFailed": "Kunne ikke installere serveren fra registeret",
+                "nameRequired": "Navn er påkrevd",
+                "nameInvalid": "Navnet kan bare inneholde bokstaver, tall, bindestreker og understreker (ingen mellomrom)",
+                "saveFailed": "Kunne ikke lagre serveren",
+                "deleteFailed": "Kunne ikke slette serveren"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Kilder for ferdigheter",
+            "filterPlaceholder": "Filtrer ferdigheter etter navn eller beskrivelse…",
+            "filterAria": "Filtrer katalogferdigheter",
+            "loadingCatalogs": "Laster inn ferdighetskataloger…",
+            "name": "Navn",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Kun bokstaver, tall, bindestreker og understreker",
+            "description": "Beskrivelse",
+            "descriptionPlaceholder": "Valgfritt sammendrag",
+            "content": "Innhold",
+            "contentPlaceholder": "Prompttekst…",
+            "installed": "installert",
+            "installedTitle": "En lokal ferdighet med dette navnet finnes allerede",
+            "configured": "Konfigurert",
+            "httpCatalog": "HTTP-katalog",
+            "addSkill": "Legg til ferdighet",
+            "noSkills": "Ingen ferdigheter ennå.",
+            "builtIn": "Innebygd",
+            "editSkill": "Rediger ferdighet",
+            "viewSkill": "Vis ferdighet",
+            "confirmOverwrite": "Ferdigheten «{{name}}» finnes allerede. Vil du overskrive den?",
+            "confirmDelete": "Er du sikker på at du vil slette ferdigheten «{{name}}»?",
+            "errors": {
+                "loadFailed": "Kunne ikke laste inn ferdigheter",
+                "catalogFailed": "Kunne ikke laste inn ferdighetskataloger",
+                "installFailed": "Kunne ikke installere ferdigheten",
+                "nameRequired": "Navn er påkrevd",
+                "nameInvalid": "Navnet kan bare inneholde bokstaver, tall, bindestreker og understreker (ingen mellomrom)",
+                "contentRequired": "Innhold er påkrevd",
+                "saveFailed": "Kunne ikke lagre ferdigheten",
+                "copyFailed": "Kunne ikke kopiere ferdigheten",
+                "deleteFailed": "Kunne ikke slette ferdigheten"
+            }
+        },
+        "rag": {
+            "sectionsAria": "Seksjoner for RAG-kunnskapsbase",
+            "errors": {
+                "unsupportedFiles": "Filtype som ikke støttes: {{files}}. Kun tekstbaserte dokumenter."
+            },
+            "tabs": {
+                "knowledge": "Kunnskapsbase",
+                "search": "Søk",
+                "evaluate": "Evaluer",
+                "insights": "Innsikt",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "Slipp tekstdokumenter her, eller",
+                "chooseFiles": "Velg filer",
+                "unsupportedFormats": "PDF og DOCX støttes ikke ennå.",
+                "write": "Skriv til kunnskapsbasen",
+                "indexedDocuments": "Indekserte dokumenter",
+                "empty": "Kunnskapsbasen er tom."
+            },
+            "search": {
+                "query": "Spørring",
+                "queryPlaceholder": "Hva leter du etter?",
+                "topK": "Topp K",
+                "limitDocument": "Begrens til dokument (valgfritt)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agenten søker…",
+                "noMatches": "Ingen samsvarende dokumenter.",
+                "noResultsYet": "Ingen resultater ennå. Kjør et søk for å fylle denne listen."
+            },
+            "eval": {
+                "hitRate": "Treffrate",
+                "running": "kjører…",
+                "noResult": "ingen resultat",
+                "cited": "sitert",
+                "overall": "Totalt:",
+                "relevant": "Relevant",
+                "mixed": "Blandet",
+                "irrelevant": "Irrelevant",
+                "retrievals": "{{count}} hentinger",
+                "citedRate": "Siteringsrate",
+                "proportionCited": "Andel sitert",
+                "avgTopScore": "Gj.sn. toppscore",
+                "meanTopScore": "Gjennomsnitt av toppscore for relevans",
+                "relevantRate": "Relevansrate",
+                "rated": "{{count}} vurdert",
+                "history": "Hentingshistorikk",
+                "empty": "Ingen hentinger er registrert ennå."
+            },
+            "insights": {
+                "searches": "Søk",
+                "noResultsCount": "{{count}} uten resultater",
+                "indexRuns": "Indekskjøringer",
+                "chunksCount": "{{count}} chunks",
+                "avgLatency": "Gj.sn. latens",
+                "avgTopScore": "Gj.sn. toppscore",
+                "qualityRates": "Kvalitetsrater",
+                "latency": "Latens",
+                "dispatchToResult": "utsending → resultat",
+                "recentOperations": "Nylige operasjoner",
+                "noOperations": "Ingen operasjoner er registrert ennå."
+            },
+            "agent": {
+                "profile": "RAG-agentprofil",
+                "notConfigured": "Ikke konfigurert",
+                "newProfile": "Ny profil",
+                "activeProfile": "Aktiv profil",
+                "name": "Navn",
+                "dataSources": "Datakilder",
+                "reload": "Last inn på nytt",
+                "retrievalStrategy": "Hentingsstrategi",
+                "defaultTopK": "Standard Top K",
+                "minScore": "Minste score (0–1)",
+                "citationStyle": "Siteringsstil",
+                "answerInstruction": "Svarinstruksjon",
+                "allowedTools": "Tillatte verktøy",
+                "attachAutomatically": "Legg ved automatisk"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Velg mappe",
+        "openFolder": "Åpne mappe",
+        "openFile": "Åpne fil",
+        "goUp": "Gå opp",
+        "refresh": "Oppdater",
+        "thisPc": "Denne PC-en",
+        "enterPath": "Skriv inn bane...",
+        "treeView": "Trevisning",
+        "iconView": "Ikonvisning",
+        "emptyFolder": "Denne mappen er tom",
+        "selected": "Valgt: {{path}}",
+        "localFiles": "Lokale filer"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Versjon {{version}}",
+            "description": "Clover er et alt-i-ett AI-arbeidsområde for utviklere, som samler koderedigering, agentsamarbeid og verktøybruk i ett og samme arbeidsområde.",
+            "license": "Lisens",
+            "repository": "Kodelager",
+            "checkUpdate": "Se etter oppdateringer",
+            "checking": "Sjekker…",
+            "upToDate": "Du er oppdatert",
+            "available": "Versjon {{version}} er tilgjengelig",
+            "download": "Last ned",
+            "checkFailed": "Sjekken mislyktes. Prøv igjen senere."
+        },
+        "importProject": {
+            "title": "Importer API",
+            "fromApiDefinition": "Fra API-definisjon",
+            "fromLocal": "Fra lokal",
+            "apiDefinitionInstruction": "Lim inn URL-en til en OpenAPI 2.0-, OpenAPI 3.0+- eller cURL-definisjon i feltet nedenfor.",
+            "apiDefinitionUrlPlaceholder": "Skriv inn URL-en til API-definisjonen for å hente API-data.",
+            "import": "Importer",
+            "openFile": "Åpne fil:"
+        },
+        "addAgent": {
+            "addTitle": "Legg til agent fra disk",
+            "editTitle": "Rediger agent (fra disk)",
+            "path": "ACP-agentbane",
+            "pathPlaceholder": "Bane til den kjørbare agentfilen eller shim",
+            "browse": "Bla gjennom...",
+            "displayName": "Visningsnavn",
+            "displayNamePlaceholder": "Standard er filnavnet",
+            "arguments": "Argumenter",
+            "optional": "(valgfritt)",
+            "argumentsPlaceholder": "f.eks. --acp | -y @scope/pkg --acp | (valgfritt)",
+            "argumentsHint": "Valgfritt. Adskilt med mellomrom; sett anførselstegn rundt verdier som inneholder mellomrom.",
+            "environmentVariables": "Miljøvariabler",
+            "environmentPlaceholder": "f.eks. API_KEY=abc123, DEBUG=1 | (valgfritt)",
+            "environmentHint": "Valgfritt. Kommaseparerte KEY=verdi-par; det første = brukes som skille.",
+            "deleteTitle": "Slett denne agenten og fjern konfigurasjonen",
+            "saveChanges": "Lagre endringer",
+            "addButton": "Legg til agent"
+        },
+        "acpRegistry": {
+            "title": "Installer fra ACP-registeret",
+            "searchPlaceholder": "Søk etter agenter...",
+            "loading": "Laster inn agenter fra ACP-registeret…",
+            "installing": "Installerer...",
+            "install": "Installer",
+            "noAgents": "Ingen agenter funnet",
+            "passMcpServers": "Videresend egendefinerte MCP-servere"
+        },
+        "remoteServer": {
+            "title": "Koble til server",
+            "serverUrl": "Server-URL",
+            "description": "URL-en til den lokale eller eksterne serveren du vil koble til. Bruk Koble fra for å gå tilbake til serveren som denne siden ligger på.",
+            "recent": "Nylige",
+            "useHistory": "Bruk {{url}}",
+            "removeHistory": "Fjern {{url}}",
+            "removeHistoryLabel": "Fjern historikkoppføring",
+            "current": "Gjeldende:",
+            "thisPageServer": "Denne sidens egen server",
+            "connecting": "Kobler til...",
+            "errors": {
+                "enterAddress": "Skriv inn adressen til serveren du vil koble til.",
+                "httpOnly": "Adressen må starte med http:// eller https://",
+                "noResponse": "Ingen server svarte på {{url}}",
+                "connectFailed": "Kunne ikke koble til serveren",
+                "disconnectFailed": "Kunne ikke bytte til den lokale serveren"
+            },
+            "notifications": {
+                "connected": "Koblet til {{url}}",
+                "switchedToLocal": "Byttet tilbake til den lokale serveren"
+            }
         }
     }
 }

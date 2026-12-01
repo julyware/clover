@@ -2,12 +2,1193 @@
     "File": "ملف",
     "app": {
         "hello": "مرحبًا {{value}}",
-        "title": "عرض ترجمة"
+        "title": "عرض توضيحي للترجمة",
+        "apiEditor": {
+            "editTitle": "فتح بيانات API في المحرر",
+            "editApi": "تحرير API",
+            "send": "إرسال",
+            "none": "لا شيء",
+            "key": "المفتاح",
+            "value": "القيمة",
+            "noParameters": "لا توجد معلمات متاحة.",
+            "addNew": "إضافة جديد",
+            "authorizationType": "نوع التفويض",
+            "username": "اسم المستخدم",
+            "password": "كلمة المرور",
+            "token": "الرمز",
+            "grantType": "نوع المنح",
+            "authorizationEndpoint": "نقطة نهاية التفويض",
+            "redirectUrl": "عنوان URL لإعادة التوجيه",
+            "tokenEndpoint": "نقطة نهاية الرمز",
+            "clientId": "معرّف العميل",
+            "clientSecret": "سر العميل",
+            "scopes": "النطاقات",
+            "generateToken": "إنشاء رمز",
+            "contentType": "Content-Type",
+            "sendingRequest": "جارٍ إرسال الطلب...",
+            "cancel": "إلغاء",
+            "responseBody": "المحتوى",
+            "status": "الحالة",
+            "time": "الوقت",
+            "back": "رجوع",
+            "save": "حفظ",
+            "escapeHint": "اضغط مفتاح ESC للخروج",
+            "tabs": {
+                "parameters": "المعلمات",
+                "headers": "الرؤوس",
+                "auth": "المصادقة",
+                "body": "المحتوى"
+            },
+            "auth": {
+                "noAuth": "بدون مصادقة",
+                "basicAuth": "مصادقة أساسية",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "رمز التفويض",
+                "implicit": "ضمني",
+                "passwordCredentials": "بيانات اعتماد كلمة مرور مالك المورد",
+                "clientCredentials": "بيانات اعتماد العميل"
+            },
+            "clientAuthentication": {
+                "label": "مصادقة العميل",
+                "headers": "إرسال بيانات الاعتماد في الرؤوس",
+                "body": "إرسال بيانات الاعتماد في المحتوى"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "أدخل كلمات مفتاحية للتصفية",
+            "newApi": "API جديد",
+            "newFile": "ملف جديد",
+            "newFolder": "مجلد جديد",
+            "openInFileExplorer": "فتح في مستكشف الملفات",
+            "delete": "حذف",
+            "rename": "إعادة تسمية",
+            "duplicate": "تكرار",
+            "shareOnCommunity": "مشاركة في المجتمع"
+        },
+        "tabs": {
+            "newTab": "تبويب جديد",
+            "closeAll": "إغلاق الكل",
+            "closeOthers": "إغلاق الآخرين"
+        },
+        "common": {
+            "close": "إغلاق",
+            "export": "تصدير",
+            "import": "استيراد",
+            "clear": "مسح",
+            "remove": "إزالة",
+            "selectValue": "اختر قيمة أو أدخلها"
+        },
+        "layout": {
+            "agentFirst": "الوكيل أولًا",
+            "contentFirst": "المحتوى أولًا"
+        },
+        "menu": {
+            "aboutClover": "حول Clover",
+            "closeFolder": "إغلاق المجلد",
+            "community": "المجتمع",
+            "file": "ملف",
+            "help": "مساعدة",
+            "home": "الرئيسية",
+            "importApi": "استيراد API",
+            "knowledgeBase": "قاعدة المعرفة",
+            "mcpServers": "خوادم MCP",
+            "newFile": "ملف جديد",
+            "openFile": "فتح ملف",
+            "openFolder": "فتح مجلد",
+            "profile": "الملف الشخصي",
+            "search": "بحث",
+            "settings": "الإعدادات",
+            "shareFeedback": "مشاركة الملاحظات",
+            "signIn": "تسجيل الدخول",
+            "signOut": "تسجيل الخروج",
+            "skills": "المهارات",
+            "terminal": "الطرفية",
+            "view": "عرض"
+        },
+        "notifications": {
+            "empty": "لا توجد إشعارات",
+            "title": "الإشعارات"
+        },
+        "overview": {
+            "title": "نظرة عامة"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "قاعدة المعرفة · نسبة التطابق {{hitRate}} · {{count}} عمليات بحث"
+        },
+        "sidebar": {
+            "collapse": "طي الشريط الجانبي",
+            "expand": "توسيع الشريط الجانبي",
+            "indexingDocuments": "فهرسة المستندات"
+        },
+        "status": {
+            "forking": "جارٍ التفريع...",
+            "label": "الحالة",
+            "saving": "جارٍ الحفظ..."
+        }
     },
     "settings": {
         "language": {
             "label": "اللغة",
-            "description": "تغيير لغة عرض التطبيق"
+            "description": "تغيير لغة العرض"
+        },
+        "categories": {
+            "advanced": "متقدم",
+            "appearance": "المظهر",
+            "general": "عام"
+        },
+        "advanced": {
+            "title": "إعدادات متقدمة"
+        },
+        "common": {
+            "back": "رجوع",
+            "cancel": "إلغاء",
+            "delete": "حذف",
+            "ok": "موافق",
+            "resetDefaults": "إعادة التعيين إلى الإعدادات الافتراضية",
+            "resetTextSettings": "إعادة تعيين إعدادات نص {{section}} إلى الافتراضي"
+        },
+        "confirm": {
+            "deleteTheme": "هل تريد حذف \"{{name}}\" من مكتبة السمات؟",
+            "deleteAgent": "هل تريد حذف \"{{name}}\"؟ ستتم إزالة تهيئته من ~/.clover/acp.json.",
+            "uninstallAgent": "هل تريد إلغاء تثبيت \"{{name}}\"؟ ستتم إزالة تهيئته من ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "إعدادات عامة",
+            "serverUrl": {
+                "label": "عنوان URL للخادم",
+                "description": "عنوان URL للاتصال بخادم محلي أو بعيد"
+            },
+            "connect": "اتصال",
+            "disconnect": "قطع الاتصال",
+            "serverStatus": {
+                "label": "حالة الخادم",
+                "description": "حالة اتصال الخادم المحلي أو البعيد"
+            },
+            "status": {
+                "connected": "متصل",
+                "disconnected": "غير متصل",
+                "checking": "جارٍ التحقق..."
+            },
+            "testing": "جارٍ الاختبار...",
+            "testConnection": "اختبار الاتصال",
+            "autoRefresh": {
+                "label": "التحديث التلقائي",
+                "description": "تحديث الملفات المفتوحة تلقائيًا عند اكتشاف التغييرات"
+            },
+            "notificationDuration": {
+                "label": "الإغلاق التلقائي للإشعارات",
+                "description": "المدة بالثواني قبل اختفاء الإشعارات تلقائيًا (0 = أبدًا)"
+            }
+        },
+        "agents": {
+            "label": "الوكلاء",
+            "description": "وكلاء ACP الذين يهيئهم الخادم المحلي مسبقًا",
+            "addAgent": "+ إضافة وكيل",
+            "installFromRegistry": "+ التثبيت من ACP Registry...",
+            "installFromRegistryDescription": "تثبيت وكيل من ACP Registry",
+            "addFromDisk": "+ إضافة وكيل من القرص...",
+            "addFromDiskDescription": "إضافة وكيل محلي من نظام الملفات",
+            "version": "الإصدار {{version}}",
+            "cli": "CLI",
+            "notInstalled": "غير مثبت",
+            "removeConfiguration": "إزالة تهيئة هذا الوكيل من ~/.clover/acp.json",
+            "editConfiguration": "تعديل مسار الملف التنفيذي والوسائط لهذا الوكيل",
+            "uninstalling": "جارٍ إلغاء التثبيت",
+            "uninstall": "إلغاء التثبيت",
+            "checking": "جارٍ التحقق...",
+            "checkNow": "التحقق الآن",
+            "loading": "جارٍ تحميل الوكلاء...",
+            "noneAvailable": "لا يتوفر أي وكيل",
+            "status": {
+                "connected": "متصل",
+                "starting": "جارٍ البدء...",
+                "unavailable": "غير متاح",
+                "offline": "غير متصل",
+                "available": "متاح",
+                "checking": "جارٍ التحقق..."
+            }
+        },
+        "appearance": {
+            "title": "المظهر"
+        },
+        "theme": {
+            "title": "السمة",
+            "currentTheme": "السمة الحالية:",
+            "currentThemeDescription": "السمة المطبقة حاليًا على التطبيق",
+            "library": "مكتبة السمات",
+            "generateWithAi": "+ إنشاء سمات باستخدام الذكاء الاصطناعي",
+            "libraryDescription": "إعدادات مسبقة مدمجة وسمات حفظتها من المولّد. انقر على سمة لمعاينتها وتطبيقها",
+            "emptyLibrary": "لا توجد سمات محفوظة بعد. أنشئ سمة وانقر على «إضافة إلى مكتبة السمات» لحفظها هنا.",
+            "preview": "معاينة {{name}}",
+            "deleteNamed": "حذف {{name}}",
+            "delete": "حذف السمة",
+            "previous": "السمة السابقة",
+            "next": "السمة التالية",
+            "welcome": "ترحيب",
+            "chat": "الدردشة",
+            "apply": "تطبيق"
+        },
+        "themeGroups": {
+            "builtIn": "مدمج"
+        },
+        "themeNames": {
+            "light": "فاتح",
+            "dark": "داكن",
+            "custom": "سمة مخصصة"
+        },
+        "themeCategories": {
+            "cartoon": "رسوم متحركة",
+            "anime": "أنمي",
+            "dominant": "جريء",
+            "anime-2d": "أنمي ثنائي الأبعاد",
+            "solid": "صلب",
+            "guofeng": "صيني كلاسيكي",
+            "clear": "واضح",
+            "aesthetic": "جمالي",
+            "inspiring": "تحفيزي",
+            "individual": "طابع جريء",
+            "scenery": "مناظر طبيعية",
+            "fresh": "منعش",
+            "animal": "حيوانات",
+            "art": "الفن والتصميم",
+            "car": "سيارات",
+            "color": "ألوان",
+            "entertainment": "ترفيه",
+            "game": "ألعاب",
+            "nature": "الطبيعة والمناظر",
+            "other": "أخرى"
+        },
+        "editor": {
+            "title": "المحرر",
+            "fontFamily": {
+                "label": "عائلة خط الواجهة",
+                "description": "الخط المستخدم في واجهة التطبيق"
+            },
+            "fontSize": {
+                "label": "حجم خط الواجهة",
+                "description": "حجم الخط الأساسي للواجهة (px)"
+            },
+            "lineHeight": {
+                "label": "ارتفاع السطر",
+                "description": "مضاعف ارتفاع السطر لمحتوى النص"
+            }
+        },
+        "terminal": {
+            "title": "الطرفية",
+            "fontFamily": {
+                "label": "عائلة خط الطرفية",
+                "description": "الخط المستخدم في الطرفية المدمجة"
+            },
+            "fontSize": {
+                "label": "حجم خط الطرفية",
+                "description": "حجم الخط في الطرفية المدمجة (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "تم تطبيق «{{theme}}»",
+            "themeDeleted": "تم حذف «{{theme}}»",
+            "editorDefaultsRestored": "تمت استعادة إعدادات نص المحرر إلى الإعدادات الافتراضية",
+            "terminalDefaultsRestored": "تمت استعادة إعدادات نص الطرفية إلى الإعدادات الافتراضية",
+            "serverConnected": "تم الاتصال بـ {{url}}",
+            "serverConnectedLocal": "متصل",
+            "serverDisconnected": "تم قطع الاتصال",
+            "languageChangeFailed": "تعذر تغيير اللغة: {{detail}}",
+            "agentUninstalled": "تم إلغاء تثبيت «{{name}}»",
+            "agentUninstallFailed": "فشل إلغاء التثبيت: {{detail}}",
+            "agentInstalled": "تم تثبيت «{{name}}»",
+            "agentInstallFailed": "فشل التثبيت: {{detail}}",
+            "agentDeleted": "تم حذف «{{name}}»",
+            "agentDeleteFailed": "فشل الحذف: {{detail}}",
+            "agentUpdated": "تم تحديث «{{name}}»",
+            "agentUpdateFailed": "فشل التحديث: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "البحث في الجلسات",
+            "newTask": "مهمة جديدة",
+            "remoteServer": "خادم بعيد",
+            "remoteBadge": "بعيد",
+            "tasks": "المهام ({{count}})",
+            "untitled": "بلا عنوان",
+            "deleteTask": "حذف المهمة",
+            "projects": "المشاريع",
+            "addProject": "إضافة مشروع",
+            "moreActions": "إجراءات إضافية",
+            "untitledSession": "جلسة بلا عنوان",
+            "loadSession": "تحميل الجلسة",
+            "resumeSession": "استئناف الجلسة",
+            "deleteSession": "حذف الجلسة",
+            "expandProject": "توسيع المشروع",
+            "collapseProject": "طي المشروع",
+            "multiAgentCollaboration": "تعاون متعدد الوكلاء",
+            "deleteProject": "حذف المشروع",
+            "sessions": "الجلسات",
+            "noSessions": "لا توجد جلسات",
+            "backToSessions": "العودة إلى الجلسات",
+            "closeChat": "إغلاق الدردشة",
+            "overview": "نظرة عامة",
+            "skills": "المهارات",
+            "mcpServers": "خوادم MCP",
+            "connectToServer": "الاتصال بخادم محلي أو بعيد",
+            "connectedToServer": "متصل بـ {{url}}",
+            "knowledgeBase": "قاعدة المعرفة",
+            "knowledgeBaseSummary": "قاعدة المعرفة · معدل المطابقة {{hitRate}} · {{count}} عمليات بحث",
+            "confirmDeleteSession": "هل أنت متأكد من حذف هذه الجلسة؟",
+            "confirmDeleteTask": "هل أنت متأكد من حذف هذه المهمة؟",
+            "confirmDeleteProject": "حذف المشروع \"{{name}}\"؟",
+            "failedToAddProject": "تعذرت إضافة المشروع: {{detail}}",
+            "failedToLoadSession": "تعذر تحميل الجلسة",
+            "failedToResumeSession": "تعذر استئناف الجلسة",
+            "unknownError": "خطأ غير معروف"
+        },
+        "content": {
+            "workspace": "مساحة العمل",
+            "overview": "نظرة عامة",
+            "openFolder": "فتح مجلد",
+            "openFile": "فتح ملف",
+            "openTerminal": "فتح الطرفية",
+            "openChat": "فتح الدردشة",
+            "start": "بدء",
+            "recent": "الأخيرة",
+            "more": "المزيد…",
+            "welcomeTagline": "أنجز في النور",
+            "walkthroughs": "الجولات التعريفية",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "فتح مجلد",
+                    "description": "تصفح مجلدًا محليًا وابدأ بتحرير ملفاته."
+                },
+                "chat": {
+                    "title": "اسأل الوكيل",
+                    "description": "تحدث مع الوكيل لإنشاء الشيفرة وإعادة هيكلتها وشرحها."
+                },
+                "terminal": {
+                    "title": "فتح طرفية",
+                    "description": "نفّذ الأوامر في shell، بدءًا من مجلدك الرئيسي."
+                }
+            },
+            "empty": {
+                "title": "لم يتم فتح مجلد/ملف",
+                "description": "لم تفتح مجلدًا أو ملفًا بعد.",
+                "browseHint": "انقر للتصفح وتحديد مجلد أو ملف محلي.",
+                "projectHint": "اختر مشروعًا في لوحة الوكيل لتصفح ملفاته هنا."
+            },
+            "fork": "تفرّع",
+            "collapseAll": "طي الكل",
+            "shareOnCommunity": "مشاركة في المجتمع",
+            "confirmShare": "هل أنت متأكد من المشاركة في المجتمع؟",
+            "share": "مشاركة",
+            "duplicateEntry": "إدخال مكرر",
+            "duplicateEntryDescription": "تركيبة الاسم واسم المستخدم هذه موجودة بالفعل. هل تريد الانتقال إلى المشروع الموجود؟",
+            "jumpToProject": "الانتقال إلى المشروع",
+            "selectSaveLocation": "تحديد موقع الحفظ",
+            "selectSaveLocationDescription": "يرجى تحديد مجلد في الشجرة أدناه لحفظ الملفات/المجلدات المستوردة.",
+            "saveHere": "حفظ هنا",
+            "search": "بحث",
+            "searchKeywords": "أدخل كلمات مفتاحية",
+            "plugins": "الإضافات",
+            "underDevelopment": "هذه الميزة قيد التطوير.",
+            "hideAgent": "إخفاء الوكيل",
+            "showAgent": "إظهار الوكيل",
+            "newTab": "علامة تبويب جديدة",
+            "noTabsOpen": "لا توجد علامات تبويب مفتوحة",
+            "untitledFile": "بلا عنوان",
+            "binaryFileNotLoaded": "ملف ثنائي - لم يتم تحميل المحتوى",
+            "confirmDeleteProject": "هل أنت متأكد من حذف هذا المشروع؟ لا يمكن التراجع عن هذا الإجراء.",
+            "notifications": {
+                "localFileAccessUnavailable": "الوصول إلى نظام الملفات المحلي غير متاح. قم بتكوين عنوان URL للخادم في الإعدادات.",
+                "projectFilesUpdated": "تم تحديث ملفات المشروع",
+                "forkSuccessful": "تم التفرّع بنجاح",
+                "forkFailed": "فشل التفرّع",
+                "saveFailed": "فشل الحفظ",
+                "saveError": "حدث خطأ أثناء الحفظ.",
+                "noProjectToDelete": "لا يوجد مشروع لحذفه",
+                "projectDeleted": "تم حذف المشروع بنجاح",
+                "projectDeleteFailed": "تعذر حذف المشروع",
+                "folderOpenedNotAdded": "تم فتح المجلد، لكن تعذرت إضافته إلى قائمة مشاريع الوكيل: {{detail}}",
+                "unknownError": "خطأ غير معروف",
+                "openFolderFailed": "تعذر فتح المجلد",
+                "openFileFailed": "تعذر فتح الملف",
+                "noReadPermission": "لا توجد صلاحية قراءة لهذا الملف. يرجى منح الصلاحية لعرض محتواه.",
+                "selectFolderLocation": "يرجى تحديد موقع مجلد للحفظ.",
+                "locationUnavailable": "الموقع المحدد لم يعد متاحًا.",
+                "selectFolder": "يرجى تحديد مجلد لحفظ الملفات.",
+                "fileSavedLocally": "تم حفظ الملف محليًا",
+                "fileSaveFailed": "تعذّر الحفظ: {{detail}}",
+                "fileSavedToServer": "تم حفظ الملف على الخادم بنجاح",
+                "fileSaveToServerFailed": "تعذّر حفظ الملف: {{detail}}",
+                "deleted": "تم الحذف: {{name}}",
+                "deleteFailed": "تعذّر الحذف: {{detail}}",
+                "created": "تم الإنشاء: {{name}}",
+                "createFailed": "تعذّر الإنشاء: {{detail}}",
+                "externalFileUpdated": "تغيّر الملف من خارج التطبيق. تم تحديث المحتوى."
+            }
+        },
+        "overview": {
+            "session": "الجلسة",
+            "agent": "الوكيل",
+            "modelMode": "النموذج / الوضع",
+            "project": "المشروع",
+            "activity": "النشاط",
+            "tokensAndPlan": "الرموز والخطة",
+            "modeValue": "الوضع: {{mode}}",
+            "status": {
+                "error": "خطأ",
+                "connecting": "جارٍ الاتصال",
+                "connected": "متصل",
+                "agentOffline": "الوكيل غير متصل",
+                "disconnected": "غير متصل",
+                "idle": "خامل"
+            },
+            "noProject": "لا يوجد مشروع",
+            "processing": "الوكيل يعمل…",
+            "messageCountOne": "{{count}} رسالة",
+            "messageCountOther": "{{count}} رسائل",
+            "noMessagesYet": "لا توجد رسائل بعد",
+            "activeJustNow": "نشط الآن",
+            "activeAgo": "نشط منذ {{relative}}",
+            "tokensValue": "{{count}} رمز",
+            "planProgress": "خطوات الخطة المنجزة: {{done}}/{{total}}",
+            "noUsageYet": "لا يوجد استخدام بعد",
+            "inputOutput": "↑ {{input}} إدخال · ↓ {{output}} إخراج",
+            "relativeTime": {
+                "justNow": "الآن",
+                "minutes": "{{count}} د",
+                "hours": "{{count}} س",
+                "days": "{{count}} ي"
+            },
+            "projectType": {
+                "project": "مشروع",
+                "task": "مهمة"
+            }
+        }
+    },
+    "profile": {
+        "back": "رجوع",
+        "avatarAlt": "الصورة الرمزية",
+        "user": "المستخدم",
+        "notSignedIn": "لم يتم تسجيل الدخول",
+        "categories": {
+            "profile": "الملف الشخصي",
+            "overview": "نظرة عامة",
+            "activity": "النشاط",
+            "account": "الحساب"
+        },
+        "profile": {
+            "title": "الملف الشخصي",
+            "username": "اسم المستخدم",
+            "email": "البريد الإلكتروني",
+            "phone": "الهاتف",
+            "userId": "معرّف المستخدم",
+            "memberSince": "عضو منذ",
+            "signInToView": "سجّل الدخول لعرض تفاصيل ملفك الشخصي."
+        },
+        "overview": {
+            "title": "نظرة عامة",
+            "connectedServers": "الخوادم المتصلة",
+            "authStatus": "حالة المصادقة",
+            "signedIn": "تم تسجيل الدخول",
+            "guest": "ضيف"
+        },
+        "activity": {
+            "title": "النشاط",
+            "comingSoon": "تتبع النشاط قريبًا",
+            "description": "سترى هنا الملفات التي عُدّلت مؤخرًا، واستدعاءات API، وجلسات الطرفية."
+        },
+        "account": {
+            "title": "الحساب",
+            "signedIn": "تم تسجيل الدخول",
+            "signOut": "تسجيل الخروج",
+            "notSignedIn": "لم تسجّل الدخول."
+        },
+        "notifications": {
+            "signedOut": "تم تسجيل الخروج بنجاح"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "كيف يمكنني مساعدتك اليوم؟",
+            "toggleEditor": "تبديل المحرر",
+            "overview": "نظرة عامة",
+            "recent": "الأخيرة",
+            "untitledSession": "جلسة بدون عنوان",
+            "sessionFallback": "الجلسة {{id}}",
+            "tabs": {
+                "working": "العمل",
+                "coding": "البرمجة",
+                "design": "التصميم"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "التوثيق",
+                    "prompt": "ساعدني في كتابة وثائق تقنية لمشروعي. اسألني أولًا عن أي جزء من قاعدة الشيفرة أو الميزة التي أريد توثيقها، ثم صِغها بصيغة Markdown."
+                },
+                "financialServices": {
+                    "label": "الخدمات المالية",
+                    "prompt": "ساعدني في إنشاء ميزة خدمات مالية (مثل إعداد الميزانية أو الفوترة أو تقارير المدفوعات). اسألني عن نموذج البيانات والحسابات التي يجب البدء منها."
+                },
+                "visualization": {
+                    "label": "التصور",
+                    "prompt": "ساعدني في تصور البيانات في مشروعي. اسأل عن مجموعة البيانات أو المقياس الذي أريد رسمه وشكله (شريطي، خطي، دائري، جدولي)، ثم اقترح التنفيذ."
+                },
+                "personalWorkspace": {
+                    "label": "مساحة عمل شخصية",
+                    "prompt": "ساعدني في إعداد مساحة عمل شخصية للملاحظات والمهام في هذا المشروع. اسألني عن البنية والميزات التي يجب البدء بها."
+                },
+                "fixBug": {
+                    "label": "إصلاح خطأ",
+                    "prompt": "لدي خطأ يجب إصلاحه. اطلب مني رسالة الخطأ أو خطوات إعادة الإنتاج، ثم حدّد السبب في قاعدة الشيفرة واقترح إصلاحًا بسيطًا."
+                },
+                "writeTests": {
+                    "label": "كتابة اختبارات",
+                    "prompt": "ساعدني في إضافة اختبارات للشيفرة الحالية. اسأل عن الوحدة أو الدالة التي يجب تغطيتها أولًا، ثم اكتب الاختبارات وفقًا لأعراف هذا المشروع."
+                },
+                "refactor": {
+                    "label": "إعادة هيكلة الشيفرة",
+                    "prompt": "ساعدني في إعادة هيكلة جزء من قاعدة الشيفرة هذه. اسأل عن الملف أو المجال الذي يجب التركيز عليه وما الهدف (الوضوح، الأداء، البنية)، ثم اقترح خطوات تدريجية."
+                },
+                "reviewChanges": {
+                    "label": "مراجعة التغييرات",
+                    "prompt": "راجع التغييرات الحالية في هذا المستودع من حيث الصحة والأسلوب. اسأل إذا كان ينبغي التركيز على ملف أو ميزة محددة، ثم أبلغ عن المشكلات مع مراجع الملفات."
+                },
+                "generateTheme": {
+                    "label": "إنشاء سمة"
+                },
+                "landingPage": {
+                    "label": "صفحة هبوط",
+                    "prompt": "ساعدني في تصميم وإنشاء صفحة هبوط لمنتجي. اسأل عن المنتج والجمهور والأقسام المطلوبة، ثم اقترح تخطيطًا قبل التنفيذ."
+                },
+                "dashboard": {
+                    "label": "لوحة معلومات",
+                    "prompt": "ساعدني في تصميم واجهة لوحة معلومات. اسأل عن المقاييس التي يجب عرضها والمستخدمين المعنيين، ثم اقترح تخطيط عناصر الواجهة ونفّذه."
+                },
+                "colorSystem": {
+                    "label": "نظام ألوان",
+                    "prompt": "ساعدني في إنشاء نظام ألوان لهذه الواجهة. اسأل عن المزاج وألوان العلامة التجارية الحالية، ثم أنشئ رموز ألوان دلالية بتباين يسهل الوصول إليه."
+                },
+                "typography": {
+                    "label": "الطباعة",
+                    "prompt": "ساعدني في تحديد مقياس طباعة لهذا المشروع. اسأل عن الأنظمة الأساسية وكثافة المحتوى، ثم اقترح أحجام الخطوط وأوزانها وارتفاعات الأسطر."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "صف ما تريد إنشاءه",
+            "themePlaceholder": "صف نمطًا أو جوًا — مثل سماء اللافندر، محيط داكن، سايبربانك",
+            "skill": "مهارة",
+            "client": "العميل",
+            "serverCount": "{{count}} خوادم",
+            "dismiss": "تجاهل",
+            "agentDisconnected": "انقطع اتصال الوكيل. سيؤدي الإرسال إلى إعادة الاتصال تلقائيًا واستئناف المحادثة.",
+            "noMatchingCommands": "لا توجد أوامر مطابقة",
+            "linkNamePlaceholder": "الاسم (اختياري)",
+            "linkUriPlaceholder": "URI file:/// أو https://",
+            "add": "إضافة",
+            "cancel": "إلغاء",
+            "remove": "إزالة",
+            "themeGenerator": "مولّد السمات",
+            "exitThemeGenerator": "الخروج من مولّد السمات",
+            "browseChips": "تصفح مكتبة شرائح الأنماط الكاملة",
+            "chipsLibrary": "مكتبة الشرائح",
+            "attach": "إرفاق",
+            "addLink": "إضافة رابط",
+            "agent": "الوكيل",
+            "installFromRegistry": "التثبيت من ACP Registry",
+            "installFromRegistryDescription": "ثبّت وكيلًا من ACP Registry",
+            "addAgentFromDisk": "إضافة وكيل من القرص",
+            "addAgentFromDiskDescription": "إضافة وكيل محلي من نظام الملفات",
+            "mcpServers": "خوادم MCP",
+            "noMcpServers": "لا توجد خوادم MCP مهيأة",
+            "settings": "الإعدادات",
+            "project": "المشروع",
+            "selectProject": "اختيار مشروع",
+            "openLocalFolder": "فتح مجلد محلي",
+            "clearWorkspace": "مسح مساحة العمل",
+            "all": "الكل",
+            "themeSeeds": {
+                "lavender-sky": "سماء اللافندر",
+                "dark-ocean": "محيط داكن",
+                "cyberpunk-neon": "نيون سايبربانك",
+                "forest-calm": "هدوء الغابة",
+                "sunset-beach": "شاطئ الغروب",
+                "nordic-minimal": "بساطة نوردية"
+            },
+            "themeCategories": {
+                "cartoon": "كرتون",
+                "anime": "أنيمي",
+                "dominant": "جريء",
+                "anime-2d": "أنيمي ثنائي الأبعاد",
+                "solid": "سادة",
+                "guofeng": "صيني كلاسيكي",
+                "clear": "نقي",
+                "aesthetic": "جمالي",
+                "inspiring": "تحفيزي",
+                "individual": "جسور",
+                "scenery": "مشاهد طبيعية",
+                "fresh": "منعش",
+                "animal": "حيوانات",
+                "art": "الفن والتصميم",
+                "car": "سيارات",
+                "color": "ألوان",
+                "entertainment": "ترفيه",
+                "game": "ألعاب",
+                "nature": "الطبيعة والمناظر",
+                "other": "أخرى"
+            },
+            "themeChips": {
+                "super-cartoon": "كرتون خارق",
+                "energetic-anime": "أنيمي مفعم بالطاقة",
+                "royal-black-gold": "أسود وذهبي ملكي",
+                "kawaii-anime": "أنيمي كاواي",
+                "minimal-solid": "بسيط سادة",
+                "ink-wash-classic": "رسم الحبر الكلاسيكي",
+                "imperial-cinnabar": "زنجفر إمبراطوري",
+                "translucent-blue-white": "أزرق وأبيض شفاف",
+                "dreamy-aesthetic": "جمالية حالمة",
+                "motivation-orange": "برتقالي تحفيزي",
+                "edgy-black": "أسود جسور",
+                "landscape-scroll": "لفيفة مناظر",
+                "mint-breeze": "نسيم النعناع",
+                "jungle-animals": "حيوانات الأدغال",
+                "pet-companions": "رفاق الحيوانات الأليفة",
+                "bauhaus": "باوهاوس",
+                "mondrian": "موندريان",
+                "sports-car-metal": "معدن سيارة رياضية",
+                "rainbow-gradient": "تدرج قوس قزح",
+                "morandi-grey": "رمادي موراندي",
+                "showtime-neon": "نيون العرض",
+                "esports-rgb": "RGB للرياضات الإلكترونية",
+                "pixel-retro": "بكسل ريترو",
+                "misty-forest": "غابة ضبابية",
+                "sunset-coast": "ساحل الغروب",
+                "vintage-film": "فيلم عتيق",
+                "future-tech": "تقنية مستقبلية"
+            },
+            "errors": {
+                "unknown": "خطأ غير معروف",
+                "projectAddFailed": "تعذّرت إضافة المشروع: {{error}}",
+                "fileTooLarge": "\"{{name}}\" يتجاوز حد الحجم 10MB",
+                "fileAttachFailed": "تعذّر إرفاق «{{name}}»",
+                "unsupportedImage": "لا يدعم الوكيل محتوى الصور",
+                "unsupportedAudio": "لا يدعم الوكيل المحتوى الصوتي",
+                "unsupportedResources": "لا يدعم الوكيل الموارد المضمّنة"
+            },
+            "notifications": {
+                "agentUpdated": "تم تحديث «{{name}}»",
+                "agentUpdateFailed": "فشل التحديث: {{error}}",
+                "agentInstalled": "تم تثبيت «{{name}}»",
+                "agentInstallFailed": "فشل تثبيت «{{name}}»",
+                "agentInstallError": "فشل التثبيت: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "تم طي جميع الخطوات",
+            "allStepsExpanded": "تم توسيع جميع الخطوات",
+            "interrupted": "تمت المقاطعة",
+            "fileChanged": "تغيّر {{count}} ملف",
+            "filesChanged": "تم تغيير {{count}} من الملفات",
+            "unmodifiedLine": "{{count}} سطر غير معدّل",
+            "unmodifiedLines": "{{count}} أسطر غير معدّلة",
+            "clickToEnlarge": "انقر للتكبير",
+            "enlargeImage": "تكبير الصورة",
+            "image": "صورة",
+            "download": "تنزيل",
+            "scrollToBottom": "التمرير إلى الأسفل",
+            "tasksCompleted": "اكتملت {{done}} من أصل {{total}} مهمة",
+            "questionsCancelled": "أُلغيت الأسئلة",
+            "questionsAnswered": "تمت الإجابة عن الأسئلة",
+            "searchCompleted": "اكتمل البحث",
+            "searchMatches": "{{count}}{{suffix}} من النتائج المطابقة",
+            "searchFailed": "فشل البحث",
+            "shell": "Shell",
+            "exploredWithRead": "استُكشف بقراءة واحدة",
+            "read": "قراءة",
+            "file": "ملف",
+            "imagePreview": "معاينة الصورة",
+            "close": "إغلاق",
+            "closeImagePreview": "إغلاق معاينة الصورة",
+            "status": {
+                "waiting": "قيد الانتظار",
+                "inProgress": "قيد التنفيذ",
+                "completed": "مكتمل",
+                "failed": "فشل",
+                "unknown": "غير معروف"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} أسئلة",
+            "selectAnswer": "اختر إجابة",
+            "customAnswer": "اكتب إجابتك الخاصة",
+            "answerPlaceholder": "اكتب إجابتك...",
+            "ignore": "تجاهل",
+            "next": "التالي",
+            "submit": "إرسال"
+        },
+        "permission": {
+            "title": "الإذن مطلوب",
+            "toolExecution": "تنفيذ الأداة",
+            "toolId": "ID",
+            "description": "يريد الوكيل تنفيذ أداة تتطلب إذنك.",
+            "cancel": "إلغاء"
+        },
+        "plan": {
+            "title": "خطة التنفيذ",
+            "priority": {
+                "high": "عالية",
+                "medium": "متوسطة",
+                "low": "منخفضة"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "التعاون متعدد الوكلاء",
+        "close": "إغلاق",
+        "dismiss": "تجاهل",
+        "configureTitle": "تكوين جلسات التعاون",
+        "intro": "الجلسة هي المفتاح الأساسي: كل جلسة مشارك مستقل يمكن ربطه بأي تنفيذ للوكيل، ويمكن مشاركة الوكيل نفسه بين عدة جلسات. لكل جلسة دورها ومسؤولياتها. يمكن تعيين جلسة كمنسّق، يستقبل كل رسالة أولاً ويقرر أي جلسة ترد.",
+        "sessionNumber": "الجلسة {{id}}",
+        "selectAgent": "اختر الوكيل",
+        "roleOptional": "الدور (اختياري)",
+        "responsibilitiesPlaceholder": "المسؤوليات، مثل العثور على مخاطر الأمان ومشكلات الأداء",
+        "orchestrator": "المنسّق",
+        "orchestratorDescription": "تستقبل هذه الجلسة كل رسالة أولاً وتقرر أي جلسة ترد",
+        "removeSession": "إزالة هذه الجلسة",
+        "noSessions": "لا توجد جلسات بعد. انقر على «+ إضافة جلسة» أدناه.",
+        "filterAgents": "التصفية حسب الاسم أو id…",
+        "available": "متاح",
+        "unavailable": "غير متاح",
+        "cannotSelect": "{{status}} — لا يمكن اختياره",
+        "noAgentsMatch": "لا يوجد وكلاء يطابقون «{{query}}»",
+        "addSession": "إضافة جلسة",
+        "refresh": "تحديث",
+        "creatingSpace": "جارٍ إنشاء المساحة…",
+        "createSpace": "إنشاء مساحة تعاون",
+        "sessions": "الجلسات",
+        "sessionSettings": "إعدادات وضع الجلسة / النموذج",
+        "orchestration": "التنسيق",
+        "fixedOrder": "ترتيب ثابت",
+        "orchestratorDecides": "المنسّق يقرر",
+        "maxTurns": "الحد الأقصى للجولات",
+        "executionOrder": "ترتيب التنفيذ",
+        "moveUp": "تحريك للأعلى",
+        "moveDown": "تحريك للأسفل",
+        "subTaskPrompt": "موجّه المهمة الفرعية",
+        "byKeyword": "حسب الكلمة المفتاحية",
+        "deleteSubTask": "حذف المهمة الفرعية",
+        "addSubTask": "مهمة فرعية",
+        "aggregation": "التجميع",
+        "none": "لا شيء",
+        "concurrency": "التزامن",
+        "conflictResolution": "حل التعارض",
+        "firstCome": "الأولوية للأسبق",
+        "memberPriority": "أولوية العضو",
+        "random": "عشوائي",
+        "routing": "التوجيه",
+        "auto": "تلقائي",
+        "byRole": "حسب الدور",
+        "specificSession": "جلسة محددة",
+        "autoHint": "تلقائي = يقرر المنسّق → مطابقة الكلمات المفتاحية؛ عند التحديد، يتم التوجيه إلى الهدف المحدد أولاً",
+        "noConfigurableOptions": "لا توجد خيارات قابلة للتكوين",
+        "you": "أنت",
+        "session": "جلسة",
+        "turn": "الجولة {{turn}}",
+        "subTask": "المهمة الفرعية {{id}}",
+        "handedOffFrom": "تم التحويل من {{session}}",
+        "viewSessionConversation": "عرض المحادثة الكاملة لهذه الجلسة (بما في ذلك التفكير واستدعاءات الأدوات)",
+        "sessionDetails": "تفاصيل الجلسة",
+        "openSessionConversation": "افتح المحادثة الكاملة لهذه الجلسة",
+        "claimed": "تمت المطالبة",
+        "relinquished": "تم التخلي",
+        "emptyMessages": "أرسل طلبًا لبدء التعاون. يوجّهه المنسّق إلى إحدى الجلسات.",
+        "askSessions": "اسأل الجلسات…",
+        "stop": "إيقاف",
+        "send": "إرسال",
+        "modes": {
+            "single": "منفرد",
+            "pipeline": "تسلسلي",
+            "parallel": "متوازٍ",
+            "voluntary": "مطالبة طوعية"
+        },
+        "modeHints": {
+            "single": "يُوجّه طلب واحد إلى جلسة واحدة فقط؛ ويكتمل عند انتهائها",
+            "pipeline": "تتسلسل الجلسات في التسليم؛ ويتدفق الناتج مرحلة بمرحلة",
+            "parallel": "تتعامل الجلسات مع مهام فرعية مستقلة عن بعضها في آنٍ واحد",
+            "voluntary": "عند الاكتمال تُذاع النتيجة؛ وتقرر الجلسات المتبقية ما إذا كانت ستتولى المهمة"
+        },
+        "agentStatus": {
+            "connected": "متصل",
+            "starting": "جارٍ البدء...",
+            "available": "متاح",
+            "unknown": "الحالة غير معروفة",
+            "unavailable": "غير متاح",
+            "offline": "غير متصل"
+        },
+        "roles": {
+            "codeReview": "خبير مراجعة الكود",
+            "documentationWriter": "كاتب التوثيق",
+            "documentationReviewer": "مراجع التوثيق"
+        },
+        "responsibilities": {
+            "codeReview": "راجع تغييرات الكود للتأكد من صحتها وأمانها وأدائها: افحص الحالات الحدّية ومعالجة الأخطاء، وابحث عن العيوب المحتملة ومخاطر الأمان، وأشر إلى اختناقات الأداء، وقدّم اقتراحات إصلاح قابلة للتنفيذ مع أولويات.",
+            "documentationWriter": "اكتب التوثيق وحدّثه ليكون واضحًا ودقيقًا: نظّم البنية والتسلسل الهرمي للمعلومات، وأضف أمثلة الاستخدام وملاحظات الإعداد، وحافظ على اتساق المصطلحات وأسلوب الكتابة، وتأكد من بقاء التوثيق متزامنًا مع التنفيذ.",
+            "documentationReviewer": "راجع التوثيق للتأكد من دقته وقابلية قراءته: تحقق من مطابقة المحتوى للتنفيذ، ومن صحة خطوات إعادة الإنتاج والأمثلة واتساق المصطلحات، وأشر إلى المعلومات الناقصة مع اقتراحات محددة."
+        },
+        "errors": {
+            "createSpace": "تعذّر إنشاء مساحة التعاون",
+            "createSpaceStatus": "تعذّر إنشاء المساحة ({{status}})",
+            "updateConfig": "تعذّر تحديث {{config}}"
+        },
+        "detail": {
+            "copySessionId": "نسخ معرّف الجلسة: {{id}}",
+            "agent": "الوكيل {{id}}",
+            "loading": "جارٍ التحميل…",
+            "retry": "إعادة المحاولة",
+            "deferred": "دورة تعاون قيد التنفيذ. تم تأجيل التحميل التلقائي لمحفوظات هذه الجلسة لتجنب التعارض مع الطلب قيد التشغيل.",
+            "loadNow": "تحميل الآن",
+            "loadFailed": "تعذّر تحميل الجلسة",
+            "copyFailed": "تعذّر نسخ معرّف الجلسة إلى الحافظة."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "تفويض",
+            "username": "اسم المستخدم",
+            "password": "كلمة المرور",
+            "login": "تسجيل الدخول",
+            "signOut": "تسجيل الخروج"
+        },
+        "service": {
+            "addTitle": "إضافة خدمة",
+            "deleteTitle": "حذف الخدمة",
+            "resetTitle": "تأكيد إعادة تعيين الخدمة",
+            "name": "اسم الخدمة",
+            "namePlaceholder": "ServiceName",
+            "routeName": "اسم المسار",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "منفذ النشر",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "رابط النشر",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "رابط المواصفات",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "إضافة خدمة",
+            "deleteService": "حذف الخدمة",
+            "resetService": "إعادة تعيين الخدمة"
+        },
+        "server": {
+            "environment": "البيئة:",
+            "addTitle": "إضافة خادم",
+            "deleteTitle": "حذف الخادم",
+            "scheme": "المخطط",
+            "ip": "IP",
+            "port": "المنفذ",
+            "noServers": "لا توجد خوادم.",
+            "addServer": "إضافة خادم",
+            "deleteServer": "حذف الخادم"
+        },
+        "fileInput": {
+            "dropHint": "اسحب مجلدك أو ملفك وأفلته هنا",
+            "or": "أو",
+            "openFolder": "فتح مجلد",
+            "browseFiles": "استعراض الملفات",
+            "clearSelection": "مسح التحديد",
+            "noFileSelected": "لم يتم تحديد ملف",
+            "apiUnsupported": "واجهة File System Access API غير مدعومة في هذا المتصفح."
+        },
+        "privacy": {
+            "title": "تنبيه: اتصالك غير خاص، ولا يمكن جلب API.",
+            "description": "تعذّر على هذا الخادم إثبات أنه {{host}}؛ شهادة الأمان الخاصة به غير موثوقة من نظام التشغيل على جهازك. قد يكون السبب إعدادًا خاطئًا أو مهاجمًا يعترض اتصالك. انقر زر صفحة خطأ الخصوصية للمتابعة.",
+            "visitPage": "زيارة صفحة خطأ الخصوصية"
+        },
+        "preview": {
+            "previous": "المعاينة السابقة",
+            "next": "المعاينة التالية"
+        },
+        "rag": {
+            "searchResults": "نتائج البحث",
+            "hitCount": "{{count}} نتيجة",
+            "insertCitation": "إدراج الاستشهاد في المحادثة",
+            "cite": "استشهاد",
+            "relevanceFeedback": "ملاحظات الصلة",
+            "relevant": "هذه النتيجة ذات صلة",
+            "irrelevant": "هذه النتيجة غير ذات صلة",
+            "showFullText": "عرض النص الكامل",
+            "collapse": "طي",
+            "indexed": "تمت الفهرسة في قاعدة المعرفة",
+            "chunkCount": "{{count}} مقطع",
+            "documents": "مستندات قاعدة المعرفة",
+            "docCount": "{{count}} مستند",
+            "deleted": "تم الحذف من قاعدة المعرفة",
+            "documentNotFound": "المستند غير موجود في قاعدة المعرفة"
+        }
+    },
+    "common": {
+        "loading": "جارٍ التحميل…",
+        "loadingEllipsis": "جارٍ التحميل...",
+        "dismiss": "تجاهل",
+        "edit": "تعديل",
+        "delete": "حذف",
+        "view": "عرض",
+        "copy": "نسخ",
+        "open": "فتح",
+        "cancel": "إلغاء",
+        "confirm": "تأكيد",
+        "refresh": "تحديث",
+        "close": "إغلاق",
+        "export": "تصدير",
+        "import": "استيراد",
+        "clear": "مسح",
+        "remove": "إزالة",
+        "save": "حفظ"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "مصادر خوادم MCP",
+            "deprecated": "متقادم",
+            "deprecatedTitle": "إصدار هذا الخادم متقادم",
+            "installed": "مثبّت",
+            "installedTitle": "يوجد خادم محلي بهذا الاسم بالفعل",
+            "openProject": "فتح",
+            "openProjectPage": "فتح صفحة المشروع",
+            "officialRegistryLink": "سجل MCP الرسمي",
+            "type": "النوع",
+            "name": "الاسم",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "أحرف وأرقام وشرطات وشرطات سفلية فقط",
+            "description": "الوصف",
+            "descriptionPlaceholder": "ملخص اختياري",
+            "command": "الأمر",
+            "arguments": "الوسائط",
+            "commaSeparated": "مفصولة بفواصل.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "تم الإعداد",
+            "officialRegistry": "السجل الرسمي",
+            "addServer": "إضافة خادم",
+            "noServers": "لا توجد خوادم MCP مُهيّأة.",
+            "searchPlaceholder": "ابحث في السجل الرسمي (مثل filesystem)",
+            "searchAria": "البحث في سجل MCP الرسمي",
+            "loadingRegistry": "جارٍ تحميل سجل MCP الرسمي…",
+            "noRegistryServers": "لم يتم العثور على خوادم في السجل الرسمي.",
+            "editServer": "تعديل الخادم",
+            "confirmDelete": "هل أنت متأكد من حذف الخادم \"{{name}}\"؟",
+            "errors": {
+                "loadFailed": "تعذّر تحميل الخوادم",
+                "nameConflict": "\"{{name}}\" يتعارض مع اسم خادم موجود",
+                "cannotInstall": "\"{{name}}\" لا يمكن تثبيته محليًا (لا توجد حزمة قابلة للتشغيل أو نقل بعيد)",
+                "installFailed": "تعذّر تثبيت الخادم من السجل",
+                "nameRequired": "الاسم مطلوب",
+                "nameInvalid": "يمكن أن يحتوي الاسم على أحرف وأرقام وشرطات وشرطات سفلية فقط (بدون مسافات)",
+                "saveFailed": "تعذّر حفظ الخادم",
+                "deleteFailed": "تعذّر حذف الخادم"
+            }
+        },
+        "skill": {
+            "sourcesAria": "مصادر المهارات",
+            "filterPlaceholder": "تصفية المهارات حسب الاسم أو الوصف…",
+            "filterAria": "تصفية مهارات الكتالوج",
+            "loadingCatalogs": "جارٍ تحميل كتالوجات المهارات…",
+            "name": "الاسم",
+            "namePlaceholder": "my-skill",
+            "nameHint": "أحرف وأرقام وشرطات وشرطات سفلية فقط",
+            "description": "الوصف",
+            "descriptionPlaceholder": "ملخص اختياري",
+            "content": "المحتوى",
+            "contentPlaceholder": "نص التعليمات…",
+            "installed": "مثبّت",
+            "installedTitle": "توجد مهارة محلية بهذا الاسم بالفعل",
+            "configured": "تم الإعداد",
+            "httpCatalog": "كتالوج HTTP",
+            "addSkill": "إضافة مهارة",
+            "noSkills": "لا توجد مهارات بعد.",
+            "builtIn": "مضمّنة",
+            "editSkill": "تعديل المهارة",
+            "viewSkill": "عرض المهارة",
+            "confirmOverwrite": "المهارة \"{{name}}\" موجودة بالفعل. هل تريد استبدالها؟",
+            "confirmDelete": "هل أنت متأكد من حذف المهارة \"{{name}}\"؟",
+            "errors": {
+                "loadFailed": "تعذّر تحميل المهارات",
+                "catalogFailed": "تعذّر تحميل كتالوجات المهارات",
+                "installFailed": "تعذّر تثبيت المهارة",
+                "nameRequired": "الاسم مطلوب",
+                "nameInvalid": "يمكن أن يحتوي الاسم على أحرف وأرقام وشرطات وشرطات سفلية فقط (بدون مسافات)",
+                "contentRequired": "المحتوى مطلوب",
+                "saveFailed": "تعذّر حفظ المهارة",
+                "copyFailed": "تعذّر نسخ المهارة",
+                "deleteFailed": "تعذّر حذف المهارة"
+            }
+        },
+        "rag": {
+            "sectionsAria": "أقسام قاعدة معرفة RAG",
+            "errors": {
+                "unsupportedFiles": "نوع ملف غير مدعوم: {{files}}. المستندات النصية فقط."
+            },
+            "tabs": {
+                "knowledge": "قاعدة المعرفة",
+                "search": "بحث",
+                "evaluate": "تقييم",
+                "insights": "رؤى",
+                "agent": "وكيل"
+            },
+            "knowledge": {
+                "dropHint": "أفلت المستندات النصية هنا، أو",
+                "chooseFiles": "اختيار الملفات",
+                "unsupportedFormats": "ملفات PDF وDOCX غير مدعومة بعد.",
+                "write": "الكتابة إلى قاعدة المعرفة",
+                "indexedDocuments": "المستندات المفهرسة",
+                "empty": "قاعدة المعرفة فارغة."
+            },
+            "search": {
+                "query": "الاستعلام",
+                "queryPlaceholder": "عمّ تبحث؟",
+                "topK": "Top K",
+                "limitDocument": "التقييد بمستند (اختياري)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "الوكيل يبحث…",
+                "noMatches": "لا توجد مستندات مطابقة.",
+                "noResultsYet": "لا توجد نتائج بعد. نفّذ بحثًا لملء هذه القائمة."
+            },
+            "eval": {
+                "hitRate": "معدل التطابق",
+                "running": "جارٍ التشغيل…",
+                "noResult": "لا نتيجة",
+                "cited": "مُستشهد به",
+                "overall": "الإجمالي:",
+                "relevant": "ذو صلة",
+                "mixed": "مختلط",
+                "irrelevant": "غير ذي صلة",
+                "retrievals": "{{count}} من عمليات الاسترجاع",
+                "citedRate": "معدل الاستشهاد",
+                "proportionCited": "نسبة الاستشهاد",
+                "avgTopScore": "متوسط أعلى درجة",
+                "meanTopScore": "متوسط أعلى درجات الصلة",
+                "relevantRate": "معدل الصلة",
+                "rated": "{{count}} مُقيَّمة",
+                "history": "سجل الاسترجاع",
+                "empty": "لم تُسجَّل أي عمليات استرجاع بعد."
+            },
+            "insights": {
+                "searches": "عمليات البحث",
+                "noResultsCount": "{{count}} بلا نتائج",
+                "indexRuns": "عمليات الفهرسة",
+                "chunksCount": "{{count}} من المقاطع",
+                "avgLatency": "متوسط زمن الاستجابة",
+                "avgTopScore": "متوسط أعلى درجة",
+                "qualityRates": "معدلات الجودة",
+                "latency": "زمن الاستجابة",
+                "dispatchToResult": "الإرسال → النتيجة",
+                "recentOperations": "العمليات الأخيرة",
+                "noOperations": "لم تُسجَّل أي عمليات بعد."
+            },
+            "agent": {
+                "profile": "ملف تعريف وكيل RAG",
+                "notConfigured": "غير مُهيأ",
+                "newProfile": "ملف تعريف جديد",
+                "activeProfile": "ملف التعريف النشط",
+                "name": "الاسم",
+                "dataSources": "مصادر البيانات",
+                "reload": "إعادة تحميل",
+                "retrievalStrategy": "استراتيجية الاسترجاع",
+                "defaultTopK": "Top K الافتراضي",
+                "minScore": "الحد الأدنى للدرجة (0–1)",
+                "citationStyle": "نمط الاستشهاد",
+                "answerInstruction": "تعليمات الإجابة",
+                "allowedTools": "الأدوات المسموح بها",
+                "attachAutomatically": "الإرفاق تلقائيًا"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "اختيار مجلد",
+        "openFolder": "فتح مجلد",
+        "openFile": "فتح ملف",
+        "goUp": "الانتقال لأعلى",
+        "refresh": "تحديث",
+        "thisPc": "هذا الكمبيوتر",
+        "enterPath": "أدخل المسار...",
+        "treeView": "عرض الشجرة",
+        "iconView": "عرض الأيقونات",
+        "emptyFolder": "هذا المجلد فارغ",
+        "selected": "المحدد: {{path}}",
+        "localFiles": "الملفات المحلية"
+    },
+    "dialogs": {
+        "about": {
+            "version": "الإصدار {{version}}",
+            "description": "Clover مساحة عمل ذكاء اصطناعي متكاملة للمطورين، تجمع تحرير الشيفرة والتعاون مع الوكلاء واستخدام الأدوات في مساحة عمل واحدة.",
+            "license": "الترخيص",
+            "repository": "المستودع",
+            "checkUpdate": "التحقق من التحديثات",
+            "checking": "جارٍ التحقق…",
+            "upToDate": "أنت تستخدم أحدث إصدار",
+            "available": "الإصدار {{version}} متاح",
+            "download": "تنزيل",
+            "checkFailed": "فشل التحقق، يُرجى المحاولة لاحقًا"
+        },
+        "importProject": {
+            "title": "استيراد API",
+            "fromApiDefinition": "من تعريف API",
+            "fromLocal": "من المحلي",
+            "apiDefinitionInstruction": "الصق عنوان URL لتعريف OpenAPI 2.0 أو OpenAPI 3.0+ أو cURL في مربع الإدخال التالي.",
+            "apiDefinitionUrlPlaceholder": "أدخل عنوان URL لتعريف API لجلب بيانات API.",
+            "import": "استيراد",
+            "openFile": "فتح ملف:"
+        },
+        "addAgent": {
+            "addTitle": "إضافة وكيل من القرص",
+            "editTitle": "تعديل الوكيل (من القرص)",
+            "path": "مسار وكيل ACP",
+            "pathPlaceholder": "مسار الملف التنفيذي للوكيل أو shim",
+            "browse": "استعراض...",
+            "displayName": "اسم العرض",
+            "displayNamePlaceholder": "الافتراضي هو اسم الملف",
+            "arguments": "الوسائط",
+            "optional": "(اختياري)",
+            "argumentsPlaceholder": "مثال: --acp | -y @scope/pkg --acp | (اختياري)",
+            "argumentsHint": "اختياري. مفصولة بمسافات؛ ضع القيم التي تحتوي على مسافات بين علامات اقتباس.",
+            "environmentVariables": "متغيرات البيئة",
+            "environmentPlaceholder": "مثال: API_KEY=abc123, DEBUG=1 | (اختياري)",
+            "environmentHint": "اختياري. أزواج KEY=value مفصولة بفواصل؛ يتم الفصل عند أول علامة =.",
+            "deleteTitle": "حذف هذا الوكيل وإزالة تهيئته",
+            "saveChanges": "حفظ التغييرات",
+            "addButton": "إضافة وكيل"
+        },
+        "acpRegistry": {
+            "title": "التثبيت من سجل ACP",
+            "searchPlaceholder": "البحث عن وكلاء...",
+            "loading": "جارٍ تحميل الوكلاء من سجل ACP…",
+            "installing": "جارٍ التثبيت...",
+            "install": "تثبيت",
+            "noAgents": "لم يتم العثور على وكلاء",
+            "passMcpServers": "تمرير خوادم MCP المخصصة"
+        },
+        "remoteServer": {
+            "title": "الاتصال بالخادم",
+            "serverUrl": "عنوان URL للخادم",
+            "description": "عنوان URL للخادم المحلي أو البعيد المراد الاتصال به. استخدم قطع الاتصال للعودة إلى الخادم الذي يستضيف هذه الصفحة.",
+            "recent": "الأخيرة",
+            "useHistory": "استخدام {{url}}",
+            "removeHistory": "إزالة {{url}}",
+            "removeHistoryLabel": "إزالة إدخال السجل",
+            "current": "الحالي:",
+            "thisPageServer": "خادم هذه الصفحة نفسه",
+            "connecting": "جارٍ الاتصال...",
+            "errors": {
+                "enterAddress": "أدخل عنوان الخادم المراد الاتصال به.",
+                "httpOnly": "يجب أن يبدأ العنوان بـ http:// أو https://",
+                "noResponse": "لم يستجب أي خادم على {{url}}",
+                "connectFailed": "تعذّر الاتصال بالخادم",
+                "disconnectFailed": "تعذر التبديل إلى الخادم المحلي"
+            },
+            "notifications": {
+                "connected": "تم الاتصال بـ {{url}}",
+                "switchedToLocal": "تم التبديل مرة أخرى إلى الخادم المحلي"
+            }
         }
     }
 }

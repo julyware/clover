@@ -2,12 +2,1193 @@
     "File": "Tệp",
     "app": {
         "hello": "Xin chào {{value}}",
-        "title": "Bản demo dịch thuật"
+        "title": "Bản demo dịch",
+        "apiEditor": {
+            "editTitle": "Mở dữ liệu API trong trình chỉnh sửa",
+            "editApi": "Chỉnh sửa API",
+            "send": "Gửi",
+            "none": "Không có",
+            "key": "Khóa",
+            "value": "Giá trị",
+            "noParameters": "Không có tham số nào.",
+            "addNew": "Thêm mới",
+            "authorizationType": "Loại ủy quyền",
+            "username": "Tên người dùng",
+            "password": "Mật khẩu",
+            "token": "Token",
+            "grantType": "Loại cấp quyền",
+            "authorizationEndpoint": "Endpoint ủy quyền",
+            "redirectUrl": "URL chuyển hướng",
+            "tokenEndpoint": "Endpoint token",
+            "clientId": "Client ID",
+            "clientSecret": "Client Secret",
+            "scopes": "Phạm vi",
+            "generateToken": "Tạo token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Đang gửi yêu cầu...",
+            "cancel": "Hủy",
+            "responseBody": "Nội dung",
+            "status": "Trạng thái",
+            "time": "Thời gian",
+            "back": "Quay lại",
+            "save": "Lưu",
+            "escapeHint": "Nhấn phím ESC để thoát",
+            "tabs": {
+                "parameters": "Tham số",
+                "headers": "Headers",
+                "auth": "Xác thực",
+                "body": "Nội dung"
+            },
+            "auth": {
+                "noAuth": "Không xác thực",
+                "basicAuth": "Xác thực cơ bản",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Mã ủy quyền",
+                "implicit": "Implicit",
+                "passwordCredentials": "Thông tin xác thực mật khẩu của chủ sở hữu tài nguyên",
+                "clientCredentials": "Thông tin xác thực ứng dụng khách"
+            },
+            "clientAuthentication": {
+                "label": "Xác thực ứng dụng khách",
+                "headers": "Gửi thông tin xác thực trong header",
+                "body": "Gửi thông tin xác thực trong nội dung"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Nhập từ khóa để lọc",
+            "newApi": "API mới",
+            "newFile": "Tệp mới",
+            "newFolder": "Thư mục mới",
+            "openInFileExplorer": "Mở trong File Explorer",
+            "delete": "Xóa",
+            "rename": "Đổi tên",
+            "duplicate": "Tạo bản sao",
+            "shareOnCommunity": "Chia sẻ trên Cộng đồng"
+        },
+        "tabs": {
+            "newTab": "Tab mới",
+            "closeAll": "Đóng tất cả",
+            "closeOthers": "Đóng các tab khác"
+        },
+        "common": {
+            "close": "Đóng",
+            "export": "Xuất",
+            "import": "Nhập",
+            "clear": "Xóa",
+            "remove": "Gỡ bỏ",
+            "selectValue": "Chọn hoặc nhập một giá trị"
+        },
+        "layout": {
+            "agentFirst": "Ưu tiên Agent",
+            "contentFirst": "Ưu tiên nội dung"
+        },
+        "menu": {
+            "aboutClover": "Giới thiệu về Clover",
+            "closeFolder": "Đóng thư mục",
+            "community": "Cộng đồng",
+            "file": "Tệp",
+            "help": "Trợ giúp",
+            "home": "Trang chủ",
+            "importApi": "Nhập API",
+            "knowledgeBase": "Cơ sở kiến thức",
+            "mcpServers": "Máy chủ MCP",
+            "newFile": "Tệp mới",
+            "openFile": "Mở tệp",
+            "openFolder": "Mở thư mục",
+            "profile": "Hồ sơ",
+            "search": "Tìm kiếm",
+            "settings": "Cài đặt",
+            "shareFeedback": "Chia sẻ phản hồi",
+            "signIn": "Đăng nhập",
+            "signOut": "Đăng xuất",
+            "skills": "Kỹ năng",
+            "terminal": "Terminal",
+            "view": "Xem"
+        },
+        "notifications": {
+            "empty": "Không có thông báo",
+            "title": "Thông báo"
+        },
+        "overview": {
+            "title": "Tổng quan"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Cơ sở kiến thức · tỷ lệ khớp {{hitRate}} · {{count}} lượt tìm kiếm"
+        },
+        "sidebar": {
+            "collapse": "Thu gọn thanh bên",
+            "expand": "Mở rộng thanh bên",
+            "indexingDocuments": "Đang lập chỉ mục tài liệu"
+        },
+        "status": {
+            "forking": "Đang tạo bản sao...",
+            "label": "Trạng thái",
+            "saving": "Đang lưu..."
+        }
     },
     "settings": {
         "language": {
             "label": "Ngôn ngữ",
-            "description": "Thay đổi ngôn ngữ hiển thị của ứng dụng"
+            "description": "Thay đổi ngôn ngữ hiển thị"
+        },
+        "categories": {
+            "advanced": "Nâng cao",
+            "appearance": "Giao diện",
+            "general": "Chung"
+        },
+        "advanced": {
+            "title": "Cài đặt nâng cao"
+        },
+        "common": {
+            "back": "Quay lại",
+            "cancel": "Hủy",
+            "delete": "Xóa",
+            "ok": "OK",
+            "resetDefaults": "Đặt lại về mặc định",
+            "resetTextSettings": "Đặt lại cài đặt văn bản của {{section}} về mặc định"
+        },
+        "confirm": {
+            "deleteTheme": "Xóa \"{{name}}\" khỏi thư viện chủ đề?",
+            "deleteAgent": "Xóa \"{{name}}\"? Cấu hình của nó sẽ bị xóa khỏi ~/.clover/acp.json.",
+            "uninstallAgent": "Gỡ cài đặt \"{{name}}\"? Cấu hình của nó sẽ bị xóa khỏi ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Cài đặt chung",
+            "serverUrl": {
+                "label": "URL máy chủ",
+                "description": "Địa chỉ URL để kết nối với máy chủ cục bộ hoặc từ xa"
+            },
+            "connect": "Kết nối",
+            "disconnect": "Ngắt kết nối",
+            "serverStatus": {
+                "label": "Trạng thái máy chủ",
+                "description": "Trạng thái kết nối của máy chủ cục bộ hoặc từ xa"
+            },
+            "status": {
+                "connected": "Đã kết nối",
+                "disconnected": "Đã ngắt kết nối",
+                "checking": "Đang kiểm tra..."
+            },
+            "testing": "Đang thử...",
+            "testConnection": "Kiểm tra kết nối",
+            "autoRefresh": {
+                "label": "Tự động làm mới",
+                "description": "Tự động làm mới các tệp đang mở khi phát hiện thay đổi"
+            },
+            "notificationDuration": {
+                "label": "Tự động đóng thông báo",
+                "description": "Thời gian (giây) trước khi thông báo tự động đóng (0 = không bao giờ)"
+            }
+        },
+        "agents": {
+            "label": "Agent",
+            "description": "Các agent ACP được máy chủ cục bộ khởi động sẵn",
+            "addAgent": "+ Thêm Agent",
+            "installFromRegistry": "+ Cài đặt từ ACP Registry...",
+            "installFromRegistryDescription": "Cài đặt agent từ ACP Registry",
+            "addFromDisk": "+ Thêm Agent từ ổ đĩa...",
+            "addFromDiskDescription": "Thêm agent cục bộ từ hệ thống tệp",
+            "version": "Phiên bản {{version}}",
+            "cli": "CLI",
+            "notInstalled": "chưa cài đặt",
+            "removeConfiguration": "Xóa cấu hình của agent này khỏi ~/.clover/acp.json",
+            "editConfiguration": "Chỉnh sửa đường dẫn tệp thực thi và đối số của agent này",
+            "uninstalling": "Đang gỡ cài đặt",
+            "uninstall": "Gỡ cài đặt",
+            "checking": "Đang kiểm tra...",
+            "checkNow": "Kiểm tra ngay",
+            "loading": "Đang tải agent...",
+            "noneAvailable": "Không có agent nào",
+            "status": {
+                "connected": "Đã kết nối",
+                "starting": "Đang khởi động...",
+                "unavailable": "Không khả dụng",
+                "offline": "Ngoại tuyến",
+                "available": "Khả dụng",
+                "checking": "Đang kiểm tra..."
+            }
+        },
+        "appearance": {
+            "title": "Giao diện"
+        },
+        "theme": {
+            "title": "Chủ đề",
+            "currentTheme": "Chủ đề hiện tại:",
+            "currentThemeDescription": "Chủ đề hiện đang áp dụng cho ứng dụng",
+            "library": "Thư viện chủ đề",
+            "generateWithAi": "+ Tạo chủ đề bằng AI",
+            "libraryDescription": "Các mẫu có sẵn và chủ đề bạn đã lưu từ trình tạo. Nhấp vào chủ đề để xem trước và áp dụng",
+            "emptyLibrary": "Chưa có chủ đề nào được lưu. Tạo một chủ đề và nhấp vào \"Thêm vào Thư viện chủ đề\" để lưu tại đây.",
+            "preview": "Xem trước {{name}}",
+            "deleteNamed": "Xóa {{name}}",
+            "delete": "Xóa chủ đề",
+            "previous": "Chủ đề trước",
+            "next": "Chủ đề tiếp theo",
+            "welcome": "Chào mừng",
+            "chat": "Trò chuyện",
+            "apply": "Áp dụng"
+        },
+        "themeGroups": {
+            "builtIn": "Có sẵn"
+        },
+        "themeNames": {
+            "light": "Sáng",
+            "dark": "Tối",
+            "custom": "Chủ đề tùy chỉnh"
+        },
+        "themeCategories": {
+            "cartoon": "Hoạt hình",
+            "anime": "Anime",
+            "dominant": "Nổi bật",
+            "anime-2d": "Anime 2D",
+            "solid": "Màu trơn",
+            "guofeng": "Cổ điển Trung Hoa",
+            "clear": "Sắc nét",
+            "aesthetic": "Thẩm mỹ",
+            "inspiring": "Truyền cảm hứng",
+            "individual": "Cá tính",
+            "scenery": "Phong cảnh",
+            "fresh": "Tươi mới",
+            "animal": "Động vật",
+            "art": "Nghệ thuật & Thiết kế",
+            "car": "Ô tô",
+            "color": "Màu sắc",
+            "entertainment": "Giải trí",
+            "game": "Trò chơi",
+            "nature": "Thiên nhiên & Phong cảnh",
+            "other": "Khác"
+        },
+        "editor": {
+            "title": "Trình chỉnh sửa",
+            "fontFamily": {
+                "label": "Họ phông chữ giao diện",
+                "description": "Phông chữ dùng cho giao diện ứng dụng"
+            },
+            "fontSize": {
+                "label": "Cỡ phông chữ giao diện",
+                "description": "Cỡ phông chữ cơ sở cho giao diện (px)"
+            },
+            "lineHeight": {
+                "label": "Chiều cao dòng",
+                "description": "Hệ số chiều cao dòng cho nội dung văn bản"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Họ phông chữ Terminal",
+                "description": "Phông chữ dùng trong terminal tích hợp"
+            },
+            "fontSize": {
+                "label": "Cỡ phông chữ Terminal",
+                "description": "Cỡ phông chữ trong terminal tích hợp (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" đã được áp dụng",
+            "themeDeleted": "\"{{theme}}\" đã bị xóa",
+            "editorDefaultsRestored": "Đã khôi phục cài đặt văn bản của trình chỉnh sửa về mặc định",
+            "terminalDefaultsRestored": "Đã khôi phục cài đặt văn bản của terminal về mặc định",
+            "serverConnected": "Đã kết nối với {{url}}",
+            "serverConnectedLocal": "Đã kết nối",
+            "serverDisconnected": "Đã ngắt kết nối",
+            "languageChangeFailed": "Không thể thay đổi ngôn ngữ: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" đã được gỡ cài đặt",
+            "agentUninstallFailed": "Gỡ cài đặt thất bại: {{detail}}",
+            "agentInstalled": "\"{{name}}\" đã được cài đặt",
+            "agentInstallFailed": "Cài đặt thất bại: {{detail}}",
+            "agentDeleted": "\"{{name}}\" đã bị xóa",
+            "agentDeleteFailed": "Xóa thất bại: {{detail}}",
+            "agentUpdated": "\"{{name}}\" đã được cập nhật",
+            "agentUpdateFailed": "Cập nhật thất bại: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Tìm kiếm phiên",
+            "newTask": "Tác vụ mới",
+            "remoteServer": "Máy chủ từ xa",
+            "remoteBadge": "từ xa",
+            "tasks": "Tác vụ ({{count}})",
+            "untitled": "Chưa đặt tên",
+            "deleteTask": "Xóa tác vụ",
+            "projects": "Dự án",
+            "addProject": "Thêm dự án",
+            "moreActions": "Thao tác khác",
+            "untitledSession": "Phiên chưa đặt tên",
+            "loadSession": "Tải phiên",
+            "resumeSession": "Tiếp tục phiên",
+            "deleteSession": "Xóa phiên",
+            "expandProject": "Mở rộng dự án",
+            "collapseProject": "Thu gọn dự án",
+            "multiAgentCollaboration": "Cộng tác nhiều Agent",
+            "deleteProject": "Xóa dự án",
+            "sessions": "Phiên",
+            "noSessions": "Không có phiên",
+            "backToSessions": "Quay lại phiên",
+            "closeChat": "Đóng trò chuyện",
+            "overview": "Tổng quan",
+            "skills": "Kỹ năng",
+            "mcpServers": "Máy chủ MCP",
+            "connectToServer": "Kết nối đến máy chủ cục bộ hoặc từ xa",
+            "connectedToServer": "Đã kết nối đến {{url}}",
+            "knowledgeBase": "Cơ sở tri thức",
+            "knowledgeBaseSummary": "Cơ sở tri thức · tỷ lệ trúng {{hitRate}} · {{count}} lượt tìm kiếm",
+            "confirmDeleteSession": "Bạn có chắc muốn xóa phiên này không?",
+            "confirmDeleteTask": "Bạn có chắc muốn xóa tác vụ này không?",
+            "confirmDeleteProject": "Xóa dự án \"{{name}}\"?",
+            "failedToAddProject": "Không thể thêm dự án: {{detail}}",
+            "failedToLoadSession": "Không thể tải phiên",
+            "failedToResumeSession": "Không thể tiếp tục phiên",
+            "unknownError": "Lỗi không xác định"
+        },
+        "content": {
+            "workspace": "Không gian làm việc",
+            "overview": "Tổng quan",
+            "openFolder": "Mở thư mục",
+            "openFile": "Mở tệp",
+            "openTerminal": "Mở terminal",
+            "openChat": "Mở trò chuyện",
+            "start": "Bắt đầu",
+            "recent": "Gần đây",
+            "more": "Thêm…",
+            "welcomeTagline": "Làm việc trong ánh sáng",
+            "walkthroughs": "Hướng dẫn",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Mở thư mục",
+                    "description": "Duyệt một thư mục cục bộ và bắt đầu chỉnh sửa các tệp trong đó."
+                },
+                "chat": {
+                    "title": "Hỏi Agent",
+                    "description": "Trò chuyện với Agent để xây dựng, tái cấu trúc và giải thích mã."
+                },
+                "terminal": {
+                    "title": "Mở terminal",
+                    "description": "Chạy lệnh trong shell của bạn, bắt đầu từ thư mục home."
+                }
+            },
+            "empty": {
+                "title": "CHƯA MỞ THƯ MỤC/TỆP",
+                "description": "Bạn chưa mở thư mục hoặc tệp nào.",
+                "browseHint": "Nhấp để duyệt và chọn thư mục hoặc tệp cục bộ.",
+                "projectHint": "Chọn một dự án trong bảng Agent để duyệt các tệp của dự án tại đây."
+            },
+            "fork": "Fork",
+            "collapseAll": "Thu gọn tất cả",
+            "shareOnCommunity": "Chia sẻ lên Cộng đồng",
+            "confirmShare": "Bạn có chắc muốn chia sẻ lên Cộng đồng không?",
+            "share": "Chia sẻ",
+            "duplicateEntry": "Mục trùng lặp",
+            "duplicateEntryDescription": "Tổ hợp tên và tên người dùng này đã tồn tại. Chuyển đến dự án hiện có?",
+            "jumpToProject": "Chuyển đến dự án",
+            "selectSaveLocation": "Chọn vị trí lưu",
+            "selectSaveLocationDescription": "Vui lòng chọn một thư mục trong cây bên dưới để lưu các tệp/thư mục đã nhập.",
+            "saveHere": "Lưu tại đây",
+            "search": "Tìm kiếm",
+            "searchKeywords": "Nhập từ khóa",
+            "plugins": "Plugin",
+            "underDevelopment": "Tính năng này đang được phát triển.",
+            "hideAgent": "Ẩn Agent",
+            "showAgent": "Hiển thị Agent",
+            "newTab": "Tab mới",
+            "noTabsOpen": "Không có tab nào đang mở",
+            "untitledFile": "Chưa đặt tên",
+            "binaryFileNotLoaded": "Tệp nhị phân - chưa tải nội dung",
+            "confirmDeleteProject": "Bạn có chắc muốn xóa dự án này không? Không thể hoàn tác thao tác này.",
+            "notifications": {
+                "localFileAccessUnavailable": "Không thể truy cập hệ thống tệp cục bộ. Cấu hình URL máy chủ trong Cài đặt.",
+                "projectFilesUpdated": "Đã cập nhật tệp dự án",
+                "forkSuccessful": "Fork thành công",
+                "forkFailed": "Fork thất bại",
+                "saveFailed": "Lưu thất bại",
+                "saveError": "Đã xảy ra lỗi khi lưu.",
+                "noProjectToDelete": "Không có dự án để xóa",
+                "projectDeleted": "Đã xóa dự án thành công",
+                "projectDeleteFailed": "Không thể xóa dự án",
+                "folderOpenedNotAdded": "Đã mở thư mục nhưng không thể thêm vào danh sách dự án của Agent: {{detail}}",
+                "unknownError": "Lỗi không xác định",
+                "openFolderFailed": "Không thể mở thư mục",
+                "openFileFailed": "Không thể mở tệp",
+                "noReadPermission": "Không có quyền đọc tệp này. Vui lòng cấp quyền để xem nội dung.",
+                "selectFolderLocation": "Vui lòng chọn vị trí thư mục để lưu.",
+                "locationUnavailable": "Vị trí đã chọn không còn khả dụng.",
+                "selectFolder": "Vui lòng chọn thư mục để lưu tệp.",
+                "fileSavedLocally": "Đã lưu tệp cục bộ",
+                "fileSaveFailed": "Không thể lưu: {{detail}}",
+                "fileSavedToServer": "Đã lưu tệp lên máy chủ thành công",
+                "fileSaveToServerFailed": "Không thể lưu tệp: {{detail}}",
+                "deleted": "Đã xóa: {{name}}",
+                "deleteFailed": "Không thể xóa: {{detail}}",
+                "created": "Đã tạo: {{name}}",
+                "createFailed": "Không thể tạo: {{detail}}",
+                "externalFileUpdated": "Tệp đã bị thay đổi từ bên ngoài. Nội dung đã được cập nhật."
+            }
+        },
+        "overview": {
+            "session": "Phiên",
+            "agent": "Agent",
+            "modelMode": "Mô hình / Chế độ",
+            "project": "Dự án",
+            "activity": "Hoạt động",
+            "tokensAndPlan": "Token & Kế hoạch",
+            "modeValue": "Chế độ: {{mode}}",
+            "status": {
+                "error": "Lỗi",
+                "connecting": "Đang kết nối",
+                "connected": "Đã kết nối",
+                "agentOffline": "Agent ngoại tuyến",
+                "disconnected": "Đã ngắt kết nối",
+                "idle": "Rảnh"
+            },
+            "noProject": "Không có dự án",
+            "processing": "Agent đang làm việc…",
+            "messageCountOne": "{{count}} tin nhắn",
+            "messageCountOther": "{{count}} tin nhắn",
+            "noMessagesYet": "Chưa có tin nhắn",
+            "activeJustNow": "Vừa hoạt động",
+            "activeAgo": "Hoạt động cách đây {{relative}}",
+            "tokensValue": "{{count}} token",
+            "planProgress": "Kế hoạch: {{done}}/{{total}} bước đã xong",
+            "noUsageYet": "Chưa có mức sử dụng",
+            "inputOutput": "↑ {{input}} vào · ↓ {{output}} ra",
+            "relativeTime": {
+                "justNow": "vừa xong",
+                "minutes": "{{count}} phút",
+                "hours": "{{count}} giờ",
+                "days": "{{count}} ngày"
+            },
+            "projectType": {
+                "project": "dự án",
+                "task": "tác vụ"
+            }
+        }
+    },
+    "profile": {
+        "back": "Quay lại",
+        "avatarAlt": "Ảnh đại diện",
+        "user": "Người dùng",
+        "notSignedIn": "Chưa đăng nhập",
+        "categories": {
+            "profile": "Hồ sơ",
+            "overview": "Tổng quan",
+            "activity": "Hoạt động",
+            "account": "Tài khoản"
+        },
+        "profile": {
+            "title": "Hồ sơ",
+            "username": "Tên người dùng",
+            "email": "Email",
+            "phone": "Số điện thoại",
+            "userId": "ID người dùng",
+            "memberSince": "Thành viên từ",
+            "signInToView": "Đăng nhập để xem chi tiết hồ sơ của bạn."
+        },
+        "overview": {
+            "title": "Tổng quan",
+            "connectedServers": "Máy chủ đã kết nối",
+            "authStatus": "Trạng thái xác thực",
+            "signedIn": "Đã đăng nhập",
+            "guest": "Khách"
+        },
+        "activity": {
+            "title": "Hoạt động",
+            "comingSoon": "Tính năng theo dõi hoạt động sắp ra mắt",
+            "description": "Bạn sẽ thấy các tệp được chỉnh sửa gần đây, lệnh gọi API và phiên terminal tại đây."
+        },
+        "account": {
+            "title": "Tài khoản",
+            "signedIn": "Đã đăng nhập",
+            "signOut": "Đăng xuất",
+            "notSignedIn": "Bạn chưa đăng nhập."
+        },
+        "notifications": {
+            "signedOut": "Đã đăng xuất thành công"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Hôm nay tôi có thể giúp gì cho bạn?",
+            "toggleEditor": "Bật/tắt trình soạn thảo",
+            "overview": "Tổng quan",
+            "recent": "Gần đây",
+            "untitledSession": "Phiên chưa có tiêu đề",
+            "sessionFallback": "Phiên {{id}}",
+            "tabs": {
+                "working": "Làm việc",
+                "coding": "Lập trình",
+                "design": "Thiết kế"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Tài liệu",
+                    "prompt": "Giúp tôi viết tài liệu kỹ thuật cho dự án của mình. Hãy hỏi tôi nên viết tài liệu cho phần nào của mã nguồn hoặc tính năng trước, rồi soạn thảo bằng Markdown."
+                },
+                "financialServices": {
+                    "label": "Dịch vụ tài chính",
+                    "prompt": "Giúp tôi xây dựng một tính năng dịch vụ tài chính (ví dụ: lập ngân sách, xuất hóa đơn hoặc báo cáo thanh toán). Hãy hỏi tôi nên bắt đầu từ mô hình dữ liệu và phép tính nào."
+                },
+                "visualization": {
+                    "label": "Trực quan hóa",
+                    "prompt": "Giúp tôi trực quan hóa dữ liệu trong dự án. Hãy hỏi tôi nên vẽ biểu đồ cho tập dữ liệu hoặc chỉ số nào và dưới dạng nào (cột, đường, tròn, bảng), rồi đề xuất cách triển khai."
+                },
+                "personalWorkspace": {
+                    "label": "Không gian làm việc cá nhân",
+                    "prompt": "Giúp tôi thiết lập không gian làm việc cá nhân cho ghi chú và tác vụ trong dự án này. Hãy hỏi tôi nên bắt đầu với cấu trúc và tính năng nào."
+                },
+                "fixBug": {
+                    "label": "Sửa lỗi",
+                    "prompt": "Tôi có một lỗi cần sửa. Hãy hỏi tôi thông báo lỗi hoặc các bước tái hiện, sau đó xác định nguyên nhân trong mã nguồn và đề xuất bản sửa tối thiểu."
+                },
+                "writeTests": {
+                    "label": "Viết kiểm thử",
+                    "prompt": "Giúp tôi thêm kiểm thử cho mã hiện có. Hãy hỏi tôi nên bao phủ mô-đun hoặc hàm nào trước, rồi viết kiểm thử theo quy ước của dự án này."
+                },
+                "refactor": {
+                    "label": "Tái cấu trúc mã",
+                    "prompt": "Giúp tôi tái cấu trúc một phần mã nguồn này. Hãy hỏi tôi nên tập trung vào tệp hoặc khu vực nào và mục tiêu là gì (dễ đọc, hiệu năng, cấu trúc), rồi đề xuất các bước tăng dần."
+                },
+                "reviewChanges": {
+                    "label": "Xem lại thay đổi",
+                    "prompt": "Xem xét các thay đổi hiện tại trong kho lưu trữ này về tính chính xác và phong cách. Hỏi xem có tệp hoặc tính năng cụ thể nào cần tập trung không, rồi báo cáo các vấn đề kèm tham chiếu tệp."
+                },
+                "generateTheme": {
+                    "label": "Tạo chủ đề"
+                },
+                "landingPage": {
+                    "label": "Trang đích",
+                    "prompt": "Giúp tôi thiết kế và xây dựng trang đích cho sản phẩm của mình. Hỏi về sản phẩm, đối tượng và các phần mong muốn, sau đó đề xuất bố cục trước khi triển khai."
+                },
+                "dashboard": {
+                    "label": "Bảng điều khiển",
+                    "prompt": "Giúp tôi thiết kế giao diện bảng điều khiển. Hỏi xem cần hiển thị chỉ số nào và cho người dùng nào, sau đó đề xuất bố cục widget và triển khai."
+                },
+                "colorSystem": {
+                    "label": "Hệ thống màu",
+                    "prompt": "Giúp tôi tạo hệ thống màu cho giao diện này. Hỏi về tâm trạng và màu thương hiệu hiện có, sau đó tạo token màu ngữ nghĩa với độ tương phản dễ tiếp cận."
+                },
+                "typography": {
+                    "label": "Kiểu chữ",
+                    "prompt": "Giúp tôi xác định thang kiểu chữ cho dự án này. Hỏi về nền tảng và mật độ nội dung, sau đó đề xuất cỡ chữ, độ đậm và chiều cao dòng."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Mô tả những gì cần xây dựng",
+            "themePlaceholder": "Mô tả phong cách hoặc tâm trạng — ví dụ: bầu trời oải hương, đại dương tối, cyberpunk",
+            "skill": "Kỹ năng",
+            "client": "Máy khách",
+            "serverCount": "{{count}} máy chủ",
+            "dismiss": "Bỏ qua",
+            "agentDisconnected": "Agent đã ngắt kết nối. Gửi tin sẽ tự động kết nối lại và tiếp tục cuộc trò chuyện.",
+            "noMatchingCommands": "Không có lệnh phù hợp",
+            "linkNamePlaceholder": "Tên (không bắt buộc)",
+            "linkUriPlaceholder": "URI file:/// hoặc https://",
+            "add": "Thêm",
+            "cancel": "Hủy",
+            "remove": "Xóa",
+            "themeGenerator": "Trình tạo chủ đề",
+            "exitThemeGenerator": "Thoát trình tạo chủ đề",
+            "browseChips": "Duyệt toàn bộ thư viện chip phong cách",
+            "chipsLibrary": "Thư viện chip",
+            "attach": "Đính kèm",
+            "addLink": "Thêm liên kết",
+            "agent": "Agent",
+            "installFromRegistry": "Cài đặt từ ACP Registry",
+            "installFromRegistryDescription": "Cài đặt một agent từ ACP Registry",
+            "addAgentFromDisk": "Thêm Agent từ ổ đĩa",
+            "addAgentFromDiskDescription": "Thêm một agent cục bộ từ hệ thống tệp",
+            "mcpServers": "Máy chủ MCP",
+            "noMcpServers": "Chưa cấu hình máy chủ MCP",
+            "settings": "Cài đặt",
+            "project": "Dự án",
+            "selectProject": "Chọn dự án",
+            "openLocalFolder": "Mở thư mục cục bộ",
+            "clearWorkspace": "Xóa không gian làm việc",
+            "all": "Tất cả",
+            "themeSeeds": {
+                "lavender-sky": "Bầu trời Oải hương",
+                "dark-ocean": "Đại dương Tối",
+                "cyberpunk-neon": "Neon Cyberpunk",
+                "forest-calm": "Rừng Yên bình",
+                "sunset-beach": "Bãi biển Hoàng hôn",
+                "nordic-minimal": "Tối giản Bắc Âu"
+            },
+            "themeCategories": {
+                "cartoon": "Hoạt hình",
+                "anime": "Anime",
+                "dominant": "Nổi bật",
+                "anime-2d": "Anime 2D",
+                "solid": "Màu đặc",
+                "guofeng": "Cổ điển Trung Hoa",
+                "clear": "Sắc nét",
+                "aesthetic": "Thẩm mỹ",
+                "inspiring": "Truyền động lực",
+                "individual": "Cá tính",
+                "scenery": "Phong cảnh",
+                "fresh": "Tươi mát",
+                "animal": "Động vật",
+                "art": "Nghệ thuật & Thiết kế",
+                "car": "Ô tô",
+                "color": "Màu sắc",
+                "entertainment": "Giải trí",
+                "game": "Trò chơi",
+                "nature": "Thiên nhiên & Phong cảnh",
+                "other": "Khác"
+            },
+            "themeChips": {
+                "super-cartoon": "Siêu Hoạt hình",
+                "energetic-anime": "Anime Năng động",
+                "royal-black-gold": "Đen Vàng Hoàng gia",
+                "kawaii-anime": "Anime Kawaii",
+                "minimal-solid": "Tối giản Đơn sắc",
+                "ink-wash-classic": "Thủy mặc Cổ điển",
+                "imperial-cinnabar": "Chu sa Hoàng gia",
+                "translucent-blue-white": "Xanh trắng trong suốt",
+                "dreamy-aesthetic": "Thẩm mỹ Mộng mơ",
+                "motivation-orange": "Cam Truyền động lực",
+                "edgy-black": "Đen Cá tính",
+                "landscape-scroll": "Tranh cuộn phong cảnh",
+                "mint-breeze": "Gió Bạc hà",
+                "jungle-animals": "Động vật Rừng xanh",
+                "pet-companions": "Thú cưng Đồng hành",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Xe thể thao kim loại",
+                "rainbow-gradient": "Chuyển sắc cầu vồng",
+                "morandi-grey": "Xám Morandi",
+                "showtime-neon": "Neon sân khấu",
+                "esports-rgb": "RGB thể thao điện tử",
+                "pixel-retro": "Pixel hoài cổ",
+                "misty-forest": "Rừng Sương mù",
+                "sunset-coast": "Bờ biển Hoàng hôn",
+                "vintage-film": "Phim hoài cổ",
+                "future-tech": "Công nghệ tương lai"
+            },
+            "errors": {
+                "unknown": "Lỗi không xác định",
+                "projectAddFailed": "Không thể thêm dự án: {{error}}",
+                "fileTooLarge": "\"{{name}}\" vượt quá giới hạn kích thước 10MB",
+                "fileAttachFailed": "Không thể đính kèm “{{name}}”",
+                "unsupportedImage": "Agent không hỗ trợ nội dung hình ảnh",
+                "unsupportedAudio": "Agent không hỗ trợ nội dung âm thanh",
+                "unsupportedResources": "Agent không hỗ trợ tài nguyên nhúng"
+            },
+            "notifications": {
+                "agentUpdated": "Đã cập nhật “{{name}}”",
+                "agentUpdateFailed": "Cập nhật thất bại: {{error}}",
+                "agentInstalled": "Đã cài đặt “{{name}}”",
+                "agentInstallFailed": "Cài đặt {{name}} thất bại",
+                "agentInstallError": "Cài đặt thất bại: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Tất cả các bước đã thu gọn",
+            "allStepsExpanded": "Tất cả các bước đã mở rộng",
+            "interrupted": "Đã bị gián đoạn",
+            "fileChanged": "{{count}} tệp đã thay đổi",
+            "filesChanged": "{{count}} tệp đã thay đổi",
+            "unmodifiedLine": "{{count}} dòng không thay đổi",
+            "unmodifiedLines": "{{count}} dòng không thay đổi",
+            "clickToEnlarge": "Nhấp để phóng to",
+            "enlargeImage": "Phóng to ảnh",
+            "image": "Hình ảnh",
+            "download": "Tải xuống",
+            "scrollToBottom": "Cuộn xuống cuối",
+            "tasksCompleted": "Đã hoàn thành {{done}}/{{total}} nhiệm vụ",
+            "questionsCancelled": "Đã hủy câu hỏi",
+            "questionsAnswered": "Đã trả lời câu hỏi",
+            "searchCompleted": "Đã hoàn tất tìm kiếm",
+            "searchMatches": "{{count}}{{suffix}} kết quả trùng khớp",
+            "searchFailed": "Tìm kiếm thất bại",
+            "shell": "Shell",
+            "exploredWithRead": "Đã khám phá bằng 1 lần đọc",
+            "read": "Read",
+            "file": "tệp",
+            "imagePreview": "Xem trước ảnh",
+            "close": "Đóng",
+            "closeImagePreview": "Đóng xem trước ảnh",
+            "status": {
+                "waiting": "Đang chờ",
+                "inProgress": "Đang thực hiện",
+                "completed": "Đã hoàn thành",
+                "failed": "Thất bại",
+                "unknown": "Không xác định"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} câu hỏi",
+            "selectAnswer": "Chọn một câu trả lời",
+            "customAnswer": "Nhập câu trả lời của bạn",
+            "answerPlaceholder": "Nhập câu trả lời...",
+            "ignore": "Bỏ qua",
+            "next": "Tiếp theo",
+            "submit": "Gửi"
+        },
+        "permission": {
+            "title": "Cần cấp quyền",
+            "toolExecution": "Thực thi công cụ",
+            "toolId": "ID",
+            "description": "Agent muốn thực thi một công cụ yêu cầu quyền của bạn.",
+            "cancel": "Hủy"
+        },
+        "plan": {
+            "title": "Kế hoạch thực thi",
+            "priority": {
+                "high": "Cao",
+                "medium": "Trung bình",
+                "low": "Thấp"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Cộng tác nhiều Agent",
+        "close": "Đóng",
+        "dismiss": "Bỏ qua",
+        "configureTitle": "Cấu hình phiên cộng tác",
+        "intro": "Phiên là khóa chính: mỗi phiên là một thành viên độc lập có thể liên kết với bất kỳ triển khai Agent nào và cùng một Agent có thể được chia sẻ bởi nhiều phiên. Mỗi phiên có vai trò và trách nhiệm riêng. Một phiên có thể được chỉ định làm bộ điều phối, nhận từng tin nhắn trước rồi quyết định phiên nào phản hồi.",
+        "sessionNumber": "Phiên {{id}}",
+        "selectAgent": "Chọn Agent",
+        "roleOptional": "Vai trò (không bắt buộc)",
+        "responsibilitiesPlaceholder": "Trách nhiệm, ví dụ: tìm rủi ro bảo mật và vấn đề hiệu năng",
+        "orchestrator": "Bộ điều phối",
+        "orchestratorDescription": "Phiên này nhận từng tin nhắn trước và quyết định phiên nào phản hồi",
+        "removeSession": "Xóa phiên này",
+        "noSessions": "Chưa có phiên nào. Nhấp vào “+ Thêm phiên” bên dưới.",
+        "filterAgents": "Lọc theo tên hoặc id…",
+        "available": "Khả dụng",
+        "unavailable": "Không khả dụng",
+        "cannotSelect": "{{status}} — không thể chọn",
+        "noAgentsMatch": "Không có agent nào khớp với “{{query}}”",
+        "addSession": "Thêm phiên",
+        "refresh": "Làm mới",
+        "creatingSpace": "Đang tạo không gian…",
+        "createSpace": "Tạo không gian cộng tác",
+        "sessions": "Các phiên",
+        "sessionSettings": "Cài đặt chế độ / mô hình của phiên",
+        "orchestration": "Điều phối",
+        "fixedOrder": "Thứ tự cố định",
+        "orchestratorDecides": "Bộ điều phối quyết định",
+        "maxTurns": "Số lượt tối đa",
+        "executionOrder": "Thứ tự thực thi",
+        "moveUp": "Di chuyển lên",
+        "moveDown": "Di chuyển xuống",
+        "subTaskPrompt": "Prompt tác vụ con",
+        "byKeyword": "Theo từ khóa",
+        "deleteSubTask": "Xóa tác vụ con",
+        "addSubTask": "Tác vụ con",
+        "aggregation": "Tổng hợp",
+        "none": "Không có",
+        "concurrency": "Đồng thời",
+        "conflictResolution": "Xử lý xung đột",
+        "firstCome": "Đến trước, phục vụ trước",
+        "memberPriority": "Ưu tiên thành viên",
+        "random": "Ngẫu nhiên",
+        "routing": "Định tuyến",
+        "auto": "Tự động",
+        "byRole": "Theo vai trò",
+        "specificSession": "Phiên cụ thể",
+        "autoHint": "Tự động = bộ điều phối quyết định → khớp từ khóa; khi được chỉ định, ưu tiên định tuyến đến mục tiêu đã chọn",
+        "noConfigurableOptions": "Không có tùy chọn nào có thể cấu hình",
+        "you": "Bạn",
+        "session": "Phiên",
+        "turn": "Lượt {{turn}}",
+        "subTask": "Tác vụ con {{id}}",
+        "handedOffFrom": "Được chuyển giao từ {{session}}",
+        "viewSessionConversation": "Xem toàn bộ cuộc trò chuyện của phiên này (bao gồm suy nghĩ và lệnh gọi công cụ)",
+        "sessionDetails": "Chi tiết phiên",
+        "openSessionConversation": "Mở toàn bộ cuộc trò chuyện của phiên này",
+        "claimed": "Đã nhận",
+        "relinquished": "Đã nhường",
+        "emptyMessages": "Gửi một lời nhắc để bắt đầu cộng tác. Bộ điều phối sẽ định tuyến lời nhắc đến một trong các phiên.",
+        "askSessions": "Hỏi các phiên…",
+        "stop": "Dừng",
+        "send": "Gửi",
+        "modes": {
+            "single": "Đơn",
+            "pipeline": "Pipeline",
+            "parallel": "Song song",
+            "voluntary": "Tự nguyện nhận"
+        },
+        "modeHints": {
+            "single": "Một lời nhắc chỉ được định tuyến đến đúng một phiên; hoàn tất khi phiên đó kết thúc",
+            "pipeline": "Các phiên chuyển giao theo trình tự; đầu ra chảy qua từng giai đoạn",
+            "parallel": "Các phiên xử lý đồng thời các nhiệm vụ con độc lập với nhau",
+            "voluntary": "Khi hoàn tất, phiên phát thông báo; các phiên còn lại quyết định có tiếp nhận hay không"
+        },
+        "agentStatus": {
+            "connected": "Đã kết nối",
+            "starting": "Đang khởi động...",
+            "available": "Sẵn sàng",
+            "unknown": "Không rõ trạng thái",
+            "unavailable": "Không khả dụng",
+            "offline": "Ngoại tuyến"
+        },
+        "roles": {
+            "codeReview": "Chuyên gia đánh giá mã",
+            "documentationWriter": "Người viết tài liệu",
+            "documentationReviewer": "Người đánh giá tài liệu"
+        },
+        "responsibilities": {
+            "codeReview": "Đánh giá các thay đổi mã về tính đúng đắn, bảo mật và hiệu năng: kiểm tra các trường hợp biên và xử lý lỗi, tìm lỗi tiềm ẩn và rủi ro bảo mật, chỉ ra điểm nghẽn hiệu năng, đồng thời đưa ra gợi ý sửa lỗi có thể hành động kèm mức ưu tiên.",
+            "documentationWriter": "Viết và duy trì tài liệu rõ ràng, chính xác: sắp xếp cấu trúc và phân cấp thông tin, thêm ví dụ sử dụng và ghi chú cấu hình, giữ thuật ngữ và phong cách viết nhất quán, đồng thời đảm bảo tài liệu luôn đồng bộ với phần triển khai.",
+            "documentationReviewer": "Đánh giá tài liệu về tính chính xác và khả năng đọc hiểu: xác minh nội dung khớp với phần triển khai, kiểm tra các bước tái hiện và ví dụ là đúng cùng thuật ngữ nhất quán, đồng thời chỉ ra thông tin còn thiếu kèm gợi ý cụ thể."
+        },
+        "errors": {
+            "createSpace": "Không thể tạo không gian cộng tác",
+            "createSpaceStatus": "Tạo không gian thất bại ({{status}})",
+            "updateConfig": "Không thể cập nhật {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Sao chép ID phiên: {{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "Đang tải…",
+            "retry": "Thử lại",
+            "deferred": "Một lượt cộng tác đang diễn ra. Tự động tải lịch sử của phiên này được tạm hoãn để tránh xung đột với lời nhắc đang chạy.",
+            "loadNow": "Tải ngay",
+            "loadFailed": "Không thể tải phiên",
+            "copyFailed": "Không thể sao chép ID phiên vào clipboard."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Ủy quyền",
+            "username": "tên đăng nhập",
+            "password": "mật khẩu",
+            "login": "Đăng nhập",
+            "signOut": "Đăng xuất"
+        },
+        "service": {
+            "addTitle": "Thêm dịch vụ",
+            "deleteTitle": "Xóa dịch vụ",
+            "resetTitle": "Xác nhận đặt lại dịch vụ",
+            "name": "Tên dịch vụ",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Tên tuyến",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Cổng công bố",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "URL công bố",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "URL đặc tả",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Thêm dịch vụ",
+            "deleteService": "Xóa dịch vụ",
+            "resetService": "Đặt lại dịch vụ"
+        },
+        "server": {
+            "environment": "Môi trường:",
+            "addTitle": "Thêm máy chủ",
+            "deleteTitle": "Xóa máy chủ",
+            "scheme": "Giao thức",
+            "ip": "IP",
+            "port": "Cổng",
+            "noServers": "Không có máy chủ.",
+            "addServer": "Thêm máy chủ",
+            "deleteServer": "Xóa máy chủ"
+        },
+        "fileInput": {
+            "dropHint": "Kéo và thả thư mục hoặc tệp của bạn vào đây",
+            "or": "hoặc",
+            "openFolder": "Mở thư mục",
+            "browseFiles": "Duyệt tệp",
+            "clearSelection": "Xóa lựa chọn",
+            "noFileSelected": "Chưa chọn tệp",
+            "apiUnsupported": "API File System Access không được hỗ trợ trong trình duyệt này."
+        },
+        "privacy": {
+            "title": "Lưu ý: kết nối của bạn không riêng tư và không thể tải API",
+            "description": "Máy chủ này không thể chứng minh rằng nó là {{host}}; chứng chỉ bảo mật của nó không được hệ điều hành máy tính của bạn tin cậy. Điều này có thể do cấu hình sai hoặc kẻ tấn công chặn kết nối của bạn. Nhấp vào nút trang lỗi quyền riêng tư để tiếp tục.",
+            "visitPage": "Truy cập trang lỗi quyền riêng tư"
+        },
+        "preview": {
+            "previous": "Xem trước trước đó",
+            "next": "Xem trước tiếp theo"
+        },
+        "rag": {
+            "searchResults": "Kết quả tìm kiếm",
+            "hitCount": "{{count}} kết quả",
+            "insertCitation": "Chèn trích dẫn vào cuộc trò chuyện",
+            "cite": "Trích dẫn",
+            "relevanceFeedback": "Phản hồi mức độ liên quan",
+            "relevant": "Kết quả này có liên quan",
+            "irrelevant": "Kết quả này không liên quan",
+            "showFullText": "Hiện toàn văn",
+            "collapse": "Thu gọn",
+            "indexed": "Đã lập chỉ mục vào cơ sở tri thức",
+            "chunkCount": "{{count}} đoạn",
+            "documents": "Tài liệu cơ sở tri thức",
+            "docCount": "{{count}} tài liệu",
+            "deleted": "Đã xóa khỏi cơ sở tri thức",
+            "documentNotFound": "Không tìm thấy tài liệu trong cơ sở tri thức"
+        }
+    },
+    "common": {
+        "loading": "Đang tải…",
+        "loadingEllipsis": "Đang tải...",
+        "dismiss": "Bỏ qua",
+        "edit": "Chỉnh sửa",
+        "delete": "Xóa",
+        "view": "Xem",
+        "copy": "Sao chép",
+        "open": "Mở",
+        "cancel": "Hủy",
+        "confirm": "Xác nhận",
+        "refresh": "Làm mới",
+        "close": "Đóng",
+        "export": "Xuất",
+        "import": "Nhập",
+        "clear": "Xóa",
+        "remove": "Gỡ bỏ",
+        "save": "Lưu"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "Nguồn máy chủ MCP",
+            "deprecated": "đã lỗi thời",
+            "deprecatedTitle": "Phiên bản máy chủ này đã lỗi thời",
+            "installed": "đã cài đặt",
+            "installedTitle": "Máy chủ cục bộ có tên này đã tồn tại",
+            "openProject": "Mở",
+            "openProjectPage": "Mở trang dự án",
+            "officialRegistryLink": "registry MCP chính thức",
+            "type": "Loại",
+            "name": "Tên",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Chỉ được dùng chữ cái, số, dấu gạch nối và gạch dưới",
+            "description": "Mô tả",
+            "descriptionPlaceholder": "Tóm tắt tùy chọn",
+            "command": "Lệnh",
+            "arguments": "Đối số",
+            "commaSeparated": "Phân tách bằng dấu phẩy.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Đã cấu hình",
+            "officialRegistry": "Registry chính thức",
+            "addServer": "Thêm máy chủ",
+            "noServers": "Chưa cấu hình máy chủ MCP nào.",
+            "searchPlaceholder": "Tìm kiếm registry chính thức (ví dụ: filesystem)",
+            "searchAria": "Tìm kiếm registry MCP chính thức",
+            "loadingRegistry": "Đang tải registry MCP chính thức…",
+            "noRegistryServers": "Không tìm thấy máy chủ nào trong registry chính thức.",
+            "editServer": "Sửa máy chủ",
+            "confirmDelete": "Bạn có chắc muốn xóa máy chủ \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Tải máy chủ thất bại",
+                "nameConflict": "\"{{name}}\" xung đột với tên máy chủ đã tồn tại",
+                "cannotInstall": "\"{{name}}\" không thể cài đặt cục bộ (không có gói chạy được hoặc phương thức truyền từ xa)",
+                "installFailed": "Cài đặt máy chủ từ registry thất bại",
+                "nameRequired": "Bắt buộc nhập tên",
+                "nameInvalid": "Tên chỉ được chứa chữ cái, số, dấu gạch nối và gạch dưới (không có dấu cách)",
+                "saveFailed": "Lưu máy chủ thất bại",
+                "deleteFailed": "Xóa máy chủ thất bại"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Nguồn kỹ năng",
+            "filterPlaceholder": "Lọc kỹ năng theo tên hoặc mô tả…",
+            "filterAria": "Lọc kỹ năng trong danh mục",
+            "loadingCatalogs": "Đang tải danh mục kỹ năng…",
+            "name": "Tên",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Chỉ được dùng chữ cái, số, dấu gạch nối và gạch dưới",
+            "description": "Mô tả",
+            "descriptionPlaceholder": "Tóm tắt tùy chọn",
+            "content": "Nội dung",
+            "contentPlaceholder": "Nội dung lời nhắc…",
+            "installed": "đã cài đặt",
+            "installedTitle": "Kỹ năng cục bộ có tên này đã tồn tại",
+            "configured": "Đã cấu hình",
+            "httpCatalog": "Danh mục HTTP",
+            "addSkill": "Thêm kỹ năng",
+            "noSkills": "Chưa có kỹ năng nào.",
+            "builtIn": "Tích hợp sẵn",
+            "editSkill": "Sửa kỹ năng",
+            "viewSkill": "Xem kỹ năng",
+            "confirmOverwrite": "Kỹ năng \"{{name}}\" đã tồn tại. Ghi đè lên?",
+            "confirmDelete": "Bạn có chắc muốn xóa kỹ năng \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Tải kỹ năng thất bại",
+                "catalogFailed": "Tải danh mục kỹ năng thất bại",
+                "installFailed": "Cài đặt kỹ năng thất bại",
+                "nameRequired": "Bắt buộc nhập tên",
+                "nameInvalid": "Tên chỉ được chứa chữ cái, số, dấu gạch nối và gạch dưới (không có dấu cách)",
+                "contentRequired": "Bắt buộc nhập nội dung",
+                "saveFailed": "Lưu kỹ năng thất bại",
+                "copyFailed": "Sao chép kỹ năng thất bại",
+                "deleteFailed": "Xóa kỹ năng thất bại"
+            }
+        },
+        "rag": {
+            "sectionsAria": "Các phần cơ sở tri thức RAG",
+            "errors": {
+                "unsupportedFiles": "Loại tệp không được hỗ trợ: {{files}}. Chỉ hỗ trợ tài liệu dạng văn bản."
+            },
+            "tabs": {
+                "knowledge": "Cơ sở tri thức",
+                "search": "Tìm kiếm",
+                "evaluate": "Đánh giá",
+                "insights": "Thông tin chi tiết",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "Thả tài liệu văn bản vào đây hoặc",
+                "chooseFiles": "Chọn tệp",
+                "unsupportedFormats": "PDF và DOCX chưa được hỗ trợ.",
+                "write": "Ghi vào cơ sở tri thức",
+                "indexedDocuments": "Tài liệu đã lập chỉ mục",
+                "empty": "Cơ sở tri thức đang trống."
+            },
+            "search": {
+                "query": "Truy vấn",
+                "queryPlaceholder": "Bạn đang tìm gì?",
+                "topK": "Top K",
+                "limitDocument": "Giới hạn theo tài liệu (tùy chọn)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agent đang tìm kiếm…",
+                "noMatches": "Không có tài liệu phù hợp.",
+                "noResultsYet": "Chưa có kết quả. Hãy chạy tìm kiếm để điền danh sách này."
+            },
+            "eval": {
+                "hitRate": "Tỷ lệ khớp",
+                "running": "đang chạy…",
+                "noResult": "không có kết quả",
+                "cited": "được trích dẫn",
+                "overall": "Tổng thể:",
+                "relevant": "Liên quan",
+                "mixed": "Hỗn hợp",
+                "irrelevant": "Không liên quan",
+                "retrievals": "{{count}} lượt truy xuất",
+                "citedRate": "Tỷ lệ được trích dẫn",
+                "proportionCited": "Tỷ lệ trích dẫn",
+                "avgTopScore": "Điểm cao nhất TB",
+                "meanTopScore": "Trung bình các điểm liên quan cao nhất",
+                "relevantRate": "Tỷ lệ liên quan",
+                "rated": "{{count}} đã đánh giá",
+                "history": "Lịch sử truy xuất",
+                "empty": "Chưa ghi nhận lượt truy xuất nào."
+            },
+            "insights": {
+                "searches": "Tìm kiếm",
+                "noResultsCount": "{{count}} không có kết quả",
+                "indexRuns": "Lần chạy lập chỉ mục",
+                "chunksCount": "{{count}} đoạn",
+                "avgLatency": "Độ trễ TB",
+                "avgTopScore": "Điểm cao nhất TB",
+                "qualityRates": "Tỷ lệ chất lượng",
+                "latency": "Độ trễ",
+                "dispatchToResult": "dispatch → kết quả",
+                "recentOperations": "Thao tác gần đây",
+                "noOperations": "Chưa ghi nhận thao tác nào."
+            },
+            "agent": {
+                "profile": "Hồ sơ agent RAG",
+                "notConfigured": "Chưa cấu hình",
+                "newProfile": "Hồ sơ mới",
+                "activeProfile": "Hồ sơ đang hoạt động",
+                "name": "Tên",
+                "dataSources": "Nguồn dữ liệu",
+                "reload": "Tải lại",
+                "retrievalStrategy": "Chiến lược truy xuất",
+                "defaultTopK": "Top K mặc định",
+                "minScore": "Điểm tối thiểu (0–1)",
+                "citationStyle": "Kiểu trích dẫn",
+                "answerInstruction": "Hướng dẫn trả lời",
+                "allowedTools": "Công cụ được phép",
+                "attachAutomatically": "Tự động đính kèm"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Chọn thư mục",
+        "openFolder": "Mở thư mục",
+        "openFile": "Mở tệp",
+        "goUp": "Lên trên",
+        "refresh": "Làm mới",
+        "thisPc": "PC này",
+        "enterPath": "Nhập đường dẫn...",
+        "treeView": "Dạng cây",
+        "iconView": "Dạng biểu tượng",
+        "emptyFolder": "Thư mục này trống",
+        "selected": "Đã chọn: {{path}}",
+        "localFiles": "Tệp cục bộ"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Phiên bản {{version}}",
+            "description": "Clover là không gian làm việc AI tất cả trong một dành cho nhà phát triển, kết hợp chỉnh sửa mã, cộng tác với agent và sử dụng công cụ trong một không gian làm việc duy nhất.",
+            "license": "Giấy phép",
+            "repository": "Kho lưu trữ",
+            "checkUpdate": "Kiểm tra cập nhật",
+            "checking": "Đang kiểm tra…",
+            "upToDate": "Bạn đã dùng phiên bản mới nhất",
+            "available": "Đã có phiên bản {{version}}",
+            "download": "Tải xuống",
+            "checkFailed": "Kiểm tra thất bại, vui lòng thử lại sau"
+        },
+        "importProject": {
+            "title": "Nhập API",
+            "fromApiDefinition": "Từ định nghĩa API",
+            "fromLocal": "Từ cục bộ",
+            "apiDefinitionInstruction": "Dán URL của định nghĩa OpenAPI 2.0, OpenAPI 3.0+ hoặc cURL vào ô nhập bên dưới.",
+            "apiDefinitionUrlPlaceholder": "Nhập URL của định nghĩa API để lấy dữ liệu API.",
+            "import": "Nhập",
+            "openFile": "Mở tệp:"
+        },
+        "addAgent": {
+            "addTitle": "Thêm agent từ đĩa",
+            "editTitle": "Chỉnh sửa agent (từ đĩa)",
+            "path": "Đường dẫn agent ACP",
+            "pathPlaceholder": "Đường dẫn đến tệp thực thi hoặc shim của agent",
+            "browse": "Duyệt...",
+            "displayName": "Tên hiển thị",
+            "displayNamePlaceholder": "Mặc định là tên tệp",
+            "arguments": "Đối số",
+            "optional": "(không bắt buộc)",
+            "argumentsPlaceholder": "ví dụ: --acp | -y @scope/pkg --acp | (không bắt buộc)",
+            "argumentsHint": "Không bắt buộc. Phân tách bằng dấu cách; đặt giá trị chứa dấu cách trong dấu ngoặc kép.",
+            "environmentVariables": "Biến môi trường",
+            "environmentPlaceholder": "ví dụ: API_KEY=abc123, DEBUG=1 | (không bắt buộc)",
+            "environmentHint": "Không bắt buộc. Các cặp KEY=value phân tách bằng dấu phẩy; dấu = đầu tiên dùng để tách.",
+            "deleteTitle": "Xóa agent này và gỡ cấu hình của nó",
+            "saveChanges": "Lưu thay đổi",
+            "addButton": "Thêm agent"
+        },
+        "acpRegistry": {
+            "title": "Cài đặt từ ACP Registry",
+            "searchPlaceholder": "Tìm kiếm agent...",
+            "loading": "Đang tải agent từ ACP registry…",
+            "installing": "Đang cài đặt...",
+            "install": "Cài đặt",
+            "noAgents": "Không tìm thấy agent",
+            "passMcpServers": "Truyền máy chủ MCP tùy chỉnh"
+        },
+        "remoteServer": {
+            "title": "Kết nối đến máy chủ",
+            "serverUrl": "URL máy chủ",
+            "description": "URL của máy chủ cục bộ hoặc từ xa cần kết nối. Dùng Ngắt kết nối để quay lại máy chủ lưu trữ trang này.",
+            "recent": "Gần đây",
+            "useHistory": "Dùng {{url}}",
+            "removeHistory": "Xóa {{url}}",
+            "removeHistoryLabel": "Xóa mục lịch sử",
+            "current": "Hiện tại:",
+            "thisPageServer": "Máy chủ của chính trang này",
+            "connecting": "Đang kết nối...",
+            "errors": {
+                "enterAddress": "Nhập địa chỉ máy chủ cần kết nối.",
+                "httpOnly": "Địa chỉ phải bắt đầu bằng http:// hoặc https://",
+                "noResponse": "Không có máy chủ nào phản hồi tại {{url}}",
+                "connectFailed": "Kết nối đến máy chủ thất bại",
+                "disconnectFailed": "Không thể chuyển sang máy chủ cục bộ"
+            },
+            "notifications": {
+                "connected": "Đã kết nối với {{url}}",
+                "switchedToLocal": "Đã chuyển lại về máy chủ cục bộ"
+            }
         }
     }
 }

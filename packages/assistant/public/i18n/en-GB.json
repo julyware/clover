@@ -12,12 +12,12 @@
             "value": "Value",
             "noParameters": "No parameters available.",
             "addNew": "Add New",
-            "authorizationType": "Authorization Type",
+            "authorizationType": "Authorisation Type",
             "username": "Username",
             "password": "Password",
             "token": "Token",
             "grantType": "Grant Type",
-            "authorizationEndpoint": "Authorization Endpoint",
+            "authorizationEndpoint": "Authorisation Endpoint",
             "redirectUrl": "Redirect URL",
             "tokenEndpoint": "Token Endpoint",
             "clientId": "Client ID",
@@ -45,7 +45,7 @@
                 "oauth2": "OAuth 2.0"
             },
             "grantTypes": {
-                "authorizationCode": "Authorization Code",
+                "authorizationCode": "Authorisation Code",
                 "implicit": "Implicit",
                 "passwordCredentials": "Resource Owner Password Credentials",
                 "clientCredentials": "Client Credentials"
@@ -57,7 +57,7 @@
             }
         },
         "tree": {
-            "searchPlaceholder": "Input keywords filtering",
+            "searchPlaceholder": "Enter keywords to filter",
             "newApi": "New API",
             "newFile": "New File",
             "newFolder": "New Folder",
@@ -367,7 +367,7 @@
             "selectSaveLocationDescription": "Please select a folder in the tree below to save the imported files/folders.",
             "saveHere": "Save Here",
             "search": "Search",
-            "searchKeywords": "Input keywords",
+            "searchKeywords": "Enter keywords",
             "plugins": "Plugins",
             "underDevelopment": "This feature is under development.",
             "hideAgent": "Hide Agent",
@@ -531,8 +531,8 @@
                     "prompt": "Help me build a financial-services feature (e.g. budgeting, invoicing, or payment reporting). Ask what data model and calculations you should start from."
                 },
                 "visualization": {
-                    "label": "Visualization",
-                    "prompt": "Help me visualize data in my project. Ask which dataset or metric to chart and in what form (bar, line, pie, table), then propose the implementation."
+                    "label": "Visualisation",
+                    "prompt": "Help me visualise data in my project. Ask which dataset or metric to chart and in what form (bar, line, pie, table), then propose the implementation."
                 },
                 "personalWorkspace": {
                     "label": "Personal Workspace",
@@ -544,7 +544,7 @@
                 },
                 "writeTests": {
                     "label": "Write Tests",
-                    "prompt": "Help me add tests for existing code. Ask which module or function to cover first, then write tests following this project’s conventions."
+                    "prompt": "Help me add tests for existing code. Ask which module or function to cover first, then write tests following this project's conventions."
                 },
                 "refactor": {
                     "label": "Refactor Code",
@@ -566,8 +566,8 @@
                     "prompt": "Help me design a dashboard UI. Ask which metrics to show and for which users, then propose the widget layout and implement it."
                 },
                 "colorSystem": {
-                    "label": "colour System",
-                    "prompt": "Help me create a colour system for this interface. Ask about the mood and existing brand Colours, then produce semantic colour tokens with accessible contrasts."
+                    "label": "Colour System",
+                    "prompt": "Help me create a colour system for this interface. Ask about the mood and existing brand colours, then produce semantic colour tokens with accessible contrasts."
                 },
                 "typography": {
                     "label": "Typography",
@@ -818,7 +818,7 @@
             "single": "One prompt is routed to exactly one Session; done when it finishes",
             "pipeline": "Sessions hand off in sequence; output flows stage by stage",
             "parallel": "Sessions handle mutually independent sub-tasks concurrently",
-            "voluntary": "On completion it broadcasts; remaining Sessions decide whether to take over"
+            "voluntary": "On completion, it broadcasts; remaining Sessions decide whether to take over"
         },
         "agentStatus": {
             "connected": "Connected",
@@ -856,19 +856,19 @@
     },
     "legacy": {
         "authorize": {
-            "title": "Authorize",
+            "title": "Authorise",
             "username": "username",
             "password": "password",
-            "login": "Login",
+            "login": "Log in",
             "signOut": "Sign out"
         },
         "service": {
             "addTitle": "Add service",
             "deleteTitle": "Delete service",
-            "resetTitle": "Confirm to reset service",
-            "name": "Service Name",
+            "resetTitle": "Confirm service reset",
+            "name": "Service name",
             "namePlaceholder": "ServiceName",
-            "routeName": "Route Name",
+            "routeName": "Route name",
             "routeNamePlaceholder": "RouteName",
             "publishPort": "Publish port",
             "publishPortPlaceholder": "publishPort",
@@ -876,9 +876,9 @@
             "publishUrlPlaceholder": "publishUrl",
             "specUrl": "Spec URL",
             "specUrlPlaceholder": "specUrl",
-            "addService": "Add Service",
-            "deleteService": "Delete Service",
-            "resetService": "Reset Service"
+            "addService": "Add service",
+            "deleteService": "Delete service",
+            "resetService": "Reset service"
         },
         "server": {
             "environment": "Environment:",
@@ -888,20 +888,20 @@
             "ip": "IP",
             "port": "Port",
             "noServers": "No servers.",
-            "addServer": "Add Server",
-            "deleteServer": "Delete Server"
+            "addServer": "Add server",
+            "deleteServer": "Delete server"
         },
         "fileInput": {
             "dropHint": "Drag & drop your folder or file here",
             "or": "or",
-            "openFolder": "Open Folder",
-            "browseFiles": "Browse Files",
-            "clearSelection": "Clear Selection",
+            "openFolder": "Open folder",
+            "browseFiles": "Browse files",
+            "clearSelection": "Clear selection",
             "noFileSelected": "No file selected",
             "apiUnsupported": "The File System Access API is not supported in this browser."
         },
         "privacy": {
-            "title": "Tips: your connection is not private, and cannot fetch API",
+            "title": "Tip: your connection is not private, so the API cannot be fetched",
             "description": "This server could not prove that it is {{host}}; its security certificate is not trusted by your computer's operating system. This may be caused by a misconfiguration or an attacker intercepting your connection. Click the privacy error page button to continue.",
             "visitPage": "Visit privacy error page"
         },
@@ -959,7 +959,7 @@
             "type": "Type",
             "name": "Name",
             "namePlaceholder": "my-mcp-server",
-            "nameHint": "Letters, numbers, hyphens, underscores only",
+            "nameHint": "Letters, numbers, hyphens and underscores only",
             "description": "Description",
             "descriptionPlaceholder": "Optional summary",
             "command": "Command",
@@ -991,11 +991,11 @@
         "skill": {
             "sourcesAria": "Skill sources",
             "filterPlaceholder": "Filter skills by name or description…",
-            "filterAria": "Filter catalogue skills",
-            "loadingCatalogs": "Loading skill catalogs…",
+            "filterAria": "Filter skills in the catalogue",
+            "loadingCatalogs": "Loading skill catalogues…",
             "name": "Name",
             "namePlaceholder": "my-skill",
-            "nameHint": "Letters, numbers, hyphens, underscores only",
+            "nameHint": "Letters, numbers, hyphens and underscores only",
             "description": "Description",
             "descriptionPlaceholder": "Optional summary",
             "content": "Content",
@@ -1003,7 +1003,7 @@
             "installed": "installed",
             "installedTitle": "A local skill with this name already exists",
             "configured": "Configured",
-            "httpCatalog": "HTTP catalogue",
+            "httpCatalog": "HTTP Catalogue",
             "addSkill": "Add Skill",
             "noSkills": "No skills yet.",
             "builtIn": "Built-in",
@@ -1013,7 +1013,7 @@
             "confirmDelete": "Are you sure you want to delete skill \"{{name}}\"?",
             "errors": {
                 "loadFailed": "Failed to load skills",
-                "catalogFailed": "Failed to load skill catalogs",
+                "catalogFailed": "Failed to load skill catalogues",
                 "installFailed": "Failed to install skill",
                 "nameRequired": "Name is required",
                 "nameInvalid": "Name may only contain letters, numbers, hyphens and underscores (no spaces)",

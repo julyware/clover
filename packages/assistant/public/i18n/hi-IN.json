@@ -2,12 +2,1193 @@
     "File": "फ़ाइल",
     "app": {
         "hello": "नमस्ते {{value}}",
-        "title": "अनुवाद डेमो"
+        "title": "अनुवाद डेमो",
+        "apiEditor": {
+            "editTitle": "एडिटर में API डेटा खोलें",
+            "editApi": "API संपादित करें",
+            "send": "भेजें",
+            "none": "कोई नहीं",
+            "key": "कुंजी",
+            "value": "मान",
+            "noParameters": "कोई पैरामीटर उपलब्ध नहीं हैं।",
+            "addNew": "नया जोड़ें",
+            "authorizationType": "ऑथराइज़ेशन प्रकार",
+            "username": "उपयोगकर्ता नाम",
+            "password": "पासवर्ड",
+            "token": "टोकन",
+            "grantType": "ग्रांट प्रकार",
+            "authorizationEndpoint": "ऑथराइज़ेशन एंडपॉइंट",
+            "redirectUrl": "रीडायरेक्ट URL",
+            "tokenEndpoint": "टोकन एंडपॉइंट",
+            "clientId": "क्लाइंट ID",
+            "clientSecret": "क्लाइंट सीक्रेट",
+            "scopes": "स्कोप",
+            "generateToken": "टोकन जनरेट करें",
+            "contentType": "Content-Type",
+            "sendingRequest": "अनुरोध भेजा जा रहा है...",
+            "cancel": "रद्द करें",
+            "responseBody": "बॉडी",
+            "status": "स्थिति",
+            "time": "समय",
+            "back": "वापस",
+            "save": "सहेजें",
+            "escapeHint": "बाहर निकलने के लिए ESC कुंजी दबाएँ",
+            "tabs": {
+                "parameters": "पैरामीटर",
+                "headers": "हेडर",
+                "auth": "प्रमाणीकरण",
+                "body": "बॉडी"
+            },
+            "auth": {
+                "noAuth": "कोई प्रमाणीकरण नहीं",
+                "basicAuth": "बेसिक प्रमाणीकरण",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "ऑथराइज़ेशन कोड",
+                "implicit": "इम्प्लिसिट",
+                "passwordCredentials": "रिसोर्स ओनर पासवर्ड क्रेडेंशियल्स",
+                "clientCredentials": "क्लाइंट क्रेडेंशियल्स"
+            },
+            "clientAuthentication": {
+                "label": "क्लाइंट प्रमाणीकरण",
+                "headers": "क्रेडेंशियल हेडर में भेजें",
+                "body": "क्रेडेंशियल बॉडी में भेजें"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "फ़िल्टर करने के लिए कीवर्ड दर्ज करें",
+            "newApi": "नया API",
+            "newFile": "नई फ़ाइल",
+            "newFolder": "नया फ़ोल्डर",
+            "openInFileExplorer": "फ़ाइल एक्सप्लोरर में खोलें",
+            "delete": "हटाएँ",
+            "rename": "नाम बदलें",
+            "duplicate": "डुप्लिकेट करें",
+            "shareOnCommunity": "समुदाय पर साझा करें"
+        },
+        "tabs": {
+            "newTab": "नया टैब",
+            "closeAll": "सभी बंद करें",
+            "closeOthers": "अन्य बंद करें"
+        },
+        "common": {
+            "close": "बंद करें",
+            "export": "निर्यात",
+            "import": "आयात",
+            "clear": "साफ़ करें",
+            "remove": "हटाएँ",
+            "selectValue": "मान चुनें या दर्ज करें"
+        },
+        "layout": {
+            "agentFirst": "एजेंट पहले",
+            "contentFirst": "सामग्री पहले"
+        },
+        "menu": {
+            "aboutClover": "Clover के बारे में",
+            "closeFolder": "फ़ोल्डर बंद करें",
+            "community": "समुदाय",
+            "file": "फ़ाइल",
+            "help": "सहायता",
+            "home": "होम",
+            "importApi": "API आयात करें",
+            "knowledgeBase": "नॉलेज बेस",
+            "mcpServers": "MCP सर्वर",
+            "newFile": "नई फ़ाइल",
+            "openFile": "फ़ाइल खोलें",
+            "openFolder": "फ़ोल्डर खोलें",
+            "profile": "प्रोफ़ाइल",
+            "search": "खोजें",
+            "settings": "सेटिंग्स",
+            "shareFeedback": "फ़ीडबैक साझा करें",
+            "signIn": "साइन इन",
+            "signOut": "साइन आउट",
+            "skills": "कौशल",
+            "terminal": "टर्मिनल",
+            "view": "दृश्य"
+        },
+        "notifications": {
+            "empty": "कोई सूचना नहीं",
+            "title": "सूचनाएँ"
+        },
+        "overview": {
+            "title": "अवलोकन"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "नॉलेज बेस · हिट दर {{hitRate}} · {{count}} खोजें"
+        },
+        "sidebar": {
+            "collapse": "साइडबार संक्षिप्त करें",
+            "expand": "साइडबार विस्तृत करें",
+            "indexingDocuments": "दस्तावेज़ इंडेक्स हो रहे हैं"
+        },
+        "status": {
+            "forking": "फ़ोर्क किया जा रहा है...",
+            "label": "स्थिति",
+            "saving": "सहेजा जा रहा है..."
+        }
     },
     "settings": {
         "language": {
             "label": "भाषा",
-            "description": "ऐप की प्रदर्शन भाषा बदलें"
+            "description": "प्रदर्शन भाषा बदलें"
+        },
+        "categories": {
+            "advanced": "उन्नत",
+            "appearance": "रूप",
+            "general": "सामान्य"
+        },
+        "advanced": {
+            "title": "उन्नत सेटिंग्स"
+        },
+        "common": {
+            "back": "वापस",
+            "cancel": "रद्द करें",
+            "delete": "हटाएँ",
+            "ok": "ठीक है",
+            "resetDefaults": "डिफ़ॉल्ट पर रीसेट करें",
+            "resetTextSettings": "{{section}} टेक्स्ट सेटिंग्स को डिफ़ॉल्ट पर रीसेट करें"
+        },
+        "confirm": {
+            "deleteTheme": "\"{{name}}\" को थीम लाइब्रेरी से हटाएँ?",
+            "deleteAgent": "\"{{name}}\" हटाएँ? इसका कॉन्फ़िगरेशन ~/.clover/acp.json से हटा दिया जाएगा।",
+            "uninstallAgent": "\"{{name}}\" को अनइंस्टॉल करें? इसका कॉन्फ़िगरेशन ~/.clover/acp.json से हटा दिया जाएगा।"
+        },
+        "general": {
+            "title": "सामान्य सेटिंग्स",
+            "serverUrl": {
+                "label": "सर्वर URL",
+                "description": "स्थानीय या दूरस्थ सर्वर से कनेक्ट करने के लिए URL पता"
+            },
+            "connect": "कनेक्ट करें",
+            "disconnect": "डिस्कनेक्ट करें",
+            "serverStatus": {
+                "label": "सर्वर स्थिति",
+                "description": "स्थानीय या दूरस्थ सर्वर की कनेक्शन स्थिति"
+            },
+            "status": {
+                "connected": "कनेक्टेड",
+                "disconnected": "डिस्कनेक्टेड",
+                "checking": "जाँच हो रही है..."
+            },
+            "testing": "परीक्षण हो रहा है...",
+            "testConnection": "कनेक्शन जाँचें",
+            "autoRefresh": {
+                "label": "स्वतः रीफ़्रेश",
+                "description": "बदलाव पाए जाने पर खुली फ़ाइलें स्वतः रीफ़्रेश करें"
+            },
+            "notificationDuration": {
+                "label": "सूचनाएँ स्वतः बंद करें",
+                "description": "सूचनाएँ स्वतः बंद होने से पहले का समय सेकंड में (0 = कभी नहीं)"
+            }
+        },
+        "agents": {
+            "label": "एजेंट",
+            "description": "लोकल सर्वर द्वारा पहले से तैयार किए गए ACP एजेंट",
+            "addAgent": "+ एजेंट जोड़ें",
+            "installFromRegistry": "+ ACP Registry से इंस्टॉल करें...",
+            "installFromRegistryDescription": "ACP Registry से एजेंट इंस्टॉल करें",
+            "addFromDisk": "+ डिस्क से एजेंट जोड़ें...",
+            "addFromDiskDescription": "फ़ाइल सिस्टम से लोकल एजेंट जोड़ें",
+            "version": "संस्करण {{version}}",
+            "cli": "CLI",
+            "notInstalled": "इंस्टॉल नहीं है",
+            "removeConfiguration": "इस एजेंट का कॉन्फ़िगरेशन ~/.clover/acp.json से हटाएँ",
+            "editConfiguration": "इस एजेंट का एक्ज़ीक्यूटेबल पाथ और आर्ग्युमेंट संपादित करें",
+            "uninstalling": "अनइंस्टॉल किया जा रहा है",
+            "uninstall": "अनइंस्टॉल करें",
+            "checking": "जाँच हो रही है...",
+            "checkNow": "अभी जाँचें",
+            "loading": "एजेंट लोड हो रहे हैं...",
+            "noneAvailable": "कोई एजेंट उपलब्ध नहीं",
+            "status": {
+                "connected": "कनेक्टेड",
+                "starting": "शुरू हो रहा है...",
+                "unavailable": "उपलब्ध नहीं",
+                "offline": "ऑफ़लाइन",
+                "available": "उपलब्ध",
+                "checking": "जाँच हो रही है..."
+            }
+        },
+        "appearance": {
+            "title": "रूप-रंग"
+        },
+        "theme": {
+            "title": "थीम",
+            "currentTheme": "मौजूदा थीम:",
+            "currentThemeDescription": "ऐप पर अभी लागू थीम",
+            "library": "थीम लाइब्रेरी",
+            "generateWithAi": "+ AI से थीम जनरेट करें",
+            "libraryDescription": "बिल्ट-इन प्रीसेट और जनरेटर से सहेजे गए थीम। प्रीव्यू और लागू करने के लिए किसी थीम पर क्लिक करें।",
+            "emptyLibrary": "अभी तक कोई थीम सहेजा नहीं गया है। थीम जनरेट करें और उसे यहाँ सहेजने के लिए \"थीम लाइब्रेरी में जोड़ें\" पर क्लिक करें।",
+            "preview": "{{name}} का प्रीव्यू",
+            "deleteNamed": "{{name}} हटाएँ",
+            "delete": "थीम हटाएँ",
+            "previous": "पिछली थीम",
+            "next": "अगली थीम",
+            "welcome": "स्वागत",
+            "chat": "चैट",
+            "apply": "लागू करें"
+        },
+        "themeGroups": {
+            "builtIn": "बिल्ट-इन"
+        },
+        "themeNames": {
+            "light": "लाइट",
+            "dark": "डार्क",
+            "custom": "कस्टम थीम"
+        },
+        "themeCategories": {
+            "cartoon": "कार्टून",
+            "anime": "एनीमे",
+            "dominant": "बोल्ड",
+            "anime-2d": "एनीमे 2D",
+            "solid": "सॉलिड",
+            "guofeng": "क्लासिकल चीनी",
+            "clear": "क्रिस्प",
+            "aesthetic": "सौंदर्यपरक",
+            "inspiring": "प्रेरक",
+            "individual": "एजी",
+            "scenery": "दृश्य",
+            "fresh": "ताज़ा",
+            "animal": "जानवर",
+            "art": "कला और डिज़ाइन",
+            "car": "कारें",
+            "color": "रंग",
+            "entertainment": "मनोरंजन",
+            "game": "गेम्स",
+            "nature": "प्रकृति और दृश्य",
+            "other": "अन्य"
+        },
+        "editor": {
+            "title": "एडिटर",
+            "fontFamily": {
+                "label": "UI फ़ॉन्ट फ़ैमिली",
+                "description": "ऐप्लिकेशन इंटरफ़ेस के लिए उपयोग होने वाला फ़ॉन्ट"
+            },
+            "fontSize": {
+                "label": "UI फ़ॉन्ट आकार",
+                "description": "इंटरफ़ेस का बेस फ़ॉन्ट आकार (px)"
+            },
+            "lineHeight": {
+                "label": "लाइन ऊँचाई",
+                "description": "टेक्स्ट सामग्री के लिए लाइन ऊँचाई गुणक"
+            }
+        },
+        "terminal": {
+            "title": "टर्मिनल",
+            "fontFamily": {
+                "label": "टर्मिनल फ़ॉन्ट फ़ैमिली",
+                "description": "इंटीग्रेटेड टर्मिनल में उपयोग होने वाला फ़ॉन्ट"
+            },
+            "fontSize": {
+                "label": "टर्मिनल फ़ॉन्ट आकार",
+                "description": "इंटीग्रेटेड टर्मिनल में फ़ॉन्ट आकार (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" लागू किया गया",
+            "themeDeleted": "\"{{theme}}\" हटाया गया",
+            "editorDefaultsRestored": "एडिटर टेक्स्ट सेटिंग्स डिफ़ॉल्ट पर रीसेट की गईं",
+            "terminalDefaultsRestored": "टर्मिनल टेक्स्ट सेटिंग्स डिफ़ॉल्ट पर रीसेट की गईं",
+            "serverConnected": "{{url}} से कनेक्ट हो गया",
+            "serverConnectedLocal": "कनेक्ट हो गया",
+            "serverDisconnected": "डिस्कनेक्ट हो गया",
+            "languageChangeFailed": "भाषा बदलने में विफल: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" अनइंस्टॉल किया गया",
+            "agentUninstallFailed": "अनइंस्टॉल विफल: {{detail}}",
+            "agentInstalled": "\"{{name}}\" इंस्टॉल किया गया",
+            "agentInstallFailed": "इंस्टॉल विफल: {{detail}}",
+            "agentDeleted": "\"{{name}}\" हटाया गया",
+            "agentDeleteFailed": "हटाना विफल: {{detail}}",
+            "agentUpdated": "\"{{name}}\" अपडेट किया गया",
+            "agentUpdateFailed": "अपडेट विफल: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "सेशन खोजें",
+            "newTask": "नया कार्य",
+            "remoteServer": "रिमोट सर्वर",
+            "remoteBadge": "रिमोट",
+            "tasks": "कार्य ({{count}})",
+            "untitled": "बिना शीर्षक",
+            "deleteTask": "कार्य हटाएँ",
+            "projects": "प्रोजेक्ट",
+            "addProject": "प्रोजेक्ट जोड़ें",
+            "moreActions": "अधिक क्रियाएँ",
+            "untitledSession": "बिना शीर्षक सत्र",
+            "loadSession": "सत्र लोड करें",
+            "resumeSession": "सत्र फिर से शुरू करें",
+            "deleteSession": "सत्र हटाएँ",
+            "expandProject": "प्रोजेक्ट विस्तृत करें",
+            "collapseProject": "प्रोजेक्ट संकुचित करें",
+            "multiAgentCollaboration": "मल्टी-एजेंट सहयोग",
+            "deleteProject": "प्रोजेक्ट हटाएँ",
+            "sessions": "सत्र",
+            "noSessions": "कोई सत्र नहीं",
+            "backToSessions": "सत्रों पर वापस जाएँ",
+            "closeChat": "चैट बंद करें",
+            "overview": "अवलोकन",
+            "skills": "कौशल",
+            "mcpServers": "MCP सर्वर",
+            "connectToServer": "किसी स्थानीय या रिमोट सर्वर से कनेक्ट करें",
+            "connectedToServer": "{{url}} से कनेक्टेड",
+            "knowledgeBase": "नॉलेज बेस",
+            "knowledgeBaseSummary": "नॉलेज बेस · हिट दर {{hitRate}} · {{count}} खोज",
+            "confirmDeleteSession": "क्या आप वाकई इस सत्र को हटाना चाहते हैं?",
+            "confirmDeleteTask": "क्या आप वाकई इस कार्य को हटाना चाहते हैं?",
+            "confirmDeleteProject": "प्रोजेक्ट \"{{name}}\" हटाएँ?",
+            "failedToAddProject": "प्रोजेक्ट जोड़ने में विफल: {{detail}}",
+            "failedToLoadSession": "सत्र लोड करने में विफल",
+            "failedToResumeSession": "सत्र फिर से शुरू करने में विफल",
+            "unknownError": "अज्ञात त्रुटि"
+        },
+        "content": {
+            "workspace": "वर्कस्पेस",
+            "overview": "अवलोकन",
+            "openFolder": "फ़ोल्डर खोलें",
+            "openFile": "फ़ाइल खोलें",
+            "openTerminal": "टर्मिनल खोलें",
+            "openChat": "चैट खोलें",
+            "start": "शुरू करें",
+            "recent": "हाल के",
+            "more": "अधिक…",
+            "welcomeTagline": "रोशनी में करें",
+            "walkthroughs": "वॉकथ्रू",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "फ़ोल्डर खोलें",
+                    "description": "किसी स्थानीय फ़ोल्डर को ब्राउज़ करें और उसकी फ़ाइलों में संपादन शुरू करें।"
+                },
+                "chat": {
+                    "title": "एजेंट से पूछें",
+                    "description": "कोड बनाने, रिफ़ैक्टर करने और समझाने के लिए एजेंट से चैट करें।"
+                },
+                "terminal": {
+                    "title": "टर्मिनल खोलें",
+                    "description": "अपने होम डायरेक्टरी से शुरू करके अपने शेल में कमांड चलाएँ।"
+                }
+            },
+            "empty": {
+                "title": "कोई फ़ोल्डर/फ़ाइल नहीं खोला गया",
+                "description": "आपने अभी तक कोई फ़ोल्डर या फ़ाइल नहीं खोली है।",
+                "browseHint": "स्थानीय फ़ोल्डर या फ़ाइल ब्राउज़ करके चुनने के लिए क्लिक करें।",
+                "projectHint": "यहाँ उसकी फ़ाइलें ब्राउज़ करने के लिए एजेंट पैनल में कोई प्रोजेक्ट चुनें।"
+            },
+            "fork": "फ़ोर्क",
+            "collapseAll": "सभी संकुचित करें",
+            "shareOnCommunity": "कम्युनिटी पर साझा करें",
+            "confirmShare": "क्या आप वाकई कम्युनिटी पर साझा करना चाहते हैं?",
+            "share": "साझा करें",
+            "duplicateEntry": "डुप्लिकेट प्रविष्टि",
+            "duplicateEntryDescription": "यह नाम और उपयोगकर्ता नाम संयोजन पहले से मौजूद है। मौजूदा प्रोजेक्ट पर जाएँ?",
+            "jumpToProject": "प्रोजेक्ट पर जाएँ",
+            "selectSaveLocation": "सहेजने का स्थान चुनें",
+            "selectSaveLocationDescription": "कृपया नीचे दिए ट्री में कोई फ़ोल्डर चुनें ताकि आयातित फ़ाइलें/फ़ोल्डर सहेजे जा सकें।",
+            "saveHere": "यहाँ सहेजें",
+            "search": "खोजें",
+            "searchKeywords": "कीवर्ड दर्ज करें",
+            "plugins": "प्लगइन",
+            "underDevelopment": "यह सुविधा विकास के अंतर्गत है।",
+            "hideAgent": "एजेंट छिपाएँ",
+            "showAgent": "एजेंट दिखाएँ",
+            "newTab": "नया टैब",
+            "noTabsOpen": "कोई टैब खुला नहीं है",
+            "untitledFile": "बिना शीर्षक",
+            "binaryFileNotLoaded": "बाइनरी फ़ाइल - सामग्री लोड नहीं हुई",
+            "confirmDeleteProject": "क्या आप वाकई इस प्रोजेक्ट को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
+            "notifications": {
+                "localFileAccessUnavailable": "स्थानीय फ़ाइल सिस्टम तक पहुँच उपलब्ध नहीं है। सेटिंग्स में सर्वर URL कॉन्फ़िगर करें।",
+                "projectFilesUpdated": "प्रोजेक्ट फ़ाइलें अपडेट हुईं",
+                "forkSuccessful": "फ़ोर्क सफल रहा",
+                "forkFailed": "फ़ोर्क विफल रहा",
+                "saveFailed": "सहेजना विफल रहा",
+                "saveError": "सहेजते समय एक त्रुटि हुई।",
+                "noProjectToDelete": "हटाने के लिए कोई प्रोजेक्ट नहीं",
+                "projectDeleted": "प्रोजेक्ट सफलतापूर्वक हटाया गया",
+                "projectDeleteFailed": "प्रोजेक्ट हटाने में विफल",
+                "folderOpenedNotAdded": "फ़ोल्डर खोला गया, लेकिन एजेंट प्रोजेक्ट सूची में नहीं जोड़ा जा सका: {{detail}}",
+                "unknownError": "अज्ञात त्रुटि",
+                "openFolderFailed": "फ़ोल्डर खोलने में विफल",
+                "openFileFailed": "फ़ाइल खोलने में विफल",
+                "noReadPermission": "इस फ़ाइल के लिए पढ़ने की अनुमति नहीं है। इसकी सामग्री देखने के लिए कृपया अनुमति दें।",
+                "selectFolderLocation": "कृपया सहेजने के लिए कोई फ़ोल्डर स्थान चुनें।",
+                "locationUnavailable": "चुना गया स्थान अब उपलब्ध नहीं है।",
+                "selectFolder": "कृपया फ़ाइलें सहेजने के लिए एक फ़ोल्डर चुनें।",
+                "fileSavedLocally": "फ़ाइल स्थानीय रूप से सहेजी गई",
+                "fileSaveFailed": "सहेजने में विफल: {{detail}}",
+                "fileSavedToServer": "फ़ाइल सर्वर पर सफलतापूर्वक सहेजी गई",
+                "fileSaveToServerFailed": "फ़ाइल सहेजने में विफल: {{detail}}",
+                "deleted": "हटाया गया: {{name}}",
+                "deleteFailed": "हटाने में विफल: {{detail}}",
+                "created": "बनाया गया: {{name}}",
+                "createFailed": "बनाने में विफल: {{detail}}",
+                "externalFileUpdated": "फ़ाइल बाहरी रूप से बदली गई। सामग्री अपडेट की गई।"
+            }
+        },
+        "overview": {
+            "session": "सत्र",
+            "agent": "एजेंट",
+            "modelMode": "मॉडल / मोड",
+            "project": "प्रोजेक्ट",
+            "activity": "गतिविधि",
+            "tokensAndPlan": "टोकन और प्लान",
+            "modeValue": "मोड: {{mode}}",
+            "status": {
+                "error": "त्रुटि",
+                "connecting": "कनेक्ट हो रहा है",
+                "connected": "कनेक्टेड",
+                "agentOffline": "एजेंट ऑफ़लाइन",
+                "disconnected": "डिस्कनेक्टेड",
+                "idle": "निष्क्रिय"
+            },
+            "noProject": "कोई प्रोजेक्ट नहीं",
+            "processing": "एजेंट काम कर रहा है…",
+            "messageCountOne": "{{count}} संदेश",
+            "messageCountOther": "{{count}} संदेश",
+            "noMessagesYet": "अभी तक कोई संदेश नहीं",
+            "activeJustNow": "अभी-अभी सक्रिय",
+            "activeAgo": "{{relative}} पहले सक्रिय",
+            "tokensValue": "{{count}} टोकन",
+            "planProgress": "प्लान के {{done}}/{{total}} चरण पूर्ण",
+            "noUsageYet": "अभी तक कोई उपयोग नहीं",
+            "inputOutput": "↑ {{input}} इनपुट · ↓ {{output}} आउटपुट",
+            "relativeTime": {
+                "justNow": "अभी-अभी",
+                "minutes": "{{count}}मि",
+                "hours": "{{count}}घं",
+                "days": "{{count}}दि"
+            },
+            "projectType": {
+                "project": "प्रोजेक्ट",
+                "task": "टास्क"
+            }
+        }
+    },
+    "profile": {
+        "back": "वापस",
+        "avatarAlt": "अवतार",
+        "user": "उपयोगकर्ता",
+        "notSignedIn": "साइन इन नहीं है",
+        "categories": {
+            "profile": "प्रोफ़ाइल",
+            "overview": "अवलोकन",
+            "activity": "गतिविधि",
+            "account": "खाता"
+        },
+        "profile": {
+            "title": "प्रोफ़ाइल",
+            "username": "उपयोगकर्ता नाम",
+            "email": "ईमेल",
+            "phone": "फ़ोन",
+            "userId": "उपयोगकर्ता ID",
+            "memberSince": "सदस्य कब से",
+            "signInToView": "अपने प्रोफ़ाइल विवरण देखने के लिए साइन इन करें।"
+        },
+        "overview": {
+            "title": "अवलोकन",
+            "connectedServers": "कनेक्टेड सर्वर",
+            "authStatus": "प्रमाणीकरण स्थिति",
+            "signedIn": "साइन इन है",
+            "guest": "अतिथि"
+        },
+        "activity": {
+            "title": "गतिविधि",
+            "comingSoon": "गतिविधि ट्रैकिंग जल्द आ रही है",
+            "description": "आपको यहाँ हाल में संपादित फ़ाइलें, API कॉल और टर्मिनल सत्र दिखाई देंगे।"
+        },
+        "account": {
+            "title": "खाता",
+            "signedIn": "साइन इन है",
+            "signOut": "साइन आउट",
+            "notSignedIn": "आप साइन इन नहीं हैं।"
+        },
+        "notifications": {
+            "signedOut": "सफलतापूर्वक साइन आउट हो गया"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "आज मैं आपकी किस चीज़ में मदद कर सकता हूँ?",
+            "toggleEditor": "एडिटर टॉगल करें",
+            "overview": "अवलोकन",
+            "recent": "हाल के",
+            "untitledSession": "बिना शीर्षक सत्र",
+            "sessionFallback": "सत्र {{id}}",
+            "tabs": {
+                "working": "कार्य",
+                "coding": "कोडिंग",
+                "design": "डिज़ाइन"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "दस्तावेज़ीकरण",
+                    "prompt": "मेरे प्रोजेक्ट के लिए तकनीकी दस्तावेज़ीकरण लिखने में मदद करें। मुझसे पूछें कि कोडबेस या फ़ीचर का कौन-सा हिस्सा पहले दस्तावेज़ित करना है, फिर इसे Markdown में तैयार करें।"
+                },
+                "financialServices": {
+                    "label": "वित्तीय सेवाएँ",
+                    "prompt": "वित्तीय सेवाओं वाला फ़ीचर बनाने में मदद करें (जैसे बजटिंग, इनवॉइसिंग या भुगतान रिपोर्टिंग)। पूछें कि किस डेटा मॉडल और किन गणनाओं से शुरू करना चाहिए।"
+                },
+                "visualization": {
+                    "label": "विज़ुअलाइज़ेशन",
+                    "prompt": "मेरे प्रोजेक्ट में डेटा को विज़ुअलाइज़ करने में मदद करें। पूछें कि किस डेटासेट या मीट्रिक को चार्ट करना है और किस रूप में (बार, लाइन, पाई, टेबल), फिर कार्यान्वयन प्रस्तावित करें।"
+                },
+                "personalWorkspace": {
+                    "label": "व्यक्तिगत कार्यक्षेत्र",
+                    "prompt": "इस प्रोजेक्ट में नोट्स और कार्यों के लिए व्यक्तिगत कार्यक्षेत्र सेट अप करने में मदद करें। पूछें कि किस संरचना और फ़ीचर से शुरू करना चाहिए।"
+                },
+                "fixBug": {
+                    "label": "बग ठीक करें",
+                    "prompt": "मुझे एक बग ठीक करना है। मुझसे त्रुटि संदेश या समस्या दोहराने के चरण पूछें, फिर कोडबेस में कारण का पता लगाएँ और न्यूनतम फ़िक्स प्रस्तावित करें।"
+                },
+                "writeTests": {
+                    "label": "टेस्ट लिखें",
+                    "prompt": "मौजूदा कोड के लिए टेस्ट जोड़ने में मदद करें। पूछें कि पहले किस मॉड्यूल या फ़ंक्शन को कवर करना है, फिर इस प्रोजेक्ट के कन्वेंशन का पालन करते हुए टेस्ट लिखें।"
+                },
+                "refactor": {
+                    "label": "कोड रीफ़ैक्टर करें",
+                    "prompt": "इस कोडबेस के एक हिस्से को रीफ़ैक्टर करने में मदद करें। पूछें कि किस फ़ाइल या क्षेत्र पर ध्यान देना है और लक्ष्य क्या है (पठनीयता, प्रदर्शन, संरचना), फिर चरणबद्ध कदम सुझाएँ।"
+                },
+                "reviewChanges": {
+                    "label": "बदलावों की समीक्षा करें",
+                    "prompt": "इस रिपॉज़िटरी के मौजूदा बदलावों की सटीकता और शैली की समीक्षा करें। पूछें कि किसी विशिष्ट फ़ाइल या फ़ीचर पर ध्यान देना है या नहीं, फिर फ़ाइल संदर्भों के साथ समस्याएँ रिपोर्ट करें।"
+                },
+                "generateTheme": {
+                    "label": "थीम जनरेट करें"
+                },
+                "landingPage": {
+                    "label": "लैंडिंग पेज",
+                    "prompt": "मेरे प्रोडक्ट के लिए लैंडिंग पेज डिज़ाइन और बनाने में मदद करें। प्रोडक्ट, ऑडियंस और मनचाहे सेक्शन के बारे में पूछें, फिर लागू करने से पहले लेआउट सुझाएँ।"
+                },
+                "dashboard": {
+                    "label": "डैशबोर्ड",
+                    "prompt": "मुझे डैशबोर्ड UI डिज़ाइन करने में मदद करें। पूछें कि कौन-से मेट्रिक्स और किन उपयोगकर्ताओं के लिए दिखाने हैं, फिर विजेट लेआउट सुझाएँ और उसे लागू करें।"
+                },
+                "colorSystem": {
+                    "label": "कलर सिस्टम",
+                    "prompt": "इस इंटरफ़ेस के लिए कलर सिस्टम बनाने में मदद करें। मूड और मौजूदा ब्रांड रंगों के बारे में पूछें, फिर सुलभ कंट्रास्ट वाले सेमांटिक कलर टोकन बनाएँ।"
+                },
+                "typography": {
+                    "label": "टाइपोग्राफ़ी",
+                    "prompt": "इस प्रोजेक्ट के लिए टाइपोग्राफ़ी स्केल तय करने में मदद करें। प्लेटफ़ॉर्म और कंटेंट घनत्व के बारे में पूछें, फिर फ़ॉन्ट साइज़, वेट और लाइन हाइट सुझाएँ।"
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "बताएँ कि क्या बनाना है",
+            "themePlaceholder": "कोई शैली या मूड बताएँ — जैसे लैवेंडर आसमान, गहरा समुद्र, साइबरपंक",
+            "skill": "स्किल",
+            "client": "क्लाइंट",
+            "serverCount": "{{count}} सर्वर",
+            "dismiss": "बंद करें",
+            "agentDisconnected": "एजेंट डिस्कनेक्ट हो गया है। भेजने पर अपने आप फिर कनेक्ट होकर चैट फिर शुरू हो जाएगी।",
+            "noMatchingCommands": "कोई मिलता-जुलता कमांड नहीं",
+            "linkNamePlaceholder": "नाम (वैकल्पिक)",
+            "linkUriPlaceholder": "file:/// या https:// URI",
+            "add": "जोड़ें",
+            "cancel": "रद्द करें",
+            "remove": "हटाएँ",
+            "themeGenerator": "थीम जनरेटर",
+            "exitThemeGenerator": "थीम जनरेटर से बाहर निकलें",
+            "browseChips": "पूरी स्टाइल चिप्स लाइब्रेरी ब्राउज़ करें",
+            "chipsLibrary": "चिप्स लाइब्रेरी",
+            "attach": "अटैच करें",
+            "addLink": "लिंक जोड़ें",
+            "agent": "एजेंट",
+            "installFromRegistry": "ACP रजिस्ट्री से इंस्टॉल करें",
+            "installFromRegistryDescription": "ACP रजिस्ट्री से एजेंट इंस्टॉल करें",
+            "addAgentFromDisk": "डिस्क से एजेंट जोड़ें",
+            "addAgentFromDiskDescription": "फ़ाइल सिस्टम से स्थानीय एजेंट जोड़ें",
+            "mcpServers": "MCP सर्वर",
+            "noMcpServers": "कोई MCP सर्वर कॉन्फ़िगर नहीं है",
+            "settings": "सेटिंग्स",
+            "project": "प्रोजेक्ट",
+            "selectProject": "प्रोजेक्ट चुनें",
+            "openLocalFolder": "स्थानीय फ़ोल्डर खोलें",
+            "clearWorkspace": "वर्कस्पेस साफ़ करें",
+            "all": "सभी",
+            "themeSeeds": {
+                "lavender-sky": "लैवेंडर आसमान",
+                "dark-ocean": "गहरा समुद्र",
+                "cyberpunk-neon": "साइबरपंक नियॉन",
+                "forest-calm": "शांत वन",
+                "sunset-beach": "सूर्यास्त समुद्रतट",
+                "nordic-minimal": "नॉर्डिक मिनिमल"
+            },
+            "themeCategories": {
+                "cartoon": "कार्टून",
+                "anime": "एनीमे",
+                "dominant": "बोल्ड",
+                "anime-2d": "एनीमे 2D",
+                "solid": "सॉलिड",
+                "guofeng": "शास्त्रीय चीनी",
+                "clear": "स्पष्ट",
+                "aesthetic": "सौंदर्यपरक",
+                "inspiring": "प्रेरणादायक",
+                "individual": "एजी",
+                "scenery": "दृश्य",
+                "fresh": "ताज़ा",
+                "animal": "जानवर",
+                "art": "कला और डिज़ाइन",
+                "car": "कारें",
+                "color": "रंग",
+                "entertainment": "मनोरंजन",
+                "game": "गेम",
+                "nature": "प्रकृति और दृश्य",
+                "other": "अन्य"
+            },
+            "themeChips": {
+                "super-cartoon": "सुपर कार्टून",
+                "energetic-anime": "एनर्जेटिक एनीमे",
+                "royal-black-gold": "रॉयल ब्लैक गोल्ड",
+                "kawaii-anime": "कावाई एनीमे",
+                "minimal-solid": "मिनिमल सॉलिड",
+                "ink-wash-classic": "इंक वॉश क्लासिक",
+                "imperial-cinnabar": "इंपीरियल सिनाबार",
+                "translucent-blue-white": "पारभासी नीला-सफ़ेद",
+                "dreamy-aesthetic": "स्वप्निल एस्थेटिक",
+                "motivation-orange": "मोटिवेशन ऑरेंज",
+                "edgy-black": "एजी ब्लैक",
+                "landscape-scroll": "लैंडस्केप स्क्रॉल",
+                "mint-breeze": "मिंट ब्रीज़",
+                "jungle-animals": "जंगल के जानवर",
+                "pet-companions": "पालतू साथी",
+                "bauhaus": "बॉहॉस",
+                "mondrian": "मोंड्रियन",
+                "sports-car-metal": "स्पोर्ट्स कार मेटल",
+                "rainbow-gradient": "रेनबो ग्रेडिएंट",
+                "morandi-grey": "मोरांडी ग्रे",
+                "showtime-neon": "शोटाइम नियॉन",
+                "esports-rgb": "ईस्पोर्ट्स RGB",
+                "pixel-retro": "पिक्सेल रेट्रो",
+                "misty-forest": "मिस्टी फ़ॉरेस्ट",
+                "sunset-coast": "सूर्यास्त तट",
+                "vintage-film": "विंटेज फ़िल्म",
+                "future-tech": "फ़्यूचर टेक"
+            },
+            "errors": {
+                "unknown": "अज्ञात त्रुटि",
+                "projectAddFailed": "प्रोजेक्ट जोड़ने में विफल: {{error}}",
+                "fileTooLarge": "\"{{name}}\" 10MB की आकार सीमा से बड़ा है",
+                "fileAttachFailed": "\"{{name}}\" संलग्न नहीं किया जा सका",
+                "unsupportedImage": "एजेंट छवि सामग्री का समर्थन नहीं करता है",
+                "unsupportedAudio": "एजेंट ऑडियो सामग्री का समर्थन नहीं करता है",
+                "unsupportedResources": "एजेंट एम्बेडेड संसाधनों का समर्थन नहीं करता है"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" अपडेट हुआ",
+                "agentUpdateFailed": "अपडेट विफल: {{error}}",
+                "agentInstalled": "\"{{name}}\" इंस्टॉल हुआ",
+                "agentInstallFailed": "{{name}} के लिए इंस्टॉल विफल रहा",
+                "agentInstallError": "इंस्टॉल विफल: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "सभी चरण संकुचित",
+            "allStepsExpanded": "सभी चरण विस्तारित",
+            "interrupted": "बाधित",
+            "fileChanged": "{{count}} फ़ाइल बदली",
+            "filesChanged": "{{count}} फ़ाइलें बदलीं",
+            "unmodifiedLine": "{{count}} अपरिवर्तित पंक्ति",
+            "unmodifiedLines": "{{count}} अपरिवर्तित पंक्तियाँ",
+            "clickToEnlarge": "बड़ा करने के लिए क्लिक करें",
+            "enlargeImage": "छवि बड़ी करें",
+            "image": "छवि",
+            "download": "डाउनलोड करें",
+            "scrollToBottom": "नीचे तक स्क्रॉल करें",
+            "tasksCompleted": "{{total}} में से {{done}} कार्य पूर्ण",
+            "questionsCancelled": "प्रश्न रद्द किए गए",
+            "questionsAnswered": "प्रश्नों के उत्तर दिए गए",
+            "searchCompleted": "खोज पूर्ण हुई",
+            "searchMatches": "{{count}}{{suffix}} मेल",
+            "searchFailed": "खोज विफल रही",
+            "shell": "Shell",
+            "exploredWithRead": "1 रीड के साथ खोजा गया",
+            "read": "पढ़ें",
+            "file": "फ़ाइल",
+            "imagePreview": "छवि पूर्वावलोकन",
+            "close": "बंद करें",
+            "closeImagePreview": "छवि पूर्वावलोकन बंद करें",
+            "status": {
+                "waiting": "प्रतीक्षारत",
+                "inProgress": "प्रगति पर",
+                "completed": "पूर्ण",
+                "failed": "विफल",
+                "unknown": "अज्ञात"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} प्रश्न",
+            "selectAnswer": "उत्तर चुनें",
+            "customAnswer": "अपना उत्तर लिखें",
+            "answerPlaceholder": "अपना उत्तर लिखें...",
+            "ignore": "अनदेखा करें",
+            "next": "अगला",
+            "submit": "सबमिट करें"
+        },
+        "permission": {
+            "title": "अनुमति आवश्यक",
+            "toolExecution": "टूल निष्पादन",
+            "toolId": "ID",
+            "description": "एजेंट एक टूल निष्पादित करना चाहता है जिसके लिए आपकी अनुमति आवश्यक है।",
+            "cancel": "रद्द करें"
+        },
+        "plan": {
+            "title": "निष्पादन योजना",
+            "priority": {
+                "high": "उच्च",
+                "medium": "मध्यम",
+                "low": "निम्न"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "मल्टी-एजेंट सहयोग",
+        "close": "बंद करें",
+        "dismiss": "खारिज करें",
+        "configureTitle": "सहयोग सत्र कॉन्फ़िगर करें",
+        "intro": "सत्र प्राथमिक कुंजी है: प्रत्येक सत्र एक स्वतंत्र प्रतिभागी है जिसे किसी भी एजेंट कार्यान्वयन से बाइंड किया जा सकता है, और एक ही एजेंट को कई सत्र साझा कर सकते हैं। प्रत्येक सत्र की अपनी भूमिका और ज़िम्मेदारियाँ होती हैं। किसी सत्र को ऑर्केस्ट्रेटर नियुक्त किया जा सकता है, जो हर संदेश पहले प्राप्त करता है और तय करता है कि कौन सा सत्र उत्तर देगा।",
+        "sessionNumber": "सत्र {{id}}",
+        "selectAgent": "एजेंट चुनें",
+        "roleOptional": "भूमिका (वैकल्पिक)",
+        "responsibilitiesPlaceholder": "ज़िम्मेदारियाँ, जैसे सुरक्षा जोखिम और प्रदर्शन समस्याएँ खोजें",
+        "orchestrator": "ऑर्केस्ट्रेटर",
+        "orchestratorDescription": "यह सत्र हर संदेश पहले प्राप्त करता है और तय करता है कि कौन सा सत्र उत्तर देगा",
+        "removeSession": "यह सत्र हटाएँ",
+        "noSessions": "अभी कोई सत्र नहीं है। नीचे \"+ सत्र जोड़ें\" पर क्लिक करें।",
+        "filterAgents": "नाम या id से फ़िल्टर करें…",
+        "available": "उपलब्ध",
+        "unavailable": "अनुपलब्ध",
+        "cannotSelect": "{{status}} — चुना नहीं जा सकता",
+        "noAgentsMatch": "“{{query}}” से कोई एजेंट मेल नहीं खाता",
+        "addSession": "सत्र जोड़ें",
+        "refresh": "रीफ़्रेश करें",
+        "creatingSpace": "स्पेस बनाया जा रहा है…",
+        "createSpace": "सहयोग स्पेस बनाएँ",
+        "sessions": "सत्र",
+        "sessionSettings": "सत्र मोड / मॉडल सेटिंग्स",
+        "orchestration": "ऑर्केस्ट्रेशन",
+        "fixedOrder": "निश्चित क्रम",
+        "orchestratorDecides": "ऑर्केस्ट्रेटर तय करता है",
+        "maxTurns": "अधिकतम टर्न",
+        "executionOrder": "निष्पादन क्रम",
+        "moveUp": "ऊपर ले जाएँ",
+        "moveDown": "नीचे ले जाएँ",
+        "subTaskPrompt": "उप-कार्य प्रॉम्प्ट",
+        "byKeyword": "कीवर्ड के अनुसार",
+        "deleteSubTask": "उप-कार्य हटाएँ",
+        "addSubTask": "उप-कार्य",
+        "aggregation": "एग्रीगेशन",
+        "none": "कोई नहीं",
+        "concurrency": "समवर्तीता",
+        "conflictResolution": "विवाद समाधान",
+        "firstCome": "पहले आओ, पहले पाओ",
+        "memberPriority": "सदस्य प्राथमिकता",
+        "random": "यादृच्छिक",
+        "routing": "रूटिंग",
+        "auto": "ऑटो",
+        "byRole": "भूमिका के अनुसार",
+        "specificSession": "विशिष्ट सत्र",
+        "autoHint": "ऑटो = ऑर्केस्ट्रेटर तय करता है → कीवर्ड मिलान; निर्दिष्ट होने पर पहले चयनित लक्ष्य पर रूट करता है",
+        "noConfigurableOptions": "कोई कॉन्फ़िगर करने योग्य विकल्प नहीं",
+        "you": "आप",
+        "session": "सत्र",
+        "turn": "टर्न {{turn}}",
+        "subTask": "उप-कार्य {{id}}",
+        "handedOffFrom": "{{session}} से हैंडऑफ़ किया गया",
+        "viewSessionConversation": "इस सत्र की पूरी बातचीत देखें (सोच और टूल कॉल सहित)",
+        "sessionDetails": "सत्र विवरण",
+        "openSessionConversation": "इस सेशन की पूरी बातचीत खोलें",
+        "claimed": "क्लेम किया गया",
+        "relinquished": "छोड़ दिया गया",
+        "emptyMessages": "सहयोग शुरू करने के लिए एक प्रॉम्प्ट भेजें। ऑर्केस्ट्रेटर इसे किसी एक सेशन को रूट करता है।",
+        "askSessions": "सेशनों से पूछें…",
+        "stop": "रोकें",
+        "send": "भेजें",
+        "modes": {
+            "single": "एकल",
+            "pipeline": "पाइपलाइन",
+            "parallel": "समानांतर",
+            "voluntary": "स्वैच्छिक क्लेम"
+        },
+        "modeHints": {
+            "single": "एक प्रॉम्प्ट ठीक एक सेशन को रूट किया जाता है; पूरा होने पर काम खत्म होता है।",
+            "pipeline": "सेशन क्रम से एक-दूसरे को कार्य सौंपते हैं; आउटपुट चरण-दर-चरण आगे बढ़ता है।",
+            "parallel": "सेशन एक-दूसरे से स्वतंत्र उप-कार्यों को एक साथ संभालते हैं।",
+            "voluntary": "पूरा होने पर यह ब्रॉडकास्ट करता है; बाकी सेशन तय करते हैं कि कार्यभार लेना है या नहीं।"
+        },
+        "agentStatus": {
+            "connected": "कनेक्टेड",
+            "starting": "शुरू हो रहा है...",
+            "available": "उपलब्ध",
+            "unknown": "स्थिति अज्ञात",
+            "unavailable": "उपलब्ध नहीं",
+            "offline": "ऑफ़लाइन"
+        },
+        "roles": {
+            "codeReview": "कोड समीक्षा विशेषज्ञ",
+            "documentationWriter": "दस्तावेज़ लेखक",
+            "documentationReviewer": "दस्तावेज़ समीक्षक"
+        },
+        "responsibilities": {
+            "codeReview": "कोड परिवर्तनों की सत्यता, सुरक्षा और प्रदर्शन की समीक्षा करें: एज केस और त्रुटि हैंडलिंग जाँचें, संभावित दोष और सुरक्षा जोखिम खोजें, प्रदर्शन बाधाओं की ओर इशारा करें, और प्राथमिकताओं के साथ कार्रवाई योग्य सुधार सुझाव दें।",
+            "documentationWriter": "स्पष्ट, सटीक दस्तावेज़ लिखें और बनाए रखें: संरचना और सूचना पदानुक्रम व्यवस्थित करें, उपयोग उदाहरण और कॉन्फ़िगरेशन नोट्स जोड़ें, शब्दावली और लेखन शैली एक समान रखें, और सुनिश्चित करें कि दस्तावेज़ कार्यान्वयन के साथ तालमेल में रहें।",
+            "documentationReviewer": "दस्तावेज़ों की सटीकता और पठनीयता की समीक्षा करें: सत्यापित करें कि सामग्री कार्यान्वयन से मेल खाती है, पुनरुत्पादन चरण और उदाहरण सही हैं और शब्दावली एक समान है, और ठोस सुझावों के साथ गुम जानकारी की ओर इशारा करें।"
+        },
+        "errors": {
+            "createSpace": "सहयोग स्पेस बनाने में विफल",
+            "createSpaceStatus": "स्पेस बनाना विफल ({{status}})",
+            "updateConfig": "{{config}} अपडेट करने में विफल"
+        },
+        "detail": {
+            "copySessionId": "सेशन ID कॉपी करें: {{id}}",
+            "agent": "एजेंट {{id}}",
+            "loading": "लोड हो रहा है…",
+            "retry": "फिर से प्रयास करें",
+            "deferred": "सहयोग टर्न प्रगति पर है। चल रहे प्रॉम्प्ट के साथ टकराव से बचने के लिए इस सेशन का इतिहास ऑटो-लोड करना स्थगित है।",
+            "loadNow": "अभी लोड करें",
+            "loadFailed": "सेशन लोड करने में विफल",
+            "copyFailed": "सेशन ID क्लिपबोर्ड पर कॉपी करने में विफल।"
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "अधिकृत करें",
+            "username": "उपयोगकर्ता नाम",
+            "password": "पासवर्ड",
+            "login": "लॉग इन करें",
+            "signOut": "साइन आउट करें"
+        },
+        "service": {
+            "addTitle": "सेवा जोड़ें",
+            "deleteTitle": "सेवा हटाएँ",
+            "resetTitle": "सेवा रीसेट करने की पुष्टि करें",
+            "name": "सेवा का नाम",
+            "namePlaceholder": "ServiceName",
+            "routeName": "रूट नाम",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "पब्लिश पोर्ट",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "पब्लिश URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "स्पेक URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "सेवा जोड़ें",
+            "deleteService": "सेवा हटाएँ",
+            "resetService": "सेवा रीसेट करें"
+        },
+        "server": {
+            "environment": "पर्यावरण:",
+            "addTitle": "सर्वर जोड़ें",
+            "deleteTitle": "सर्वर हटाएँ",
+            "scheme": "स्कीम",
+            "ip": "IP",
+            "port": "पोर्ट",
+            "noServers": "कोई सर्वर नहीं।",
+            "addServer": "सर्वर जोड़ें",
+            "deleteServer": "सर्वर हटाएँ"
+        },
+        "fileInput": {
+            "dropHint": "अपना फ़ोल्डर या फ़ाइल यहाँ खींचकर छोड़ें",
+            "or": "या",
+            "openFolder": "फ़ोल्डर खोलें",
+            "browseFiles": "फ़ाइलें ब्राउज़ करें",
+            "clearSelection": "चयन साफ़ करें",
+            "noFileSelected": "कोई फ़ाइल चयनित नहीं",
+            "apiUnsupported": "इस ब्राउज़र में File System Access API समर्थित नहीं है।"
+        },
+        "privacy": {
+            "title": "सुझाव: आपका कनेक्शन निजी नहीं है और API प्राप्त नहीं कर सकता",
+            "description": "यह सर्वर यह साबित नहीं कर सका कि यह {{host}} है; इसका सुरक्षा प्रमाणपत्र आपके कंप्यूटर के ऑपरेटिंग सिस्टम द्वारा विश्वसनीय नहीं है। यह गलत कॉन्फ़िगरेशन या आपके कनेक्शन को इंटरसेप्ट करने वाले हमलावर के कारण हो सकता है। जारी रखने के लिए गोपनीयता त्रुटि पृष्ठ बटन पर क्लिक करें।",
+            "visitPage": "गोपनीयता त्रुटि पृष्ठ पर जाएँ"
+        },
+        "preview": {
+            "previous": "पिछला पूर्वावलोकन",
+            "next": "अगला पूर्वावलोकन"
+        },
+        "rag": {
+            "searchResults": "खोज परिणाम",
+            "hitCount": "{{count}} परिणाम",
+            "insertCitation": "चैट में उद्धरण डालें",
+            "cite": "उद्धृत करें",
+            "relevanceFeedback": "प्रासंगिकता फ़ीडबैक",
+            "relevant": "यह परिणाम प्रासंगिक है",
+            "irrelevant": "यह परिणाम अप्रासंगिक है",
+            "showFullText": "पूरा टेक्स्ट दिखाएँ",
+            "collapse": "संक्षिप्त करें",
+            "indexed": "नॉलेज बेस में इंडेक्स किया गया",
+            "chunkCount": "{{count}} चंक",
+            "documents": "नॉलेज बेस दस्तावेज़",
+            "docCount": "{{count}} दस्तावेज़",
+            "deleted": "नॉलेज बेस से हटाया गया",
+            "documentNotFound": "नॉलेज बेस में दस्तावेज़ नहीं मिला"
+        }
+    },
+    "common": {
+        "loading": "लोड हो रहा है…",
+        "loadingEllipsis": "लोड हो रहा है...",
+        "dismiss": "खारिज करें",
+        "edit": "संपादित करें",
+        "delete": "हटाएँ",
+        "view": "देखें",
+        "copy": "कॉपी",
+        "open": "खोलें",
+        "cancel": "रद्द करें",
+        "confirm": "पुष्टि करें",
+        "refresh": "रीफ़्रेश करें",
+        "close": "बंद करें",
+        "export": "एक्सपोर्ट करें",
+        "import": "इम्पोर्ट करें",
+        "clear": "साफ़ करें",
+        "remove": "हटाएँ",
+        "save": "सहेजें"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP सर्वर स्रोत",
+            "deprecated": "अप्रचलित",
+            "deprecatedTitle": "यह सर्वर संस्करण अप्रचलित है",
+            "installed": "इंस्टॉल किया गया",
+            "installedTitle": "इस नाम का स्थानीय सर्वर पहले से मौजूद है",
+            "openProject": "खोलें",
+            "openProjectPage": "प्रोजेक्ट पेज खोलें",
+            "officialRegistryLink": "आधिकारिक MCP रजिस्ट्री",
+            "type": "प्रकार",
+            "name": "नाम",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "केवल अक्षर, संख्याएँ, हाइफ़न और अंडरस्कोर",
+            "description": "विवरण",
+            "descriptionPlaceholder": "वैकल्पिक सारांश",
+            "command": "कमांड",
+            "arguments": "आर्ग्युमेंट",
+            "commaSeparated": "कॉमा से अलग करें।",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "कॉन्फ़िगर किया गया",
+            "officialRegistry": "आधिकारिक रजिस्ट्री",
+            "addServer": "सर्वर जोड़ें",
+            "noServers": "कोई MCP सर्वर कॉन्फ़िगर नहीं है।",
+            "searchPlaceholder": "आधिकारिक रजिस्ट्री खोजें (जैसे filesystem)",
+            "searchAria": "आधिकारिक MCP रजिस्ट्री खोजें",
+            "loadingRegistry": "आधिकारिक MCP रजिस्ट्री लोड हो रही है…",
+            "noRegistryServers": "आधिकारिक रजिस्ट्री में कोई सर्वर नहीं मिला।",
+            "editServer": "सर्वर संपादित करें",
+            "confirmDelete": "क्या आप वाकई सर्वर \"{{name}}\" को हटाना चाहते हैं?",
+            "errors": {
+                "loadFailed": "सर्वर लोड करने में विफल",
+                "nameConflict": "\"{{name}}\" मौजूदा सर्वर नाम से टकराता है",
+                "cannotInstall": "\"{{name}}\" स्थानीय रूप से इंस्टॉल नहीं किया जा सकता (कोई रन करने योग्य पैकेज या रिमोट ट्रांसपोर्ट नहीं)",
+                "installFailed": "रजिस्ट्री से सर्वर इंस्टॉल करने में विफल",
+                "nameRequired": "नाम आवश्यक है",
+                "nameInvalid": "नाम में केवल अक्षर, संख्याएँ, हाइफ़न और अंडरस्कोर हो सकते हैं (स्पेस नहीं)",
+                "saveFailed": "सर्वर सहेजने में विफल",
+                "deleteFailed": "सर्वर हटाने में विफल"
+            }
+        },
+        "skill": {
+            "sourcesAria": "स्किल स्रोत",
+            "filterPlaceholder": "नाम या विवरण से स्किल फ़िल्टर करें…",
+            "filterAria": "कैटलॉग स्किल फ़िल्टर करें",
+            "loadingCatalogs": "स्किल कैटलॉग लोड हो रहे हैं…",
+            "name": "नाम",
+            "namePlaceholder": "my-skill",
+            "nameHint": "केवल अक्षर, संख्याएँ, हाइफ़न और अंडरस्कोर",
+            "description": "विवरण",
+            "descriptionPlaceholder": "वैकल्पिक सारांश",
+            "content": "सामग्री",
+            "contentPlaceholder": "प्रॉम्प्ट टेक्स्ट…",
+            "installed": "इंस्टॉल किया गया",
+            "installedTitle": "इस नाम की स्थानीय स्किल पहले से मौजूद है",
+            "configured": "कॉन्फ़िगर किया गया",
+            "httpCatalog": "HTTP कैटलॉग",
+            "addSkill": "स्किल जोड़ें",
+            "noSkills": "अभी कोई स्किल नहीं है।",
+            "builtIn": "अंतर्निहित",
+            "editSkill": "स्किल संपादित करें",
+            "viewSkill": "स्किल देखें",
+            "confirmOverwrite": "स्किल \"{{name}}\" पहले से मौजूद है। क्या इसे ओवरराइट करें?",
+            "confirmDelete": "क्या आप वाकई स्किल \"{{name}}\" को हटाना चाहते हैं?",
+            "errors": {
+                "loadFailed": "स्किल लोड करने में विफल",
+                "catalogFailed": "स्किल कैटलॉग लोड करने में विफल",
+                "installFailed": "स्किल इंस्टॉल करने में विफल",
+                "nameRequired": "नाम आवश्यक है",
+                "nameInvalid": "नाम में केवल अक्षर, संख्याएँ, हाइफ़न और अंडरस्कोर हो सकते हैं (स्पेस नहीं)",
+                "contentRequired": "सामग्री आवश्यक है",
+                "saveFailed": "स्किल सहेजने में विफल",
+                "copyFailed": "स्किल कॉपी करने में विफल",
+                "deleteFailed": "स्किल हटाने में विफल"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG नॉलेज बेस अनुभाग",
+            "errors": {
+                "unsupportedFiles": "असमर्थित फ़ाइल प्रकार: {{files}}। केवल टेक्स्ट-आधारित दस्तावेज़ समर्थित हैं।"
+            },
+            "tabs": {
+                "knowledge": "नॉलेज बेस",
+                "search": "खोज",
+                "evaluate": "मूल्यांकन",
+                "insights": "इनसाइट्स",
+                "agent": "एजेंट"
+            },
+            "knowledge": {
+                "dropHint": "टेक्स्ट दस्तावेज़ यहाँ छोड़ें, या",
+                "chooseFiles": "फ़ाइलें चुनें",
+                "unsupportedFormats": "PDF और DOCX अभी समर्थित नहीं हैं।",
+                "write": "नॉलेज बेस में लिखें",
+                "indexedDocuments": "इंडेक्स किए गए दस्तावेज़",
+                "empty": "नॉलेज बेस खाली है।"
+            },
+            "search": {
+                "query": "क्वेरी",
+                "queryPlaceholder": "आप क्या खोज रहे हैं?",
+                "topK": "Top K",
+                "limitDocument": "दस्तावेज़ तक सीमित करें (वैकल्पिक)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "एजेंट खोज रहा है…",
+                "noMatches": "कोई मेल खाता दस्तावेज़ नहीं।",
+                "noResultsYet": "अभी कोई परिणाम नहीं। इस सूची को भरने के लिए खोज चलाएँ।"
+            },
+            "eval": {
+                "hitRate": "हिट दर",
+                "running": "चल रहा है…",
+                "noResult": "कोई परिणाम नहीं",
+                "cited": "उद्धृत",
+                "overall": "कुल:",
+                "relevant": "प्रासंगिक",
+                "mixed": "मिश्रित",
+                "irrelevant": "अप्रासंगिक",
+                "retrievals": "{{count}} रिट्रीवल",
+                "citedRate": "उद्धरण दर",
+                "proportionCited": "उद्धरण अनुपात",
+                "avgTopScore": "औसत शीर्ष स्कोर",
+                "meanTopScore": "शीर्ष प्रासंगिकता स्कोर का माध्य",
+                "relevantRate": "प्रासंगिक दर",
+                "rated": "{{count}} रेटेड",
+                "history": "रिट्रीवल इतिहास",
+                "empty": "अभी तक कोई रिट्रीवल रिकॉर्ड नहीं हुआ।"
+            },
+            "insights": {
+                "searches": "सर्च",
+                "noResultsCount": "{{count}} बिना परिणाम",
+                "indexRuns": "इंडेक्स रन",
+                "chunksCount": "{{count}} चंक",
+                "avgLatency": "औसत लेटेंसी",
+                "avgTopScore": "औसत शीर्ष स्कोर",
+                "qualityRates": "गुणवत्ता दरें",
+                "latency": "लेटेंसी",
+                "dispatchToResult": "डिस्पैच → परिणाम",
+                "recentOperations": "हाल के ऑपरेशन",
+                "noOperations": "अभी तक कोई ऑपरेशन रिकॉर्ड नहीं हुआ।"
+            },
+            "agent": {
+                "profile": "RAG एजेंट प्रोफ़ाइल",
+                "notConfigured": "कॉन्फ़िगर नहीं है",
+                "newProfile": "नई प्रोफ़ाइल",
+                "activeProfile": "सक्रिय प्रोफ़ाइल",
+                "name": "नाम",
+                "dataSources": "डेटा स्रोत",
+                "reload": "रीलोड करें",
+                "retrievalStrategy": "रिट्रीवल रणनीति",
+                "defaultTopK": "डिफ़ॉल्ट Top K",
+                "minScore": "न्यूनतम स्कोर (0–1)",
+                "citationStyle": "साइटेशन शैली",
+                "answerInstruction": "उत्तर निर्देश",
+                "allowedTools": "अनुमत टूल्स",
+                "attachAutomatically": "स्वतः अटैच करें"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "फ़ोल्डर चुनें",
+        "openFolder": "फ़ोल्डर खोलें",
+        "openFile": "फ़ाइल खोलें",
+        "goUp": "ऊपर जाएं",
+        "refresh": "रीफ़्रेश करें",
+        "thisPc": "यह PC",
+        "enterPath": "पथ दर्ज करें...",
+        "treeView": "ट्री दृश्य",
+        "iconView": "आइकन दृश्य",
+        "emptyFolder": "यह फ़ोल्डर खाली है",
+        "selected": "चयनित: {{path}}",
+        "localFiles": "स्थानीय फ़ाइलें"
+    },
+    "dialogs": {
+        "about": {
+            "version": "संस्करण {{version}}",
+            "description": "Clover डेवलपर्स के लिए एक ऑल-इन-वन AI वर्कस्पेस है, जो कोड एडिटिंग, एजेंट सहयोग और टूल उपयोग को एक ही वर्कस्पेस में लाता है।",
+            "license": "लाइसेंस",
+            "repository": "रिपॉज़िटरी",
+            "checkUpdate": "अपडेट जांचें",
+            "checking": "जांच हो रही है…",
+            "upToDate": "आप अप टू डेट हैं",
+            "available": "संस्करण {{version}} उपलब्ध है",
+            "download": "डाउनलोड करें",
+            "checkFailed": "जांच विफल रही, कृपया बाद में पुनः प्रयास करें"
+        },
+        "importProject": {
+            "title": "API आयात करें",
+            "fromApiDefinition": "API परिभाषा से",
+            "fromLocal": "स्थानीय से",
+            "apiDefinitionInstruction": "OpenAPI 2.0, OpenAPI 3.0+, या cURL परिभाषा का URL नीचे दिए गए इनपुट बॉक्स में पेस्ट करें।",
+            "apiDefinitionUrlPlaceholder": "API डेटा लाने के लिए API परिभाषा का URL दर्ज करें।",
+            "import": "आयात करें",
+            "openFile": "फ़ाइल खोलें:"
+        },
+        "addAgent": {
+            "addTitle": "डिस्क से एजेंट जोड़ें",
+            "editTitle": "एजेंट संपादित करें (डिस्क से)",
+            "path": "ACP एजेंट पथ",
+            "pathPlaceholder": "एजेंट एक्ज़ीक्यूटेबल या shim का पथ",
+            "browse": "ब्राउज़ करें...",
+            "displayName": "प्रदर्शित नाम",
+            "displayNamePlaceholder": "डिफ़ॉल्ट रूप से फ़ाइल नाम होता है",
+            "arguments": "आर्ग्युमेंट",
+            "optional": "(वैकल्पिक)",
+            "argumentsPlaceholder": "उदा. --acp | -y @scope/pkg --acp | (वैकल्पिक)",
+            "argumentsHint": "वैकल्पिक। स्पेस से अलग करें; स्पेस वाले मानों को उद्धृत करें।",
+            "environmentVariables": "एनवायरनमेंट वेरिएबल",
+            "environmentPlaceholder": "उदा. API_KEY=abc123, DEBUG=1 | (वैकल्पिक)",
+            "environmentHint": "वैकल्पिक। कॉमा से अलग KEY=value जोड़े; पहला = चिह्न विभाजन करता है।",
+            "deleteTitle": "इस एजेंट को हटाएं और इसका कॉन्फ़िगरेशन हटाएं",
+            "saveChanges": "परिवर्तन सहेजें",
+            "addButton": "एजेंट जोड़ें"
+        },
+        "acpRegistry": {
+            "title": "ACP रजिस्ट्री से इंस्टॉल करें",
+            "searchPlaceholder": "एजेंट खोजें...",
+            "loading": "ACP रजिस्ट्री से एजेंट लोड हो रहे हैं…",
+            "installing": "इंस्टॉल हो रहा है...",
+            "install": "इंस्टॉल करें",
+            "noAgents": "कोई एजेंट नहीं मिला",
+            "passMcpServers": "कस्टम MCP सर्वर पास करें"
+        },
+        "remoteServer": {
+            "title": "सर्वर से कनेक्ट करें",
+            "serverUrl": "सर्वर URL",
+            "description": "कनेक्ट करने के लिए स्थानीय या रिमोट सर्वर का URL। इस पेज को होस्ट करने वाले सर्वर पर वापस जाने के लिए डिस्कनेक्ट का उपयोग करें।",
+            "recent": "हाल के",
+            "useHistory": "{{url}} का उपयोग करें",
+            "removeHistory": "{{url}} हटाएं",
+            "removeHistoryLabel": "इतिहास प्रविष्टि हटाएं",
+            "current": "वर्तमान:",
+            "thisPageServer": "इस पेज का अपना सर्वर",
+            "connecting": "कनेक्ट हो रहा है...",
+            "errors": {
+                "enterAddress": "कनेक्ट करने के लिए सर्वर का पता दर्ज करें।",
+                "httpOnly": "पता http:// या https:// से शुरू होना चाहिए",
+                "noResponse": "{{url}} पर किसी सर्वर ने प्रतिक्रिया नहीं दी",
+                "connectFailed": "सर्वर से कनेक्ट नहीं हो सका",
+                "disconnectFailed": "स्थानीय सर्वर पर स्विच करने में विफल"
+            },
+            "notifications": {
+                "connected": "{{url}} से कनेक्ट हो गया",
+                "switchedToLocal": "स्थानीय सर्वर पर वापस स्विच किया गया"
+            }
         }
     }
 }

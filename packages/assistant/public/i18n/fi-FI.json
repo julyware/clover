@@ -1,13 +1,1194 @@
 {
     "File": "Tiedosto",
     "app": {
-        "hello": "Hei {{value}}",
-        "title": "Käännösdemo"
+        "hello": "hei {{value}}",
+        "title": "Käännösdemo",
+        "apiEditor": {
+            "editTitle": "Avaa API-tiedot editorissa",
+            "editApi": "Muokkaa API:a",
+            "send": "Lähetä",
+            "none": "Ei mitään",
+            "key": "Avain",
+            "value": "Arvo",
+            "noParameters": "Parametreja ei ole saatavilla.",
+            "addNew": "Lisää uusi",
+            "authorizationType": "Valtuutustyyppi",
+            "username": "Käyttäjänimi",
+            "password": "Salasana",
+            "token": "Token",
+            "grantType": "Myöntämistyyppi",
+            "authorizationEndpoint": "Valtuutuksen päätepiste",
+            "redirectUrl": "Uudelleenohjaus-URL",
+            "tokenEndpoint": "Token-päätepiste",
+            "clientId": "Client ID",
+            "clientSecret": "Client Secret",
+            "scopes": "Laajuudet",
+            "generateToken": "Luo token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Lähetetään pyyntöä...",
+            "cancel": "Peruuta",
+            "responseBody": "Runko",
+            "status": "Tila",
+            "time": "Aika",
+            "back": "Takaisin",
+            "save": "Tallenna",
+            "escapeHint": "Poistu painamalla ESC-näppäintä",
+            "tabs": {
+                "parameters": "Parametrit",
+                "headers": "Otsikot",
+                "auth": "Todennus",
+                "body": "Runko"
+            },
+            "auth": {
+                "noAuth": "Ei todennusta",
+                "basicAuth": "Perustodennus",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Valtuutuskoodi",
+                "implicit": "Implisiittinen",
+                "passwordCredentials": "Resurssin omistajan salasanatunnistetiedot",
+                "clientCredentials": "Asiakastunnistetiedot"
+            },
+            "clientAuthentication": {
+                "label": "Asiakasohjelman todennus",
+                "headers": "Lähetä tunnistetiedot otsikoissa",
+                "body": "Lähetä tunnistetiedot rungossa"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Syötä avainsanat suodatusta varten",
+            "newApi": "Uusi API",
+            "newFile": "Uusi tiedosto",
+            "newFolder": "Uusi kansio",
+            "openInFileExplorer": "Avaa Resurssienhallinnassa",
+            "delete": "Poista",
+            "rename": "Nimeä uudelleen",
+            "duplicate": "Monista",
+            "shareOnCommunity": "Jaa yhteisössä"
+        },
+        "tabs": {
+            "newTab": "Uusi välilehti",
+            "closeAll": "Sulje kaikki",
+            "closeOthers": "Sulje muut"
+        },
+        "common": {
+            "close": "Sulje",
+            "export": "Vie",
+            "import": "Tuo",
+            "clear": "Tyhjennä",
+            "remove": "Poista",
+            "selectValue": "Valitse tai syötä arvo"
+        },
+        "layout": {
+            "agentFirst": "Agentti ensin",
+            "contentFirst": "Sisältö ensin"
+        },
+        "menu": {
+            "aboutClover": "Tietoja Cloverista",
+            "closeFolder": "Sulje kansio",
+            "community": "Yhteisö",
+            "file": "Tiedosto",
+            "help": "Ohje",
+            "home": "Koti",
+            "importApi": "Tuo API",
+            "knowledgeBase": "Tietopankki",
+            "mcpServers": "MCP-palvelimet",
+            "newFile": "Uusi tiedosto",
+            "openFile": "Avaa tiedosto",
+            "openFolder": "Avaa kansio",
+            "profile": "Profiili",
+            "search": "Haku",
+            "settings": "Asetukset",
+            "shareFeedback": "Anna palautetta",
+            "signIn": "Kirjaudu sisään",
+            "signOut": "Kirjaudu ulos",
+            "skills": "Taidot",
+            "terminal": "Pääte",
+            "view": "Näytä"
+        },
+        "notifications": {
+            "empty": "Ei ilmoituksia",
+            "title": "Ilmoitukset"
+        },
+        "overview": {
+            "title": "Yleiskatsaus"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Tietopankki · osumatarkkuus {{hitRate}} · {{count}} hakua"
+        },
+        "sidebar": {
+            "collapse": "Pienennä sivupalkki",
+            "expand": "Laajenna sivupalkki",
+            "indexingDocuments": "Indeksoidaan asiakirjoja"
+        },
+        "status": {
+            "forking": "Haarukoidaan...",
+            "label": "Tila",
+            "saving": "Tallennetaan..."
+        }
     },
     "settings": {
         "language": {
             "label": "Kieli",
-            "description": "Vaihda sovelluksen näyttökieltä"
+            "description": "Vaihda näyttökieltä"
+        },
+        "categories": {
+            "advanced": "Lisäasetukset",
+            "appearance": "Ulkoasu",
+            "general": "Yleiset"
+        },
+        "advanced": {
+            "title": "Lisäasetukset"
+        },
+        "common": {
+            "back": "Takaisin",
+            "cancel": "Peruuta",
+            "delete": "Poista",
+            "ok": "OK",
+            "resetDefaults": "Palauta oletukset",
+            "resetTextSettings": "Palauta {{section}}-osion tekstiasetukset oletusarvoihin"
+        },
+        "confirm": {
+            "deleteTheme": "Poistetaanko \"{{name}}\" teemakirjastosta?",
+            "deleteAgent": "Poistetaanko \"{{name}}\"? Sen määritys poistetaan tiedostosta ~/.clover/acp.json.",
+            "uninstallAgent": "Poistetaanko \"{{name}}\" asennus? Sen määritys poistetaan tiedostosta ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Yleiset asetukset",
+            "serverUrl": {
+                "label": "Palvelimen URL",
+                "description": "URL-osoite paikalliseen tai etäpalvelimeen yhdistämiseen"
+            },
+            "connect": "Yhdistä",
+            "disconnect": "Katkaise yhteys",
+            "serverStatus": {
+                "label": "Palvelimen tila",
+                "description": "Paikallisen tai etäpalvelimen yhteystila"
+            },
+            "status": {
+                "connected": "Yhdistetty",
+                "disconnected": "Ei yhdistetty",
+                "checking": "Tarkistetaan..."
+            },
+            "testing": "Testataan...",
+            "testConnection": "Testaa yhteys",
+            "autoRefresh": {
+                "label": "Automaattinen päivitys",
+                "description": "Päivitä avatut tiedostot automaattisesti, kun muutoksia havaitaan"
+            },
+            "notificationDuration": {
+                "label": "Ilmoitusten automaattinen sulkeutuminen",
+                "description": "Aika sekunteina ennen kuin ilmoitukset sulkeutuvat automaattisesti (0 = ei koskaan)"
+            }
+        },
+        "agents": {
+            "label": "Agentit",
+            "description": "Paikallisen palvelimen esilämmittämät ACP-agentit",
+            "addAgent": "+ Lisää agentti",
+            "installFromRegistry": "+ Asenna ACP-rekisteristä...",
+            "installFromRegistryDescription": "Asenna agentti ACP-rekisteristä",
+            "addFromDisk": "+ Lisää agentti levyltä...",
+            "addFromDiskDescription": "Lisää paikallinen agentti tiedostojärjestelmästä",
+            "version": "Versio {{version}}",
+            "cli": "CLI",
+            "notInstalled": "ei asennettu",
+            "removeConfiguration": "Poista tämän agentin määritys tiedostosta ~/.clover/acp.json",
+            "editConfiguration": "Muokkaa tämän agentin suoritettavan tiedoston polkua ja argumentteja",
+            "uninstalling": "Poistetaan asennusta",
+            "uninstall": "Poista asennus",
+            "checking": "Tarkistetaan...",
+            "checkNow": "Tarkista nyt",
+            "loading": "Ladataan agentteja...",
+            "noneAvailable": "Agenteja ei ole saatavilla",
+            "status": {
+                "connected": "Yhdistetty",
+                "starting": "Käynnistetään...",
+                "unavailable": "Ei saatavilla",
+                "offline": "Ei yhteyttä",
+                "available": "Saatavilla",
+                "checking": "Tarkistetaan..."
+            }
+        },
+        "appearance": {
+            "title": "Ulkoasu"
+        },
+        "theme": {
+            "title": "Teema",
+            "currentTheme": "Nykyinen teema:",
+            "currentThemeDescription": "Sovellukseen tällä hetkellä käytössä oleva teema",
+            "library": "Teemakirjasto",
+            "generateWithAi": "+ Luo teemoja tekoälyllä",
+            "libraryDescription": "Sisäänrakennetut esiasetukset ja generaattorista tallentamasi teemat. Napsauta teemaa esikatsellaksesi ja ottaaksesi sen käyttöön",
+            "emptyLibrary": "Tallennettuja teemoja ei vielä ole. Luo teema ja valitse \"Lisää teemakirjastoon\", niin se tallennetaan tänne.",
+            "preview": "Esikatsele {{name}}",
+            "deleteNamed": "Poista {{name}}",
+            "delete": "Poista teema",
+            "previous": "Edellinen teema",
+            "next": "Seuraava teema",
+            "welcome": "Tervetuloa",
+            "chat": "Keskustelu",
+            "apply": "Käytä"
+        },
+        "themeGroups": {
+            "builtIn": "Sisäänrakennettu"
+        },
+        "themeNames": {
+            "light": "Vaalea",
+            "dark": "Tumma",
+            "custom": "Mukautettu teema"
+        },
+        "themeCategories": {
+            "cartoon": "Sarjakuva",
+            "anime": "Anime",
+            "dominant": "Rohkea",
+            "anime-2d": "Anime 2D",
+            "solid": "Yksivärinen",
+            "guofeng": "Klassinen kiinalainen",
+            "clear": "Selkeä",
+            "aesthetic": "Esteettinen",
+            "inspiring": "Inspiroiva",
+            "individual": "Räväkkä",
+            "scenery": "Maisema",
+            "fresh": "Raikas",
+            "animal": "Eläimet",
+            "art": "Taide ja muotoilu",
+            "car": "Autot",
+            "color": "Värit",
+            "entertainment": "Viihde",
+            "game": "Pelit",
+            "nature": "Luonto ja maisemat",
+            "other": "Muut"
+        },
+        "editor": {
+            "title": "Muokkain",
+            "fontFamily": {
+                "label": "Käyttöliittymän fonttiperhe",
+                "description": "Sovelluksen käyttöliittymässä käytettävä fontti"
+            },
+            "fontSize": {
+                "label": "Käyttöliittymän fonttikoko",
+                "description": "Käyttöliittymän perusfonttikoko (px)"
+            },
+            "lineHeight": {
+                "label": "Rivikorkeus",
+                "description": "Tekstisisällön rivikorkeuden kerroin"
+            }
+        },
+        "terminal": {
+            "title": "Pääte",
+            "fontFamily": {
+                "label": "Päätteen fonttiperhe",
+                "description": "Integroidussa päätteessä käytettävä fontti"
+            },
+            "fontSize": {
+                "label": "Päätteen fonttikoko",
+                "description": "Fonttikoko integroidussa päätteessä (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" otettu käyttöön",
+            "themeDeleted": "\"{{theme}}\" poistettu",
+            "editorDefaultsRestored": "Muokkaimen tekstiasetukset palautettu oletusarvoihin",
+            "terminalDefaultsRestored": "Päätteen tekstiasetukset palautettu oletusarvoihin",
+            "serverConnected": "Yhdistetty osoitteeseen {{url}}",
+            "serverConnectedLocal": "Yhdistetty",
+            "serverDisconnected": "Yhteys katkaistu",
+            "languageChangeFailed": "Kielen vaihto epäonnistui: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" asennus poistettu",
+            "agentUninstallFailed": "Asennuksen poisto epäonnistui: {{detail}}",
+            "agentInstalled": "\"{{name}}\" asennettu",
+            "agentInstallFailed": "Asennus epäonnistui: {{detail}}",
+            "agentDeleted": "\"{{name}}\" poistettu",
+            "agentDeleteFailed": "Poisto epäonnistui: {{detail}}",
+            "agentUpdated": "\"{{name}}\" päivitetty",
+            "agentUpdateFailed": "Päivitys epäonnistui: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Hae istuntoja",
+            "newTask": "Uusi tehtävä",
+            "remoteServer": "Etäpalvelin",
+            "remoteBadge": "etä",
+            "tasks": "Tehtävät ({{count}})",
+            "untitled": "Nimetön",
+            "deleteTask": "Poista tehtävä",
+            "projects": "Projektit",
+            "addProject": "Lisää projekti",
+            "moreActions": "Muut toiminnot",
+            "untitledSession": "Nimetön istunto",
+            "loadSession": "Lataa istunto",
+            "resumeSession": "Jatka istuntoa",
+            "deleteSession": "Poista istunto",
+            "expandProject": "Laajenna projekti",
+            "collapseProject": "Supista projekti",
+            "multiAgentCollaboration": "Moniagenttinen yhteistyö",
+            "deleteProject": "Poista projekti",
+            "sessions": "Istunnot",
+            "noSessions": "Ei istuntoja",
+            "backToSessions": "Takaisin istuntoihin",
+            "closeChat": "Sulje chat",
+            "overview": "Yleiskatsaus",
+            "skills": "Taidot",
+            "mcpServers": "MCP-palvelimet",
+            "connectToServer": "Yhdistä paikalliseen tai etäpalvelimeen",
+            "connectedToServer": "Yhdistetty osoitteeseen {{url}}",
+            "knowledgeBase": "Tietopohja",
+            "knowledgeBaseSummary": "Tietopohja · osumaprosentti {{hitRate}} · {{count}} hakua",
+            "confirmDeleteSession": "Haluatko varmasti poistaa tämän istunnon?",
+            "confirmDeleteTask": "Haluatko varmasti poistaa tämän tehtävän?",
+            "confirmDeleteProject": "Poistetaanko projekti \"{{name}}\"?",
+            "failedToAddProject": "Projektin lisääminen epäonnistui: {{detail}}",
+            "failedToLoadSession": "Istunnon lataaminen epäonnistui",
+            "failedToResumeSession": "Istunnon jatkaminen epäonnistui",
+            "unknownError": "Tuntematon virhe"
+        },
+        "content": {
+            "workspace": "Työtila",
+            "overview": "Yleiskatsaus",
+            "openFolder": "Avaa kansio",
+            "openFile": "Avaa tiedosto",
+            "openTerminal": "Avaa pääte",
+            "openChat": "Avaa chat",
+            "start": "Aloita",
+            "recent": "Viimeisimmät",
+            "more": "Lisää…",
+            "welcomeTagline": "Tee valossa",
+            "walkthroughs": "Esittelyt",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Avaa kansio",
+                    "description": "Selaa paikallista kansiota ja aloita sen tiedostojen muokkaaminen."
+                },
+                "chat": {
+                    "title": "Kysy agentilta",
+                    "description": "Keskustele agentin kanssa ja rakenna, refaktoroi ja selitä koodia."
+                },
+                "terminal": {
+                    "title": "Avaa pääte",
+                    "description": "Suorita komentoja komentotulkissasi kotihakemistosta alkaen."
+                }
+            },
+            "empty": {
+                "title": "KANSIOA/TIEDOSTOA EI OLE AVATTU",
+                "description": "Et ole vielä avannut kansiota tai tiedostoa.",
+                "browseHint": "Napsauta selataksesi ja valitaksesi paikallisen kansion tai tiedoston.",
+                "projectHint": "Valitse projekti Agent-paneelista, niin voit selata sen tiedostoja tässä."
+            },
+            "fork": "Haarauta",
+            "collapseAll": "Supista kaikki",
+            "shareOnCommunity": "Jaa Community-palvelussa",
+            "confirmShare": "Haluatko varmasti jakaa Community-palvelussa?",
+            "share": "Jaa",
+            "duplicateEntry": "Kaksoiskappale",
+            "duplicateEntryDescription": "Nimen ja käyttäjänimen yhdistelmä on jo olemassa. Siirrytäänkö olemassa olevaan projektiin?",
+            "jumpToProject": "Siirry projektiin",
+            "selectSaveLocation": "Valitse tallennussijainti",
+            "selectSaveLocationDescription": "Valitse alla olevasta puusta kansio, johon tuodut tiedostot/kansiot tallennetaan.",
+            "saveHere": "Tallenna tähän",
+            "search": "Haku",
+            "searchKeywords": "Syötä avainsanat",
+            "plugins": "Liitännäiset",
+            "underDevelopment": "Tämä ominaisuus on kehitteillä.",
+            "hideAgent": "Piilota agentti",
+            "showAgent": "Näytä agentti",
+            "newTab": "Uusi välilehti",
+            "noTabsOpen": "Ei avoimia välilehtiä",
+            "untitledFile": "Nimetön",
+            "binaryFileNotLoaded": "Binääritiedosto – sisältöä ei ladattu",
+            "confirmDeleteProject": "Haluatko varmasti poistaa tämän projektin? Tätä toimintoa ei voi kumota.",
+            "notifications": {
+                "localFileAccessUnavailable": "Paikallisen tiedostojärjestelmän käyttö ei ole käytettävissä. Määritä palvelimen URL-osoite asetuksissa.",
+                "projectFilesUpdated": "Projektin tiedostot päivitetty",
+                "forkSuccessful": "Haarautus onnistui",
+                "forkFailed": "Haarautus epäonnistui",
+                "saveFailed": "Tallennus epäonnistui",
+                "saveError": "Tallennuksen aikana tapahtui virhe.",
+                "noProjectToDelete": "Ei poistettavaa projektia",
+                "projectDeleted": "Projekti poistettu onnistuneesti",
+                "projectDeleteFailed": "Projektin poistaminen epäonnistui",
+                "folderOpenedNotAdded": "Kansio avattiin, mutta sitä ei voitu lisätä Agent-projektiluetteloon: {{detail}}",
+                "unknownError": "Tuntematon virhe",
+                "openFolderFailed": "Kansion avaaminen epäonnistui",
+                "openFileFailed": "Tiedoston avaaminen epäonnistui",
+                "noReadPermission": "Tähän tiedostoon ei ole lukuoikeutta. Myönnä käyttöoikeus, jotta voit tarkastella sen sisältöä.",
+                "selectFolderLocation": "Valitse kansio, johon tallennetaan.",
+                "locationUnavailable": "Valittu sijainti ei ole enää käytettävissä.",
+                "selectFolder": "Valitse kansio, johon tiedostot tallennetaan.",
+                "fileSavedLocally": "Tiedosto tallennettu paikallisesti",
+                "fileSaveFailed": "Tallennus epäonnistui: {{detail}}",
+                "fileSavedToServer": "Tiedoston tallennus palvelimelle onnistui",
+                "fileSaveToServerFailed": "Tiedoston tallennus palvelimelle epäonnistui: {{detail}}",
+                "deleted": "Poistettu: {{name}}",
+                "deleteFailed": "Poisto epäonnistui: {{detail}}",
+                "created": "Luotu: {{name}}",
+                "createFailed": "Luonti epäonnistui: {{detail}}",
+                "externalFileUpdated": "Tiedostoa muutettiin ulkoisesti. Sisältö päivitetty."
+            }
+        },
+        "overview": {
+            "session": "Istunto",
+            "agent": "Agentti",
+            "modelMode": "Malli / tila",
+            "project": "Projekti",
+            "activity": "Toiminta",
+            "tokensAndPlan": "Tokenit ja suunnitelma",
+            "modeValue": "Tila: {{mode}}",
+            "status": {
+                "error": "Virhe",
+                "connecting": "Yhdistetään",
+                "connected": "Yhdistetty",
+                "agentOffline": "Agentti offline",
+                "disconnected": "Yhteys katkaistu",
+                "idle": "Jouten"
+            },
+            "noProject": "Ei projektia",
+            "processing": "Agentti työskentelee…",
+            "messageCountOne": "{{count}} viesti",
+            "messageCountOther": "{{count}} viestiä",
+            "noMessagesYet": "Ei vielä viestejä",
+            "activeJustNow": "Aktiivinen juuri nyt",
+            "activeAgo": "Aktiivinen {{relative}} sitten",
+            "tokensValue": "{{count}} tokenia",
+            "planProgress": "Suunnitelma: {{done}}/{{total}} vaihetta valmiina",
+            "noUsageYet": "Ei vielä käyttöä",
+            "inputOutput": "↑ {{input}} sisään · ↓ {{output}} ulos",
+            "relativeTime": {
+                "justNow": "juuri nyt",
+                "minutes": "{{count}} min",
+                "hours": "{{count}} h",
+                "days": "{{count}} pv"
+            },
+            "projectType": {
+                "project": "projekti",
+                "task": "tehtävä"
+            }
+        }
+    },
+    "profile": {
+        "back": "Takaisin",
+        "avatarAlt": "Avatar",
+        "user": "Käyttäjä",
+        "notSignedIn": "Ei kirjautunut sisään",
+        "categories": {
+            "profile": "Profiili",
+            "overview": "Yleiskatsaus",
+            "activity": "Toiminta",
+            "account": "Tili"
+        },
+        "profile": {
+            "title": "Profiili",
+            "username": "Käyttäjätunnus",
+            "email": "Sähköposti",
+            "phone": "Puhelin",
+            "userId": "Käyttäjän ID",
+            "memberSince": "Jäsenenä alkaen",
+            "signInToView": "Kirjaudu sisään nähdäksesi profiilitietosi."
+        },
+        "overview": {
+            "title": "Yleiskatsaus",
+            "connectedServers": "Yhdistetyt palvelimet",
+            "authStatus": "Kirjautumistila",
+            "signedIn": "Kirjautunut sisään",
+            "guest": "Vieras"
+        },
+        "activity": {
+            "title": "Toiminta",
+            "comingSoon": "Toiminnan seuranta tulossa pian",
+            "description": "Täällä näet äskettäin muokatut tiedostot, API-kutsut ja pääteistunnot."
+        },
+        "account": {
+            "title": "Tili",
+            "signedIn": "Kirjautunut sisään",
+            "signOut": "Kirjaudu ulos",
+            "notSignedIn": "Et ole kirjautunut sisään."
+        },
+        "notifications": {
+            "signedOut": "Uloskirjautuminen onnistui"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Miten voin auttaa sinua tänään?",
+            "toggleEditor": "Näytä tai piilota editori",
+            "overview": "Yleiskatsaus",
+            "recent": "Viimeisimmät",
+            "untitledSession": "Nimetön istunto",
+            "sessionFallback": "Istunto {{id}}",
+            "tabs": {
+                "working": "Työskentely",
+                "coding": "Koodaus",
+                "design": "Suunnittelu"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Dokumentaatio",
+                    "prompt": "Auta minua kirjoittamaan tekninen dokumentaatio projektilleni. Kysy ensin, mikä koodikannan osa tai ominaisuus dokumentoidaan, ja luonnostele se sitten Markdown-muodossa."
+                },
+                "financialServices": {
+                    "label": "Finanssipalvelut",
+                    "prompt": "Auta minua rakentamaan finanssipalveluominaisuus (esim. budjetointi, laskutus tai maksuraportointi). Kysy, mistä datamallista ja laskelmista minun kannattaa aloittaa."
+                },
+                "visualization": {
+                    "label": "Visualisointi",
+                    "prompt": "Auta minua visualisoimaan projektini dataa. Kysy, mikä datasarja tai mittari kaavioidaan ja missä muodossa (pylväs, viiva, ympyrä, taulukko), ja ehdota sitten toteutusta."
+                },
+                "personalWorkspace": {
+                    "label": "Henkilökohtainen työtila",
+                    "prompt": "Auta minua perustamaan henkilökohtainen työtila muistiinpanoille ja tehtäville tässä projektissa. Kysy, millä rakenteella ja ominaisuuksilla minun kannattaa aloittaa."
+                },
+                "fixBug": {
+                    "label": "Korjaa virhe",
+                    "prompt": "Minulla on virhe korjattavana. Kysy virheilmoitus tai toistamisohjeet, etsi sitten syy koodikannasta ja ehdota minimaalista korjausta."
+                },
+                "writeTests": {
+                    "label": "Kirjoita testit",
+                    "prompt": "Auta minua lisäämään testejä olemassa olevalle koodille. Kysy, mikä moduuli tai funktio katetaan ensin, ja kirjoita sitten testit tämän projektin käytäntöjen mukaisesti."
+                },
+                "refactor": {
+                    "label": "Refaktoroi koodi",
+                    "prompt": "Auta minua refaktoroimaan osa tästä koodikannasta. Kysy, mihin tiedostoon tai alueeseen keskitytään ja mikä on tavoite (luettavuus, suorituskyky, rakenne), ja ehdota sitten vaiheittaisia toimenpiteitä."
+                },
+                "reviewChanges": {
+                    "label": "Tarkista muutokset",
+                    "prompt": "Tarkista tämän repositorion nykyiset muutokset oikeellisuuden ja tyylin osalta. Kysy, pitäisikö keskittyä tiettyyn tiedostoon tai ominaisuuteen, ja raportoi sitten ongelmat tiedostoviittauksin."
+                },
+                "generateTheme": {
+                    "label": "Luo teema"
+                },
+                "landingPage": {
+                    "label": "Laskeutumissivu",
+                    "prompt": "Auta minua suunnittelemaan ja rakentamaan tuotteelleni laskeutumissivu. Kysy tuotteesta, kohdeyleisöstä ja halutuista osioista ja ehdota sitten asettelua ennen toteutusta."
+                },
+                "dashboard": {
+                    "label": "Kojelauta",
+                    "prompt": "Auta minua suunnittelemaan kojelaudan käyttöliittymä. Kysy, mitkä mittarit näytetään ja kenelle käyttäjille, ja ehdota sitten widget-asettelua ja toteuta se."
+                },
+                "colorSystem": {
+                    "label": "Värijärjestelmä",
+                    "prompt": "Auta minua luomaan värijärjestelmä tälle käyttöliittymälle. Kysy tunnelmasta ja olemassa olevista brändiväreistä ja tuota sitten semanttiset väritokenit saavutettavilla kontrasteilla."
+                },
+                "typography": {
+                    "label": "Typografia",
+                    "prompt": "Auta minua määrittämään typografia-asteikko tälle projektille. Kysy alustoista ja sisällön tiheydestä ja ehdota sitten kirjasinkokoja, paksuuksia ja rivikorkeuksia."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Kuvaile, mitä haluat rakentaa",
+            "themePlaceholder": "Kuvaile tyyli tai tunnelma – esim. laventelitaivas, tumma valtameri, cyberpunk",
+            "skill": "Taito",
+            "client": "Asiakas",
+            "serverCount": "{{count}} palvelinta",
+            "dismiss": "Hylkää",
+            "agentDisconnected": "Agentin yhteys katkesi. Lähettäminen yhdistää automaattisesti uudelleen ja jatkaa keskustelua.",
+            "noMatchingCommands": "Ei vastaavia komentoja",
+            "linkNamePlaceholder": "Nimi (valinnainen)",
+            "linkUriPlaceholder": "file:/// tai https:// URI",
+            "add": "Lisää",
+            "cancel": "Peruuta",
+            "remove": "Poista",
+            "themeGenerator": "Teemageneraattori",
+            "exitThemeGenerator": "Poistu teemageneraattorista",
+            "browseChips": "Selaa koko tyylisirukirjastoa",
+            "chipsLibrary": "Sirukirjasto",
+            "attach": "Liitä",
+            "addLink": "Lisää linkki",
+            "agent": "Agentti",
+            "installFromRegistry": "Asenna ACP-rekisteristä",
+            "installFromRegistryDescription": "Asenna agentti ACP-rekisteristä",
+            "addAgentFromDisk": "Lisää agentti levyltä",
+            "addAgentFromDiskDescription": "Lisää paikallinen agentti tiedostojärjestelmästä",
+            "mcpServers": "MCP-palvelimet",
+            "noMcpServers": "MCP-palvelimia ei ole määritetty",
+            "settings": "Asetukset",
+            "project": "Projekti",
+            "selectProject": "Valitse projekti",
+            "openLocalFolder": "Avaa paikallinen kansio",
+            "clearWorkspace": "Tyhjennä työtila",
+            "all": "Kaikki",
+            "themeSeeds": {
+                "lavender-sky": "Laventelitaivas",
+                "dark-ocean": "Tumma valtameri",
+                "cyberpunk-neon": "Cyberpunk-neon",
+                "forest-calm": "Metsän rauha",
+                "sunset-beach": "Rannan auringonlasku",
+                "nordic-minimal": "Pohjoismainen minimalismi"
+            },
+            "themeCategories": {
+                "cartoon": "Sarjakuva",
+                "anime": "Anime",
+                "dominant": "Rohkea",
+                "anime-2d": "Anime 2D",
+                "solid": "Yksivärinen",
+                "guofeng": "Klassinen kiinalainen",
+                "clear": "Selkeä",
+                "aesthetic": "Esteettinen",
+                "inspiring": "Kannustava",
+                "individual": "Räväkkä",
+                "scenery": "Maisema",
+                "fresh": "Raikas",
+                "animal": "Eläimet",
+                "art": "Taide ja muotoilu",
+                "car": "Autot",
+                "color": "Värit",
+                "entertainment": "Viihde",
+                "game": "Pelit",
+                "nature": "Luonto ja maisemat",
+                "other": "Muu"
+            },
+            "themeChips": {
+                "super-cartoon": "Supersarjakuva",
+                "energetic-anime": "Energinen anime",
+                "royal-black-gold": "Kuninkaallinen musta-kulta",
+                "kawaii-anime": "Kawaii-anime",
+                "minimal-solid": "Minimalistinen yksivärinen",
+                "ink-wash-classic": "Klassinen mustemaalaus",
+                "imperial-cinnabar": "Keisarillinen sinooperi",
+                "translucent-blue-white": "Läpikuultava sinivalkoinen",
+                "dreamy-aesthetic": "Unenomainen estetiikka",
+                "motivation-orange": "Motivaatio-oranssi",
+                "edgy-black": "Räväkkä musta",
+                "landscape-scroll": "Maisemakäärö",
+                "mint-breeze": "Minttuinen tuulenvire",
+                "jungle-animals": "Viidakon eläimet",
+                "pet-companions": "Lemmikkikaverit",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Urheiluautometalli",
+                "rainbow-gradient": "Sateenkaariliukuväri",
+                "morandi-grey": "Morandi-harmaa",
+                "showtime-neon": "Showtime-neon",
+                "esports-rgb": "e-urheilu RGB",
+                "pixel-retro": "Pikseli-retro",
+                "misty-forest": "Usvainen metsä",
+                "sunset-coast": "Rannikon auringonlasku",
+                "vintage-film": "Vintage-elokuva",
+                "future-tech": "Tulevaisuuden teknologia"
+            },
+            "errors": {
+                "unknown": "Tuntematon virhe",
+                "projectAddFailed": "Projektin lisääminen epäonnistui: {{error}}",
+                "fileTooLarge": "\"{{name}}\" ylittää 10 MB:n kokorajan",
+                "fileAttachFailed": "Tiedoston \"{{name}}\" liittäminen epäonnistui",
+                "unsupportedImage": "Agentti ei tue kuvasisältöä",
+                "unsupportedAudio": "Agentti ei tue äänisisältöä",
+                "unsupportedResources": "Agentti ei tue upotettuja resursseja"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" päivitetty",
+                "agentUpdateFailed": "Päivitys epäonnistui: {{error}}",
+                "agentInstalled": "\"{{name}}\" asennettu",
+                "agentInstallFailed": "Kohteen {{name}} asennus epäonnistui",
+                "agentInstallError": "Asennus epäonnistui: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Kaikki vaiheet kutistettu",
+            "allStepsExpanded": "Kaikki vaiheet laajennettu",
+            "interrupted": "Keskeytetty",
+            "fileChanged": "{{count}} tiedosto muuttui",
+            "filesChanged": "{{count}} tiedostoa muuttui",
+            "unmodifiedLine": "{{count}} muuttumaton rivi",
+            "unmodifiedLines": "{{count}} muuttumatonta riviä",
+            "clickToEnlarge": "Suurenna napsauttamalla",
+            "enlargeImage": "Suurenna kuva",
+            "image": "Kuva",
+            "download": "Lataa",
+            "scrollToBottom": "Vieritä loppuun",
+            "tasksCompleted": "Suoritettu {{done}}/{{total}} tehtävää",
+            "questionsCancelled": "Kysymykset peruttu",
+            "questionsAnswered": "Kysymyksiin vastattu",
+            "searchCompleted": "Haku valmis",
+            "searchMatches": "{{count}}{{suffix}} osumaa",
+            "searchFailed": "Haku epäonnistui",
+            "shell": "Shell",
+            "exploredWithRead": "Tutkittu yhdellä lukukerralla",
+            "read": "Lue",
+            "file": "tiedosto",
+            "imagePreview": "Kuvan esikatselu",
+            "close": "Sulje",
+            "closeImagePreview": "Sulje kuvan esikatselu",
+            "status": {
+                "waiting": "Odottaa",
+                "inProgress": "Käynnissä",
+                "completed": "Valmis",
+                "failed": "Epäonnistui",
+                "unknown": "Tuntematon"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} kysymystä",
+            "selectAnswer": "Valitse vastaus",
+            "customAnswer": "Kirjoita oma vastaus",
+            "answerPlaceholder": "Kirjoita vastauksesi...",
+            "ignore": "Ohita",
+            "next": "Seuraava",
+            "submit": "Lähetä"
+        },
+        "permission": {
+            "title": "Lupa vaaditaan",
+            "toolExecution": "Työkalun suoritus",
+            "toolId": "ID",
+            "description": "Agentti haluaa suorittaa työkalun, joka vaatii lupasi.",
+            "cancel": "Peruuta"
+        },
+        "plan": {
+            "title": "Suoritussuunnitelma",
+            "priority": {
+                "high": "Korkea",
+                "medium": "Keskitaso",
+                "low": "Matala"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Moniagenttinen yhteistyö",
+        "close": "Sulje",
+        "dismiss": "Hylkää",
+        "configureTitle": "Määritä yhteistyöistunnot",
+        "intro": "Istunto on ensisijainen avain: jokainen istunto on itsenäinen osallistuja, joka voidaan liittää mihin tahansa agenttitoteutukseen, ja useat istunnot voivat jakaa saman agentin. Jokaisella istunnolla on oma roolinsa ja vastuunsa. Istunto voidaan nimetä orkestroijaksi, joka vastaanottaa jokaisen viestin ensimmäisenä ja päättää, mikä istunto vastaa.",
+        "sessionNumber": "Istunto {{id}}",
+        "selectAgent": "Valitse agentti",
+        "roleOptional": "Rooli (valinnainen)",
+        "responsibilitiesPlaceholder": "Vastuut, esim. etsi tietoturvariskejä ja suorituskykyongelmia",
+        "orchestrator": "Orkestroija",
+        "orchestratorDescription": "Tämä istunto vastaanottaa jokaisen viestin ensimmäisenä ja päättää, mikä istunto vastaa",
+        "removeSession": "Poista tämä istunto",
+        "noSessions": "Ei vielä istuntoja. Napsauta alla \"+ Lisää istunto\".",
+        "filterAgents": "Suodata nimen tai id:n mukaan…",
+        "available": "Saatavilla",
+        "unavailable": "Ei saatavilla",
+        "cannotSelect": "{{status}} — ei voi valita",
+        "noAgentsMatch": "Yksikään agentti ei vastaa hakua “{{query}}”",
+        "addSession": "Lisää istunto",
+        "refresh": "Päivitä",
+        "creatingSpace": "Luodaan tilaa…",
+        "createSpace": "Luo yhteistyötila",
+        "sessions": "Istunnot",
+        "sessionSettings": "Istunnon tila / malliasetukset",
+        "orchestration": "Orkestrointi",
+        "fixedOrder": "Kiinteä järjestys",
+        "orchestratorDecides": "Orkestroija päättää",
+        "maxTurns": "Enimmäiskierrokset",
+        "executionOrder": "Suoritusjärjestys",
+        "moveUp": "Siirrä ylös",
+        "moveDown": "Siirrä alas",
+        "subTaskPrompt": "Alitehtävän kehote",
+        "byKeyword": "Avainsanan mukaan",
+        "deleteSubTask": "Poista alitehtävä",
+        "addSubTask": "Alitehtävä",
+        "aggregation": "Koostaminen",
+        "none": "Ei mitään",
+        "concurrency": "Samanaikaisuus",
+        "conflictResolution": "Ristiriitojen ratkaisu",
+        "firstCome": "Saapumisjärjestyksessä",
+        "memberPriority": "Jäsenen prioriteetti",
+        "random": "Satunnainen",
+        "routing": "Reititys",
+        "auto": "Automaattinen",
+        "byRole": "Roolin mukaan",
+        "specificSession": "Tietty istunto",
+        "autoHint": "Automaattinen = orkestroija päättää → avainsanojen täsmäytys; kun määritetty, ohjaa ensin valittuun kohteeseen",
+        "noConfigurableOptions": "Ei määritettäviä asetuksia",
+        "you": "Sinä",
+        "session": "Istunto",
+        "turn": "Kierros {{turn}}",
+        "subTask": "Alitehtävä {{id}}",
+        "handedOffFrom": "Siirretty istunnosta {{session}}",
+        "viewSessionConversation": "Näytä tämän istunnon koko keskustelu (sis. ajattelu ja työkalukutsut)",
+        "sessionDetails": "Istunnon tiedot",
+        "openSessionConversation": "Avaa tämän istunnon koko keskustelu",
+        "claimed": "Varattu",
+        "relinquished": "Luovuttu",
+        "emptyMessages": "Lähetä kehote yhteistyön aloittamiseksi. Orkestroija reitittää sen johonkin istuntoon.",
+        "askSessions": "Kysy istunnoilta…",
+        "stop": "Pysäytä",
+        "send": "Lähetä",
+        "modes": {
+            "single": "Yksittäinen",
+            "pipeline": "Putki",
+            "parallel": "Rinnakkainen",
+            "voluntary": "Vapaaehtoinen varaus"
+        },
+        "modeHints": {
+            "single": "Yksi kehote reititetään täsmälleen yhteen istuntoon; valmis, kun se päättyy",
+            "pipeline": "Istunnot siirtävät tehtävän peräkkäin; tuloste etenee vaihe vaiheelta",
+            "parallel": "Istunnot käsittelevät toisistaan riippumattomia alitehtäviä samanaikaisesti",
+            "voluntary": "Valmistuessaan se lähettää ilmoituksen kaikille; muut istunnot päättävät, ottavatko ne tehtävän hoitaakseen."
+        },
+        "agentStatus": {
+            "connected": "Yhdistetty",
+            "starting": "Aloitetaan...",
+            "available": "Saatavilla",
+            "unknown": "Tila tuntematon",
+            "unavailable": "Ei saatavilla",
+            "offline": "Yhteydetön"
+        },
+        "roles": {
+            "codeReview": "Koodikatselmoinnin asiantuntija",
+            "documentationWriter": "Dokumentaation kirjoittaja",
+            "documentationReviewer": "Dokumentaation katselmoija"
+        },
+        "responsibilities": {
+            "codeReview": "Tarkista koodimuutokset oikeellisuuden, tietoturvan ja suorituskyvyn kannalta: tarkista reunatapaukset ja virheenkäsittely, etsi mahdolliset virheet ja tietoturvariskit, osoita suorituskykypullonkaulat ja anna käyttökelpoisia korjausehdotuksia prioriteetteineen.",
+            "documentationWriter": "Kirjoita ja ylläpidä selkeää ja täsmällistä dokumentaatiota: järjestä rakenne ja tietohierarkia, lisää käyttöesimerkkejä ja määritysohjeita, pidä terminologia ja kirjoitustyyli johdonmukaisena ja varmista, että dokumentaatio pysyy synkronissa toteutuksen kanssa.",
+            "documentationReviewer": "Tarkista dokumentaation täsmällisyys ja luettavuus: varmista, että sisältö vastaa toteutusta, tarkista, että toistamisohjeet ja esimerkit ovat oikein ja terminologia on johdonmukaista, ja osoita puuttuvat tiedot konkreettisilla ehdotuksilla."
+        },
+        "errors": {
+            "createSpace": "Yhteistyötilan luominen epäonnistui",
+            "createSpaceStatus": "Tilan luominen epäonnistui ({{status}})",
+            "updateConfig": "Kohteen {{config}} päivittäminen epäonnistui"
+        },
+        "detail": {
+            "copySessionId": "Kopioi istunnon tunnus: {{id}}",
+            "agent": "Agentti {{id}}",
+            "loading": "Ladataan…",
+            "retry": "Yritä uudelleen",
+            "deferred": "Yhteistyövuoro on käynnissä. Tämän istunnon historian automaattilataus on lykätty, jotta se ei häiritse käynnissä olevaa kehotetta.",
+            "loadNow": "Lataa nyt",
+            "loadFailed": "Istunnon lataaminen epäonnistui",
+            "copyFailed": "Istunnon tunnuksen kopioiminen leikepöydälle epäonnistui."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Valtuuta",
+            "username": "käyttäjänimi",
+            "password": "salasana",
+            "login": "Kirjaudu sisään",
+            "signOut": "Kirjaudu ulos"
+        },
+        "service": {
+            "addTitle": "Lisää palvelu",
+            "deleteTitle": "Poista palvelu",
+            "resetTitle": "Vahvista palvelun nollaus",
+            "name": "Palvelun nimi",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Reitin nimi",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Julkaisuportti",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "Julkaisu-URL",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "Määrittely-URL",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Lisää palvelu",
+            "deleteService": "Poista palvelu",
+            "resetService": "Nollaa palvelu"
+        },
+        "server": {
+            "environment": "Ympäristö:",
+            "addTitle": "Lisää palvelin",
+            "deleteTitle": "Poista palvelin",
+            "scheme": "Skeema",
+            "ip": "IP",
+            "port": "Portti",
+            "noServers": "Ei palvelimia.",
+            "addServer": "Lisää palvelin",
+            "deleteServer": "Poista palvelin"
+        },
+        "fileInput": {
+            "dropHint": "Vedä ja pudota kansiosi tai tiedostosi tähän",
+            "or": "tai",
+            "openFolder": "Avaa kansio",
+            "browseFiles": "Selaa tiedostoja",
+            "clearSelection": "Tyhjennä valinta",
+            "noFileSelected": "Tiedostoa ei ole valittu",
+            "apiUnsupported": "File System Access API ei ole tuettu tässä selaimessa."
+        },
+        "privacy": {
+            "title": "Vinkki: yhteytesi ei ole yksityinen, eikä APIa voi hakea",
+            "description": "Tämä palvelin ei voinut todistaa olevansa {{host}}; sen tietoturvavarmenne ei ole tietokoneesi käyttöjärjestelmän luottama. Tämä voi johtua virheellisestä määrityksestä tai hyökkääjästä, joka sieppaa yhteytesi. Jatka napsauttamalla yksityisyysvirhesivun painiketta.",
+            "visitPage": "Siirry yksityisyysvirhesivulle"
+        },
+        "preview": {
+            "previous": "Edellinen esikatselu",
+            "next": "Seuraava esikatselu"
+        },
+        "rag": {
+            "searchResults": "Hakutulokset",
+            "hitCount": "{{count}} osumaa",
+            "insertCitation": "Lisää viittaus keskusteluun",
+            "cite": "Viittaa",
+            "relevanceFeedback": "Osuvuuspalaute",
+            "relevant": "Tämä tulos on relevantti",
+            "irrelevant": "Tämä tulos ei ole relevantti",
+            "showFullText": "Näytä koko teksti",
+            "collapse": "Supista",
+            "indexed": "Indeksoitu tietämyskantaan",
+            "chunkCount": "{{count}} lohkoa",
+            "documents": "Tietämyskannan asiakirjat",
+            "docCount": "{{count}} asiakirjaa",
+            "deleted": "Poistettu tietämyskannasta",
+            "documentNotFound": "Asiakirjaa ei löytynyt tietämyskannasta"
+        }
+    },
+    "common": {
+        "loading": "Ladataan…",
+        "loadingEllipsis": "Ladataan...",
+        "dismiss": "Hylkää",
+        "edit": "Muokkaa",
+        "delete": "Poista",
+        "view": "Näytä",
+        "copy": "Kopioi",
+        "open": "Avaa",
+        "cancel": "Peruuta",
+        "confirm": "Vahvista",
+        "refresh": "Päivitä",
+        "close": "Sulje",
+        "export": "Vie",
+        "import": "Tuo",
+        "clear": "Tyhjennä",
+        "remove": "Poista",
+        "save": "Tallenna"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP-palvelimien lähteet",
+            "deprecated": "vanhentunut",
+            "deprecatedTitle": "Tämä palvelinversio on vanhentunut",
+            "installed": "asennettu",
+            "installedTitle": "Paikallinen palvelin samalla nimellä on jo olemassa",
+            "openProject": "Avaa",
+            "openProjectPage": "Avaa projektisivu",
+            "officialRegistryLink": "virallinen MCP-rekisteri",
+            "type": "Tyyppi",
+            "name": "Nimi",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Vain kirjaimet, numerot, yhdysmerkit ja alaviivat",
+            "description": "Kuvaus",
+            "descriptionPlaceholder": "Valinnainen yhteenveto",
+            "command": "Komento",
+            "arguments": "Argumentit",
+            "commaSeparated": "Pilkuilla erotettu.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Määritetty",
+            "officialRegistry": "Virallinen rekisteri",
+            "addServer": "Lisää palvelin",
+            "noServers": "MCP-palvelimia ei ole määritetty.",
+            "searchPlaceholder": "Hae virallisesta rekisteristä (esim. filesystem)",
+            "searchAria": "Hae virallisesta MCP-rekisteristä",
+            "loadingRegistry": "Ladataan virallista MCP-rekisteriä…",
+            "noRegistryServers": "Virallisesta rekisteristä ei löytynyt palvelimia.",
+            "editServer": "Muokkaa palvelinta",
+            "confirmDelete": "Haluatko varmasti poistaa palvelimen \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Palvelimien lataaminen epäonnistui",
+                "nameConflict": "\"{{name}}\" törmää olemassa olevaan palvelimen nimeen",
+                "cannotInstall": "\"{{name}}\" ei voi asentaa paikallisesti (ei suoritettavaa pakettia tai etäyhteysvaihtoehtoa)",
+                "installFailed": "Palvelimen asentaminen rekisteristä epäonnistui",
+                "nameRequired": "Nimi vaaditaan",
+                "nameInvalid": "Nimessä saa olla vain kirjaimia, numeroita, yhdysmerkkejä ja alaviivoja (ei välilyöntejä)",
+                "saveFailed": "Palvelimen tallentaminen epäonnistui",
+                "deleteFailed": "Palvelimen poistaminen epäonnistui"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Taitojen lähteet",
+            "filterPlaceholder": "Suodata taitoja nimen tai kuvauksen perusteella…",
+            "filterAria": "Suodata luettelon taitoja",
+            "loadingCatalogs": "Ladataan taitoluetteloita…",
+            "name": "Nimi",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Vain kirjaimet, numerot, yhdysmerkit ja alaviivat",
+            "description": "Kuvaus",
+            "descriptionPlaceholder": "Valinnainen yhteenveto",
+            "content": "Sisältö",
+            "contentPlaceholder": "Kehoteteksti…",
+            "installed": "asennettu",
+            "installedTitle": "Paikallinen taito samalla nimellä on jo olemassa",
+            "configured": "Määritetty",
+            "httpCatalog": "HTTP-luettelo",
+            "addSkill": "Lisää taito",
+            "noSkills": "Taitoja ei vielä ole.",
+            "builtIn": "Sisäänrakennettu",
+            "editSkill": "Muokkaa taitoa",
+            "viewSkill": "Näytä taito",
+            "confirmOverwrite": "Taito \"{{name}}\" on jo olemassa. Korvataanko se?",
+            "confirmDelete": "Haluatko varmasti poistaa taidon \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Taitojen lataaminen epäonnistui",
+                "catalogFailed": "Taitoluetteloiden lataaminen epäonnistui",
+                "installFailed": "Taidon asentaminen epäonnistui",
+                "nameRequired": "Nimi vaaditaan",
+                "nameInvalid": "Nimessä saa olla vain kirjaimia, numeroita, yhdysmerkkejä ja alaviivoja (ei välilyöntejä)",
+                "contentRequired": "Sisältö vaaditaan",
+                "saveFailed": "Taidon tallentaminen epäonnistui",
+                "copyFailed": "Taidon kopioiminen epäonnistui",
+                "deleteFailed": "Taidon poistaminen epäonnistui"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG-tietopohjan osiot",
+            "errors": {
+                "unsupportedFiles": "Tiedostotyyppiä ei tueta: {{files}}. Vain tekstipohjaiset asiakirjat."
+            },
+            "tabs": {
+                "knowledge": "Tietopohja",
+                "search": "Haku",
+                "evaluate": "Arvioi",
+                "insights": "Oivallukset",
+                "agent": "Agentti"
+            },
+            "knowledge": {
+                "dropHint": "Pudota tekstiasiakirjat tähän tai",
+                "chooseFiles": "Valitse tiedostot",
+                "unsupportedFormats": "PDF- ja DOCX-muotoja ei tueta vielä.",
+                "write": "Kirjoita tietopohjaan",
+                "indexedDocuments": "Indeksoidut asiakirjat",
+                "empty": "Tietopohja on tyhjä."
+            },
+            "search": {
+                "query": "Kysely",
+                "queryPlaceholder": "Mitä etsit?",
+                "topK": "Top K",
+                "limitDocument": "Rajoita asiakirjaan (valinnainen)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agentti etsii…",
+                "noMatches": "Ei vastaavia asiakirjoja.",
+                "noResultsYet": "Ei tuloksia vielä. Suorita haku täyttääksesi luettelon."
+            },
+            "eval": {
+                "hitRate": "Osumaprosentti",
+                "running": "käynnissä…",
+                "noResult": "ei tulosta",
+                "cited": "viitattu",
+                "overall": "Yhteensä:",
+                "relevant": "Merkityksellinen",
+                "mixed": "Sekalainen",
+                "irrelevant": "Merkityksetön",
+                "retrievals": "Hakuja: {{count}}",
+                "citedRate": "Viittausaste",
+                "proportionCited": "Viittausosuus",
+                "avgTopScore": "Huippupisteiden ka.",
+                "meanTopScore": "Relevanssin huippupisteiden keskiarvo",
+                "relevantRate": "Relevanttien osuus",
+                "rated": "Arvioituja: {{count}}",
+                "history": "Hakuhistoria",
+                "empty": "Hakuja ei ole vielä tallennettu."
+            },
+            "insights": {
+                "searches": "Haut",
+                "noResultsCount": "{{count}} ilman tuloksia",
+                "indexRuns": "Indeksiajot",
+                "chunksCount": "Palasia: {{count}}",
+                "avgLatency": "Keskim. viive",
+                "avgTopScore": "Huippupisteiden ka.",
+                "qualityRates": "Laatuasteet",
+                "latency": "Viive",
+                "dispatchToResult": "lähetys → tulos",
+                "recentOperations": "Viimeisimmät toiminnot",
+                "noOperations": "Toimintoja ei ole vielä tallennettu."
+            },
+            "agent": {
+                "profile": "RAG-agentin profiili",
+                "notConfigured": "Ei määritetty",
+                "newProfile": "Uusi profiili",
+                "activeProfile": "Aktiivinen profiili",
+                "name": "Nimi",
+                "dataSources": "Tietolähteet",
+                "reload": "Lataa uudelleen",
+                "retrievalStrategy": "Hakustrategia",
+                "defaultTopK": "Oletusarvoinen Top K",
+                "minScore": "Vähimmäispisteet (0–1)",
+                "citationStyle": "Viittaustyyli",
+                "answerInstruction": "Vastausohje",
+                "allowedTools": "Sallitut työkalut",
+                "attachAutomatically": "Liitä automaattisesti"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Valitse kansio",
+        "openFolder": "Avaa kansio",
+        "openFile": "Avaa tiedosto",
+        "goUp": "Siirry ylös",
+        "refresh": "Päivitä",
+        "thisPc": "Tämä tietokone",
+        "enterPath": "Syötä polku...",
+        "treeView": "Puunäkymä",
+        "iconView": "Kuvakenäkymä",
+        "emptyFolder": "Tämä kansio on tyhjä",
+        "selected": "Valittu: {{path}}",
+        "localFiles": "Paikalliset tiedostot"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Versio {{version}}",
+            "description": "Clover on kehittäjille suunnattu kaikenkattava AI-työtila, joka yhdistää koodimuokkauksen, agenttiyhteistyön ja työkalujen käytön yhteen työtilaan.",
+            "license": "Lisenssi",
+            "repository": "Repositorio",
+            "checkUpdate": "Tarkista päivitykset",
+            "checking": "Tarkistetaan…",
+            "upToDate": "Sinulla on uusin versio",
+            "available": "Versio {{version}} on saatavilla",
+            "download": "Lataa",
+            "checkFailed": "Tarkistus epäonnistui, yritä myöhemmin uudelleen"
+        },
+        "importProject": {
+            "title": "Tuo API",
+            "fromApiDefinition": "API-määritelmästä",
+            "fromLocal": "Paikallisesta",
+            "apiDefinitionInstruction": "Liitä OpenAPI 2.0-, OpenAPI 3.0+ - tai cURL-määritelmän URL alla olevaan syöttökenttään.",
+            "apiDefinitionUrlPlaceholder": "Syötä API-määritelmän URL, josta API-tiedot haetaan.",
+            "import": "Tuo",
+            "openFile": "Avaa tiedosto:"
+        },
+        "addAgent": {
+            "addTitle": "Lisää agentti levyltä",
+            "editTitle": "Muokkaa agenttia (levyltä)",
+            "path": "ACP-agentin polku",
+            "pathPlaceholder": "Agentin suoritettavan tiedoston tai shimin polku",
+            "browse": "Selaa...",
+            "displayName": "Näyttönimi",
+            "displayNamePlaceholder": "Oletuksena tiedostonimi",
+            "arguments": "Argumentit",
+            "optional": "(valinnainen)",
+            "argumentsPlaceholder": "esim. --acp | -y @scope/pkg --acp | (valinnainen)",
+            "argumentsHint": "Valinnainen. Erotettu välilyönneillä; lainaa arvot, joissa on välilyöntejä.",
+            "environmentVariables": "Ympäristömuuttujat",
+            "environmentPlaceholder": "esim. API_KEY=abc123, DEBUG=1 | (valinnainen)",
+            "environmentHint": "Valinnainen. Pilkuilla erotetut KEY=value-parit; ensimmäinen = jakaa avaimen ja arvon.",
+            "deleteTitle": "Poista tämä agentti ja sen määritys",
+            "saveChanges": "Tallenna muutokset",
+            "addButton": "Lisää agentti"
+        },
+        "acpRegistry": {
+            "title": "Asenna ACP-rekisteristä",
+            "searchPlaceholder": "Hae agentteja...",
+            "loading": "Ladataan agentteja ACP-rekisteristä…",
+            "installing": "Asennetaan...",
+            "install": "Asenna",
+            "noAgents": "Agentteja ei löytynyt",
+            "passMcpServers": "Välitä mukautetut MCP-palvelimet"
+        },
+        "remoteServer": {
+            "title": "Yhdistä palvelimeen",
+            "serverUrl": "Palvelimen URL",
+            "description": "Yhdistettävän paikallisen tai etäpalvelimen URL-osoite. Palaa tämän sivun isännöivään palvelimeen valitsemalla Katkaise yhteys.",
+            "recent": "Viimeisimmät",
+            "useHistory": "Käytä {{url}}",
+            "removeHistory": "Poista {{url}}",
+            "removeHistoryLabel": "Poista historiakohde",
+            "current": "Nykyinen:",
+            "thisPageServer": "Tämän sivun oma palvelin",
+            "connecting": "Yhdistetään...",
+            "errors": {
+                "enterAddress": "Anna yhdistettävän palvelimen osoite.",
+                "httpOnly": "Osoitteen on alettava http:// tai https://",
+                "noResponse": "Osoitteessa {{url}} ei vastannut mikään palvelin",
+                "connectFailed": "Palvelimeen yhdistäminen epäonnistui",
+                "disconnectFailed": "Paikalliseen palvelimeen vaihtaminen epäonnistui"
+            },
+            "notifications": {
+                "connected": "Yhdistetty osoitteeseen {{url}}",
+                "switchedToLocal": "Vaihdettu takaisin paikalliseen palvelimeen"
+            }
         }
     }
 }

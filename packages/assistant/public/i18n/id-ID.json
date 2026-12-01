@@ -1,13 +1,1194 @@
 {
     "File": "Berkas",
     "app": {
-        "hello": "Halo {{value}}",
-        "title": "Demo Terjemahan"
+        "hello": "halo {{value}}",
+        "title": "Demo Terjemahan",
+        "apiEditor": {
+            "editTitle": "Buka data API di editor",
+            "editApi": "Edit API",
+            "send": "Kirim",
+            "none": "Tidak ada",
+            "key": "Kunci",
+            "value": "Nilai",
+            "noParameters": "Tidak ada parameter yang tersedia.",
+            "addNew": "Tambah Baru",
+            "authorizationType": "Jenis Otorisasi",
+            "username": "Nama Pengguna",
+            "password": "Kata Sandi",
+            "token": "Token",
+            "grantType": "Jenis Grant",
+            "authorizationEndpoint": "Endpoint Otorisasi",
+            "redirectUrl": "URL Pengalihan",
+            "tokenEndpoint": "Endpoint Token",
+            "clientId": "ID Klien",
+            "clientSecret": "Rahasia Klien",
+            "scopes": "Scope",
+            "generateToken": "Buat Token",
+            "contentType": "Content-Type",
+            "sendingRequest": "Mengirim permintaan...",
+            "cancel": "Batal",
+            "responseBody": "Body",
+            "status": "Status",
+            "time": "Waktu",
+            "back": "Kembali",
+            "save": "Simpan",
+            "escapeHint": "Tekan tombol ESC untuk keluar",
+            "tabs": {
+                "parameters": "Parameter",
+                "headers": "Header",
+                "auth": "Autentikasi",
+                "body": "Body"
+            },
+            "auth": {
+                "noAuth": "Tanpa Autentikasi",
+                "basicAuth": "Autentikasi Dasar",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "Kode Otorisasi",
+                "implicit": "Implisit",
+                "passwordCredentials": "Kredensial Kata Sandi Pemilik Sumber Daya",
+                "clientCredentials": "Kredensial Klien"
+            },
+            "clientAuthentication": {
+                "label": "Autentikasi Klien",
+                "headers": "Kirim kredensial di header",
+                "body": "Kirim kredensial di body"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "Masukkan kata kunci untuk memfilter",
+            "newApi": "API Baru",
+            "newFile": "Berkas Baru",
+            "newFolder": "Folder Baru",
+            "openInFileExplorer": "Buka di File Explorer",
+            "delete": "Hapus",
+            "rename": "Ganti Nama",
+            "duplicate": "Duplikat",
+            "shareOnCommunity": "Bagikan di Komunitas"
+        },
+        "tabs": {
+            "newTab": "Tab Baru",
+            "closeAll": "Tutup Semua",
+            "closeOthers": "Tutup Lainnya"
+        },
+        "common": {
+            "close": "Tutup",
+            "export": "Ekspor",
+            "import": "Impor",
+            "clear": "Bersihkan",
+            "remove": "Hapus",
+            "selectValue": "Pilih atau masukkan nilai"
+        },
+        "layout": {
+            "agentFirst": "Agent Diutamakan",
+            "contentFirst": "Konten Diutamakan"
+        },
+        "menu": {
+            "aboutClover": "Tentang Clover",
+            "closeFolder": "Tutup Folder",
+            "community": "Komunitas",
+            "file": "Berkas",
+            "help": "Bantuan",
+            "home": "Beranda",
+            "importApi": "Impor API",
+            "knowledgeBase": "Basis Pengetahuan",
+            "mcpServers": "Server MCP",
+            "newFile": "Berkas Baru",
+            "openFile": "Buka Berkas",
+            "openFolder": "Buka Folder",
+            "profile": "Profil",
+            "search": "Cari",
+            "settings": "Pengaturan",
+            "shareFeedback": "Bagikan Masukan",
+            "signIn": "Masuk",
+            "signOut": "Keluar",
+            "skills": "Keterampilan",
+            "terminal": "Terminal",
+            "view": "Tampilan"
+        },
+        "notifications": {
+            "empty": "Tidak ada notifikasi",
+            "title": "Notifikasi"
+        },
+        "overview": {
+            "title": "Ringkasan"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "Basis Pengetahuan · rasio kecocokan {{hitRate}} · {{count}} pencarian"
+        },
+        "sidebar": {
+            "collapse": "Ciutkan Sidebar",
+            "expand": "Perluas Sidebar",
+            "indexingDocuments": "Mengindeks dokumen"
+        },
+        "status": {
+            "forking": "Melakukan fork...",
+            "label": "Status",
+            "saving": "Menyimpan..."
+        }
     },
     "settings": {
         "language": {
             "label": "Bahasa",
-            "description": "Ubah bahasa tampilan aplikasi"
+            "description": "Ubah bahasa tampilan"
+        },
+        "categories": {
+            "advanced": "Lanjutan",
+            "appearance": "Tampilan",
+            "general": "Umum"
+        },
+        "advanced": {
+            "title": "Pengaturan Lanjutan"
+        },
+        "common": {
+            "back": "Kembali",
+            "cancel": "Batal",
+            "delete": "Hapus",
+            "ok": "OK",
+            "resetDefaults": "Atur ulang ke default",
+            "resetTextSettings": "Atur ulang pengaturan teks {{section}} ke default"
+        },
+        "confirm": {
+            "deleteTheme": "Hapus \"{{name}}\" dari pustaka tema?",
+            "deleteAgent": "Hapus \"{{name}}\"? Konfigurasinya akan dihapus dari ~/.clover/acp.json.",
+            "uninstallAgent": "Copot pemasangan \"{{name}}\"? Konfigurasinya akan dihapus dari ~/.clover/acp.json."
+        },
+        "general": {
+            "title": "Pengaturan Umum",
+            "serverUrl": {
+                "label": "URL Server",
+                "description": "Alamat URL untuk terhubung ke server lokal atau jarak jauh"
+            },
+            "connect": "Hubungkan",
+            "disconnect": "Putuskan",
+            "serverStatus": {
+                "label": "Status Server",
+                "description": "Status koneksi server lokal atau jarak jauh"
+            },
+            "status": {
+                "connected": "Terhubung",
+                "disconnected": "Terputus",
+                "checking": "Memeriksa..."
+            },
+            "testing": "Menguji...",
+            "testConnection": "Uji Koneksi",
+            "autoRefresh": {
+                "label": "Segarkan Otomatis",
+                "description": "Segarkan file yang terbuka secara otomatis saat perubahan terdeteksi"
+            },
+            "notificationDuration": {
+                "label": "Tutup Otomatis Notifikasi",
+                "description": "Waktu dalam detik sebelum notifikasi tertutup otomatis (0 = tidak pernah)"
+            }
+        },
+        "agents": {
+            "label": "Agen",
+            "description": "Agen ACP yang disiapkan lebih awal oleh server lokal",
+            "addAgent": "+ Tambah Agen",
+            "installFromRegistry": "+ Instal dari ACP Registry...",
+            "installFromRegistryDescription": "Instal agen dari registri ACP",
+            "addFromDisk": "+ Tambah Agen dari Disk...",
+            "addFromDiskDescription": "Tambahkan agen lokal dari sistem file",
+            "version": "Versi {{version}}",
+            "cli": "CLI",
+            "notInstalled": "belum terinstal",
+            "removeConfiguration": "Hapus konfigurasi agen ini dari ~/.clover/acp.json",
+            "editConfiguration": "Edit jalur executable dan argumen agen ini",
+            "uninstalling": "Menguninstal",
+            "uninstall": "Uninstal",
+            "checking": "Memeriksa...",
+            "checkNow": "Periksa Sekarang",
+            "loading": "Memuat agen...",
+            "noneAvailable": "Tidak ada agen tersedia",
+            "status": {
+                "connected": "Terhubung",
+                "starting": "Memulai...",
+                "unavailable": "Tidak tersedia",
+                "offline": "Offline",
+                "available": "Tersedia",
+                "checking": "Memeriksa..."
+            }
+        },
+        "appearance": {
+            "title": "Tampilan"
+        },
+        "theme": {
+            "title": "Tema",
+            "currentTheme": "Tema saat ini:",
+            "currentThemeDescription": "Tema yang saat ini diterapkan pada aplikasi",
+            "library": "Pustaka Tema",
+            "generateWithAi": "+ Buat tema menggunakan AI",
+            "libraryDescription": "Preset bawaan dan tema yang Anda simpan dari generator. Klik tema untuk melihat pratinjau dan menerapkannya",
+            "emptyLibrary": "Belum ada tema tersimpan. Buat tema dan klik \"Tambahkan ke Pustaka Tema\" untuk menyimpannya di sini.",
+            "preview": "Pratinjau {{name}}",
+            "deleteNamed": "Hapus {{name}}",
+            "delete": "Hapus tema",
+            "previous": "Tema sebelumnya",
+            "next": "Tema berikutnya",
+            "welcome": "Selamat Datang",
+            "chat": "Chat",
+            "apply": "Terapkan"
+        },
+        "themeGroups": {
+            "builtIn": "Bawaan"
+        },
+        "themeNames": {
+            "light": "Terang",
+            "dark": "Gelap",
+            "custom": "Tema Kustom"
+        },
+        "themeCategories": {
+            "cartoon": "Kartun",
+            "anime": "Anime",
+            "dominant": "Berani",
+            "anime-2d": "Anime 2D",
+            "solid": "Solid",
+            "guofeng": "Klasik Tiongkok",
+            "clear": "Jernih",
+            "aesthetic": "Estetis",
+            "inspiring": "Motivasi",
+            "individual": "Nyentrik",
+            "scenery": "Pemandangan",
+            "fresh": "Segar",
+            "animal": "Hewan",
+            "art": "Seni & Desain",
+            "car": "Mobil",
+            "color": "Warna",
+            "entertainment": "Hiburan",
+            "game": "Game",
+            "nature": "Alam & Pemandangan",
+            "other": "Lainnya"
+        },
+        "editor": {
+            "title": "Editor",
+            "fontFamily": {
+                "label": "Keluarga Font UI",
+                "description": "Font yang digunakan untuk antarmuka aplikasi"
+            },
+            "fontSize": {
+                "label": "Ukuran Font UI",
+                "description": "Ukuran font dasar untuk antarmuka (px)"
+            },
+            "lineHeight": {
+                "label": "Tinggi Baris",
+                "description": "Pengali tinggi baris untuk konten teks"
+            }
+        },
+        "terminal": {
+            "title": "Terminal",
+            "fontFamily": {
+                "label": "Keluarga Font Terminal",
+                "description": "Font yang digunakan di terminal terintegrasi"
+            },
+            "fontSize": {
+                "label": "Ukuran Font Terminal",
+                "description": "Ukuran font di terminal terintegrasi (px)"
+            }
+        },
+        "notifications": {
+            "themeApplied": "\"{{theme}}\" diterapkan",
+            "themeDeleted": "\"{{theme}}\" dihapus",
+            "editorDefaultsRestored": "Pengaturan teks editor dikembalikan ke default",
+            "terminalDefaultsRestored": "Pengaturan teks terminal dikembalikan ke default",
+            "serverConnected": "Terhubung ke {{url}}",
+            "serverConnectedLocal": "Terhubung",
+            "serverDisconnected": "Terputus",
+            "languageChangeFailed": "Gagal mengubah bahasa: {{detail}}",
+            "agentUninstalled": "\"{{name}}\" diuninstal",
+            "agentUninstallFailed": "Gagal menguninstal: {{detail}}",
+            "agentInstalled": "\"{{name}}\" diinstal",
+            "agentInstallFailed": "Instalasi gagal: {{detail}}",
+            "agentDeleted": "\"{{name}}\" dihapus",
+            "agentDeleteFailed": "Gagal menghapus: {{detail}}",
+            "agentUpdated": "\"{{name}}\" diperbarui",
+            "agentUpdateFailed": "Gagal memperbarui: {{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "Cari sesi",
+            "newTask": "Tugas Baru",
+            "remoteServer": "Server Jarak Jauh",
+            "remoteBadge": "jarak jauh",
+            "tasks": "Tugas ({{count}})",
+            "untitled": "Tanpa Judul",
+            "deleteTask": "Hapus Tugas",
+            "projects": "Proyek",
+            "addProject": "Tambah proyek",
+            "moreActions": "Tindakan lainnya",
+            "untitledSession": "Sesi Tanpa Judul",
+            "loadSession": "Muat Sesi",
+            "resumeSession": "Lanjutkan Sesi",
+            "deleteSession": "Hapus Sesi",
+            "expandProject": "Perluas Proyek",
+            "collapseProject": "Ciutkan Proyek",
+            "multiAgentCollaboration": "Kolaborasi Multi-Agen",
+            "deleteProject": "Hapus Proyek",
+            "sessions": "Sesi",
+            "noSessions": "Tidak ada sesi",
+            "backToSessions": "Kembali ke sesi",
+            "closeChat": "Tutup Chat",
+            "overview": "Ringkasan",
+            "skills": "Keterampilan",
+            "mcpServers": "Server MCP",
+            "connectToServer": "Hubungkan ke server lokal atau jarak jauh",
+            "connectedToServer": "Terhubung ke {{url}}",
+            "knowledgeBase": "Basis Pengetahuan",
+            "knowledgeBaseSummary": "Basis Pengetahuan · rasio hit {{hitRate}} · {{count}} pencarian",
+            "confirmDeleteSession": "Apakah Anda yakin ingin menghapus sesi ini?",
+            "confirmDeleteTask": "Apakah Anda yakin ingin menghapus tugas ini?",
+            "confirmDeleteProject": "Hapus proyek \"{{name}}\"?",
+            "failedToAddProject": "Gagal menambahkan proyek: {{detail}}",
+            "failedToLoadSession": "Gagal memuat sesi",
+            "failedToResumeSession": "Gagal melanjutkan sesi",
+            "unknownError": "Kesalahan tidak diketahui"
+        },
+        "content": {
+            "workspace": "Ruang Kerja",
+            "overview": "Ringkasan",
+            "openFolder": "Buka Folder",
+            "openFile": "Buka File",
+            "openTerminal": "Buka Terminal",
+            "openChat": "Buka Chat",
+            "start": "Mulai",
+            "recent": "Terbaru",
+            "more": "Lainnya…",
+            "welcomeTagline": "Lakukan dalam terang",
+            "walkthroughs": "Panduan",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Buka folder",
+                    "description": "Jelajahi folder lokal dan mulai edit file-nya."
+                },
+                "chat": {
+                    "title": "Tanya agen",
+                    "description": "Chat dengan agen untuk membuat, melakukan refactor, dan menjelaskan kode."
+                },
+                "terminal": {
+                    "title": "Buka terminal",
+                    "description": "Jalankan perintah di shell Anda, mulai dari direktori home."
+                }
+            },
+            "empty": {
+                "title": "TIDAK ADA FOLDER/FILE YANG DIBUKA",
+                "description": "Anda belum membuka folder atau file.",
+                "browseHint": "Klik untuk menelusuri dan memilih folder atau file lokal.",
+                "projectHint": "Pilih proyek di panel Agen untuk menelusuri file-nya di sini."
+            },
+            "fork": "Fork",
+            "collapseAll": "Ciutkan Semua",
+            "shareOnCommunity": "Bagikan di Komunitas",
+            "confirmShare": "Apakah Anda yakin ingin membagikan di Komunitas?",
+            "share": "Bagikan",
+            "duplicateEntry": "Entri Duplikat",
+            "duplicateEntryDescription": "Kombinasi nama dan nama pengguna ini sudah ada. Lompat ke proyek yang ada?",
+            "jumpToProject": "Lompat ke Proyek",
+            "selectSaveLocation": "Pilih Lokasi Simpan",
+            "selectSaveLocationDescription": "Pilih folder di pohon di bawah untuk menyimpan file/folder yang diimpor.",
+            "saveHere": "Simpan di Sini",
+            "search": "Cari",
+            "searchKeywords": "Masukkan kata kunci",
+            "plugins": "Plugin",
+            "underDevelopment": "Fitur ini sedang dalam pengembangan.",
+            "hideAgent": "Sembunyikan Agen",
+            "showAgent": "Tampilkan Agen",
+            "newTab": "Tab Baru",
+            "noTabsOpen": "Tidak ada tab yang terbuka",
+            "untitledFile": "Tanpa Judul",
+            "binaryFileNotLoaded": "File biner - konten tidak dimuat",
+            "confirmDeleteProject": "Apakah Anda yakin ingin menghapus proyek ini? Tindakan ini tidak dapat dibatalkan.",
+            "notifications": {
+                "localFileAccessUnavailable": "Akses sistem file lokal tidak tersedia. Konfigurasikan URL Server di Pengaturan.",
+                "projectFilesUpdated": "File proyek diperbarui",
+                "forkSuccessful": "Fork berhasil",
+                "forkFailed": "Fork gagal",
+                "saveFailed": "Gagal menyimpan",
+                "saveError": "Terjadi kesalahan saat menyimpan.",
+                "noProjectToDelete": "Tidak ada proyek untuk dihapus",
+                "projectDeleted": "Proyek berhasil dihapus",
+                "projectDeleteFailed": "Gagal menghapus proyek",
+                "folderOpenedNotAdded": "Folder dibuka, tetapi tidak dapat ditambahkan ke daftar proyek Agen: {{detail}}",
+                "unknownError": "Kesalahan tidak diketahui",
+                "openFolderFailed": "Gagal membuka folder",
+                "openFileFailed": "Gagal membuka file",
+                "noReadPermission": "Tidak ada izin baca untuk file ini. Berikan izin untuk melihat kontennya.",
+                "selectFolderLocation": "Pilih lokasi folder untuk menyimpan.",
+                "locationUnavailable": "Lokasi yang dipilih tidak lagi tersedia.",
+                "selectFolder": "Pilih folder untuk menyimpan file.",
+                "fileSavedLocally": "File disimpan secara lokal",
+                "fileSaveFailed": "Gagal menyimpan: {{detail}}",
+                "fileSavedToServer": "File berhasil disimpan ke server",
+                "fileSaveToServerFailed": "Gagal menyimpan file: {{detail}}",
+                "deleted": "Dihapus: {{name}}",
+                "deleteFailed": "Gagal menghapus: {{detail}}",
+                "created": "Dibuat: {{name}}",
+                "createFailed": "Gagal membuat: {{detail}}",
+                "externalFileUpdated": "File diubah secara eksternal. Konten diperbarui."
+            }
+        },
+        "overview": {
+            "session": "Sesi",
+            "agent": "Agen",
+            "modelMode": "Model / Mode",
+            "project": "Proyek",
+            "activity": "Aktivitas",
+            "tokensAndPlan": "Token & Rencana",
+            "modeValue": "Mode: {{mode}}",
+            "status": {
+                "error": "Error",
+                "connecting": "Menghubungkan",
+                "connected": "Terhubung",
+                "agentOffline": "Agen Offline",
+                "disconnected": "Terputus",
+                "idle": "Idle"
+            },
+            "noProject": "Tidak ada proyek",
+            "processing": "Agen sedang bekerja…",
+            "messageCountOne": "{{count}} pesan",
+            "messageCountOther": "{{count}} pesan",
+            "noMessagesYet": "Belum ada pesan",
+            "activeJustNow": "Aktif baru saja",
+            "activeAgo": "Aktif {{relative}} lalu",
+            "tokensValue": "{{count}} token",
+            "planProgress": "Rencana {{done}}/{{total}} langkah selesai",
+            "noUsageYet": "Belum ada penggunaan",
+            "inputOutput": "↑ {{input}} masuk · ↓ {{output}} keluar",
+            "relativeTime": {
+                "justNow": "baru saja",
+                "minutes": "{{count}} mnt",
+                "hours": "{{count}} j",
+                "days": "{{count}} hr"
+            },
+            "projectType": {
+                "project": "proyek",
+                "task": "tugas"
+            }
+        }
+    },
+    "profile": {
+        "back": "Kembali",
+        "avatarAlt": "Avatar",
+        "user": "Pengguna",
+        "notSignedIn": "Belum masuk",
+        "categories": {
+            "profile": "Profil",
+            "overview": "Ringkasan",
+            "activity": "Aktivitas",
+            "account": "Akun"
+        },
+        "profile": {
+            "title": "Profil",
+            "username": "Nama pengguna",
+            "email": "Email",
+            "phone": "Telepon",
+            "userId": "ID Pengguna",
+            "memberSince": "Anggota sejak",
+            "signInToView": "Masuk untuk melihat detail profil Anda."
+        },
+        "overview": {
+            "title": "Ringkasan",
+            "connectedServers": "Server Terhubung",
+            "authStatus": "Status Autentikasi",
+            "signedIn": "Sudah masuk",
+            "guest": "Tamu"
+        },
+        "activity": {
+            "title": "Aktivitas",
+            "comingSoon": "Pelacakan aktivitas segera hadir",
+            "description": "Anda akan melihat file yang baru diedit, panggilan API, dan sesi terminal di sini."
+        },
+        "account": {
+            "title": "Akun",
+            "signedIn": "Sudah masuk",
+            "signOut": "Keluar",
+            "notSignedIn": "Anda belum masuk."
+        },
+        "notifications": {
+            "signedOut": "Berhasil keluar"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "Apa yang bisa saya bantu hari ini?",
+            "toggleEditor": "Alihkan Editor",
+            "overview": "Ringkasan",
+            "recent": "Terbaru",
+            "untitledSession": "Sesi Tanpa Judul",
+            "sessionFallback": "Sesi {{id}}",
+            "tabs": {
+                "working": "Pengerjaan",
+                "coding": "Coding",
+                "design": "Desain"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "Dokumentasi",
+                    "prompt": "Bantu saya menulis dokumentasi teknis untuk proyek saya. Tanyakan bagian codebase atau fitur mana yang harus didokumentasikan terlebih dahulu, lalu buat drafnya dalam Markdown."
+                },
+                "financialServices": {
+                    "label": "Layanan Keuangan",
+                    "prompt": "Bantu saya membuat fitur layanan keuangan (misalnya penganggaran, penagihan, atau pelaporan pembayaran). Tanyakan model data dan perhitungan apa yang harus dijadikan titik awal."
+                },
+                "visualization": {
+                    "label": "Visualisasi",
+                    "prompt": "Bantu saya memvisualisasikan data di proyek saya. Tanyakan kumpulan data atau metrik mana yang harus dibuat grafik dan dalam bentuk apa (batang, garis, pai, tabel), lalu usulkan implementasinya."
+                },
+                "personalWorkspace": {
+                    "label": "Ruang Kerja Pribadi",
+                    "prompt": "Bantu saya menyiapkan ruang kerja pribadi untuk catatan dan tugas di proyek ini. Tanyakan struktur dan fitur apa yang harus dijadikan titik awal."
+                },
+                "fixBug": {
+                    "label": "Perbaiki Bug",
+                    "prompt": "Saya memiliki bug yang harus diperbaiki. Tanyakan pesan error atau langkah reproduksinya, lalu cari penyebabnya di codebase dan usulkan perbaikan minimal."
+                },
+                "writeTests": {
+                    "label": "Tulis Tes",
+                    "prompt": "Bantu saya menambahkan tes untuk kode yang sudah ada. Tanyakan modul atau fungsi mana yang harus dicakup terlebih dahulu, lalu tulis tes sesuai konvensi proyek ini."
+                },
+                "refactor": {
+                    "label": "Refaktor Kode",
+                    "prompt": "Bantu saya merefaktor sebagian codebase ini. Tanyakan file atau area mana yang harus difokuskan dan apa tujuannya (keterbacaan, performa, struktur), lalu sarankan langkah bertahap."
+                },
+                "reviewChanges": {
+                    "label": "Tinjau Perubahan",
+                    "prompt": "Tinjau perubahan saat ini di repositori ini dari segi kebenaran dan gaya. Tanyakan apakah ada file atau fitur tertentu yang perlu difokuskan, lalu laporkan masalah dengan referensi file."
+                },
+                "generateTheme": {
+                    "label": "Buat Tema"
+                },
+                "landingPage": {
+                    "label": "Halaman Landing",
+                    "prompt": "Bantu saya merancang dan membuat halaman landing untuk produk saya. Tanyakan tentang produk, audiens, dan bagian yang diinginkan, lalu usulkan tata letak sebelum mengimplementasikan."
+                },
+                "dashboard": {
+                    "label": "Dasbor",
+                    "prompt": "Bantu saya merancang UI dasbor. Tanyakan metrik apa yang ditampilkan dan untuk pengguna mana, lalu usulkan tata letak widget dan implementasikan."
+                },
+                "colorSystem": {
+                    "label": "Sistem Warna",
+                    "prompt": "Bantu saya membuat sistem warna untuk antarmuka ini. Tanyakan tentang suasana dan warna merek yang ada, lalu hasilkan token warna semantik dengan kontras yang aksesibel."
+                },
+                "typography": {
+                    "label": "Tipografi",
+                    "prompt": "Bantu saya menentukan skala tipografi untuk proyek ini. Tanyakan tentang platform dan kepadatan konten, lalu usulkan ukuran font, ketebalan, dan tinggi baris."
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "Jelaskan apa yang ingin dibuat",
+            "themePlaceholder": "Jelaskan gaya atau suasana — mis. langit lavender, laut gelap, cyberpunk",
+            "skill": "Keterampilan",
+            "client": "Klien",
+            "serverCount": "{{count}} server",
+            "dismiss": "Tutup",
+            "agentDisconnected": "Agent terputus. Mengirim akan menyambungkan ulang secara otomatis dan melanjutkan obrolan.",
+            "noMatchingCommands": "Tidak ada perintah yang cocok",
+            "linkNamePlaceholder": "Nama (opsional)",
+            "linkUriPlaceholder": "URI file:/// atau https://",
+            "add": "Tambah",
+            "cancel": "Batal",
+            "remove": "Hapus",
+            "themeGenerator": "Generator Tema",
+            "exitThemeGenerator": "Keluar dari generator tema",
+            "browseChips": "Jelajahi pustaka chip gaya lengkap",
+            "chipsLibrary": "Pustaka chip",
+            "attach": "Lampirkan",
+            "addLink": "Tambah tautan",
+            "agent": "Agent",
+            "installFromRegistry": "Instal dari ACP Registry",
+            "installFromRegistryDescription": "Instal agent dari ACP Registry",
+            "addAgentFromDisk": "Tambah Agent dari Disk",
+            "addAgentFromDiskDescription": "Tambah agent lokal dari sistem file",
+            "mcpServers": "Server MCP",
+            "noMcpServers": "Belum ada server MCP yang dikonfigurasi",
+            "settings": "Pengaturan",
+            "project": "Proyek",
+            "selectProject": "Pilih Proyek",
+            "openLocalFolder": "Buka folder lokal",
+            "clearWorkspace": "Kosongkan workspace",
+            "all": "Semua",
+            "themeSeeds": {
+                "lavender-sky": "Langit Lavender",
+                "dark-ocean": "Samudra Gelap",
+                "cyberpunk-neon": "Neon Cyberpunk",
+                "forest-calm": "Hutan Tenang",
+                "sunset-beach": "Pantai Senja",
+                "nordic-minimal": "Minimalis Nordik"
+            },
+            "themeCategories": {
+                "cartoon": "Kartun",
+                "anime": "Anime",
+                "dominant": "Berani",
+                "anime-2d": "Anime 2D",
+                "solid": "Solid",
+                "guofeng": "Klasik Tiongkok",
+                "clear": "Jernih",
+                "aesthetic": "Estetis",
+                "inspiring": "Motivasi",
+                "individual": "Nyentrik",
+                "scenery": "Pemandangan",
+                "fresh": "Segar",
+                "animal": "Hewan",
+                "art": "Seni & Desain",
+                "car": "Mobil",
+                "color": "Warna",
+                "entertainment": "Hiburan",
+                "game": "Game",
+                "nature": "Alam & Pemandangan",
+                "other": "Lainnya"
+            },
+            "themeChips": {
+                "super-cartoon": "Kartun Super",
+                "energetic-anime": "Anime Energik",
+                "royal-black-gold": "Hitam Emas Royal",
+                "kawaii-anime": "Anime Kawaii",
+                "minimal-solid": "Minimalis Solid",
+                "ink-wash-classic": "Klasik Lukisan Tinta",
+                "imperial-cinnabar": "Sinabar Imperial",
+                "translucent-blue-white": "Biru-Putih Transparan",
+                "dreamy-aesthetic": "Estetika Dreamy",
+                "motivation-orange": "Oranye Motivasi",
+                "edgy-black": "Hitam Nyentrik",
+                "landscape-scroll": "Gulungan Pemandangan",
+                "mint-breeze": "Semilir Mint",
+                "jungle-animals": "Hewan Hutan",
+                "pet-companions": "Hewan Peliharaan",
+                "bauhaus": "Bauhaus",
+                "mondrian": "Mondrian",
+                "sports-car-metal": "Metal Mobil Sport",
+                "rainbow-gradient": "Gradien Pelangi",
+                "morandi-grey": "Abu-abu Morandi",
+                "showtime-neon": "Neon Panggung",
+                "esports-rgb": "RGB Esports",
+                "pixel-retro": "Retro Piksel",
+                "misty-forest": "Hutan Berkabut",
+                "sunset-coast": "Pesisir Senja",
+                "vintage-film": "Film Vintage",
+                "future-tech": "Teknologi Masa Depan"
+            },
+            "errors": {
+                "unknown": "Kesalahan tidak diketahui",
+                "projectAddFailed": "Gagal menambahkan proyek: {{error}}",
+                "fileTooLarge": "\"{{name}}\" melebihi batas ukuran 10MB",
+                "fileAttachFailed": "Gagal melampirkan \"{{name}}\"",
+                "unsupportedImage": "Agen tidak mendukung konten gambar",
+                "unsupportedAudio": "Agen tidak mendukung konten audio",
+                "unsupportedResources": "Agen tidak mendukung sumber daya tersemat"
+            },
+            "notifications": {
+                "agentUpdated": "\"{{name}}\" diperbarui",
+                "agentUpdateFailed": "Pembaruan gagal: {{error}}",
+                "agentInstalled": "\"{{name}}\" dipasang",
+                "agentInstallFailed": "Pemasangan gagal untuk {{name}}",
+                "agentInstallError": "Pemasangan gagal: {{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "Semua langkah diciutkan",
+            "allStepsExpanded": "Semua langkah diperluas",
+            "interrupted": "Terinterupsi",
+            "fileChanged": "{{count}} file berubah",
+            "filesChanged": "{{count}} file berubah",
+            "unmodifiedLine": "{{count}} baris tidak diubah",
+            "unmodifiedLines": "{{count}} baris tidak diubah",
+            "clickToEnlarge": "Klik untuk memperbesar",
+            "enlargeImage": "Perbesar gambar",
+            "image": "Gambar",
+            "download": "Unduh",
+            "scrollToBottom": "Gulir ke bawah",
+            "tasksCompleted": "{{done}} dari {{total}} tugas selesai",
+            "questionsCancelled": "Pertanyaan dibatalkan",
+            "questionsAnswered": "Pertanyaan dijawab",
+            "searchCompleted": "Pencarian selesai",
+            "searchMatches": "{{count}}{{suffix}} hasil cocok",
+            "searchFailed": "Pencarian gagal",
+            "shell": "Shell",
+            "exploredWithRead": "Dijelajahi dengan 1 kali baca",
+            "read": "Baca",
+            "file": "file",
+            "imagePreview": "Pratinjau gambar",
+            "close": "Tutup",
+            "closeImagePreview": "Tutup pratinjau gambar",
+            "status": {
+                "waiting": "Menunggu",
+                "inProgress": "Sedang berlangsung",
+                "completed": "Selesai",
+                "failed": "Gagal",
+                "unknown": "Tidak diketahui"
+            }
+        },
+        "question": {
+            "counter": "{{current}}/{{total}} pertanyaan",
+            "selectAnswer": "Pilih jawaban",
+            "customAnswer": "Ketik jawaban Anda sendiri",
+            "answerPlaceholder": "Ketik jawaban Anda...",
+            "ignore": "Abaikan",
+            "next": "Berikutnya",
+            "submit": "Kirim"
+        },
+        "permission": {
+            "title": "Izin Diperlukan",
+            "toolExecution": "Eksekusi Tool",
+            "toolId": "ID",
+            "description": "Agen ingin menjalankan tool yang memerlukan izin Anda.",
+            "cancel": "Batal"
+        },
+        "plan": {
+            "title": "Rencana Eksekusi",
+            "priority": {
+                "high": "Tinggi",
+                "medium": "Sedang",
+                "low": "Rendah"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "Kolaborasi Multi-Agen",
+        "close": "Tutup",
+        "dismiss": "Abaikan",
+        "configureTitle": "Konfigurasikan Sesi Kolaborasi",
+        "intro": "Sesi adalah kunci utama: setiap Sesi adalah peserta independen yang dapat terikat ke implementasi Agen mana pun, dan Agen yang sama dapat digunakan bersama oleh beberapa Sesi. Setiap Sesi memiliki peran dan tanggung jawabnya sendiri. Sebuah Sesi dapat ditetapkan sebagai orkestrator, yang menerima setiap pesan terlebih dahulu dan memutuskan Sesi mana yang merespons.",
+        "sessionNumber": "Sesi {{id}}",
+        "selectAgent": "Pilih Agen",
+        "roleOptional": "Peran (opsional)",
+        "responsibilitiesPlaceholder": "Tanggung jawab, mis. temukan risiko keamanan dan masalah performa",
+        "orchestrator": "Orkestrator",
+        "orchestratorDescription": "Sesi ini menerima setiap pesan terlebih dahulu dan memutuskan sesi mana yang merespons",
+        "removeSession": "Hapus sesi ini",
+        "noSessions": "Belum ada sesi. Klik \"+ Tambah Sesi\" di bawah.",
+        "filterAgents": "Filter berdasarkan nama atau id…",
+        "available": "Tersedia",
+        "unavailable": "Tidak tersedia",
+        "cannotSelect": "{{status}} — tidak dapat dipilih",
+        "noAgentsMatch": "Tidak ada agen yang cocok dengan “{{query}}”",
+        "addSession": "Tambah Sesi",
+        "refresh": "Segarkan",
+        "creatingSpace": "Membuat ruang…",
+        "createSpace": "Buat Ruang Kolaborasi",
+        "sessions": "Sesi",
+        "sessionSettings": "Pengaturan mode / model sesi",
+        "orchestration": "Orkestrasi",
+        "fixedOrder": "Urutan tetap",
+        "orchestratorDecides": "Orkestrator yang memutuskan",
+        "maxTurns": "Giliran maksimum",
+        "executionOrder": "Urutan eksekusi",
+        "moveUp": "Naikkan",
+        "moveDown": "Turunkan",
+        "subTaskPrompt": "Prompt sub-tugas",
+        "byKeyword": "Berdasarkan kata kunci",
+        "deleteSubTask": "Hapus sub-tugas",
+        "addSubTask": "Sub-tugas",
+        "aggregation": "Agregasi",
+        "none": "Tidak ada",
+        "concurrency": "Konkurensi",
+        "conflictResolution": "Resolusi konflik",
+        "firstCome": "Pertama datang, pertama dilayani",
+        "memberPriority": "Prioritas anggota",
+        "random": "Acak",
+        "routing": "Perutean",
+        "auto": "Otomatis",
+        "byRole": "Berdasarkan peran",
+        "specificSession": "Sesi tertentu",
+        "autoHint": "Otomatis = orkestrator memutuskan → pencocokan kata kunci; jika ditentukan, akan dirutekan ke target terpilih terlebih dahulu",
+        "noConfigurableOptions": "Tidak ada opsi yang dapat dikonfigurasi",
+        "you": "Anda",
+        "session": "Sesi",
+        "turn": "Giliran {{turn}}",
+        "subTask": "Sub-tugas {{id}}",
+        "handedOffFrom": "Dialihkan dari {{session}}",
+        "viewSessionConversation": "Lihat percakapan lengkap sesi ini (termasuk proses berpikir dan pemanggilan tool)",
+        "sessionDetails": "Detail sesi",
+        "openSessionConversation": "Buka percakapan lengkap sesi ini",
+        "claimed": "Diklaim",
+        "relinquished": "Dilepaskan",
+        "emptyMessages": "Kirim prompt untuk memulai kolaborasi. Orkestrator merutekannya ke salah satu sesi.",
+        "askSessions": "Tanyakan ke sesi…",
+        "stop": "Hentikan",
+        "send": "Kirim",
+        "modes": {
+            "single": "Tunggal",
+            "pipeline": "Pipeline",
+            "parallel": "Paralel",
+            "voluntary": "Klaim sukarela"
+        },
+        "modeHints": {
+            "single": "Satu prompt dirutekan ke tepat satu Sesi; selesai saat sesi itu selesai",
+            "pipeline": "Sesi bergantian secara berurutan; output mengalir tahap demi tahap",
+            "parallel": "Sesi menangani sub-tugas yang saling independen secara bersamaan",
+            "voluntary": "Setelah selesai, akan disiarkan; Sesi lain memutuskan apakah akan mengambil alih"
+        },
+        "agentStatus": {
+            "connected": "Terhubung",
+            "starting": "Memulai...",
+            "available": "Tersedia",
+            "unknown": "Status tidak diketahui",
+            "unavailable": "Tidak tersedia",
+            "offline": "Offline"
+        },
+        "roles": {
+            "codeReview": "Ahli review kode",
+            "documentationWriter": "Penulis dokumentasi",
+            "documentationReviewer": "Peninjau dokumentasi"
+        },
+        "responsibilities": {
+            "codeReview": "Tinjau perubahan kode untuk kebenaran, keamanan, dan performa: periksa kasus tepi dan penanganan error, temukan potensi cacat dan risiko keamanan, tunjukkan hambatan performa, serta berikan saran perbaikan yang dapat ditindaklanjuti beserta prioritasnya.",
+            "documentationWriter": "Tulis dan pelihara dokumentasi yang jelas dan akurat: atur struktur dan hierarki informasi, tambahkan contoh penggunaan dan catatan konfigurasi, jaga konsistensi terminologi dan gaya penulisan, serta pastikan dokumentasi tetap selaras dengan implementasi.",
+            "documentationReviewer": "Tinjau dokumentasi untuk akurasi dan keterbacaan: verifikasi konten sesuai implementasi, validasi langkah reproduksi dan contoh sudah benar serta terminologi konsisten, dan tunjukkan informasi yang hilang dengan saran konkret."
+        },
+        "errors": {
+            "createSpace": "Gagal membuat ruang kolaborasi",
+            "createSpaceStatus": "Gagal membuat ruang ({{status}})",
+            "updateConfig": "Gagal memperbarui {{config}}"
+        },
+        "detail": {
+            "copySessionId": "Salin ID Sesi: {{id}}",
+            "agent": "Agen {{id}}",
+            "loading": "Memuat…",
+            "retry": "Coba lagi",
+            "deferred": "Giliran kolaborasi sedang berlangsung. Pemuatan otomatis riwayat sesi ini ditunda agar tidak berbenturan dengan prompt yang berjalan.",
+            "loadNow": "Muat sekarang",
+            "loadFailed": "Gagal memuat sesi",
+            "copyFailed": "Gagal menyalin ID sesi ke papan klip."
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "Otorisasi",
+            "username": "nama pengguna",
+            "password": "kata sandi",
+            "login": "Masuk",
+            "signOut": "Keluar"
+        },
+        "service": {
+            "addTitle": "Tambah layanan",
+            "deleteTitle": "Hapus layanan",
+            "resetTitle": "Konfirmasi reset layanan",
+            "name": "Nama Layanan",
+            "namePlaceholder": "ServiceName",
+            "routeName": "Nama Rute",
+            "routeNamePlaceholder": "RouteName",
+            "publishPort": "Port publikasi",
+            "publishPortPlaceholder": "publishPort",
+            "publishUrl": "URL Publikasi",
+            "publishUrlPlaceholder": "publishUrl",
+            "specUrl": "URL Spesifikasi",
+            "specUrlPlaceholder": "specUrl",
+            "addService": "Tambah Layanan",
+            "deleteService": "Hapus Layanan",
+            "resetService": "Reset Layanan"
+        },
+        "server": {
+            "environment": "Lingkungan:",
+            "addTitle": "Tambah server",
+            "deleteTitle": "Hapus server",
+            "scheme": "Skema",
+            "ip": "IP",
+            "port": "Port",
+            "noServers": "Tidak ada server.",
+            "addServer": "Tambah Server",
+            "deleteServer": "Hapus Server"
+        },
+        "fileInput": {
+            "dropHint": "Seret & lepas folder atau file Anda ke sini",
+            "or": "atau",
+            "openFolder": "Buka Folder",
+            "browseFiles": "Telusuri File",
+            "clearSelection": "Hapus Pilihan",
+            "noFileSelected": "Tidak ada file yang dipilih",
+            "apiUnsupported": "File System Access API tidak didukung di browser ini."
+        },
+        "privacy": {
+            "title": "Tips: koneksi Anda tidak privat, dan tidak dapat mengambil API",
+            "description": "Server ini tidak dapat membuktikan bahwa dirinya adalah {{host}}; sertifikat keamanannya tidak dipercaya oleh sistem operasi komputer Anda. Hal ini dapat disebabkan oleh kesalahan konfigurasi atau penyerang yang menyadap koneksi Anda. Klik tombol halaman galat privasi untuk melanjutkan.",
+            "visitPage": "Kunjungi halaman galat privasi"
+        },
+        "preview": {
+            "previous": "Pratinjau sebelumnya",
+            "next": "Pratinjau berikutnya"
+        },
+        "rag": {
+            "searchResults": "Hasil pencarian",
+            "hitCount": "{{count}} hasil",
+            "insertCitation": "Sisipkan sitasi ke dalam chat",
+            "cite": "Sitasi",
+            "relevanceFeedback": "Umpan balik relevansi",
+            "relevant": "Hasil ini relevan",
+            "irrelevant": "Hasil ini tidak relevan",
+            "showFullText": "Tampilkan teks lengkap",
+            "collapse": "Ciutkan",
+            "indexed": "Terindeks ke basis pengetahuan",
+            "chunkCount": "{{count}} potongan",
+            "documents": "Dokumen basis pengetahuan",
+            "docCount": "{{count}} dokumen",
+            "deleted": "Dihapus dari basis pengetahuan",
+            "documentNotFound": "Dokumen tidak ditemukan di basis pengetahuan"
+        }
+    },
+    "common": {
+        "loading": "Memuat…",
+        "loadingEllipsis": "Memuat...",
+        "dismiss": "Tutup",
+        "edit": "Edit",
+        "delete": "Hapus",
+        "view": "Lihat",
+        "copy": "Salin",
+        "open": "Buka",
+        "cancel": "Batal",
+        "confirm": "Konfirmasi",
+        "refresh": "Muat ulang",
+        "close": "Tutup",
+        "export": "Ekspor",
+        "import": "Impor",
+        "clear": "Bersihkan",
+        "remove": "Hapus",
+        "save": "Simpan"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "Sumber server MCP",
+            "deprecated": "usang",
+            "deprecatedTitle": "Versi server ini sudah usang",
+            "installed": "terpasang",
+            "installedTitle": "Server lokal dengan nama ini sudah ada",
+            "openProject": "Buka",
+            "openProjectPage": "Buka halaman proyek",
+            "officialRegistryLink": "registri MCP resmi",
+            "type": "Tipe",
+            "name": "Nama",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "Hanya huruf, angka, tanda hubung, dan garis bawah",
+            "description": "Deskripsi",
+            "descriptionPlaceholder": "Ringkasan opsional",
+            "command": "Perintah",
+            "arguments": "Argumen",
+            "commaSeparated": "Dipisahkan koma.",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "Dikonfigurasi",
+            "officialRegistry": "Registri Resmi",
+            "addServer": "Tambah Server",
+            "noServers": "Belum ada server MCP yang dikonfigurasi.",
+            "searchPlaceholder": "Cari registri resmi (mis. filesystem)",
+            "searchAria": "Cari registri MCP resmi",
+            "loadingRegistry": "Memuat registri MCP resmi…",
+            "noRegistryServers": "Tidak ada server yang ditemukan di registri resmi.",
+            "editServer": "Ubah Server",
+            "confirmDelete": "Apakah Anda yakin ingin menghapus server \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Gagal memuat server",
+                "nameConflict": "\"{{name}}\" bentrok dengan nama server yang sudah ada",
+                "cannotInstall": "\"{{name}}\" tidak dapat dipasang secara lokal (tidak ada paket yang dapat dijalankan atau transport remote)",
+                "installFailed": "Gagal memasang server dari registri",
+                "nameRequired": "Nama wajib diisi",
+                "nameInvalid": "Nama hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah (tanpa spasi)",
+                "saveFailed": "Gagal menyimpan server",
+                "deleteFailed": "Gagal menghapus server"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Sumber skill",
+            "filterPlaceholder": "Filter skill berdasarkan nama atau deskripsi…",
+            "filterAria": "Filter skill katalog",
+            "loadingCatalogs": "Memuat katalog skill…",
+            "name": "Nama",
+            "namePlaceholder": "my-skill",
+            "nameHint": "Hanya huruf, angka, tanda hubung, dan garis bawah",
+            "description": "Deskripsi",
+            "descriptionPlaceholder": "Ringkasan opsional",
+            "content": "Konten",
+            "contentPlaceholder": "Teks prompt…",
+            "installed": "terpasang",
+            "installedTitle": "Skill lokal dengan nama ini sudah ada",
+            "configured": "Dikonfigurasi",
+            "httpCatalog": "Katalog HTTP",
+            "addSkill": "Tambah Skill",
+            "noSkills": "Belum ada skill.",
+            "builtIn": "Bawaan",
+            "editSkill": "Ubah Skill",
+            "viewSkill": "Lihat Skill",
+            "confirmOverwrite": "Skill \"{{name}}\" sudah ada. Timpa?",
+            "confirmDelete": "Apakah Anda yakin ingin menghapus skill \"{{name}}\"?",
+            "errors": {
+                "loadFailed": "Gagal memuat skill",
+                "catalogFailed": "Gagal memuat katalog skill",
+                "installFailed": "Gagal memasang skill",
+                "nameRequired": "Nama wajib diisi",
+                "nameInvalid": "Nama hanya boleh berisi huruf, angka, tanda hubung, dan garis bawah (tanpa spasi)",
+                "contentRequired": "Konten wajib diisi",
+                "saveFailed": "Gagal menyimpan skill",
+                "copyFailed": "Gagal menyalin skill",
+                "deleteFailed": "Gagal menghapus skill"
+            }
+        },
+        "rag": {
+            "sectionsAria": "Bagian basis pengetahuan RAG",
+            "errors": {
+                "unsupportedFiles": "Jenis file tidak didukung: {{files}}. Hanya dokumen berbasis teks."
+            },
+            "tabs": {
+                "knowledge": "Basis Pengetahuan",
+                "search": "Pencarian",
+                "evaluate": "Evaluasi",
+                "insights": "Wawasan",
+                "agent": "Agen"
+            },
+            "knowledge": {
+                "dropHint": "Jatuhkan dokumen teks di sini, atau",
+                "chooseFiles": "Pilih file",
+                "unsupportedFormats": "PDF dan DOCX belum didukung.",
+                "write": "Tulis ke basis pengetahuan",
+                "indexedDocuments": "Dokumen terindeks",
+                "empty": "Basis pengetahuan kosong."
+            },
+            "search": {
+                "query": "Kueri",
+                "queryPlaceholder": "Apa yang Anda cari?",
+                "topK": "Top K",
+                "limitDocument": "Batasi ke dokumen (opsional)",
+                "documentIdPlaceholder": "documentId",
+                "searching": "Agen sedang mencari…",
+                "noMatches": "Tidak ada dokumen yang cocok.",
+                "noResultsYet": "Belum ada hasil. Jalankan pencarian untuk mengisi daftar ini."
+            },
+            "eval": {
+                "hitRate": "Tingkat hit",
+                "running": "berjalan…",
+                "noResult": "tidak ada hasil",
+                "cited": "dikutip",
+                "overall": "Keseluruhan:",
+                "relevant": "Relevan",
+                "mixed": "Campuran",
+                "irrelevant": "Tidak relevan",
+                "retrievals": "{{count}} pengambilan",
+                "citedRate": "Tingkat kutipan",
+                "proportionCited": "Proporsi dikutip",
+                "avgTopScore": "Rata-rata skor teratas",
+                "meanTopScore": "Rata-rata skor relevansi teratas",
+                "relevantRate": "Tingkat relevansi",
+                "rated": "{{count}} dinilai",
+                "history": "Riwayat pengambilan",
+                "empty": "Belum ada pengambilan yang tercatat."
+            },
+            "insights": {
+                "searches": "Pencarian",
+                "noResultsCount": "{{count}} tanpa hasil",
+                "indexRuns": "Proses indeks",
+                "chunksCount": "{{count}} chunk",
+                "avgLatency": "Rata-rata latensi",
+                "avgTopScore": "Rata-rata skor teratas",
+                "qualityRates": "Tingkat kualitas",
+                "latency": "Latensi",
+                "dispatchToResult": "pengiriman → hasil",
+                "recentOperations": "Operasi terbaru",
+                "noOperations": "Belum ada operasi yang tercatat."
+            },
+            "agent": {
+                "profile": "Profil agen RAG",
+                "notConfigured": "Belum dikonfigurasi",
+                "newProfile": "Profil baru",
+                "activeProfile": "Profil aktif",
+                "name": "Nama",
+                "dataSources": "Sumber data",
+                "reload": "Muat ulang",
+                "retrievalStrategy": "Strategi pengambilan",
+                "defaultTopK": "Top K default",
+                "minScore": "Skor min (0–1)",
+                "citationStyle": "Gaya kutipan",
+                "answerInstruction": "Instruksi jawaban",
+                "allowedTools": "Alat yang diizinkan",
+                "attachAutomatically": "Lampirkan otomatis"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "Pilih Folder",
+        "openFolder": "Buka Folder",
+        "openFile": "Buka File",
+        "goUp": "Naik",
+        "refresh": "Segarkan",
+        "thisPc": "PC Ini",
+        "enterPath": "Masukkan path...",
+        "treeView": "Tampilan pohon",
+        "iconView": "Tampilan ikon",
+        "emptyFolder": "Folder ini kosong",
+        "selected": "Dipilih: {{path}}",
+        "localFiles": "File Lokal"
+    },
+    "dialogs": {
+        "about": {
+            "version": "Versi {{version}}",
+            "description": "Clover adalah ruang kerja AI serba ada untuk developer, yang menyatukan pengeditan kode, kolaborasi agen, dan penggunaan alat dalam satu ruang kerja.",
+            "license": "Lisensi",
+            "repository": "Repositori",
+            "checkUpdate": "Periksa pembaruan",
+            "checking": "Memeriksa…",
+            "upToDate": "Anda sudah menggunakan versi terbaru",
+            "available": "Versi {{version}} tersedia",
+            "download": "Unduh",
+            "checkFailed": "Pemeriksaan gagal, silakan coba lagi nanti"
+        },
+        "importProject": {
+            "title": "Impor API",
+            "fromApiDefinition": "Dari Definisi API",
+            "fromLocal": "Dari Lokal",
+            "apiDefinitionInstruction": "Tempel URL definisi OpenAPI 2.0, OpenAPI 3.0+, atau cURL ke kotak input berikut.",
+            "apiDefinitionUrlPlaceholder": "Masukkan URL definisi API untuk mengambil data API.",
+            "import": "Impor",
+            "openFile": "Buka file:"
+        },
+        "addAgent": {
+            "addTitle": "Tambahkan Agen dari Disk",
+            "editTitle": "Edit Agen (dari Disk)",
+            "path": "Path Agen ACP",
+            "pathPlaceholder": "Path ke executable agen atau shim",
+            "browse": "Telusuri...",
+            "displayName": "Nama Tampilan",
+            "displayNamePlaceholder": "Default-nya nama file",
+            "arguments": "Argumen",
+            "optional": "(opsional)",
+            "argumentsPlaceholder": "mis. --acp | -y @scope/pkg --acp | (opsional)",
+            "argumentsHint": "Opsional. Dipisahkan spasi; beri tanda kutip pada nilai yang mengandung spasi.",
+            "environmentVariables": "Variabel Lingkungan",
+            "environmentPlaceholder": "mis. API_KEY=abc123, DEBUG=1 | (opsional)",
+            "environmentHint": "Opsional. Pasangan KEY=value dipisahkan koma; tanda = pertama adalah pemisah.",
+            "deleteTitle": "Hapus agen ini dan hapus konfigurasinya",
+            "saveChanges": "Simpan Perubahan",
+            "addButton": "Tambahkan Agen"
+        },
+        "acpRegistry": {
+            "title": "Instal dari ACP Registry",
+            "searchPlaceholder": "Cari agen...",
+            "loading": "Memuat agen dari registri ACP…",
+            "installing": "Menginstal...",
+            "install": "Instal",
+            "noAgents": "Tidak ada agen ditemukan",
+            "passMcpServers": "Teruskan server MCP kustom"
+        },
+        "remoteServer": {
+            "title": "Hubungkan ke Server",
+            "serverUrl": "URL Server",
+            "description": "URL server lokal atau remote untuk dihubungkan. Gunakan Putuskan Koneksi untuk kembali ke server yang menghosting halaman ini.",
+            "recent": "Terbaru",
+            "useHistory": "Gunakan {{url}}",
+            "removeHistory": "Hapus {{url}}",
+            "removeHistoryLabel": "Hapus entri riwayat",
+            "current": "Saat ini:",
+            "thisPageServer": "Server milik halaman ini",
+            "connecting": "Menghubungkan...",
+            "errors": {
+                "enterAddress": "Masukkan alamat server yang akan dihubungkan.",
+                "httpOnly": "Alamat harus diawali dengan http:// atau https://",
+                "noResponse": "Tidak ada server yang merespons di {{url}}",
+                "connectFailed": "Gagal terhubung ke server",
+                "disconnectFailed": "Gagal beralih ke server lokal"
+            },
+            "notifications": {
+                "connected": "Terhubung ke {{url}}",
+                "switchedToLocal": "Beralih kembali ke server lokal"
+            }
         }
     }
 }

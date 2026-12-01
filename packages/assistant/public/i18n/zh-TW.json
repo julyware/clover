@@ -2,12 +2,1193 @@
     "File": "檔案",
     "app": {
         "hello": "你好 {{value}}",
-        "title": "翻譯示例"
+        "title": "翻譯示例",
+        "apiEditor": {
+            "editTitle": "在編輯器中開啟 API 資料",
+            "editApi": "編輯 API",
+            "send": "傳送",
+            "none": "無",
+            "key": "鍵",
+            "value": "值",
+            "noParameters": "沒有可用引數。",
+            "addNew": "新增",
+            "authorizationType": "授權型別",
+            "username": "使用者名稱",
+            "password": "密碼",
+            "token": "令牌",
+            "grantType": "授權型別",
+            "authorizationEndpoint": "授權端點",
+            "redirectUrl": "重定向 URL",
+            "tokenEndpoint": "令牌端點",
+            "clientId": "客戶端 ID",
+            "clientSecret": "客戶端金鑰",
+            "scopes": "許可權範圍",
+            "generateToken": "生成令牌",
+            "contentType": "內容型別",
+            "sendingRequest": "正在傳送請求...",
+            "cancel": "取消",
+            "responseBody": "響應體",
+            "status": "狀態",
+            "time": "耗時",
+            "back": "返回",
+            "save": "儲存",
+            "escapeHint": "按 ESC 鍵退出",
+            "tabs": {
+                "parameters": "引數",
+                "headers": "請求頭",
+                "auth": "授權",
+                "body": "請求體"
+            },
+            "auth": {
+                "noAuth": "無授權",
+                "basicAuth": "基本授權",
+                "oauth2": "OAuth 2.0"
+            },
+            "grantTypes": {
+                "authorizationCode": "授權碼",
+                "implicit": "隱式授權",
+                "passwordCredentials": "資源所有者密碼憑據",
+                "clientCredentials": "客戶端憑據"
+            },
+            "clientAuthentication": {
+                "label": "客戶端身份驗證",
+                "headers": "在請求頭中傳送憑據",
+                "body": "在請求體中傳送憑據"
+            }
+        },
+        "tree": {
+            "searchPlaceholder": "輸入關鍵字進行篩選",
+            "newApi": "新建 API",
+            "newFile": "新建檔案",
+            "newFolder": "新建資料夾",
+            "openInFileExplorer": "在檔案資源管理器中開啟",
+            "delete": "刪除",
+            "rename": "重新命名",
+            "duplicate": "複製",
+            "shareOnCommunity": "分享到社群"
+        },
+        "tabs": {
+            "newTab": "新建標籤頁",
+            "closeAll": "關閉全部",
+            "closeOthers": "關閉其他"
+        },
+        "common": {
+            "close": "關閉",
+            "export": "匯出",
+            "import": "匯入",
+            "clear": "清除",
+            "remove": "移除",
+            "selectValue": "選擇或輸入值"
+        },
+        "layout": {
+            "agentFirst": "Agent 優先",
+            "contentFirst": "內容優先"
+        },
+        "menu": {
+            "aboutClover": "關於 Clover",
+            "closeFolder": "關閉資料夾",
+            "community": "社群",
+            "file": "檔案",
+            "help": "幫助",
+            "home": "主頁",
+            "importApi": "匯入 API",
+            "knowledgeBase": "知識庫",
+            "mcpServers": "MCP 伺服器",
+            "newFile": "新建檔案",
+            "openFile": "開啟檔案",
+            "openFolder": "開啟資料夾",
+            "profile": "個人資料",
+            "search": "搜尋",
+            "settings": "設定",
+            "shareFeedback": "提供反饋",
+            "signIn": "登入",
+            "signOut": "退出登入",
+            "skills": "技能",
+            "terminal": "終端",
+            "view": "檢視"
+        },
+        "notifications": {
+            "empty": "暫無通知",
+            "title": "通知"
+        },
+        "overview": {
+            "title": "概覽"
+        },
+        "rag": {
+            "knowledgeBaseSummary": "知識庫 · 命中率 {{hitRate}} · 搜尋 {{count}} 次"
+        },
+        "sidebar": {
+            "collapse": "收起側邊欄",
+            "expand": "展開側邊欄",
+            "indexingDocuments": "正在索引文件"
+        },
+        "status": {
+            "forking": "正在派生...",
+            "label": "狀態",
+            "saving": "正在儲存..."
+        }
     },
     "settings": {
+        "categories": {
+            "advanced": "高階",
+            "appearance": "外觀",
+            "general": "常規"
+        },
+        "advanced": {
+            "title": "進階設定"
+        },
         "language": {
             "label": "語言",
             "description": "更改應用程式的顯示語言"
+        },
+        "common": {
+            "back": "返回",
+            "cancel": "取消",
+            "delete": "刪除",
+            "ok": "確定",
+            "resetDefaults": "恢復預設值",
+            "resetTextSettings": "將{{section}}文本設定恢復為預設值"
+        },
+        "confirm": {
+            "deleteTheme": "確定要從主題庫中刪除“{{name}}”嗎？",
+            "deleteAgent": "確定要刪除“{{name}}”嗎？其配置將從 ~/.clover/acp.json 中移除。",
+            "uninstallAgent": "確定要解除安裝“{{name}}”嗎？其配置將從 ~/.clover/acp.json 中移除。"
+        },
+        "general": {
+            "title": "常規設定",
+            "serverUrl": {
+                "label": "伺服器 URL",
+                "description": "用於連線本地或遠端伺服器的 URL 地址"
+            },
+            "connect": "連線",
+            "disconnect": "斷開連線",
+            "serverStatus": {
+                "label": "伺服器狀態",
+                "description": "本地或遠端伺服器的連線狀態"
+            },
+            "status": {
+                "connected": "已連線",
+                "disconnected": "未連線",
+                "checking": "檢查中..."
+            },
+            "testing": "測試中...",
+            "testConnection": "測試連線",
+            "autoRefresh": {
+                "label": "自動重新整理",
+                "description": "檢測到更改時自動重新整理已開啟的檔案"
+            },
+            "notificationDuration": {
+                "label": "通知自動關閉",
+                "description": "通知自動消失前的秒數（0 表示永不關閉）"
+            }
+        },
+        "agents": {
+            "label": "Agents",
+            "description": "由本地伺服器預熱的 ACP Agents",
+            "addAgent": "+ 新增 Agent",
+            "installFromRegistry": "+ 從 ACP 登錄檔安裝...",
+            "installFromRegistryDescription": "從 ACP 登錄檔安裝 Agent",
+            "addFromDisk": "+ 從磁碟新增 Agent...",
+            "addFromDiskDescription": "從本地檔案系統新增 Agent",
+            "version": "版本 {{version}}",
+            "cli": "CLI",
+            "notInstalled": "未安裝",
+            "removeConfiguration": "從 ~/.clover/acp.json 中移除此 Agent 的配置",
+            "editConfiguration": "編輯此 Agent 的執行檔路徑和引數",
+            "uninstalling": "正在解除安裝",
+            "uninstall": "解除安裝",
+            "checking": "檢查中...",
+            "checkNow": "立即檢查",
+            "loading": "正在載入 Agents...",
+            "noneAvailable": "沒有可用的 Agent",
+            "status": {
+                "connected": "已連線",
+                "starting": "正在啟動...",
+                "unavailable": "不可用",
+                "offline": "離線",
+                "available": "可用",
+                "checking": "檢查中..."
+            }
+        },
+        "appearance": {
+            "title": "外觀"
+        },
+        "theme": {
+            "title": "主題",
+            "currentTheme": "當前主題：",
+            "currentThemeDescription": "當前應用使用的主題",
+            "library": "主題庫",
+            "generateWithAi": "+ 使用 AI 生成主題",
+            "libraryDescription": "內建預設和從生成器儲存的主題。點選主題可預覽並應用",
+            "emptyLibrary": "還沒有儲存的主題。生成主題後，點選“新增到主題庫”即可儲存。",
+            "preview": "預覽 {{name}}",
+            "deleteNamed": "刪除 {{name}}",
+            "delete": "刪除主題",
+            "previous": "上一個主題",
+            "next": "下一個主題",
+            "welcome": "歡迎頁",
+            "chat": "聊天",
+            "apply": "應用"
+        },
+        "themeGroups": {
+            "builtIn": "內建"
+        },
+        "themeNames": {
+            "light": "淺色",
+            "dark": "深色",
+            "custom": "自定義主題"
+        },
+        "themeCategories": {
+            "cartoon": "卡通",
+            "anime": "動漫",
+            "dominant": "醒目",
+            "anime-2d": "二維動漫",
+            "solid": "純色",
+            "guofeng": "中國古典風",
+            "clear": "清爽",
+            "aesthetic": "美學風格",
+            "inspiring": "勵志",
+            "individual": "個性",
+            "scenery": "風景",
+            "fresh": "清新",
+            "animal": "動物",
+            "art": "藝術與設計",
+            "car": "汽車",
+            "color": "色彩",
+            "entertainment": "娛樂",
+            "game": "遊戲",
+            "nature": "自然與風景",
+            "other": "其他"
+        },
+        "editor": {
+            "title": "編輯器",
+            "fontFamily": {
+                "label": "介面字型",
+                "description": "應用介面使用的字型"
+            },
+            "fontSize": {
+                "label": "介面字號",
+                "description": "介面的基礎字號（px）"
+            },
+            "lineHeight": {
+                "label": "行高",
+                "description": "文本內容的行高倍數"
+            }
+        },
+        "terminal": {
+            "title": "終端",
+            "fontFamily": {
+                "label": "終端字型",
+                "description": "整合終端使用的字型"
+            },
+            "fontSize": {
+                "label": "終端字號",
+                "description": "整合終端中的字型大小（px）"
+            }
+        },
+        "notifications": {
+            "themeApplied": "已應用主題“{{theme}}”",
+            "themeDeleted": "已刪除主題“{{theme}}”",
+            "editorDefaultsRestored": "編輯器文本設定已恢復為預設值",
+            "terminalDefaultsRestored": "終端文本設定已恢復為預設值",
+            "serverConnected": "已連線到 {{url}}",
+            "serverConnectedLocal": "已連線",
+            "serverDisconnected": "已斷開連線",
+            "languageChangeFailed": "切換語言失敗：{{detail}}",
+            "agentUninstalled": "已解除安裝“{{name}}”",
+            "agentUninstallFailed": "解除安裝失敗：{{detail}}",
+            "agentInstalled": "已安裝“{{name}}”",
+            "agentInstallFailed": "安裝失敗：{{detail}}",
+            "agentDeleted": "已刪除“{{name}}”",
+            "agentDeleteFailed": "刪除失敗：{{detail}}",
+            "agentUpdated": "已更新“{{name}}”",
+            "agentUpdateFailed": "更新失敗：{{detail}}"
+        }
+    },
+    "workspace": {
+        "agent": {
+            "searchSessions": "搜尋會話",
+            "newTask": "新建任務",
+            "remoteServer": "遠端伺服器",
+            "remoteBadge": "遠端",
+            "tasks": "任務（{{count}}）",
+            "untitled": "未命名",
+            "deleteTask": "刪除任務",
+            "projects": "專案",
+            "addProject": "新增專案",
+            "moreActions": "更多操作",
+            "untitledSession": "未命名會話",
+            "loadSession": "載入會話",
+            "resumeSession": "恢復會話",
+            "deleteSession": "刪除會話",
+            "expandProject": "展開專案",
+            "collapseProject": "摺疊專案",
+            "multiAgentCollaboration": "多 Agent 協作",
+            "deleteProject": "刪除專案",
+            "sessions": "會話",
+            "noSessions": "沒有會話",
+            "backToSessions": "返回會話列表",
+            "closeChat": "關閉聊天框",
+            "overview": "概覽",
+            "skills": "技能",
+            "mcpServers": "MCP 伺服器",
+            "connectToServer": "連線到本地或遠端伺服器",
+            "connectedToServer": "已連線到 {{url}}",
+            "knowledgeBase": "知識庫",
+            "knowledgeBaseSummary": "知識庫 · 命中率 {{hitRate}} · 搜尋 {{count}} 次",
+            "confirmDeleteSession": "確定要刪除此會話嗎？",
+            "confirmDeleteTask": "確定要刪除此任務嗎？",
+            "confirmDeleteProject": "確定要刪除專案“{{name}}”嗎？",
+            "failedToAddProject": "新增專案失敗：{{detail}}",
+            "failedToLoadSession": "載入會話失敗",
+            "failedToResumeSession": "恢復會話失敗",
+            "unknownError": "未知錯誤"
+        },
+        "content": {
+            "workspace": "工作區",
+            "overview": "概覽",
+            "openFolder": "開啟資料夾",
+            "openFile": "開啟檔案",
+            "openTerminal": "開啟終端",
+            "openChat": "開啟聊天框",
+            "start": "開始",
+            "recent": "最近",
+            "more": "更多…",
+            "welcomeTagline": "在光中創作",
+            "walkthroughs": "演練場",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "開啟資料夾",
+                    "description": "瀏覽本地資料夾並開始編輯其中的檔案。"
+                },
+                "chat": {
+                    "title": "向 Agent 提問",
+                    "description": "與 Agent 對話，構建、重構和解釋程式碼。"
+                },
+                "terminal": {
+                    "title": "開啟終端",
+                    "description": "在 Shell 中執行命令，從使用者主目錄開始。"
+                }
+            },
+            "empty": {
+                "title": "尚未開啟檔案或資料夾",
+                "description": "你還沒有開啟任何檔案或資料夾。",
+                "browseHint": "點選瀏覽並選擇本地資料夾或檔案。",
+                "projectHint": "在 Agent 面板中選擇專案，即可在此瀏覽檔案。"
+            },
+            "fork": "派生",
+            "collapseAll": "全部摺疊",
+            "shareOnCommunity": "分享到社群",
+            "confirmShare": "確定要分享到社群嗎？",
+            "share": "分享",
+            "duplicateEntry": "重複條目",
+            "duplicateEntryDescription": "此名稱和使用者名稱組合已存在。要跳轉到現有專案嗎？",
+            "jumpToProject": "跳轉到專案",
+            "selectSaveLocation": "選擇儲存位置",
+            "selectSaveLocationDescription": "請在下方樹中選擇一個資料夾，用於儲存匯入的檔案或資料夾。",
+            "saveHere": "儲存到此處",
+            "search": "搜尋",
+            "searchKeywords": "輸入關鍵詞",
+            "plugins": "外掛",
+            "underDevelopment": "此功能正在開發中。",
+            "hideAgent": "隱藏 Agent",
+            "showAgent": "顯示 Agent",
+            "newTab": "新建標籤頁",
+            "noTabsOpen": "沒有開啟的標籤頁",
+            "untitledFile": "未命名",
+            "binaryFileNotLoaded": "二進位制檔案 - 未載入內容",
+            "confirmDeleteProject": "確定要刪除此專案嗎？此操作無法撤銷。",
+            "notifications": {
+                "localFileAccessUnavailable": "無法訪問本地檔案系統。請在設定中配置伺服器 URL。",
+                "projectFilesUpdated": "專案檔案已更新",
+                "forkSuccessful": "派生成功",
+                "forkFailed": "派生失敗",
+                "saveFailed": "儲存失敗",
+                "saveError": "儲存時發生錯誤。",
+                "noProjectToDelete": "沒有可刪除的專案",
+                "projectDeleted": "專案已成功刪除",
+                "projectDeleteFailed": "刪除專案失敗",
+                "folderOpenedNotAdded": "資料夾已開啟，但無法將其新增到 Agent 專案列表：{{detail}}",
+                "unknownError": "未知錯誤",
+                "openFolderFailed": "開啟資料夾失敗",
+                "openFileFailed": "開啟檔案失敗",
+                "noReadPermission": "沒有讀取此檔案的許可權。請授予許可權後再檢視內容。",
+                "selectFolderLocation": "請選擇用於儲存的資料夾位置。",
+                "locationUnavailable": "所選位置已不可用。",
+                "selectFolder": "請選擇一個資料夾來儲存檔案。",
+                "fileSavedLocally": "檔案已儲存到本地",
+                "fileSaveFailed": "儲存失敗：{{detail}}",
+                "fileSavedToServer": "檔案已成功儲存到伺服器",
+                "fileSaveToServerFailed": "儲存檔案失敗：{{detail}}",
+                "deleted": "已刪除：{{name}}",
+                "deleteFailed": "刪除失敗：{{detail}}",
+                "created": "已建立：{{name}}",
+                "createFailed": "建立失敗：{{detail}}",
+                "externalFileUpdated": "檔案已在外部更改，內容已更新。"
+            }
+        },
+        "overview": {
+            "session": "會話",
+            "agent": "Agent",
+            "modelMode": "模型 / 模式",
+            "project": "專案",
+            "activity": "活動",
+            "tokensAndPlan": "令牌與計劃",
+            "modeValue": "模式：{{mode}}",
+            "status": {
+                "error": "錯誤",
+                "connecting": "連線中",
+                "connected": "已連線",
+                "agentOffline": "Agent 離線",
+                "disconnected": "已斷開",
+                "idle": "空閒"
+            },
+            "noProject": "沒有專案",
+            "processing": "Agent 正在工作…",
+            "messageCountOne": "{{count}} 條訊息",
+            "messageCountOther": "{{count}} 條訊息",
+            "noMessagesYet": "暫無訊息",
+            "activeJustNow": "剛剛活躍",
+            "activeAgo": "{{relative}}前活躍",
+            "tokensValue": "{{count}} 個令牌",
+            "planProgress": "計劃已完成 {{done}}/{{total}} 個步驟",
+            "noUsageYet": "暫無用量",
+            "inputOutput": "↑ 輸入 {{input}} · ↓ 輸出 {{output}}",
+            "relativeTime": {
+                "justNow": "剛剛",
+                "minutes": "{{count}} 分鐘",
+                "hours": "{{count}} 小時",
+                "days": "{{count}} 天"
+            },
+            "projectType": {
+                "project": "專案",
+                "task": "任務"
+            }
+        }
+    },
+    "profile": {
+        "back": "返回",
+        "avatarAlt": "頭像",
+        "user": "使用者",
+        "notSignedIn": "未登入",
+        "categories": {
+            "profile": "個人資料",
+            "overview": "概覽",
+            "activity": "活動",
+            "account": "賬戶"
+        },
+        "profile": {
+            "title": "個人資料",
+            "username": "使用者名稱",
+            "email": "電子郵箱",
+            "phone": "電話",
+            "userId": "使用者 ID",
+            "memberSince": "註冊時間",
+            "signInToView": "登入後即可檢視個人資料。"
+        },
+        "overview": {
+            "title": "概覽",
+            "connectedServers": "已連線的伺服器",
+            "authStatus": "登入狀態",
+            "signedIn": "已登入",
+            "guest": "訪客"
+        },
+        "activity": {
+            "title": "活動",
+            "comingSoon": "活動跟蹤功能即將推出",
+            "description": "你可以在此檢視最近編輯的檔案、API 呼叫和終端會話。"
+        },
+        "account": {
+            "title": "賬戶",
+            "signedIn": "已登入",
+            "signOut": "退出登入",
+            "notSignedIn": "你尚未登入。"
+        },
+        "notifications": {
+            "signedOut": "已成功退出登入"
+        }
+    },
+    "acp": {
+        "welcome": {
+            "title": "今天有什麼可以幫你？",
+            "toggleEditor": "切換編輯器",
+            "overview": "概覽",
+            "recent": "最近",
+            "untitledSession": "未命名會話",
+            "sessionFallback": "會話 {{id}}",
+            "tabs": {
+                "working": "日常",
+                "coding": "編碼",
+                "design": "設計"
+            },
+            "actions": {
+                "documentation": {
+                    "label": "技術文件",
+                    "prompt": "幫我為專案編寫技術文件。先詢問我想從程式碼庫或哪個功能開始，然後用 Markdown 起草文件。"
+                },
+                "financialServices": {
+                    "label": "金融服務",
+                    "prompt": "幫我構建一個金融服務功能，例如預算管理、發票或支付報表。先詢問應該從什麼資料模型和計算邏輯開始。"
+                },
+                "visualization": {
+                    "label": "資料視覺化",
+                    "prompt": "幫我將專案中的資料視覺化。先詢問要展示哪個資料集或指標，以及適合使用柱狀圖、折線圖、餅圖還是表格，然後提出實現方案。"
+                },
+                "personalWorkspace": {
+                    "label": "個人工作區",
+                    "prompt": "幫我在這個專案中搭建一個用於記錄筆記和任務的個人工作區。先詢問應該從什麼結構和功能開始。"
+                },
+                "fixBug": {
+                    "label": "修復 Bug",
+                    "prompt": "我有一個 Bug 需要修復。先詢問錯誤資訊或復現步驟，然後在程式碼庫中定位原因並提出最小化修復方案。"
+                },
+                "writeTests": {
+                    "label": "編寫測試",
+                    "prompt": "幫我為現有程式碼新增測試。先詢問要從哪個模組或函式開始，然後遵循專案約定編寫測試。"
+                },
+                "refactor": {
+                    "label": "重構程式碼",
+                    "prompt": "幫我重構程式碼庫的一部分。先詢問要關注的檔案或區域，以及目標是提升可讀性、效能還是程式碼結構，然後提出漸進式步驟。"
+                },
+                "reviewChanges": {
+                    "label": "審查更改",
+                    "prompt": "請檢查此倉庫當前更改的正確性和程式碼風格。先詢問是否需要重點檢查特定檔案或功能，然後提供帶檔案引用的問題報告。"
+                },
+                "generateTheme": {
+                    "label": "生成主題"
+                },
+                "landingPage": {
+                    "label": "產品落地頁",
+                    "prompt": "幫我為產品設計並構建一個落地頁。先詢問產品、目標受眾和期望的頁面板塊，然後在實現前提出佈局方案。"
+                },
+                "dashboard": {
+                    "label": "儀表板",
+                    "prompt": "幫我設計一個儀表板介面。先詢問要展示哪些指標以及面向哪些使用者，然後提出元件佈局並實現。"
+                },
+                "colorSystem": {
+                    "label": "色彩系統",
+                    "prompt": "幫我為這個介面建立一套色彩系統。先詢問整體氛圍和現有品牌顏色，然後生成具有良好可訪問性對比度的語義化顏色令牌。"
+                },
+                "typography": {
+                    "label": "字型排版",
+                    "prompt": "幫我為專案定義一套字型比例。先詢問目標平臺和內容密度，然後提出字號、字重和行高。"
+                }
+            }
+        },
+        "input": {
+            "promptPlaceholder": "描述你想構建的內容",
+            "themePlaceholder": "描述一種風格或氛圍，例如薰衣草色天空、深海或賽博朋克",
+            "skill": "技能",
+            "client": "客戶端",
+            "serverCount": "{{count}} 個伺服器",
+            "dismiss": "關閉提示",
+            "agentDisconnected": "Agent 已斷開連線。傳送訊息時將自動重新連線並恢復對話。",
+            "noMatchingCommands": "沒有匹配的命令",
+            "linkNamePlaceholder": "名稱（可選）",
+            "linkUriPlaceholder": "file:/// 或 https:// URI",
+            "add": "新增",
+            "cancel": "取消",
+            "remove": "移除",
+            "themeGenerator": "主題生成器",
+            "exitThemeGenerator": "退出主題生成器",
+            "browseChips": "瀏覽全部風格標籤",
+            "chipsLibrary": "風格標籤庫",
+            "attach": "附加檔案",
+            "addLink": "新增連結",
+            "agent": "Agent",
+            "installFromRegistry": "從 ACP 登錄檔安裝",
+            "installFromRegistryDescription": "從 ACP 登錄檔安裝 Agent",
+            "addAgentFromDisk": "從磁碟新增 Agent",
+            "addAgentFromDiskDescription": "從本地檔案系統新增 Agent",
+            "mcpServers": "MCP 伺服器",
+            "noMcpServers": "尚未配置 MCP 伺服器",
+            "settings": "設定",
+            "project": "專案",
+            "selectProject": "選擇專案",
+            "openLocalFolder": "開啟本地資料夾",
+            "clearWorkspace": "清除工作區",
+            "all": "全部",
+            "themeSeeds": {
+                "lavender-sky": "薰衣草色天空",
+                "dark-ocean": "深邃海洋",
+                "cyberpunk-neon": "賽博霓虹",
+                "forest-calm": "靜謐森林",
+                "sunset-beach": "日落海灘",
+                "nordic-minimal": "北歐極簡"
+            },
+            "themeCategories": {
+                "cartoon": "卡通",
+                "anime": "動漫",
+                "dominant": "醒目",
+                "anime-2d": "二維動漫",
+                "solid": "純色",
+                "guofeng": "中國古典",
+                "clear": "清透",
+                "aesthetic": "美學",
+                "inspiring": "勵志",
+                "individual": "個性",
+                "scenery": "風景",
+                "fresh": "清新",
+                "animal": "動物",
+                "art": "藝術與設計",
+                "car": "汽車",
+                "color": "色彩",
+                "entertainment": "娛樂",
+                "game": "遊戲",
+                "nature": "自然與風景",
+                "other": "其他"
+            },
+            "themeChips": {
+                "super-cartoon": "超級卡通",
+                "energetic-anime": "活力動漫",
+                "royal-black-gold": "黑金王室",
+                "kawaii-anime": "可愛動漫",
+                "minimal-solid": "極簡純色",
+                "ink-wash-classic": "水墨經典",
+                "imperial-cinnabar": "硃砂御色",
+                "translucent-blue-white": "藍白透亮",
+                "dreamy-aesthetic": "夢幻美學",
+                "motivation-orange": "勵志橙色",
+                "edgy-black": "前衛黑色",
+                "landscape-scroll": "山水長卷",
+                "mint-breeze": "薄荷微風",
+                "jungle-animals": "叢林動物",
+                "pet-companions": "寵物夥伴",
+                "bauhaus": "包豪斯",
+                "mondrian": "蒙德里安",
+                "sports-car-metal": "跑車金屬",
+                "rainbow-gradient": "彩虹漸變",
+                "morandi-grey": "莫蘭迪灰",
+                "showtime-neon": "霓虹秀場",
+                "esports-rgb": "電競 RGB",
+                "pixel-retro": "復古畫素",
+                "misty-forest": "薄霧森林",
+                "sunset-coast": "海岸日落",
+                "vintage-film": "復古膠片",
+                "future-tech": "未來科技"
+            },
+            "errors": {
+                "unknown": "未知錯誤",
+                "projectAddFailed": "新增專案失敗：{{error}}",
+                "fileTooLarge": "“{{name}}”超過 10MB 大小限制",
+                "fileAttachFailed": "附加“{{name}}”失敗",
+                "unsupportedImage": "當前 Agent 不支援圖片內容",
+                "unsupportedAudio": "當前 Agent 不支援音訊內容",
+                "unsupportedResources": "當前 Agent 不支援嵌入式資源"
+            },
+            "notifications": {
+                "agentUpdated": "“{{name}}”已更新",
+                "agentUpdateFailed": "更新失敗：{{error}}",
+                "agentInstalled": "“{{name}}”已安裝",
+                "agentInstallFailed": "安裝 {{name}} 失敗",
+                "agentInstallError": "安裝失敗：{{error}}"
+            }
+        },
+        "chat": {
+            "grep": "Grep",
+            "glob": "Glob",
+            "allStepsCollapsed": "已摺疊所有步驟",
+            "allStepsExpanded": "已展開所有步驟",
+            "interrupted": "已中斷",
+            "fileChanged": "已更改 {{count}} 個檔案",
+            "filesChanged": "已更改 {{count}} 個檔案",
+            "unmodifiedLine": "{{count}} 行未修改",
+            "unmodifiedLines": "{{count}} 行未修改",
+            "clickToEnlarge": "點選放大",
+            "enlargeImage": "放大圖片",
+            "image": "圖片",
+            "download": "下載",
+            "scrollToBottom": "滾動到底部",
+            "tasksCompleted": "已完成 {{done}}/{{total}} 個任務",
+            "questionsCancelled": "問題已取消",
+            "questionsAnswered": "問題已回答",
+            "searchCompleted": "搜尋完成",
+            "searchMatches": "{{count}}{{suffix}} 個匹配項",
+            "searchFailed": "搜尋失敗",
+            "shell": "終端",
+            "exploredWithRead": "通過 1 次讀取完成探索",
+            "read": "讀取",
+            "file": "檔案",
+            "imagePreview": "圖片預覽",
+            "close": "關閉",
+            "closeImagePreview": "關閉圖片預覽",
+            "status": {
+                "waiting": "等待中",
+                "inProgress": "進行中",
+                "completed": "已完成",
+                "failed": "失敗",
+                "unknown": "未知"
+            }
+        },
+        "question": {
+            "counter": "第 {{current}}/{{total}} 個問題",
+            "selectAnswer": "選擇一個答案",
+            "customAnswer": "填寫自定義答案",
+            "answerPlaceholder": "輸入你的答案...",
+            "ignore": "忽略",
+            "next": "下一題",
+            "submit": "提交"
+        },
+        "permission": {
+            "title": "需要授權",
+            "toolExecution": "工具執行",
+            "toolId": "ID",
+            "description": "Agent 希望執行一項需要你授權的工具操作。",
+            "cancel": "取消"
+        },
+        "plan": {
+            "title": "執行計劃",
+            "priority": {
+                "high": "高",
+                "medium": "中",
+                "low": "低"
+            }
+        }
+    },
+    "collaboration": {
+        "title": "多 Agent 協作",
+        "close": "關閉",
+        "dismiss": "關閉提示",
+        "configureTitle": "配置協作會話",
+        "intro": "Session 是協作中的基本單元：每個 Session 都是獨立的參與者，可以繫結任意 Agent 實現；同一個 Agent 也可以被多個 Session 共用。每個 Session 都有自己的角色和職責。你可以指定一個 Session 作為編排者，由它優先接收每條訊息並決定由哪個 Session 響應。",
+        "sessionNumber": "Session {{id}}",
+        "selectAgent": "選擇 Agent",
+        "roleOptional": "角色（可選）",
+        "responsibilitiesPlaceholder": "職責，例如：發現安全風險和效能問題",
+        "orchestrator": "編排者",
+        "orchestratorDescription": "此 Session 優先接收每條訊息，並決定由哪個 Session 響應",
+        "removeSession": "移除此 Session",
+        "noSessions": "尚無 Session。點選下方的“+ 新增 Session”。",
+        "filterAgents": "按名稱或 ID 篩選…",
+        "available": "可用",
+        "unavailable": "不可用",
+        "cannotSelect": "{{status}} — 當前不可選擇",
+        "noAgentsMatch": "沒有名稱或 ID 匹配“{{query}}”的 Agent",
+        "addSession": "新增 Session",
+        "refresh": "重新整理",
+        "creatingSpace": "正在建立協作空間…",
+        "createSpace": "建立協作空間",
+        "sessions": "Sessions",
+        "sessionSettings": "Session 模式 / 模型設定",
+        "orchestration": "編排方式",
+        "fixedOrder": "固定順序",
+        "orchestratorDecides": "由編排者決定",
+        "maxTurns": "最大輪數",
+        "executionOrder": "執行順序",
+        "moveUp": "上移",
+        "moveDown": "下移",
+        "subTaskPrompt": "子任務提示",
+        "byKeyword": "按關鍵詞分配",
+        "deleteSubTask": "刪除子任務",
+        "addSubTask": "新增子任務",
+        "aggregation": "結果彙總",
+        "none": "無",
+        "concurrency": "併發數",
+        "conflictResolution": "衝突處理",
+        "firstCome": "先到先得",
+        "memberPriority": "成員優先順序",
+        "random": "隨機",
+        "routing": "路由方式",
+        "auto": "自動",
+        "byRole": "按角色",
+        "specificSession": "指定 Session",
+        "autoHint": "自動模式由編排者根據關鍵詞決定；指定目標後會優先路由到該目標",
+        "noConfigurableOptions": "沒有可配置的選項",
+        "you": "你",
+        "session": "Session",
+        "turn": "第 {{turn}} 輪",
+        "subTask": "子任務 {{id}}",
+        "handedOffFrom": "由 {{session}} 移交",
+        "viewSessionConversation": "檢視此 Session 的完整對話（包括思考過程和工具呼叫）",
+        "sessionDetails": "Session 詳情",
+        "openSessionConversation": "開啟此 Session 的完整對話",
+        "claimed": "已認領",
+        "relinquished": "已放棄",
+        "emptyMessages": "傳送提示以開始協作。編排者會將其路由給其中一個 Session。",
+        "askSessions": "向各 Session 提問…",
+        "stop": "停止",
+        "send": "傳送",
+        "modes": {
+            "single": "單點",
+            "pipeline": "流水線",
+            "parallel": "並行",
+            "voluntary": "自願認領"
+        },
+        "modeHints": {
+            "single": "一條提示只路由給一個 Session，完成後結束",
+            "pipeline": "Sessions 按順序移交任務，逐階段傳遞結果",
+            "parallel": "Sessions 併發處理相互獨立的子任務",
+            "voluntary": "完成後廣播結果，由其他 Session 決定是否接手"
+        },
+        "agentStatus": {
+            "connected": "已連線",
+            "starting": "啟動中...",
+            "available": "可用",
+            "unknown": "狀態未知",
+            "unavailable": "不可用",
+            "offline": "離線"
+        },
+        "roles": {
+            "codeReview": "程式碼審查專家",
+            "documentationWriter": "文件編寫者",
+            "documentationReviewer": "文件審閱者"
+        },
+        "responsibilities": {
+            "codeReview": "審查程式碼更改的正確性、安全性和效能：檢查邊界情況與錯誤處理，發現潛在缺陷和安全風險，指出效能瓶頸，並按優先順序給出可執行的修復建議。",
+            "documentationWriter": "編寫並維護清晰、準確的文件：組織結構和資訊層級，補充用法示例與配置說明，保持術語和寫作風格一致，並確保文件與實現同步。",
+            "documentationReviewer": "審查文件的準確性和可讀性：確認內容符合實現，驗證復現步驟和示例正確、術語一致，並以具體建議指出缺失資訊。"
+        },
+        "errors": {
+            "createSpace": "建立協作空間失敗",
+            "createSpaceStatus": "建立協作空間失敗（{{status}}）",
+            "updateConfig": "更新 {{config}} 失敗"
+        },
+        "detail": {
+            "copySessionId": "複製 Session ID：{{id}}",
+            "agent": "Agent {{id}}",
+            "loading": "載入中…",
+            "retry": "重試",
+            "deferred": "協作輪次正在進行中。為避免與當前提示衝突，此 Session 的歷史記錄將暫緩自動載入。",
+            "loadNow": "立即載入",
+            "loadFailed": "載入 Session 失敗",
+            "copyFailed": "複製 Session ID 到剪貼簿失敗。"
+        }
+    },
+    "legacy": {
+        "authorize": {
+            "title": "授權",
+            "username": "使用者名稱",
+            "password": "密碼",
+            "login": "登入",
+            "signOut": "退出"
+        },
+        "service": {
+            "addTitle": "新增服務",
+            "deleteTitle": "刪除服務",
+            "resetTitle": "確認重置服務",
+            "name": "服務名稱",
+            "namePlaceholder": "服務名稱",
+            "routeName": "路由名稱",
+            "routeNamePlaceholder": "路由名稱",
+            "publishPort": "釋出埠",
+            "publishPortPlaceholder": "釋出埠",
+            "publishUrl": "釋出 URL",
+            "publishUrlPlaceholder": "釋出 URL",
+            "specUrl": "規範 URL",
+            "specUrlPlaceholder": "規範 URL",
+            "addService": "新增服務",
+            "deleteService": "刪除服務",
+            "resetService": "重置服務"
+        },
+        "server": {
+            "environment": "環境：",
+            "addTitle": "新增伺服器",
+            "deleteTitle": "刪除伺服器",
+            "scheme": "協議",
+            "ip": "IP",
+            "port": "埠",
+            "noServers": "沒有伺服器。",
+            "addServer": "新增伺服器",
+            "deleteServer": "刪除伺服器"
+        },
+        "fileInput": {
+            "dropHint": "將資料夾或檔案拖放到此處",
+            "or": "或",
+            "openFolder": "開啟資料夾",
+            "browseFiles": "瀏覽檔案",
+            "clearSelection": "清除所選內容",
+            "noFileSelected": "未選擇檔案",
+            "apiUnsupported": "當前瀏覽器不支援檔案系統訪問 API。"
+        },
+        "privacy": {
+            "title": "提示：連線不是私密連線，無法獲取 API",
+            "description": "此伺服器無法證明它是 {{host}}；您的作業系統不信任其安全證書。這可能是配置錯誤，也可能是有攻擊者攔截了您的連線。請點選隱私錯誤頁面按鈕繼續訪問。",
+            "visitPage": "訪問隱私錯誤頁面"
+        },
+        "preview": {
+            "previous": "上一個預覽",
+            "next": "下一個預覽"
+        },
+        "rag": {
+            "searchResults": "搜尋結果",
+            "hitCount": "{{count}} 條結果",
+            "insertCitation": "將引用插入聊天",
+            "cite": "引用",
+            "relevanceFeedback": "相關性反饋",
+            "relevant": "此結果相關",
+            "irrelevant": "此結果不相關",
+            "showFullText": "顯示全文",
+            "collapse": "收起",
+            "indexed": "已寫入知識庫",
+            "chunkCount": "{{count}} 個分塊",
+            "documents": "知識庫文件",
+            "docCount": "{{count}} 個文件",
+            "deleted": "已從知識庫刪除",
+            "documentNotFound": "知識庫中未找到文件"
+        }
+    },
+    "common": {
+        "loading": "載入中…",
+        "loadingEllipsis": "載入中...",
+        "dismiss": "關閉",
+        "edit": "編輯",
+        "delete": "刪除",
+        "view": "檢視",
+        "copy": "複製",
+        "open": "開啟",
+        "cancel": "取消",
+        "confirm": "確認",
+        "refresh": "重新整理",
+        "close": "關閉",
+        "export": "匯出",
+        "import": "匯入",
+        "clear": "清除",
+        "remove": "移除",
+        "save": "儲存"
+    },
+    "managers": {
+        "mcp": {
+            "sourcesAria": "MCP 服務來源",
+            "deprecated": "已棄用",
+            "deprecatedTitle": "此服務版本已棄用",
+            "installed": "已安裝",
+            "installedTitle": "已存在同名本地服務",
+            "openProject": "開啟",
+            "openProjectPage": "開啟專案頁面",
+            "officialRegistryLink": "官方 MCP 登錄檔",
+            "type": "型別",
+            "name": "名稱",
+            "namePlaceholder": "my-mcp-server",
+            "nameHint": "僅允許字母、數字、連字元和下劃線",
+            "description": "描述",
+            "descriptionPlaceholder": "可選摘要",
+            "command": "命令",
+            "arguments": "引數",
+            "commaSeparated": "以逗號分隔。",
+            "url": "URL",
+            "urlPlaceholder": "https://api.example.com/mcp",
+            "configured": "已配置",
+            "officialRegistry": "官方登錄檔",
+            "addServer": "新增服務",
+            "noServers": "尚未配置 MCP 服務。",
+            "searchPlaceholder": "搜尋官方登錄檔（例如 filesystem）",
+            "searchAria": "搜尋官方 MCP 登錄檔",
+            "loadingRegistry": "正在載入官方 MCP 登錄檔…",
+            "noRegistryServers": "官方登錄檔中未找到服務。",
+            "editServer": "編輯服務",
+            "confirmDelete": "確定要刪除服務“{{name}}”嗎？",
+            "errors": {
+                "loadFailed": "載入服務失敗",
+                "nameConflict": "“{{name}}”與現有服務名稱衝突",
+                "cannotInstall": "無法在本地安裝“{{name}}”（沒有可執行包或遠端傳輸）",
+                "installFailed": "從登錄檔安裝服務失敗",
+                "nameRequired": "名稱不能為空",
+                "nameInvalid": "名稱只能包含字母、數字、連字元和下劃線，不能包含空格",
+                "saveFailed": "儲存服務失敗",
+                "deleteFailed": "刪除服務失敗"
+            }
+        },
+        "skill": {
+            "sourcesAria": "Skill 來源",
+            "filterPlaceholder": "按名稱或描述篩選 Skill…",
+            "filterAria": "篩選目錄 Skill",
+            "loadingCatalogs": "正在載入 Skill 目錄…",
+            "name": "名稱",
+            "namePlaceholder": "my-skill",
+            "nameHint": "僅允許字母、數字、連字元和下劃線",
+            "description": "描述",
+            "descriptionPlaceholder": "可選摘要",
+            "content": "內容",
+            "contentPlaceholder": "提示詞文本…",
+            "installed": "已安裝",
+            "installedTitle": "已存在同名本地 Skill",
+            "configured": "已配置",
+            "httpCatalog": "HTTP 目錄",
+            "addSkill": "新增 Skill",
+            "noSkills": "暫無線索。",
+            "builtIn": "內建",
+            "editSkill": "編輯 Skill",
+            "viewSkill": "檢視 Skill",
+            "confirmOverwrite": "Skill“{{name}}”已存在，是否覆蓋？",
+            "confirmDelete": "確定要刪除 Skill“{{name}}”嗎？",
+            "errors": {
+                "loadFailed": "載入 Skill 失敗",
+                "catalogFailed": "載入 Skill 目錄失敗",
+                "installFailed": "安裝 Skill 失敗",
+                "nameRequired": "名稱不能為空",
+                "nameInvalid": "名稱只能包含字母、數字、連字元和下劃線，不能包含空格",
+                "contentRequired": "內容不能為空",
+                "saveFailed": "儲存 Skill 失敗",
+                "copyFailed": "複製 Skill 失敗",
+                "deleteFailed": "刪除 Skill 失敗"
+            }
+        },
+        "rag": {
+            "sectionsAria": "RAG 知識庫區域",
+            "errors": {
+                "unsupportedFiles": "不支援的檔案型別：{{files}}。僅支援文本文件。"
+            },
+            "tabs": {
+                "knowledge": "知識庫",
+                "search": "搜尋",
+                "evaluate": "評估",
+                "insights": "洞察",
+                "agent": "Agent"
+            },
+            "knowledge": {
+                "dropHint": "將文本文件拖放到此處，或",
+                "chooseFiles": "選擇檔案",
+                "unsupportedFormats": "暫不支援 PDF 和 DOCX。",
+                "write": "寫入知識庫",
+                "indexedDocuments": "已索引文件",
+                "empty": "知識庫為空。"
+            },
+            "search": {
+                "query": "查詢",
+                "queryPlaceholder": "你想查詢什麼？",
+                "topK": "Top K",
+                "limitDocument": "限制到指定文件（可選）",
+                "documentIdPlaceholder": "文件 ID",
+                "searching": "Agent 正在搜尋…",
+                "noMatches": "沒有匹配的文件。",
+                "noResultsYet": "暫無結果，請執行一次搜尋。"
+            },
+            "eval": {
+                "hitRate": "命中率",
+                "running": "執行中…",
+                "noResult": "無結果",
+                "cited": "已引用",
+                "overall": "總體：",
+                "relevant": "相關",
+                "mixed": "混合",
+                "irrelevant": "不相關",
+                "retrievals": "{{count}} 次檢索",
+                "citedRate": "引用率",
+                "proportionCited": "被引用的比例",
+                "avgTopScore": "平均最高分",
+                "meanTopScore": "最高相關性分數的平均值",
+                "relevantRate": "相關率",
+                "rated": "已評價 {{count}} 條",
+                "history": "檢索歷史",
+                "empty": "暫無檢索記錄。"
+            },
+            "insights": {
+                "searches": "搜尋次數",
+                "noResultsCount": "{{count}} 次無結果",
+                "indexRuns": "索引次數",
+                "chunksCount": "{{count}} 個片段",
+                "avgLatency": "平均延遲",
+                "avgTopScore": "平均最高分",
+                "qualityRates": "質量指標",
+                "latency": "延遲",
+                "dispatchToResult": "發起 → 返回",
+                "recentOperations": "最近操作",
+                "noOperations": "暫無操作記錄。"
+            },
+            "agent": {
+                "profile": "RAG Agent 配置",
+                "notConfigured": "未配置",
+                "newProfile": "新建配置",
+                "activeProfile": "當前配置",
+                "name": "名稱",
+                "dataSources": "資料來源",
+                "reload": "重新載入",
+                "retrievalStrategy": "檢索策略",
+                "defaultTopK": "預設 Top K",
+                "minScore": "最低分數（0–1）",
+                "citationStyle": "引用格式",
+                "answerInstruction": "回答指令",
+                "allowedTools": "允許的工具",
+                "attachAutomatically": "自動附加"
+            }
+        }
+    },
+    "filePicker": {
+        "selectFolder": "選擇資料夾",
+        "openFolder": "開啟資料夾",
+        "openFile": "開啟檔案",
+        "goUp": "返回上一級",
+        "refresh": "重新整理",
+        "thisPc": "此電腦",
+        "enterPath": "輸入路徑...",
+        "treeView": "樹形檢視",
+        "iconView": "圖示檢視",
+        "emptyFolder": "此資料夾為空",
+        "selected": "已選擇：{{path}}",
+        "localFiles": "本地檔案"
+    },
+    "dialogs": {
+        "about": {
+            "version": "版本 {{version}}",
+            "description": "Clover 是一款面向開發者的一體化 AI 工作臺，將程式碼編輯、Agent 協作與工具呼叫整合在同一個工作空間中。",
+            "license": "許可證",
+            "repository": "開源倉庫",
+            "checkUpdate": "檢查新版本",
+            "checking": "正在檢查…",
+            "upToDate": "當前已是最新版本",
+            "available": "發現新版本 {{version}}",
+            "download": "前往下載",
+            "checkFailed": "檢查失敗，請稍後重試"
+        },
+        "importProject": {
+            "title": "匯入 API",
+            "fromApiDefinition": "從 API 定義匯入",
+            "fromLocal": "從本地匯入",
+            "apiDefinitionInstruction": "將 OpenAPI 2.0、OpenAPI 3.0+ 或 cURL 定義的 URL 貼上到下方輸入框。",
+            "apiDefinitionUrlPlaceholder": "輸入 API 定義 URL 以獲取 API 資料。",
+            "import": "匯入",
+            "openFile": "開啟檔案："
+        },
+        "addAgent": {
+            "addTitle": "從磁碟新增 Agent",
+            "editTitle": "編輯磁碟 Agent",
+            "path": "ACP Agent 路徑",
+            "pathPlaceholder": "Agent 執行檔或啟動指令碼的路徑",
+            "browse": "瀏覽...",
+            "displayName": "顯示名稱",
+            "displayNamePlaceholder": "預設使用檔名",
+            "arguments": "引數",
+            "optional": "（可選）",
+            "argumentsPlaceholder": "例如：--acp | -y @scope/pkg --acp | （可選）",
+            "argumentsHint": "可選。引數以空格分隔；含空格的值請用引號括起來。",
+            "environmentVariables": "環境變數",
+            "environmentPlaceholder": "例如：API_KEY=abc123, DEBUG=1 | （可選）",
+            "environmentHint": "可選。多個 KEY=value 項用逗號分隔；第一個 = 用於分隔鍵和值。",
+            "deleteTitle": "刪除此 Agent 及其配置",
+            "saveChanges": "儲存更改",
+            "addButton": "新增 Agent"
+        },
+        "acpRegistry": {
+            "title": "從 ACP 登錄檔安裝",
+            "searchPlaceholder": "搜尋 Agent...",
+            "loading": "正在從 ACP 登錄檔載入 Agents…",
+            "installing": "正在安裝...",
+            "install": "安裝",
+            "noAgents": "未找到 Agent",
+            "passMcpServers": "傳遞自定義 MCP 伺服器"
+        },
+        "remoteServer": {
+            "title": "連線到伺服器",
+            "serverUrl": "伺服器 URL",
+            "description": "要連線的本地或遠端伺服器 URL。斷開連線後將返回到提供此頁面的伺服器。",
+            "recent": "最近使用",
+            "useHistory": "使用 {{url}}",
+            "removeHistory": "移除 {{url}}",
+            "removeHistoryLabel": "從歷史記錄中移除",
+            "current": "當前：",
+            "thisPageServer": "當前頁面所在的伺服器",
+            "connecting": "正在連線...",
+            "errors": {
+                "enterAddress": "請輸入要連線的伺服器地址。",
+                "httpOnly": "地址必須以 http:// 或 https:// 開頭",
+                "noResponse": "伺服器 {{url}} 無響應",
+                "connectFailed": "連線伺服器失敗",
+                "disconnectFailed": "切換回本地伺服器失敗"
+            },
+            "notifications": {
+                "connected": "已連線到 {{url}}",
+                "switchedToLocal": "已切換回本地伺服器"
+            }
         }
     }
 }
