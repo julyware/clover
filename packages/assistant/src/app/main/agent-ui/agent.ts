@@ -206,6 +206,9 @@ export class AgentComponent {
   editorToggle = output<void>();
   /** Re-emitted upward so app.component can toggle the overview panel (content-first only). */
   overviewToggle = output<void>();
+
+  /** content-first：请求关闭右侧 Agent（聊天）面板 */
+  close = output<void>();
   /** Re-emitted upward when panel/layout state is changed directly through services (e.g. createNewTask). */
   layoutChanged = output<void>();
   /** Re-emitted upward when user clicks "应用到项目UI" in A2UI theme preview. */

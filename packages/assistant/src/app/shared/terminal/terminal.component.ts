@@ -23,6 +23,8 @@ export class TerminalComponent implements OnInit, OnDestroy, AfterViewInit {
   private settingsService = inject(SettingsService);
   theme = input<string>('light'); // 'dark' or 'light'
   dataList = input<Array<any>>([]);
+  /** 显式指定的工作目录（空态落地页用 '~' 打开主目录终端）；为空时跟随项目根目录。 */
+  cwd = input<string>('');
 
   private terminal!: Terminal;
   private fitAddon!: FitAddon;
@@ -53,10 +55,12 @@ export class TerminalComponent implements OnInit, OnDestroy, AfterViewInit {
     
     effect(() => {
       const dataList = this.dataList();
-      // 当dataList从空变为非空，且终端已初始化但未连接时，连接终端
-      if (dataList.length > 0 && this.terminal && !this.hasConnected) {
+      const explicitCwd = this.cwd();
+      // 有项目（或显式 cwd）且终端已初始化但未连接时，连接终端
+      if ((dataList.length > 0 || !!explicitCwd) && this.terminal && !this.hasConnected) {
         this.userName = this.coreService.userData?.username || "Anonymous";
         this.detectLocalProject(dataList);
+        this.applyExplicitCwd();
         this.connectTerminal();
         this.hasConnected = true;
       }
@@ -107,13 +111,14 @@ export class TerminalComponent implements OnInit, OnDestroy, AfterViewInit {
       this.resizeObserver.observe(terminal);
     }
     
-    if (dataList.length === 0) {
-      // 没有打开的项目，显示提示信息
+    if (dataList.length === 0 && !this.cwd()) {
+      // 既没有打开的项目、也没有显式工作目录，显示提示信息
       this.terminal.writeln('\x1b[33m[Info] No project opened. Please open a folder or file to use the terminal.\x1b[0m');
       return;
     }
-    
+
     this.detectLocalProject(dataList);
+    this.applyExplicitCwd();
     this.connectTerminal();
     this.hasConnected = true;
   }
@@ -131,6 +136,17 @@ export class TerminalComponent implements OnInit, OnDestroy, AfterViewInit {
       this.customCwd = "/mnt/storage/" + docObj.label;
     }
     this.containerName = 'con-' + this.userName + '-' + docObj.label;
+  }
+
+  /**
+   * 显式 cwd 优先于项目推导：一律走本地 PTY。
+   * 空态落地页没有任何项目，主目录终端只能由调用方显式给出（'~'）。
+   */
+  private applyExplicitCwd(): void {
+    const cwd = this.cwd();
+    if (!cwd) return;
+    this.isLocalProject = true;
+    this.customCwd = cwd;
   }
 
   private connectTerminal() {

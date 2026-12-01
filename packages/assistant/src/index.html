@@ -1,10 +1,41 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="clover-booting">
 <head>
   <meta charset="utf-8">
   <title>Clover — Do in the light</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href='/' />
+  <!--
+    SSR 首屏无法读取 localStorage 中保存的 dock 布局，总是先渲染默认布局。
+    这里在客户端恢复布局前隐藏应用外壳，避免刷新时闪现错误布局；
+    AppComponent 完成首次渲染后会移除 .clover-booting。
+  -->
+  <style>
+    html.clover-booting,
+    html.clover-booting body {
+      background: var(--clover-boot-bg, #ffffff);
+    }
+    html.clover-booting app-root {
+      visibility: hidden;
+    }
+  </style>
+  <script>
+    // 用持久化的主题背景色填充启动阶段，避免深色主题刷新时先闪白。
+    (function () {
+      try {
+        var vars = localStorage.getItem('vscode-theme-vars');
+        var bg = vars ? JSON.parse(vars)['--vscode-background'] : null;
+        if (!bg && localStorage.getItem('vscode-theme') === 'dark') {
+          bg = '#1f1f1f';
+        }
+        if (bg) {
+          document.documentElement.style.setProperty('--clover-boot-bg', bg);
+        }
+      } catch (e) {
+        /* localStorage 不可用时保持默认背景 */
+      }
+    })();
+  </script>
   <!-- <link rel="svg" type="svg" href="favicon.svg"> -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.gstatic.com">
