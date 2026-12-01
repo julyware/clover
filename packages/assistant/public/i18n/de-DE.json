@@ -104,7 +104,8 @@
             "signOut": "Abmelden",
             "skills": "Skills",
             "terminal": "Terminal",
-            "view": "Ansicht"
+            "view": "Ansicht",
+            "shareFeedback": "Feedback geben"
         },
         "notifications": {
             "empty": "Keine Benachrichtigungen",
@@ -340,7 +341,8 @@
             "failedToAddProject": "Fehlgeschlagen zu add project: {{detail}}",
             "failedToLoadSession": "Fehlgeschlagen zu load session",
             "failedToResumeSession": "Fehlgeschlagen zu resume session",
-            "unknownError": "Unbekannt error"
+            "unknownError": "Unbekannt error",
+            "closeChat": "Chat schließen"
         },
         "content": {
             "workspace": "Arbeitsbereich",
@@ -402,6 +404,27 @@
                 "created": "Created: {{name}}",
                 "createFailed": "Fehlgeschlagen zu create: {{detail}}",
                 "externalFileUpdated": "Datei changed externally. Inhalt updated."
+            },
+            "openTerminal": "Terminal öffnen",
+            "openChat": "Chat öffnen",
+            "start": "Starten",
+            "recent": "Zuletzt verwendet",
+            "more": "Mehr…",
+            "welcomeTagline": "Im Hellen arbeiten",
+            "walkthroughs": "Anleitungen",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Ordner öffnen",
+                    "description": "Durchsuche einen lokalen Ordner und beginne, seine Dateien zu bearbeiten."
+                },
+                "chat": {
+                    "title": "Den Agenten fragen",
+                    "description": "Chatte mit dem Agenten, um Code zu erstellen, umzugestalten und erklären zu lassen."
+                },
+                "terminal": {
+                    "title": "Terminal öffnen",
+                    "description": "Führe Befehle in deiner Shell aus, beginnend in deinem Home-Verzeichnis."
+                }
             }
         },
         "overview": {
@@ -1154,6 +1177,18 @@
                 "connected": "Verbunden zu {{url}}",
                 "switchedToLocal": "Switched back zu der local server"
             }
+        },
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover ist ein All-in-one-KI-Arbeitsbereich für Entwickler, der Codebearbeitung, die Zusammenarbeit mit Agenten und die Verwendung von Tools in einem einzigen Arbeitsbereich vereint.",
+            "license": "Lizenz",
+            "repository": "Repository",
+            "checkUpdate": "Nach Updates suchen",
+            "checking": "Suche…",
+            "upToDate": "Du bist auf dem neuesten Stand",
+            "available": "Version {{version}} ist verfügbar",
+            "download": "Herunterladen",
+            "checkFailed": "Suche fehlgeschlagen. Bitte versuche es später erneut."
         }
     }
 }

@@ -104,7 +104,8 @@
             "signOut": "Se déconnecter",
             "skills": "Compétences",
             "terminal": "Terminal",
-            "view": "Afficher"
+            "view": "Afficher",
+            "shareFeedback": "Envoyer des commentaires"
         },
         "notifications": {
             "empty": "Aucune notification",
@@ -340,7 +341,8 @@
             "failedToAddProject": "Échec de ajouter projet: {{detail}}",
             "failedToLoadSession": "Échec de load session",
             "failedToResumeSession": "Échec de resume session",
-            "unknownError": "Erreur inconnue"
+            "unknownError": "Erreur inconnue",
+            "closeChat": "Fermer la conversation"
         },
         "content": {
             "workspace": "Espace de travail",
@@ -402,6 +404,27 @@
                 "created": "Créé: {{name}}",
                 "createFailed": "Échec de créer: {{detail}}",
                 "externalFileUpdated": "Fichier modifierd externtouty. Contenu mis à jour."
+            },
+            "openTerminal": "Ouvrir le terminal",
+            "openChat": "Ouvrir la conversation",
+            "start": "Commencer",
+            "recent": "Récents",
+            "more": "Plus…",
+            "welcomeTagline": "Créer en toute clarté",
+            "walkthroughs": "Guides",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Ouvrir un dossier",
+                    "description": "Parcourez un dossier local et commencez à modifier ses fichiers."
+                },
+                "chat": {
+                    "title": "Interroger l’agent",
+                    "description": "Discutez avec l’agent pour créer, refactoriser et expliquer du code."
+                },
+                "terminal": {
+                    "title": "Ouvrir un terminal",
+                    "description": "Exécutez des commandes dans votre shell, à partir de votre répertoire personnel."
+                }
             }
         },
         "overview": {
@@ -1154,6 +1177,18 @@
                 "connected": "Connecté à {{url}}",
                 "switchedToLocal": "Switched back à the local serveur"
             }
+        },
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover est un espace de travail IA tout-en-un pour les développeurs, qui réunit la modification de code, la collaboration avec des agents et l’utilisation d’outils.",
+            "license": "Licence",
+            "repository": "Dépôt",
+            "checkUpdate": "Rechercher des mises à jour",
+            "checking": "Recherche…",
+            "upToDate": "Vous disposez de la dernière version",
+            "available": "La version {{version}} est disponible",
+            "download": "Télécharger",
+            "checkFailed": "Échec de la recherche. Veuillez réessayer plus tard."
         }
     }
 }
