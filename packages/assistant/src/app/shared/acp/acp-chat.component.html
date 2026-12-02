@@ -1,5 +1,4 @@
 @let translationRevision = translationRevisionSignal();
-<div class="acp-chat-container">
   <cdk-virtual-scroll-viewport
     #messagesContainer
     class="acp-chat-messages custom-scroll"
@@ -149,6 +148,12 @@
       </ng-container>
   </cdk-virtual-scroll-viewport>
 
+  <app-acp-prompt-timeline
+    [groups]="groupedMessages()"
+    [currentGroupIndex]="currentGroupIndex()"
+    (promptSelected)="jumpToPrompt($event)"
+  />
+
   @if (acpService.messages().length === 0 || settling()) {
     @if (acpService.isLoading() || settling() || acpService.messages().length > 0) {
       <div class="acp-loading-screen" aria-live="polite">
@@ -232,8 +237,6 @@
       <span></span>
     </div>
   }
-</div>
-
 <ng-template #toolCallOrThought let-message>
   @if (message.role === 'tool_call' || message.role === 'tool_call_update') {
     @if (acpService.isQuestionToolCall(message) && acpService.submittedQuestions().has(message.toolCallId!)) {

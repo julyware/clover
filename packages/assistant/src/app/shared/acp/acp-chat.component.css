@@ -8,13 +8,24 @@
   color: var(--vscode-foreground);
   font-family: var(--vscode-font-family);
   font-size: var(--vscode-font-size);
+  position: relative;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
 }
 
-.acp-chat-container {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  position: relative;
+@container (min-width: 800px) {
+  :host {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+}
+
+@container (max-width: 799.99px) {
+  .acp-chat-messages {
+    margin-left: 32px;
+    margin-right: 32px;
+  }
 }
 
 .scroll-to-bottom-btn {

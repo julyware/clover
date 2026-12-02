@@ -235,6 +235,10 @@ export class DynamicVirtualScrollStrategy {
     viewport.scrollToOffset(this.offsets[clamped] ?? 0, behavior);
   }
 
+  getIndexAtOffset(offset: number): number {
+    return this.firstIndexAt(offset);
+  }
+
   // ---------------------------------------------------------------------------
   // Pinning / cold start
   // ---------------------------------------------------------------------------
