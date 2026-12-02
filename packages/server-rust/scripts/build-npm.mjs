@@ -42,7 +42,7 @@ import { fileURLToPath } from 'node:url';
 const PACKAGE_PREFIX = '@julyware/clover-cli';
 const REPOSITORY = {
   type: 'git',
-  url: 'git+https://github.com/zhangcongmr/clover.git',
+  url: 'git+https://github.com/julyware/clover.git',
   directory: 'packages/server-rust',
 };
 

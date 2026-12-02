@@ -5,12 +5,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhangcongmr/clover.git",
+    "url": "git+https://github.com/julyware/clover.git",
     "directory": "packages/server-rust"
   },
-  "homepage": "https://github.com/zhangcongmr/clover/tree/main/packages/server-rust",
+  "homepage": "https://github.com/julyware/clover/tree/main/packages/server-rust",
   "bugs": {
-    "url": "https://github.com/zhangcongmr/clover/issues"
+    "url": "https://github.com/julyware/clover/issues"
   },
   "bin": {
     "clover": "bin/clover.js"

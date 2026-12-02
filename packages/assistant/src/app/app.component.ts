@@ -191,10 +191,10 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   private static readonly RELEASES_LATEST_URL =
     'https://api.github.com/repos/zhangcongmr/clover/releases/latest';
   private static readonly RELEASES_PAGE_URL =
-    'https://github.com/zhangcongmr/clover/releases/latest';
+    'https://github.com/julyware/clover/releases/latest';
   /** 反馈入口：GitHub 新建 issue 页面。 */
   private static readonly FEEDBACK_URL =
-    'https://github.com/zhangcongmr/clover/issues/new';
+    'https://github.com/julyware/clover/issues/new';
 
   /** 检查更新状态：idle / checking / upToDate / available / error。 */
   updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');

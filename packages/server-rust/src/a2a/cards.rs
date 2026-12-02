@@ -18,7 +18,7 @@ pub fn build_collab_card(name: &str, description: &str, dial_url: &str, skill: V
         }],
         "provider": {
             "organization": "Clover",
-            "url": "https://github.com/zhangcongmr/clover",
+            "url": "https://github.com/julyware/clover",
         },
         "version": "1.0.0",
         "documentationUrl": "",
