@@ -1,0 +1,138 @@
+:host {
+  position: absolute;
+  z-index: 12;
+  top: 50%;
+  left: 0;
+  width: 26px;
+  max-height: min(60vh, 480px);
+  transform: translateY(-50%);
+}
+
+.acp-prompt-timeline {
+  position: relative;
+}
+
+.acp-prompt-timeline-dots {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  overflow-y: auto;
+  background: transparent;
+  scrollbar-width: none;
+}
+
+.acp-prompt-timeline-dots::-webkit-scrollbar {
+  display: none;
+}
+
+.acp-prompt-timeline-dot-item {
+  display: flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+}
+
+.acp-prompt-timeline-dot-item:hover {
+  background: var(--vscode-hover-background);
+}
+
+.acp-prompt-timeline-dot-item:focus-visible,
+.acp-prompt-timeline-entry:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: -1px;
+}
+
+.acp-prompt-timeline-dot {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--vscode-descriptionForeground);
+  border-radius: 50%;
+  background: var(--vscode-sideBar-background, var(--vscode-background));
+  opacity: 0.8;
+}
+
+.acp-prompt-timeline-dot-item.active .acp-prompt-timeline-dot {
+  border-color: var(--vscode-focusBorder, var(--vscode-textLink-foreground));
+  background: var(--vscode-focusBorder, var(--vscode-textLink-foreground));
+  opacity: 1;
+}
+
+.acp-prompt-timeline-popover {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: min(320px, calc(100vw - 64px));
+  max-height: min(60vh, 480px);
+  transform: translateY(-50%);
+  overflow: hidden;
+  border: 1px solid var(--vscode-widget-border, transparent);
+  border-radius: 8px;
+  background: var(--vscode-sideBar-background, var(--vscode-background));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.12s ease, visibility 0.12s ease;
+}
+
+.acp-prompt-timeline:hover .acp-prompt-timeline-popover,
+.acp-prompt-timeline:has(:focus-visible) .acp-prompt-timeline-popover {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.acp-prompt-timeline-popover-list {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  overflow-y: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+
+.acp-prompt-timeline-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--vscode-foreground);
+  text-align: left;
+  cursor: pointer;
+}
+
+.acp-prompt-timeline-entry:hover,
+.acp-prompt-timeline-entry.active {
+  background: var(--vscode-hover-background);
+}
+
+.acp-prompt-timeline-entry-index {
+  flex: 0 0 18px;
+  color: var(--vscode-descriptionForeground);
+  font-size: var(--vscode-font-size);
+  text-align: right;
+}
+
+.acp-prompt-timeline-entry-label {
+  display: -webkit-box;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--vscode-font-size);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

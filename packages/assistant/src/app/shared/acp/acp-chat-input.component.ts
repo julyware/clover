@@ -76,9 +76,34 @@ type ChatInputError =
     :host {
       display: block;
       flex-shrink: 0;
+      align-self: center;
+      width: 100%;
+      min-width: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    :host(.welcome-chat-input) {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    @container (min-width: 800px) {
+      :host(:not(.welcome-chat-input)) {
+        padding-left: 15%;
+        padding-right: 15%;
+      }
+      :host(.welcome-chat-input) {
+        padding-left: calc(15% + 16px);
+        padding-right: calc(15% + 16px);
+      }
     }
     .acp-chat-input-container {
       padding: 8px 12px 12px;
+    }
+    :host(.welcome-chat-input) .acp-chat-input-container {
+      width: 100%;
+      max-width: 840px;
+      margin-left: auto;
+      margin-right: auto;
     }
     .acp-chat-input-box {
       position: relative;

@@ -390,7 +390,8 @@
 }
 
 /* ===== Main Content ===== */
-.agent-main {
+.agent-main,
+.agent-main-content-first {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -398,6 +399,10 @@
   min-height: 0;
   overflow: hidden;
   position: relative;
+}
+
+.agent-main-content-first {
+  container-type: inline-size;
 }
 .box-base-outflow {
   border-top: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
@@ -1008,6 +1013,13 @@
   align-items: center;
   gap: 4px;
   padding: 0 14px 10px;
+}
+
+@container (min-width: 800px) {
+  .cf-tools {
+    padding-left: calc(15% + 14px);
+    padding-right: calc(15% + 14px);
+  }
 }
 
 .cf-tool-btn {

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import { AcpService, AcpMessage } from './acp.service';
+import { AcpPromptTimelineComponent } from './acp-prompt-timeline.component';
 import { AcpPlanComponent } from './acp-plan.component';
 import { AcpQuestionComponent, QuestionItem } from './acp-question.component';
 import { EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, buildChangedFiles, extractRagResult, resolveEditFilePath, type ChangedFile, type GrepInfo, type GlobInfo } from './tool-call-info.pipe';
@@ -36,7 +37,7 @@ const SETTLE_FALLBACK_MS = 400;
 @Component({
   selector: 'app-acp-chat',
   standalone: true,
-  imports: [CommonModule, ScrollingModule, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, RagResultComponent, CopyCodeButtonDirective, A2uiJsonRendererComponent, TranslatePipe],
+  imports: [CommonModule, ScrollingModule, AcpPromptTimelineComponent, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, RagResultComponent, CopyCodeButtonDirective, A2uiJsonRendererComponent, TranslatePipe],
   providers: [DYNAMIC_VIRTUAL_SCROLL_STRATEGY_PROVIDER],
   templateUrl: './acp-chat.component.html',
   styleUrls: ['./acp-chat.component.css']
@@ -191,12 +192,15 @@ export class AcpChatComponent implements OnDestroy {
     return groups;
   });
 
+  readonly currentGroupIndex = signal(0);
+
   constructor() {
     afterNextRender(() => {
       // A restored view that is already interactive (no replay in flight).
       if (this.acpService.messages().length > 0 && !this.acpService.isReplayingHistory()) {
         this.scrollStrategy.setPinned(true);
         this.scrollStrategy.scrollToBottomNow('auto');
+        this.updateCurrentGroupIndex();
       }
     });
 
@@ -214,6 +218,7 @@ export class AcpChatComponent implements OnDestroy {
       const sessionId = this.acpService.sessionState().sessionId;
       if (sessionId === this.sectionSessionId) return;
       this.sectionSessionId = sessionId;
+      this.currentGroupIndex.set(0);
       this.expandedSections.set(new Set());
       this.expandedToolDetails.set(new Set());
       this.expandedShells.set(new Set());
@@ -454,6 +459,7 @@ export class AcpChatComponent implements OnDestroy {
     const element = this.messagesContainer?.nativeElement;
     if (!element) return;
 
+    this.currentGroupIndex.set(this.scrollStrategy.getIndexAtOffset(element.scrollTop));
     const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
     this.isNearBottom.set(distance < NEAR_BOTTOM_PX);
 
@@ -519,7 +525,20 @@ export class AcpChatComponent implements OnDestroy {
       }
       this.settling.set(false);
       this.isNearBottom.set(true);
+      this.updateCurrentGroupIndex();
     });
+  }
+
+  jumpToPrompt(groupIndex: number): void {
+    this.scrollStrategy.setPinned(false);
+    this.currentGroupIndex.set(groupIndex);
+    this.scrollStrategy.scrollToIndex(groupIndex, 'smooth');
+  }
+
+  private updateCurrentGroupIndex(): void {
+    const element = this.messagesContainer?.nativeElement;
+    if (!element) return;
+    this.currentGroupIndex.set(this.scrollStrategy.getIndexAtOffset(element.scrollTop));
   }
 
   /** Explicit "jump to the newest message" (button and parent panels). */

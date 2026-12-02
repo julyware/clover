@@ -67,6 +67,8 @@ export type {
 
 export { AcpPanelComponent } from './acp-panel.component';
 export { AcpChatComponent } from './acp-chat.component';
+export { AcpPromptTimelineComponent } from './acp-prompt-timeline.component';
+export type { PromptTimelineEntry, PromptTimelineGroup } from './acp-prompt-timeline.component';
 export { AcpPlanComponent } from './acp-plan.component';
 export { AcpPermissionDialogComponent } from './acp-permission-dialog.component';
 export { AcpQuestionComponent } from './acp-question.component';

@@ -1,0 +1,36 @@
+@if (prompts().length > 1) {
+  <nav class="acp-prompt-timeline" [attr.aria-label]="'acp.chat.promptTimeline' | translate: translationRevision()">
+    <div class="acp-prompt-timeline-dots">
+      @for (prompt of prompts(); track prompt.id; let i = $index) {
+        <button
+          type="button"
+          class="acp-prompt-timeline-dot-item"
+          [class.active]="activeIndex() === i"
+          [attr.aria-label]="prompt.label"
+          [attr.aria-current]="activeIndex() === i ? 'location' : null"
+          [title]="prompt.fullText || prompt.label"
+          (click)="selectPrompt(prompt)"
+        >
+          <span class="acp-prompt-timeline-dot"></span>
+        </button>
+      }
+    </div>
+    <div class="acp-prompt-timeline-popover" (wheel)="$event.stopPropagation()">
+      <div class="acp-prompt-timeline-popover-list">
+        @for (prompt of prompts(); track prompt.id; let i = $index) {
+          <button
+            type="button"
+            class="acp-prompt-timeline-entry"
+            [class.active]="activeIndex() === i"
+            [attr.aria-current]="activeIndex() === i ? 'location' : null"
+            [title]="prompt.fullText || prompt.label"
+            (click)="selectPrompt(prompt)"
+          >
+            <span class="acp-prompt-timeline-entry-index">{{ i + 1 }}</span>
+            <span class="acp-prompt-timeline-entry-label">{{ prompt.label }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </nav>
+}

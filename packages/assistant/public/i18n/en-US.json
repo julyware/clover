@@ -699,6 +699,8 @@
             "image": "Image",
             "download": "Download",
             "scrollToBottom": "Scroll to bottom",
+            "promptTimeline": "Session prompts",
+            "promptLabel": "Prompt {{index}}",
             "tasksCompleted": "Completed {{done}} of {{total}} tasks",
             "questionsCancelled": "Questions cancelled",
             "questionsAnswered": "Questions answered",

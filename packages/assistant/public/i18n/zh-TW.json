@@ -699,6 +699,8 @@
             "image": "圖片",
             "download": "下載",
             "scrollToBottom": "滾動到底部",
+            "promptTimeline": "會話提問時間軸",
+            "promptLabel": "提問 {{index}}",
             "tasksCompleted": "已完成 {{done}}/{{total}} 個任務",
             "questionsCancelled": "問題已取消",
             "questionsAnswered": "問題已回答",
