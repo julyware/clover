@@ -26,7 +26,7 @@ export function buildCollabAgentCard(input: CollabCardInput): AgentCard {
     ],
     provider: {
       organization: 'Clover',
-      url: 'https://github.com/zhangcongmr/clover',
+      url: 'https://github.com/julyware/clover',
     },
     version: '1.0.0',
     documentationUrl: '',

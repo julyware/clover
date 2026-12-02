@@ -34,7 +34,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zhangcongmr/clover.git"
+    "url": "git+https://github.com/julyware/clover.git"
   },
   "dependencies": {
     "@a2a-js/sdk": "^1.2.0",

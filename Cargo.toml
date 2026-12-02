@@ -18,7 +18,7 @@ members = ["packages/server-rust", "packages/desktop/src-tauri"]
 version = "3.0.0"
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/zhangcongmr/clover"
+repository = "https://github.com/julyware/clover"
 
 [workspace.dependencies]
 clover-server = { path = "packages/server-rust" }
