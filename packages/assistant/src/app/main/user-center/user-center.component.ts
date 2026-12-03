@@ -4,6 +4,7 @@ import { CoreService } from '../../core.service';
 import { NotificationService } from '../../shared/notification/notification.service';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../shared/i18n/translation.service';
+import { CLOVER_EXTERNAL_BASE_URL } from '../../shared/clover-urls';
 
 interface DashboardCategory {
   id: string;
@@ -35,8 +36,6 @@ export class UserCenterComponent {
 
   selectedCategory = signal<string>('profile');
 
-  private readonly avatarBaseUrl = 'https://192.168.153.1';
-
   get userAvatarUrl(): string {
     const avatar = this.coreService.userData?.avatar;
     if (!avatar) {
@@ -46,7 +45,7 @@ export class UserCenterComponent {
     if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(avatar) || avatar.startsWith('data:')) {
       return avatar;
     }
-    return `${this.avatarBaseUrl}${avatar.startsWith('/') ? '' : '/'}${avatar}`;
+    return `${CLOVER_EXTERNAL_BASE_URL}${avatar.startsWith('/') ? '' : '/'}${avatar}`;
   }
 
   get serverCount(): number {
