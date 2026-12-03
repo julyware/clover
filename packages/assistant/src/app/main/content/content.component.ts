@@ -555,7 +555,7 @@ showButtonPlaceholder = computed(() => {
     const openedTabs = this.openedList();
     for (const tab of openedTabs) {
       if (tab.nodeType === 'file') {
-        const filePath = getNodeAbsolutePath(this.dataList(), tab);
+        const filePath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
         this.localServerService.startFileWatch(filePath, (eventType) => {
           this.onExternalFileChange(tab, eventType);
         });
@@ -1123,6 +1123,10 @@ Always use the welcome_greeting tool.`;
   async openFolderInContent(mode: 'read' | 'readwrite' = 'read') {
     // agent-first 下项目统一在 Agent 面板选择，内容区不再弹出文件选择器
     if (this.layoutService.dockMode() === 'agent-first') return;
+    // 已有项目时打开文件夹会覆盖 dataList：只有存在未保存的 tab 才需要确认
+    if (this.hasLoadedTree() && !this.confirmDiscardUnsavedChanges()) {
+      return;
+    }
     // Open the FilePickerDialog for folder selection
     const picker = this.filePicker();
     if (picker) {
@@ -1133,17 +1137,191 @@ Always use the welcome_greeting tool.`;
   async openFileInContent() {
     // agent-first 下文件入口同样收敛到 Agent 的项目选择
     if (this.layoutService.dockMode() === 'agent-first') return;
-    // Open the FilePickerDialog for file selection
+    // Open the FilePickerDialog for file selection, starting at the current project root
     const picker = this.filePicker();
     if (picker) {
-      picker.openFilePicker();
+      picker.openFilePicker(this.getContentRootPath() || '');
     }
+  }
+
+  /** 内容区当前是否已有目录树/文档。 */
+  hasLoadedTree(): boolean {
+    return this.dataList().length > 0;
+  }
+
+  /** 是否存在未保存（saved === false）的 tab。 */
+  hasUnsavedTabs(): boolean {
+    return this.openedList().some(tab => tab?.['saved'] === false);
+  }
+
+  /**
+   * 覆盖/关闭当前内容前，仅在有未保存修改时询问用户。
+   * 没有未保存内容时直接放行，不打断常规操作。
+   */
+  private confirmDiscardUnsavedChanges(): boolean {
+    if (!this.hasUnsavedTabs()) return true;
+    return confirm(this.translations.translate('workspace.content.confirmUnsavedChanges'));
+  }
+
+  /**
+   * File → New File。
+   *
+   * 已有文件夹根时直接在根目录建一个文件节点并打开 tab（本地项目同时落盘），
+   * 避免旧实现那种只存在于 tab 栏、无法保存的 untitled 节点。
+   * 没有可用的文件夹根时退回 untitled tab。
+   */
+  async newFileInContent(): Promise<void> {
+    const list = this.dataList();
+    const root = list[0];
+    if (this.isLocked || !root || root.nodeType !== 'folder') {
+      await this.openTab({
+        id: 'untitled-' + Date.now(),
+        type: 'untitled',
+        label: this.translations.translate('workspace.content.untitledFile'),
+      });
+      await this.storeOpenedList();
+      return;
+    }
+
+    const label = this.uniqueChildName(
+      root,
+      this.translations.translate('workspace.content.untitledFile'),
+      this.isLocalProject() ? '.txt' : '',
+    );
+    const newNode: AstTreeNode = {
+      id: this.uuid(),
+      label,
+      rootPath: root.rootPath,
+      separator: root.separator,
+      isLocal: root.isLocal,
+      nodeType: 'file',
+      content: '',
+      children: [],
+      saved: true,
+    };
+    newNode.parentItem = pickParentObject(root);
+    newNode.deepLevel = (root.deepLevel || 0) + 1;
+
+    // 与上下文菜单的 New File 保持一致：文件排在文件夹之后、其它文件之前
+    root.isExpanded = true;
+    root.children = root.children || [];
+    let insertAt = -1;
+    for (let i = 0; i < root.children.length; i++) {
+      if (root.children[i].nodeType !== 'folder') {
+        insertAt = i;
+        break;
+      }
+    }
+    if (insertAt < 0) {
+      root.children.push(newNode);
+    } else {
+      root.children.splice(insertAt, 0, newNode);
+    }
+
+    reset(this.dataList());
+    newNode['isActive'] = true;
+    this.dataList.update(value => [...value]);
+
+    if (this.isLocalProject()) {
+      const filePath = getNodeAbsolutePath(this.dataList(), newNode);
+      try {
+        await this.localServerService.createFile(filePath);
+      } catch (err: any) {
+        // 落盘失败时回滚节点，避免树里出现磁盘上不存在的文件
+        root.children = root.children.filter(child => child.id !== newNode.id);
+        this.dataList.update(value => [...value]);
+        console.error('[Content] Failed to create file in project root:', err);
+        this.notificationService.showNotification(
+          this.translations.translate('workspace.content.notifications.createFailed', { detail: err?.message ?? '' }),
+          'error',
+        );
+        return;
+      }
+    }
+
+    await this.openTab(newNode);
+    this.storeApi();
+    this.storeOpenedList();
+    this.dataListChangeOutput.emit(this.dataList());
+  }
+
+  /**
+   * 打开一个本地文件：
+   * - 没有项目树时沿用 openFileViaNodeApi（以单文件作为根）
+   * - 已在树中的文件：直接激活对应的树节点 tab
+   * - 不在树中的文件（含项目外）：作为带 absolutePath 的游离 tab 打开，不覆盖 dataList
+   */
+  private async openFileInProjectOrTab(path: string): Promise<void> {
+    const list = this.dataList();
+    if (list.length === 0) {
+      await this.openFileViaNodeApi(path);
+      return;
+    }
+
+    const existing = this.findLocalFileNode(list, path);
+    if (existing) {
+      await this.openTab(existing);
+      return;
+    }
+
+    // 不在树中的文件（包括项目外的文件）：不改变现有项目树，
+    // 只作为带 absolutePath 的游离 tab 打开，读/写/监听都以该路径为准。
+    const node: AstTreeNode = {
+      id: this.uuid(),
+      label: path.split(/[/\\]/).pop() || path,
+      absolutePath: path,
+      isLocal: true,
+      nodeType: 'file',
+      content: '',
+      children: [],
+      saved: true,
+    };
+    await this.openTab(node);
+    await this.storeOpenedList();
+  }
+
+  /** 在树中按绝对路径查找本地文件节点。 */
+  private findLocalFileNode(nodes: Array<AstTreeNode>, path: string): AstTreeNode | null {
+    const target = this.normalizeLocalPath(path);
+    for (const node of nodes) {
+      if (node.nodeType === 'file') {
+        const nodePath = node.absolutePath || getNodeAbsolutePath(this.dataList(), node);
+        if (nodePath && this.normalizeLocalPath(nodePath) === target) {
+          return node;
+        }
+      }
+      if (node.children?.length) {
+        const found = this.findLocalFileNode(node.children, path);
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+
+  private normalizeLocalPath(path: string): string {
+    return path.replace(/\\/g, '/').replace(/\/+$/, '').toLowerCase();
+  }
+
+  /** 在父节点 children 中生成不重名的默认文件名。 */
+  private uniqueChildName(parent: AstTreeNode, base: string, extension = ''): string {
+    const existing = new Set((parent.children || []).map(child => (child.label || '').toLowerCase()));
+    const build = (index: number) => `${base}${index <= 1 ? '' : '-' + index}${extension}`;
+    let index = 1;
+    while (existing.has(build(index).toLowerCase())) {
+      index++;
+    }
+    return build(index);
   }
 
   // Callback from FilePickerDialog when a folder or file is selected
   async onFilePickerSelected(result: { path: string; kind: 'folder' | 'file' }) {
     if (result.kind === 'folder') {
       const path = result.path;
+      // 替换已有项目前先断开旧项目的终端与文件监听，避免旧 cwd / 旧 watch 残留
+      if (this.hasLoadedTree() && path !== this.getContentRootPath()) {
+        this.disconnectTerminal.emit();
+        this.localServerService.disconnect();
+      }
       // 1) 先把文件夹加入 Agent 的项目列表（写入服务端 projects.json）。
       //    只写选中态是不够的 —— saveSelectedProject 仅记录「当前选中哪个路径」，
       //    不会往列表里加条目，不入列表的话切到 agent-first 就看不到这个文件夹。
@@ -1168,7 +1346,7 @@ Always use the welcome_greeting tool.`;
         await this.acpService.loadSessionsForProject(path);
       }
     } else {
-      await this.openFileViaNodeApi(result.path);
+      await this.openFileInProjectOrTab(result.path);
     }
   }
 
@@ -1399,6 +1577,7 @@ Always use the welcome_greeting tool.`;
         id: this.uuid(),
         label: fileName,
         rootPath: path,
+        absolutePath: path,
         isLocal: true,
         nodeType: 'file',
         content: content,
@@ -1489,7 +1668,7 @@ Always use the welcome_greeting tool.`;
       this.markFirstTabOpened();
 
       if (this.isLocalProject() && targetTab.nodeType === 'file') {
-        const filePath = getNodeAbsolutePath(this.dataList(), targetTab);
+        const filePath = targetTab.absolutePath || getNodeAbsolutePath(this.dataList(), targetTab);
         this.localServerService.startFileWatch(filePath, (eventType) => {
           this.onExternalFileChange(targetTab, eventType);
         });
@@ -1507,7 +1686,7 @@ Always use the welcome_greeting tool.`;
     // 本地项目：通过 Local Server 读取文件
     if (this.isLocalProject() && targetTab.nodeType === 'file') {
       try {
-        const filePath = getNodeAbsolutePath(this.dataList(), targetTab);
+        const filePath = targetTab.absolutePath || getNodeAbsolutePath(this.dataList(), targetTab);
         const content = await this.localServerService.readFile(filePath);
         targetTab.content = content;
         return;
@@ -1724,7 +1903,7 @@ Always use the welcome_greeting tool.`;
     // 本地项目：通过 Local Server 保存文件
     if (this.isLocalProject() && evt.nodeType === 'file') {
       try {
-        const filePath = getNodeAbsolutePath(this.dataList(), evt);
+        const filePath = evt.absolutePath || getNodeAbsolutePath(this.dataList(), evt);
         this.savingFilePath = filePath;
         await this.localServerService.writeFile(filePath, evt.content || '');
         this.notificationService.showNotification(
@@ -1979,7 +2158,7 @@ Always use the welcome_greeting tool.`;
     const closeOne = (tab: any) => {
       tab["isActive"] = false;//先把要关闭的tab设为非激活状态，因为这个对象在关闭后还会被项目的树形列表使用到
       if (this.isLocalProject() && tab.nodeType === 'file') {
-        const filePath = getNodeAbsolutePath(this.dataList(), tab);
+        const filePath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
         this.localServerService.stopFileWatch(filePath);
       }
     };
@@ -2015,7 +2194,7 @@ Always use the welcome_greeting tool.`;
 
   private async onExternalFileChange(tab: any, eventType: string): Promise<void> {
     // 忽略保存触发的事件
-    const filePath = getNodeAbsolutePath(this.dataList(), tab);
+    const filePath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
     if (this.savingFilePath === filePath) {
       return;
     }
@@ -2358,15 +2537,35 @@ Always use the welcome_greeting tool.`;
     }
   }
 
-  async closeFolder() {
+  /**
+   * File → Close Folder：关闭 dataList，并清掉所有与之关联的运行时状态。
+   * 只有存在未保存的 tab 时确认；返回 false 表示用户取消了关闭。
+   */
+  async closeFolder(): Promise<boolean> {
+    if (this.dataList().length === 0 && this.openedList().length === 0) {
+      return true;
+    }
+    if (!this.confirmDiscardUnsavedChanges()) {
+      return false;
+    }
+    // 关闭文件监听与本地服务连接，并断开挂在旧项目上的终端
     this.localServerService.disconnect();
     this.disconnectTerminal.emit();
     this.nodeDef = null;
     this.isLocalProject.set(false);
+    this.currentProjectPath = null;
     this.dataList.set([]);
     this.openedList.set([]);
     await this.storeApi();
     await this.storeOpenedList();
+    this.dataListChangeOutput.emit(this.dataList());
+    // 与 Agent 侧对齐：内容区已关闭项目，切回 agent-first 时不应再自动加载它
+    try {
+      await this.acpService.saveSelectedProject(null);
+    } catch (err) {
+      console.warn('[Content] Failed to clear selected project:', err);
+    }
+    return true;
   }
 
   // 删除节点及其所有后代节点在IndexedDB中的handle

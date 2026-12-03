@@ -55,6 +55,12 @@ export interface AstTreeNode {
     isLocal?: boolean;
     rootPath?: string;  // Absolute path root for local projects
     /**
+     * Absolute path of a single local file node that is not attached to a
+     * project tree (e.g. a file opened from outside the current folder).
+     * Path-based operations prefer this over computing the path from the tree.
+     */
+    absolutePath?: string;
+    /**
      * Separator used by `rootPath`, reported by the file server ("\\" on Windows).
      * When absent, callers fall back to inferring it from the path shape.
      */

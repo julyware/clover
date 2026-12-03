@@ -1078,38 +1078,28 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     }
   }
 
-  onMenuAction(action: string) {
+  async onMenuAction(action: string) {
     this.isMenuOpen = false;
     this.fileSubmenuRef?.resetState();
     this.viewSubmenuRef?.resetState();
     switch (action) {
-      case 'new-file': {
-        const contentComp = this.contentComp();
-        if (contentComp) {
-          contentComp.openTab({
-            id: 'untitled-' + Date.now(),
-            type: 'untitled',
-            label: 'Untitled'
-          });
-          contentComp.storeOpenedList();
-        }
+      case 'new-file':
+        await this.contentComp()?.newFileInContent();
         break;
-      }
       case 'open-file':
-        this.toggleDisplayViewId(1);
+        await this.contentComp()?.openFileInContent();
         break;
       case 'open-folder':
-        this.contentComp()?.openFolderInContent('readwrite');
+        await this.contentComp()?.openFolderInContent('readwrite');
         break;
-      case 'close-folder':
-        this.contentComp()?.closeFolder();
-        if (this.acpService.sessionState().isConnected) {
+      case 'close-folder': {
+        const closed = await this.contentComp()?.closeFolder();
+        if (closed !== false && this.acpService.sessionState().isConnected) {
           this.acpService.disconnect();
         }
         break;
-      case 'import-api':
-        this.toggleDisplayViewId(1);
-        break;
+      }
+      // 'import-api' is intentionally not handled: its menu item is commented out.
       case 'search':
         this.toggleDisplayViewId(2);
         break;

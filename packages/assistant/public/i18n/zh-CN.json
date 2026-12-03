@@ -396,6 +396,7 @@
             "newTab": "新建标签页",
             "noTabsOpen": "没有打开的标签页",
             "untitledFile": "未命名",
+            "confirmUnsavedChanges": "有未保存的修改，确定要放弃这些修改吗？",
             "binaryFileNotLoaded": "二进制文件 - 未加载内容",
             "confirmDeleteProject": "确定要删除此项目吗？此操作无法撤销。",
             "notifications": {
