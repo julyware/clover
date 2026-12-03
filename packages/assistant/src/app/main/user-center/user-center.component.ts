@@ -35,6 +35,20 @@ export class UserCenterComponent {
 
   selectedCategory = signal<string>('profile');
 
+  private readonly avatarBaseUrl = 'https://192.168.153.1';
+
+  get userAvatarUrl(): string {
+    const avatar = this.coreService.userData?.avatar;
+    if (!avatar) {
+      return '/assets/default-avatar.png';
+    }
+    // Keep absolute or inline avatars untouched, prefix relative paths only.
+    if (/^(?:[a-z][a-z0-9+.-]*:)?\/\//i.test(avatar) || avatar.startsWith('data:')) {
+      return avatar;
+    }
+    return `${this.avatarBaseUrl}${avatar.startsWith('/') ? '' : '/'}${avatar}`;
+  }
+
   get serverCount(): number {
     return this.coreService.serverList?.length || 0;
   }

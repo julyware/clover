@@ -188,11 +188,11 @@
             <span>{{ 'app.menu.settings' | translate: translationRevision }}</span>
           </div>
           <!-- Home -->
-          <div class="app-menu-item">
+          <div class="app-menu-item" (click)="onOpenHome($event)">
             <svg class="icon" width="16" height="16">
             <use href="#icon-home"></use>
             </svg>
-            <a [href]="coreService.isAuthenticated() ? '/home' : '/official-site'" target="_blank">{{ 'app.menu.home' | translate: translationRevision }}</a>
+            <a [href]="homeUrl()" target="_blank" rel="noopener noreferrer">{{ 'app.menu.home' | translate: translationRevision }}</a>
           </div>
           <div class="app-menu-separator"></div>
 

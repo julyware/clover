@@ -193,13 +193,20 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   /** GitHub 仓库：About 与检查更新共用同一个数据源，避免版本号写死。 */
   private static readonly RELEASES_LATEST_URL =
-    'https://api.github.com/repos/zhangcongmr/clover/releases/latest';
+    'https://api.github.com/repos/julyware/clover/releases/latest';
   private static readonly RELEASES_PAGE_URL =
     'https://github.com/julyware/clover/releases/latest';
   /** 反馈入口：GitHub 新建 issue 页面。 */
   private static readonly FEEDBACK_URL =
     'https://github.com/julyware/clover/issues/new';
   private static readonly SIGN_IN_URL = 'https://192.168.153.1/signin/';
+  /** Deployment base URL for the website entry points (home page / official site). */
+  private static readonly SITE_BASE_URL = 'https://192.168.153.1';
+
+  /** Home menu link: signed-in users go to /home, guests to /official-site, both on the deployment site. */
+  protected readonly homeUrl = computed(() =>
+    `${AppComponent.SITE_BASE_URL}${this.coreService.isAuthenticated() ? '/profile' : '/official-site'}`,
+  );
 
   /** 检查更新状态：idle / checking / upToDate / available / error。 */
   updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
@@ -1512,6 +1519,20 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   closeAbout(): void {
     this.showAbout.set(false);
+  }
+
+  /**
+   * Open the home page outside the app.
+   *
+   * The desktop webview ignores `target="_blank"`, so the default anchor
+   * navigation does nothing there. Route through openExternalUrl in both
+   * shells: the opener plugin hands off to the system browser on desktop,
+   * window.open opens a tab in a plain browser.
+   */
+  protected onOpenHome(event: MouseEvent): void {
+    event.preventDefault();
+    this.isMenuOpen = false;
+    void this.openExternalUrl(this.homeUrl());
   }
 
   /** Open the GitHub new-issue page so users can share feedback. */
