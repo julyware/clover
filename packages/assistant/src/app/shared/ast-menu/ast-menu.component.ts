@@ -1,4 +1,5 @@
-import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, effect, input, model } from '@angular/core';
+import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, contentChildren, effect, input, model } from '@angular/core';
+import { AstSubmenuComponent } from './ast-submenu.component';
 
 @Component({
   selector: 'div[ast-menu]',
@@ -32,6 +33,9 @@ export class AstMenuComponent implements OnInit, OnDestroy {
   get width(): number {
     return this.menuWidth() ?? 240;
   }
+
+  /** 菜单内投影的二级菜单，菜单收起时统一复位，避免下次打开沿用旧的展开状态/坐标。 */
+  private readonly submenus = contentChildren(AstSubmenuComponent, { descendants: true });
 
   documentClickHandler = (e: any) => {
     if (this.isOpen()) {
@@ -80,6 +84,7 @@ export class AstMenuComponent implements OnInit, OnDestroy {
         this.positionStyle = 'position:fixed;' + horizontalComputed + 'px;' + verticalComputed + 'px;';
         this.display = 'block';
       } else {
+        this.closeSubmenus();
         this.positionStyle = this.positionStyle.replace(/position:fixed/g, 'position:static').replace(/(block|flex|flex-inline)/g, 'none');
         this.display = 'none';
       }
@@ -97,8 +102,15 @@ export class AstMenuComponent implements OnInit, OnDestroy {
   }
 
   closeMenu() {
+    this.closeSubmenus();
     this.display = 'none';
     this.isOpen.set(false);
+  }
+
+  private closeSubmenus(): void {
+    for (const submenu of this.submenus()) {
+      submenu.resetState();
+    }
   }
 
   private getHorizontalComputed(menuInitiator: DOMRect) {
