@@ -24,6 +24,12 @@
     }
   </div>
 
+  <!-- 标题栏与其它面板一致：只压在右侧内容列上，左侧栏从窗口顶端铺满，
+       否则侧栏顶部会出现一条空白（窗口拖拽区）。设置页覆盖整个窗口，窗口按钮只能由本段提供。 -->
+  <div class="settings-main">
+    @if (!hasNativeTitleBar()) {
+      <app-titlebar [showControls]="true"></app-titlebar>
+    }
   <div class="settings-content">
     @if (activeCategoryId() === 'general') {
       <div class="settings-section custom-scroll">
@@ -493,6 +499,7 @@
 
       </div>
     }
+  </div>
   </div>
 </div>
 

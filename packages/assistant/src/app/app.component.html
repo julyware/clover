@@ -359,9 +359,9 @@
 </div>
 
 @if(currentDisplayViewId == 5) {
-  <app-settings class="app-overlay-view" [previousViewId]="previousViewId" (goBack)="onGoBack($event)" (generateCustomTheme)="onGenerateCustomTheme()"></app-settings>
+  <app-settings class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)" (generateCustomTheme)="onGenerateCustomTheme()"></app-settings>
 } @else if(currentDisplayViewId == 6) {
-  <div user-center class="app-overlay-view" [previousViewId]="previousViewId" (goBack)="onGoBack($event)"></div>
+  <div user-center class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)"></div>
 }
 
 <app-notification></app-notification>
