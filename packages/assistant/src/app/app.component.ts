@@ -3,6 +3,7 @@ import { AfterViewInit, Component, ElementRef, Injector, OnDestroy, OnInit, Writ
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Integer, Sequence, Utf8String } from 'asn1js';
 import { ConfigService, CoreService } from './core.service';
+import { DesktopAuthService } from './desktop-auth.service';
 import { AstTabComponent } from './shared/ast-tab/ast-tab.component';
 import { AstTabGroupComponent } from './shared/ast-tab/ast-tab-group/ast-tab-group.component';
 import { ContentComponent } from './main/content/content.component';
@@ -83,6 +84,7 @@ interface DockItem {
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);
+  private readonly desktopAuth = inject(DesktopAuthService);
   protected themeService = inject(ThemeService);
   private themeLibrary = inject(ThemeLibraryService);
   protected notificationService = inject(NotificationService);
@@ -113,6 +115,8 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   private hostEl = inject(ElementRef<HTMLElement>);
   private resizeObserver?: ResizeObserver;
+  private desktopAuthRefreshTimer?: number;
+  private authRefreshOnFocus?: () => void;
 
   /** 当前 dock 布局的参数集（dockItems 是静态表，这里只随 dockMode 变化） */
   private readonly activeDockItem = computed(
@@ -195,6 +199,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   /** 反馈入口：GitHub 新建 issue 页面。 */
   private static readonly FEEDBACK_URL =
     'https://github.com/julyware/clover/issues/new';
+  private static readonly SIGN_IN_URL = 'https://192.168.153.1/signin/';
 
   /** 检查更新状态：idle / checking / upToDate / available / error。 */
   updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
@@ -320,9 +325,20 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
 
       try {
+        if (this.isDesktopShell()) {
+          const user = await this.desktopAuth.refreshProfile();
+          this.coreService.userData = user ?? undefined;
+          this.coreService.isAuthenticated.set(!!user);
+          return;
+        }
+
         const response = await fetch(`${this.localServer.getBaseUrl()}/api/auth/profile`, {
           credentials: 'include', // 携带 Cookie
         });
+        if (!response.ok) {
+          this.coreService.isAuthenticated.set(false);
+          return;
+        }
         this.coreService.userData = await response.json();
         this.coreService.isAuthenticated.set(true);
       } catch (err) {
@@ -333,7 +349,21 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
     };
 
-    fetchProfile();
+    this.authRefreshOnFocus = () => {
+      if (document.visibilityState === 'visible') {
+        void fetchProfile();
+      }
+    };
+    if (typeof window !== 'undefined') {
+      window.addEventListener('focus', this.authRefreshOnFocus);
+      document.addEventListener('visibilitychange', this.authRefreshOnFocus);
+      if (this.isDesktopShell()) {
+        this.desktopAuthRefreshTimer = window.setInterval(() => {
+          void fetchProfile();
+        }, 5 * 60 * 1000);
+      }
+    }
+    void fetchProfile();
 
     // in extension scene
     if (typeof chrome !== 'undefined' && chrome.storage) {
@@ -489,6 +519,15 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   }
 
   ngOnDestroy(): void {
+    if (this.desktopAuthRefreshTimer !== undefined) {
+      window.clearInterval(this.desktopAuthRefreshTimer);
+      this.desktopAuthRefreshTimer = undefined;
+    }
+    if (typeof window !== 'undefined' && this.authRefreshOnFocus) {
+      window.removeEventListener('focus', this.authRefreshOnFocus);
+      document.removeEventListener('visibilitychange', this.authRefreshOnFocus);
+      this.authRefreshOnFocus = undefined;
+    }
     if (this.resizeObserver) {
       this.resizeObserver.disconnect();
       this.resizeObserver = undefined;
@@ -1113,7 +1152,11 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         this.toggleDisplayViewId(6);
         break;
       case 'sign-in':
-        this.redirectToLogin('/assistant');
+        if (this.isDesktopShell()) {
+          void this.beginDesktopSignIn();
+        } else {
+          void this.openExternalUrl(AppComponent.SIGN_IN_URL);
+        }
         break;
       case 'sign-out':
         this.handleSignOut();
@@ -1163,22 +1206,26 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     this.blurSwitch = true;
   }
 
-  redirectToLogin(targetUrl?: string) {
-    // 默认保存当前页面路径（去掉域名）
-    const from = targetUrl || window.location.pathname + window.location.search;
-
-    // 存入 sessionStorage（关闭标签页失效，比 localStorage 更安全）
-    sessionStorage.setItem('redirect_after_login', from);
-
-    // 跳转到登录页
-    window.location.href = '/signin';
-  }
-
   async handleSignOut() {
-    // Clear any stored user data
-    localStorage.clear();
-    sessionStorage.clear();
     this.closeMenu();
+    if (this.isDesktopShell()) {
+      try {
+        await this.desktopAuth.signOut();
+      } catch (error) {
+        console.error('Desktop logout failed:', error);
+        this.coreService.showNotification(
+          error instanceof Error ? error.message : 'Desktop logout failed',
+          'warning',
+        );
+      } finally {
+        this.coreService.userData = undefined;
+        this.coreService.isAuthenticated.set(false);
+        await this.openExternalUrl(`${AppComponent.SIGN_IN_URL}?desktop_logout=1`);
+      }
+      return;
+    }
+
+    sessionStorage.removeItem('redirect_after_login');
     try {
       await fetch(`${this.localServer.getBaseUrl()}/api/auth/logout`, {
         method: 'POST',
@@ -1497,6 +1544,21 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
     }
     window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  private async beginDesktopSignIn(): Promise<void> {
+    try {
+      const user = await this.desktopAuth.beginSignIn(url => this.openExternalUrl(url));
+      this.coreService.userData = user;
+      this.coreService.isAuthenticated.set(true);
+      this.coreService.showNotification('Signed in to Clover', 'success');
+    } catch (error) {
+      console.error('Desktop sign-in failed:', error);
+      this.coreService.showNotification(
+        error instanceof Error ? error.message : 'Desktop sign-in failed',
+        'error',
+      );
+    }
   }
 
   /**

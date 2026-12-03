@@ -14,6 +14,8 @@ use tauri::{
 
 /// Label of the main window declared in `tauri.conf.json`.
 const MAIN_WINDOW_LABEL: &str = "main";
+const DESKTOP_AUTH_API: &str = "https://192.168.153.1/api/auth/desktop";
+const DESKTOP_KEYRING_SERVICE: &str = "com.julyware.clover";
 
 /// Desktop-only state file inside `~/.clover`: the last window size/position.
 const WINDOW_STATE_FILE: &str = "desktop-window.json";
@@ -279,6 +281,246 @@ fn server_info(info: tauri::State<'_, ServerInfo>) -> ServerInfo {
     info.inner().clone()
 }
 
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopTokenPair {
+    access_token: String,
+    refresh_token: String,
+    expires_in: u64,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopAuthProfile {
+    id: String,
+    username: String,
+    email: String,
+    avatar: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopAuthSession {
+    access_token: String,
+    expires_in: u64,
+    profile: DesktopAuthProfile,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopExchangeRequest<'a> {
+    device_code: &'a str,
+    code_verifier: &'a str,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopRefreshRequest<'a> {
+    refresh_token: &'a str,
+    request_id: &'a str,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+struct DesktopLogoutRequest<'a> {
+    refresh_token: &'a str,
+    access_token: Option<&'a str>,
+}
+
+fn desktop_secret_entry(account: &str) -> Result<keyring::Entry, String> {
+    keyring::Entry::new(DESKTOP_KEYRING_SERVICE, account).map_err(|error| error.to_string())
+}
+
+fn read_desktop_secret(account: &str) -> Result<Option<String>, String> {
+    match desktop_secret_entry(account)?.get_password() {
+        Ok(value) => Ok(Some(value)),
+        Err(keyring::Error::NoEntry) => Ok(None),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+fn write_desktop_secret(account: &str, value: &str) -> Result<(), String> {
+    desktop_secret_entry(account)?
+        .set_password(value)
+        .map_err(|error| error.to_string())
+}
+
+fn delete_desktop_secret(account: &str) -> Result<(), String> {
+    match desktop_secret_entry(account)?.delete_credential() {
+        Ok(()) | Err(keyring::Error::NoEntry) => Ok(()),
+        Err(error) => Err(error.to_string()),
+    }
+}
+
+fn clear_desktop_credentials() -> Result<(), String> {
+    delete_desktop_secret("desktop-refresh-token")?;
+    delete_desktop_secret("desktop-refresh-request-id")?;
+    delete_desktop_secret("desktop-logout-pending")
+}
+
+fn desktop_http_client() -> Result<reqwest::Client, String> {
+    reqwest::Client::builder()
+        .timeout(Duration::from_secs(15))
+        .build()
+        .map_err(|error| error.to_string())
+}
+
+async fn desktop_profile(
+    client: &reqwest::Client,
+    access_token: &str,
+) -> Result<DesktopAuthProfile, String> {
+    client
+        .get("https://192.168.153.1/api/auth/profile")
+        .bearer_auth(access_token)
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| format!("Profile request failed: {error}"))?
+        .json()
+        .await
+        .map_err(|error| format!("Invalid profile response: {error}"))
+}
+
+#[tauri::command]
+async fn exchange_desktop_auth(
+    device_code: String,
+    code_verifier: String,
+) -> Result<DesktopAuthSession, String> {
+    let client = desktop_http_client()?;
+    let pair = client
+        .post(format!("{DESKTOP_AUTH_API}/token"))
+        .json(&DesktopExchangeRequest {
+            device_code: &device_code,
+            code_verifier: &code_verifier,
+        })
+        .send()
+        .await
+        .map_err(|error| error.to_string())?
+        .error_for_status()
+        .map_err(|error| format!("Desktop token exchange failed: {error}"))?
+        .json::<DesktopTokenPair>()
+        .await
+        .map_err(|error| format!("Invalid desktop token response: {error}"))?;
+
+    write_desktop_secret("desktop-refresh-token", &pair.refresh_token)?;
+    delete_desktop_secret("desktop-refresh-request-id")?;
+    delete_desktop_secret("desktop-logout-pending")?;
+    let profile = desktop_profile(&client, &pair.access_token).await?;
+
+    Ok(DesktopAuthSession {
+        access_token: pair.access_token,
+        expires_in: pair.expires_in,
+        profile,
+    })
+}
+
+#[tauri::command]
+async fn restore_desktop_auth() -> Result<Option<DesktopAuthSession>, String> {
+    let client = desktop_http_client()?;
+    let refresh_token = read_desktop_secret("desktop-refresh-token")?;
+    let Some(refresh_token) = refresh_token else {
+        clear_desktop_credentials()?;
+        return Ok(None);
+    };
+
+    if read_desktop_secret("desktop-logout-pending")?.as_deref() == Some("true") {
+        let response = client
+            .post(format!("{DESKTOP_AUTH_API}/logout"))
+            .json(&DesktopLogoutRequest {
+                refresh_token: &refresh_token,
+                access_token: None,
+            })
+            .send()
+            .await
+            .map_err(|error| error.to_string())?;
+        if response.status().is_success()
+            || response.status() == reqwest::StatusCode::UNAUTHORIZED
+            || response.status() == reqwest::StatusCode::BAD_REQUEST
+        {
+            clear_desktop_credentials()?;
+            return Ok(None);
+        }
+        return Err(format!(
+            "Pending desktop logout failed: {}",
+            response.status()
+        ));
+    }
+
+    let request_id = match read_desktop_secret("desktop-refresh-request-id")? {
+        Some(value) => value,
+        None => {
+            let value = uuid::Uuid::new_v4().to_string();
+            write_desktop_secret("desktop-refresh-request-id", &value)?;
+            value
+        }
+    };
+    let response = client
+        .post(format!("{DESKTOP_AUTH_API}/token/refresh"))
+        .json(&DesktopRefreshRequest {
+            refresh_token: &refresh_token,
+            request_id: &request_id,
+        })
+        .send()
+        .await
+        .map_err(|error| error.to_string())?;
+    if response.status() == reqwest::StatusCode::UNAUTHORIZED
+        || response.status() == reqwest::StatusCode::BAD_REQUEST
+    {
+        clear_desktop_credentials()?;
+        return Ok(None);
+    }
+    let pair = response
+        .error_for_status()
+        .map_err(|error| format!("Desktop token refresh failed: {error}"))?
+        .json::<DesktopTokenPair>()
+        .await
+        .map_err(|error| format!("Invalid desktop refresh response: {error}"))?;
+
+    write_desktop_secret("desktop-refresh-token", &pair.refresh_token)?;
+    delete_desktop_secret("desktop-refresh-request-id")?;
+    let profile = desktop_profile(&client, &pair.access_token).await?;
+
+    Ok(Some(DesktopAuthSession {
+        access_token: pair.access_token,
+        expires_in: pair.expires_in,
+        profile,
+    }))
+}
+
+#[tauri::command]
+async fn logout_desktop_auth(access_token: Option<String>) -> Result<bool, String> {
+    let Some(refresh_token) = read_desktop_secret("desktop-refresh-token")? else {
+        clear_desktop_credentials()?;
+        return Ok(true);
+    };
+    write_desktop_secret("desktop-logout-pending", "true")?;
+
+    let response = match desktop_http_client()?
+        .post(format!("{DESKTOP_AUTH_API}/logout"))
+        .json(&DesktopLogoutRequest {
+            refresh_token: &refresh_token,
+            access_token: access_token.as_deref(),
+        })
+        .send()
+        .await
+    {
+        Ok(response) => response,
+        Err(_) => return Ok(false),
+    };
+    if response.status().is_success()
+        || response.status() == reqwest::StatusCode::UNAUTHORIZED
+        || response.status() == reqwest::StatusCode::BAD_REQUEST
+    {
+        clear_desktop_credentials()?;
+        return Ok(true);
+    }
+    if response.status().is_server_error() {
+        return Ok(false);
+    }
+    Err(format!("Desktop logout failed: {}", response.status()))
+}
+
 /// First port the API server tries.
 ///
 /// `CLOVER_PORT` (or `PORT`) wins. In a dev build the webview loads `devUrl`
@@ -394,7 +636,13 @@ fn create_main_window<R: Runtime>(
 pub fn run() {
     let app = tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet, server_info])
+        .invoke_handler(tauri::generate_handler![
+            greet,
+            server_info,
+            exchange_desktop_auth,
+            restore_desktop_auth,
+            logout_desktop_auth
+        ])
         .setup(|app| {
             app.manage(LoggerState(logging::init(ConsoleTarget::Stdout)));
 
@@ -475,7 +723,7 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::{MonitorArea, WindowGeometry, restore_geometry, resolve_preferred_port};
+    use super::{MonitorArea, WindowGeometry, resolve_preferred_port, restore_geometry};
 
     #[test]
     fn skips_the_dev_server_port() {
