@@ -322,43 +322,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     let judeType = this.coreService instanceof CoreService;
     console.log("--++++++----")
 
-    const fetchProfile = async () => {
-      // Skip API call during SSR to avoid SSL certificate issues
-      // The profile will be fetched when the app runs on the browser
-      if (typeof window === 'undefined') {
-        // Running on the server - skip the API call
-        console.log("Skipping profile fetch during SSR");
-        return;
-      }
-
-      try {
-        if (this.isDesktopShell()) {
-          const user = await this.desktopAuth.refreshProfile();
-          this.coreService.userData = user ?? undefined;
-          this.coreService.isAuthenticated.set(!!user);
-          return;
-        }
-
-        const response = await fetch(`${this.localServer.getBaseUrl()}/api/auth/profile`, {
-          credentials: 'include', // 携带 Cookie
-        });
-        if (!response.ok) {
-          this.coreService.isAuthenticated.set(false);
-          return;
-        }
-        this.coreService.userData = await response.json();
-        this.coreService.isAuthenticated.set(true);
-      } catch (err) {
-        this.coreService.isAuthenticated.set(false);
-        console.error('获取用户信息失败:', err);
-        // // 可跳转到登录页
-        // window.location.href = '/signin';
-      }
-    };
-
     this.authRefreshOnFocus = () => {
       if (document.visibilityState === 'visible') {
-        void fetchProfile();
+        void this.refreshAuthState();
       }
     };
     if (typeof window !== 'undefined') {
@@ -366,11 +332,11 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       document.addEventListener('visibilitychange', this.authRefreshOnFocus);
       if (this.isDesktopShell()) {
         this.desktopAuthRefreshTimer = window.setInterval(() => {
-          void fetchProfile();
+          void this.refreshAuthState();
         }, 5 * 60 * 1000);
       }
     }
-    void fetchProfile();
+    void this.refreshAuthState();
 
     // in extension scene
     if (typeof chrome !== 'undefined' && chrome.storage) {
@@ -1111,6 +1077,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     } else {
       this.menuAnchor = (evt.currentTarget as HTMLElement).getBoundingClientRect();
       this.isMenuOpen = true;
+      void this.refreshAuthState();
     }
   }
 
@@ -1227,7 +1194,6 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       } finally {
         this.coreService.userData = undefined;
         this.coreService.isAuthenticated.set(false);
-        await this.openExternalUrl(`${AppComponent.SIGN_IN_URL}?desktop_logout=1`);
       }
       return;
     }
@@ -1565,6 +1531,31 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
     }
     window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  private async refreshAuthState(): Promise<void> {
+    if (typeof window === 'undefined') return;
+
+    try {
+      const user = this.isDesktopShell()
+        ? await this.desktopAuth.refreshProfile()
+        : await this.fetchWebProfile();
+      this.coreService.userData = user ?? undefined;
+      this.coreService.isAuthenticated.set(!!user);
+    } catch (error) {
+      this.coreService.userData = undefined;
+      this.coreService.isAuthenticated.set(false);
+      console.error('Failed to refresh authentication state:', error);
+    }
+  }
+
+  private async fetchWebProfile(): Promise<CoreService['userData']> {
+    const response = await fetch('/api/auth/profile', {
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    if (!response.ok) return undefined;
+    return response.json();
   }
 
   private async beginDesktopSignIn(): Promise<void> {
