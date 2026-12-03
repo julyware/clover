@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { invoke } from '@tauri-apps/api/core';
 import { UserInfo } from './shared/model';
+import { CLOVER_URLS } from './shared/clover-urls';
 
-const AUTH_BASE_URL = 'https://192.168.153.1';
+const AUTH_BASE_URL = CLOVER_URLS.auth;
 const LOGIN_TRANSACTION_TTL_SECONDS = 300;
 
 interface LoginTransaction {

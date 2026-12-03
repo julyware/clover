@@ -39,6 +39,7 @@ import { OverviewComponent } from './main/overview/overview.component';
 import { APP_VERSION } from '../app-version';
 import { TranslatePipe } from './shared/i18n/translate.pipe';
 import { TranslationService } from './shared/i18n/translation.service';
+import { CLOVER_URLS } from './shared/clover-urls';
 
 /** Dock 布局项标识，与模板中 #dockIcon 的 @case 分支一一对应 */
 type DockItemId = DockMode;
@@ -199,13 +200,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   /** 反馈入口：GitHub 新建 issue 页面。 */
   private static readonly FEEDBACK_URL =
     'https://github.com/julyware/clover/issues/new';
-  private static readonly SIGN_IN_URL = 'https://192.168.153.1/signin/';
-  /** Deployment base URL for the website entry points (home page / official site). */
-  private static readonly SITE_BASE_URL = 'https://192.168.153.1';
-
-  /** Home menu link: signed-in users go to /home, guests to /official-site, both on the deployment site. */
+  /** Home menu link: signed-in users go to /profile, guests to /official-site. */
   protected readonly homeUrl = computed(() =>
-    `${AppComponent.SITE_BASE_URL}${this.coreService.isAuthenticated() ? '/profile' : '/official-site'}`,
+    this.coreService.isAuthenticated() ? CLOVER_URLS.profile : CLOVER_URLS.officialSite,
   );
 
   /** 检查更新状态：idle / checking / upToDate / available / error。 */
@@ -1129,13 +1126,14 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         if (this.isDesktopShell()) {
           void this.beginDesktopSignIn();
         } else {
-          void this.openExternalUrl(AppComponent.SIGN_IN_URL);
+          void this.openExternalUrl(CLOVER_URLS.signIn);
         }
         break;
       case 'sign-out':
         this.handleSignOut();
         break;
       case 'help':
+        void this.openExternalUrl(CLOVER_URLS.help);
         break;
       case 'share-feedback':
         this.openFeedbackPage();
