@@ -67,8 +67,18 @@
   fill: currentColor;
 }
 
+/* 右侧内容列：标题栏在上，内容区在剩余高度内滚动；左侧栏因此可以从窗口顶端铺满。 */
+.settings-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
 .settings-content {
   flex: 1;
+  min-height: 0;
   padding: 24px 32px;
   overflow-y: auto;
 }

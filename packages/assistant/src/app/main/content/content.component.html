@@ -290,11 +290,9 @@
     }
 
     <div class="ast-content-right-col">
-      @if (layoutService.dockMode() === 'content-first') {
-        <!-- 标题栏左段：正常情况下只显示标题；当右侧 Agent 面板被收起时，窗口按钮回退到此段显示。 -->
-        @if (!hasNativeTitleBar()) {
-          <app-titlebar [showControls]="!layoutService.agentPanelOpen()"></app-titlebar>
-        }
+      <!-- 标题栏左段：正常情况下只显示标题；当右侧 Agent 面板被收起时，窗口按钮回退到此段显示。 -->
+      @if (!hasNativeTitleBar()) {
+        <app-titlebar [showControls]="!layoutService.agentPanelOpen()"></app-titlebar>
       }
       @if (openedList().length>0) {
         <div ast-tab-group [layoutChangeSignal]="sideOpen()" [addTabEnable]="true" [tabGroupResizeObservable]="true" [tabType]="{'type':'filled'}"

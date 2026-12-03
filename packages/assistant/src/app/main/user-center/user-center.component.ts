@@ -5,6 +5,7 @@ import { NotificationService } from '../../shared/notification/notification.serv
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../shared/i18n/translation.service';
 import { CLOVER_EXTERNAL_BASE_URL } from '../../shared/clover-urls';
+import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
 
 interface DashboardCategory {
   id: string;
@@ -14,7 +15,7 @@ interface DashboardCategory {
 @Component({
   selector: 'div[user-center]',
   standalone: true,
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, TitlebarComponent],
   templateUrl: './user-center.component.html',
   styleUrls: ['./user-center.component.css']
 })
@@ -24,6 +25,8 @@ export class UserCenterComponent {
   private readonly translations = inject(TranslationService);
   protected readonly translationRevisionSignal = this.translations.revision;
 
+  /** Whether the window has a native title bar; false renders the in-app titlebar. */
+  readonly hasNativeTitleBar = input(true);
   readonly previousViewId = input<number>(1);
   readonly goBack = output<number>();
 

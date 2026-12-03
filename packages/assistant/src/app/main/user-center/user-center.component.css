@@ -1,8 +1,7 @@
 :host {
-  display: flex;
-  flex-direction: column;
-  align-self: stretch;
-  overflow-y: auto;
+  display: block;
+  height: 100%;
+  min-height: 0;
 }
 
 .profile-container {
@@ -16,7 +15,8 @@
   width: 200px;
   min-width: 200px;
   border-right: 1px solid var(--vscode-border-color);
-  padding: 24px 0;
+  /* 与设置页侧栏一致：返回按钮紧贴窗口顶部，上方不留空白 */
+  padding: 8px 0;
   overflow-y: auto;
 }
 
@@ -29,6 +29,8 @@
   font-size: var(--vscode-font-size);
   color: var(--vscode-foreground);
   transition: background 0.15s;
+  border-bottom: 1px solid var(--vscode-border-color);
+  margin-bottom: 4px;
 }
 
 .profile-back-btn:hover {
@@ -105,8 +107,18 @@
   color: var(--vscode-primary-foreground);
 }
 
+/* 右侧内容列：标题栏在上，内容区在剩余高度内滚动；左侧栏因此可以从窗口顶端铺满。 */
+.profile-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
 .profile-content {
   flex: 1;
+  min-height: 0;
   padding: 24px 32px;
   overflow-y: auto;
 }

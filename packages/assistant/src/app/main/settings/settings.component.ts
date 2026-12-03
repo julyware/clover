@@ -18,6 +18,7 @@ import {
   AddAgentFromDiskDialogComponent,
   AddDiskAgentRequest,
 } from "../../shared/acp/add-agent-from-disk-dialog.component";
+import { TitlebarComponent } from "../../shared/titlebar/titlebar.component";
 import type { AgentRuntimeStatus, AgentStatusInfo } from "../../shared/acp/acp-sse.service";
 import type { AgentConfig } from "../../shared/acp/acp-agent.types";
 
@@ -47,7 +48,7 @@ function readNumber(raw: string): number {
   templateUrl: './settings.component.html',
   styleUrls: ['./settings.component.css'],
   standalone: true,
-  imports: [FormsModule, ThemePreviewSvgComponent, TranslatePipe, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent],
+  imports: [FormsModule, ThemePreviewSvgComponent, TranslatePipe, AstMenuComponent, AcpRegistryDialogComponent, AddAgentFromDiskDialogComponent, TitlebarComponent],
 })
 export class SettingsComponent {
   private readonly translations = inject(TranslationService);
@@ -61,6 +62,8 @@ export class SettingsComponent {
   protected themeLibrary = inject(ThemeLibraryService);
   private notification = inject(NotificationService);
 
+  /** Whether the window has a native title bar; false renders the in-app titlebar. */
+  readonly hasNativeTitleBar = input(true);
   readonly previousViewId = input<number>(1);
   readonly goBack = output<number>();
   /** Emitted when the user starts a custom (AI generated) theme from Appearance. */
