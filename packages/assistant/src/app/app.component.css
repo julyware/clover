@@ -57,6 +57,12 @@
   flex-shrink: 0;
 }
 
+/* The Home entry is an anchor inside a clickable row: keep it looking like menu text. */
+.app-menu-dropdown .app-menu-item a {
+  color: inherit;
+  text-decoration: none;
+}
+
 .app-menu-dropdown .app-menu-item small {
   opacity: 0.6;
   font-size: 0.85em;

@@ -61,7 +61,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: var(--vscode-background);
+  background: var(--vscode-hover-background);
   margin-bottom: 12px;
 }
 
@@ -74,7 +74,7 @@
 
 .email {
   font-size: 12px;
-  color: var(--vscode-border-color);
+  color: var(--vscode-descriptionForeground);
 }
 
 .profile-nav {
@@ -139,7 +139,7 @@
 
 .detail-label {
   font-size: var(--vscode-font-size);
-  color: var(--vscode-border-color);
+  color: var(--vscode-descriptionForeground);
 }
 
 .detail-value {
@@ -159,9 +159,9 @@
   flex-direction: column;
   gap: 8px;
   padding: 20px;
-  background: var(--vscode-accent-color);
+  background: var(--vscode-surface-background);
   border-radius: var(--vscode-radius-md, 6px);
-  border: 1px solid var(--vscode-border-color);
+  border: 1px solid var(--vscode-dropdown-border, var(--vscode-border-color));
 }
 
 .stat-value {
@@ -172,7 +172,7 @@
 
 .stat-label {
   font-size: 12px;
-  color: var(--vscode-border-color);
+  color: var(--vscode-descriptionForeground);
 }
 
 .placeholder-area {
@@ -198,7 +198,7 @@
 
 .placeholder-desc {
   font-size: 13px;
-  color: var(--vscode-border-color);
+  color: var(--vscode-descriptionForeground);
 }
 
 .status-card {
@@ -253,6 +253,6 @@
 
 .empty-text {
   font-size: var(--vscode-font-size);
-  color: var(--vscode-border-color);
+  color: var(--vscode-descriptionForeground);
   padding: 24px 0;
 }

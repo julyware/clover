@@ -11,7 +11,7 @@
     <div class="profile-header">
       @if (coreService.userData; as user) {
         <img
-          [src]="user.avatar || '/assets/default-avatar.png'"
+          [src]="userAvatarUrl"
           [attr.alt]="'profile.avatarAlt' | translate: translationRevision"
           class="avatar"
         />
