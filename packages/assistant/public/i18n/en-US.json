@@ -396,6 +396,7 @@
             "newTab": "New Tab",
             "noTabsOpen": "No tabs open",
             "untitledFile": "Untitled",
+            "confirmUnsavedChanges": "You have unsaved changes. Discard them and continue?",
             "binaryFileNotLoaded": "Binary file - content not loaded",
             "confirmDeleteProject": "Are you sure you want to delete this project? This action cannot be undone.",
             "notifications": {
