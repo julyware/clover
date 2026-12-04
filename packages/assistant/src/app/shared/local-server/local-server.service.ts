@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import type { SearchOptions, SearchResultPayload } from './search.types';
 
 const PROBE_TIMEOUT_MS = 1500;
 
@@ -264,6 +265,25 @@ export class LocalServerService {
     const data = await res.json();
     if (!data.success) throw new Error(data.message);
     return data.data;
+  }
+
+  /**
+   * Full-text search under a directory.
+   *
+   * The server walks the tree once, skips ignored / binary / oversized files,
+   * and returns matches grouped by file.
+   */
+  async searchFiles(path: string, search: SearchOptions): Promise<SearchResultPayload> {
+    const token = await this.getToken();
+    const base = this.getBaseUrl();
+    const res = await fetch(`${base}/api/local/search`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+      body: JSON.stringify({ path, search })
+    });
+    const data = await res.json();
+    if (!data.success) throw new Error(data.message);
+    return data.data as SearchResultPayload;
   }
 
   async readFile(path: string): Promise<string> {

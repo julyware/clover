@@ -24,6 +24,32 @@ export interface ScanResponse extends LocalFileSuccessResponse {
   data: any; // ScanNode 树
 }
 
+/** POST /api/local/search 请求体 */
+export interface SearchRequest {
+  path: string;
+  search: import('../local/protocol.js').SearchOptions;
+}
+
+/** POST /api/local/search 响应体 */
+export interface SearchResponse extends LocalFileSuccessResponse {
+  data: {
+    files: Array<{
+      path: string;
+      relativePath: string;
+      matches: Array<{
+        line: number;
+        column: number;
+        length: number;
+        text: string;
+        ranges: Array<{ start: number; length: number }>;
+      }>;
+    }>;
+    truncated: boolean;
+    scannedFiles: number;
+    matchCount: number;
+  };
+}
+
 /** POST /api/local/roots 响应体 */
 export interface RootsResponse extends LocalFileSuccessResponse {
   data: {

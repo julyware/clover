@@ -9,13 +9,53 @@ import {
   rename,
   access
 } from 'node:fs/promises';
-import { join, basename, resolve, dirname, sep } from 'node:path';
+import { join, basename, resolve, dirname, relative, sep } from 'node:path';
 import { statSync, watch, type FSWatcher } from 'node:fs';
 import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
-import type { LocalFileRequest, LocalFileResponse } from './protocol.js';
+import type { LocalFileRequest, LocalFileResponse, SearchOptions } from './protocol.js';
 
 const execAsync = promisify(exec);
+
+const DEFAULT_MAX_SEARCH_RESULTS = 2000;
+const DEFAULT_MAX_SEARCH_FILE_SIZE = 2 * 1024 * 1024;
+const BINARY_SNIFF_BYTES = 8192;
+
+/** Directories that are never searched by default (hidden dirs are skipped too). */
+const SEARCH_IGNORED_DIRS = new Set([
+  'node_modules', 'dist', 'build', 'target', 'out', 'coverage', 'logs', 'log',
+  'tmp', 'temp', 'cache', 'bin', 'obj', 'vendor', 'third_party',
+  'jspm_packages', 'bower_components', '__pycache__', 'venv',
+]);
+
+const BINARY_EXTENSIONS = new Set([
+  'exe', 'dll', 'bin', 'dat', 'png', 'jpg', 'jpeg', 'gif', 'webp', 'bmp',
+  'ico', 'pdf', 'zip', '7z', 'rar', 'tar', 'gz', 'bz2', 'xz', 'iso', 'mp3',
+  'mp4', 'mov', 'avi', 'mkv', 'wav', 'flac', 'woff', 'woff2', 'ttf', 'otf',
+  'eot', 'keystore', 'p12', 'jks', 'jar', 'class', 'so', 'dylib', 'wasm',
+  'sqlite', 'db',
+]);
+
+interface SearchLine {
+  line: number;
+  column: number;
+  length: number;
+  text: string;
+  ranges: Array<{ start: number; length: number }>;
+}
+
+interface SearchFile {
+  path: string;
+  relativePath: string;
+  matches: SearchLine[];
+}
+
+interface SearchWalkState {
+  files: SearchFile[];
+  matchCount: number;
+  scannedFiles: number;
+  truncated: boolean;
+}
 
 /** How long a single drive probe may take before the drive is considered absent. */
 const DRIVE_PROBE_TIMEOUT_MS = 1000;
@@ -91,12 +131,138 @@ export class FileService {
         return this.exists(filePath);
       case 'scan':
         return this.scan(filePath, (request as any).depth ?? 1, (request as any).ignore ?? []);
+      case 'search':
+        return this.search(filePath, request.search ?? { query: '' });
       case 'roots':
         return this.roots();
       case 'openInFileExplorer':
         return this.openInFileExplorer(filePath);
       default:
         throw new Error(`Unknown action: ${action}`);
+    }
+  }
+
+  /**
+   * Full-text search under a directory.
+   *
+   * Shared by the HTTP route and the WebSocket file-service protocol.
+   */
+  async search(dirPath: string, options: SearchOptions): Promise<{
+    files: SearchFile[];
+    truncated: boolean;
+    scannedFiles: number;
+    matchCount: number;
+  }> {
+    const query = options.query ?? '';
+    if (!query.trim()) {
+      return { files: [], truncated: false, scannedFiles: 0, matchCount: 0 };
+    }
+
+    const resolved = resolve(dirPath);
+    const stats = await stat(resolved);
+    if (!stats.isDirectory()) {
+      throw new Error("ENOTDIR: not a directory, search '" + resolved + "'");
+    }
+
+    const regex = buildSearchRegex(options);
+    const include = compileGlobs(options.include ?? []);
+    const exclude = compileGlobs(options.exclude ?? []);
+    const maxResults = Math.max(1, options.maxResults ?? DEFAULT_MAX_SEARCH_RESULTS);
+    const maxFileSize = options.maxFileSize ?? DEFAULT_MAX_SEARCH_FILE_SIZE;
+    const state: SearchWalkState = {
+      files: [],
+      matchCount: 0,
+      scannedFiles: 0,
+      truncated: false,
+    };
+
+    await this.walkForSearch(resolved, resolved, regex, include, exclude, maxResults, maxFileSize, state);
+
+    state.files.sort((a, b) => a.relativePath.toLowerCase().localeCompare(b.relativePath.toLowerCase()));
+    return {
+      files: state.files,
+      truncated: state.truncated,
+      scannedFiles: state.scannedFiles,
+      matchCount: state.matchCount,
+    };
+  }
+
+  private async walkForSearch(
+    root: string,
+    dir: string,
+    regex: RegExp,
+    include: RegExp[],
+    exclude: RegExp[],
+    maxResults: number,
+    maxFileSize: number,
+    state: SearchWalkState,
+  ): Promise<void> {
+    if (state.truncated) return;
+
+    let entries;
+    try {
+      entries = await readdir(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    entries.sort((a, b) => a.name.localeCompare(b.name));
+
+    for (const entry of entries) {
+      if (state.truncated) return;
+
+      const name = entry.name;
+      if (name.startsWith('.')) continue;
+      if (entry.isSymbolicLink()) continue;
+
+      const fullPath = join(dir, name);
+
+      if (entry.isDirectory()) {
+        if (!SEARCH_IGNORED_DIRS.has(name)) {
+          await this.walkForSearch(root, fullPath, regex, include, exclude, maxResults, maxFileSize, state);
+        }
+        continue;
+      }
+      if (!entry.isFile()) continue;
+
+      const relativePath = relative(root, fullPath).split(sep).join('/');
+      if (include.length > 0 && !include.some((pattern) => pattern.test(relativePath))) {
+        continue;
+      }
+      if (exclude.some((pattern) => pattern.test(relativePath))) {
+        continue;
+      }
+      if (isBinaryFileName(name)) continue;
+
+      try {
+        const fileStat = await stat(fullPath);
+        if (!fileStat.isFile() || fileStat.size > maxFileSize) continue;
+
+        const buffer = await readFile(fullPath);
+        if (isProbablyBinary(buffer)) continue;
+
+        state.scannedFiles += 1;
+        const remaining = maxResults - state.matchCount;
+        if (remaining <= 0) {
+          state.truncated = true;
+          return;
+        }
+
+        const result = collectLineMatches(buffer.toString('utf8'), regex, remaining);
+        if (result.matches.length > 0) {
+          state.matchCount += result.count;
+          state.files.push({
+            path: fullPath,
+            relativePath,
+            matches: result.matches,
+          });
+        }
+
+        if (result.truncated || state.matchCount >= maxResults) {
+          state.truncated = true;
+        }
+      } catch {
+        // Unreadable file or a file removed mid-walk: skip it.
+      }
     }
   }
 
@@ -359,4 +525,142 @@ export class FileService {
     this.watchers.forEach(w => w.close());
     this.watchers.clear();
   }
+}
+
+// ----------------------------------------------------------------------
+// Workspace search helpers
+// ----------------------------------------------------------------------
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&');
+}
+
+function buildSearchRegex(options: SearchOptions): RegExp {
+  const source = options.regex ? options.query : escapeRegExp(options.query);
+  const pattern = options.wholeWord ? '\\b(?:' + source + ')\\b' : source;
+  try {
+    return new RegExp(pattern, (options.caseSensitive ? '' : 'i') + 'g');
+  } catch (error) {
+    throw new Error('Invalid regular expression: ' + (error instanceof Error ? error.message : String(error)));
+  }
+}
+
+function compileGlobs(patterns: string[]): RegExp[] {
+  return patterns
+    .map((pattern) => pattern.trim())
+    .filter((pattern) => pattern.length > 0)
+    .map((pattern) => {
+      const normalized = pattern.replace(/\\/g, '/');
+      const body = globBody(normalized);
+      const source = normalized.includes('/') ? '^' + body + '$' : '(^|/)' + body + '$';
+      try {
+        return new RegExp(source, process.platform === 'win32' ? 'i' : '');
+      } catch (error) {
+        throw new Error(
+          'Invalid glob pattern "' + pattern + '": ' +
+          (error instanceof Error ? error.message : String(error)),
+        );
+      }
+    });
+}
+
+function globBody(glob: string): string {
+  let out = '';
+  for (let index = 0; index < glob.length; index += 1) {
+    const char = glob[index];
+    if (char === '*') {
+      if (glob[index + 1] === '*') {
+        if (glob[index + 2] === '/') {
+          out += '(?:.*/)?';
+          index += 2;
+        } else {
+          out += '.*';
+          index += 1;
+        }
+      } else {
+        out += '[^/]*';
+      }
+    } else if (char === '?') {
+      out += '[^/]';
+    } else if (char === '[') {
+      let classBody = '[';
+      index += 1;
+      if (glob[index] === '!' || glob[index] === '^') {
+        classBody += '^';
+        index += 1;
+      }
+      if (glob[index] === ']') {
+        classBody += '\\]';
+        index += 1;
+      }
+      while (index < glob.length && glob[index] !== ']') {
+        classBody += glob[index] === '\\' ? '\\\\' : glob[index];
+        index += 1;
+      }
+      classBody += ']';
+      out += classBody;
+    } else if (char === '\\') {
+      index += 1;
+      if (index < glob.length) {
+        out += escapeRegExp(glob[index]);
+      }
+    } else {
+      out += escapeRegExp(char);
+    }
+  }
+  return out;
+}
+
+function collectLineMatches(text: string, regex: RegExp, remaining: number): {
+  matches: SearchLine[];
+  count: number;
+  truncated: boolean;
+} {
+  const matches: SearchLine[] = [];
+  const lines = text.split('\n');
+  let count = 0;
+  let truncated = false;
+
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index].endsWith('\r') ? lines[index].slice(0, -1) : lines[index];
+    const ranges: Array<{ start: number; length: number }> = [];
+
+    regex.lastIndex = 0;
+    for (const found of line.matchAll(regex)) {
+      if (count >= remaining) {
+        truncated = true;
+        break;
+      }
+      ranges.push({ start: found.index ?? 0, length: found[0].length });
+      count += 1;
+    }
+
+    if (ranges.length > 0) {
+      matches.push({
+        line: index + 1,
+        column: ranges[0].start + 1,
+        length: ranges[0].length,
+        text: line,
+        ranges,
+      });
+    }
+
+    if (truncated) break;
+  }
+
+  return { matches, count, truncated };
+}
+
+function isProbablyBinary(buffer: Buffer): boolean {
+  const end = Math.min(buffer.length, BINARY_SNIFF_BYTES);
+  for (let index = 0; index < end; index += 1) {
+    if (buffer[index] === 0) return true;
+  }
+  return false;
+}
+
+function isBinaryFileName(name: string): boolean {
+  const dot = name.lastIndexOf('.');
+  if (dot < 0) return false;
+  return BINARY_EXTENSIONS.has(name.slice(dot + 1).toLowerCase());
 }

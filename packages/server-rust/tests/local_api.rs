@@ -1,4 +1,4 @@
-﻿//! `/api/local/*` + `/ws/*` contract tests.
+//! `/api/local/*` + `/ws/*` contract tests.
 //!
 //! These are the P1 acceptance tests: every file action, the envelope shape,
 //! read-only mode, and both WebSocket endpoints against a real listener.
@@ -393,4 +393,30 @@ fn reference_platform() -> &'static str {
         "macos" => "darwin",
         other => other,
     }
+}
+
+#[tokio::test]
+async fn search_endpoint_returns_grouped_matches() {
+    let server = spawn(false).await;
+    let dir = TestDir::new();
+    std::fs::write(dir.path().join("a.ts"), "const foo = 1;\nlet bar = 2;\n").unwrap();
+    std::fs::write(dir.path().join("b.md"), "foo\n").unwrap();
+
+    let data = server
+        .ok(
+            "search",
+            json!({
+                "path": dir.path().to_string_lossy(),
+                "search": { "query": "foo", "include": ["*.ts"] }
+            }),
+        )
+        .await;
+
+    let files = data["files"].as_array().expect("files");
+    assert_eq!(files.len(), 1);
+    assert_eq!(files[0]["relativePath"], "a.ts");
+    assert_eq!(files[0]["matches"][0]["line"], 1);
+    assert_eq!(files[0]["matches"][0]["column"], 7);
+    assert_eq!(data["matchCount"], 1);
+    assert_eq!(data["truncated"], false);
 }

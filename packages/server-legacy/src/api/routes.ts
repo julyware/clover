@@ -5,6 +5,8 @@ import { createRequireAuth } from './middleware.js';
 import type {
   ScanRequest,
   ScanResponse,
+  SearchRequest,
+  SearchResponse,
   RootsResponse,
   ListDirRequest,
   ListDirResponse,
@@ -75,6 +77,28 @@ export function setupLocalRoutes(app: express.Application, services: LocalServic
     }
     const result = await fileService.handle({ type: 'file-request', action: 'scan', path: dirPath, depth, ignore } as any);
     res.json(result as ScanResponse);
+  });
+
+  // Full-text search under a directory
+  app.post<
+    Record<string, string>,
+    SearchResponse | LocalFileErrorResponse,
+    SearchRequest,
+    any,
+    any
+  >('/api/local/search', requireAuth, async (req, res) => {
+    const { path: dirPath, search } = req.body ?? ({} as SearchRequest);
+    if (!dirPath) {
+      res.status(400).json({ success: false, message: 'path is required' });
+      return;
+    }
+    const result = await fileService.handle({
+      type: 'file-request',
+      action: 'search',
+      path: dirPath,
+      search,
+    });
+    res.json(result as SearchResponse);
   });
 
   // Filesystem roots (Windows drives / POSIX "/")

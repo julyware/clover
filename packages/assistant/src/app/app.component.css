@@ -388,11 +388,18 @@
 
 /* 侧边栏按钮样式 */
 .ProjectFolderBtn:hover,
+.ExplorerBtn:hover,
 .SearchBtn:hover,
 .CommunityManage:hover,
 .CleanUp:hover {
   background-color: var(--vscode-hover-background);
   color: var(--vscode-foreground);
+}
+
+.ExplorerBtn.active,
+.SearchBtn.active {
+  color: var(--vscode-primary-background);
+  background-color: var(--vscode-item-active-background);
 }
 
 .close-btn {

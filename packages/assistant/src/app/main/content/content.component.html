@@ -51,7 +51,7 @@
       <ast-api [apiInfo]="openedTab" (saved)="saveApi($event)"></ast-api>
       }
       @if (openedTab['nodeType']=='file') {
-      <div notebook [data]="openedTab" (saved)="saveText($event)" (contentChanged)="onContentChanged(openedTab)"></div>
+      <div notebook [data]="openedTab" [reveal]="openedTab.reveal" (saved)="saveText($event)" (contentChanged)="onContentChanged(openedTab)"></div>
       }
       @if (openedTab['type']=='api-community') {
       <app-api-explorer [currentDisplayViewId]="4" style="overflow: auto;" (viewOut)="apiSelected($event)"></app-api-explorer>
@@ -185,9 +185,8 @@
       </div>
     }
 
-    @if (sideOpen()) {
-      <div class="left-side-section" [style.width]="'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ')'">
-      @if(currentDisplayViewId==1) {
+    <div *appKeepAlive="sideOpen()" class="left-side-section" [style.width]="'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ')'">
+      @if(layoutService.contentSidebarView() === 'explorer') {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers" data-tauri-drag-region>
             <div data-layer="ProjectName-cnr" class="ProjectnameCnr ast-projectname-cnr">
               <!-- <div data-layer="ProjectName" class="Projectname ast-projectname">ProjectName</div> -->
@@ -274,20 +273,25 @@
             </div>
           </ast-modal>
         <app-add-project (apiInfoSelected)="apiSelected($event)" />
-      } @else if(currentDisplayViewId==2) {
-          <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
-            <div>{{ 'workspace.content.search' | translate: translationRevision }}:</div>
-          </div>
-          <div><input type="text" name="name" autocomplete="off" [(ngModel)]="searchKeyword" [placeholder]="'workspace.content.searchKeywords' | translate: translationRevision"><button (click)="searchText()">{{ 'workspace.content.search' | translate: translationRevision }}</button></div>
-          <div>{{searchResults}}</div>
-      } @else if(currentDisplayViewId==3) {
+      } @else if(layoutService.contentSidebarView() === 'plugins') {
           <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers">
             <div>{{ 'workspace.content.plugins' | translate: translationRevision }}:</div>
           </div>
           <div>{{ 'workspace.content.underDevelopment' | translate: translationRevision }}</div>
       }
-      </div>
-    }
+      <ng-container *appKeepAlive="layoutService.contentSidebarView() === 'search'">
+          <div data-layer="collection-headers" class="CollectionHeaders ast-collection-headers" data-tauri-drag-region>
+          </div>
+          <app-workspace-search
+            [dataList]="dataList()"
+            [isLocal]="isLocalProject()"
+            [openedFiles]="openedList()"
+            [focusToken]="searchFocusToken()"
+            (openResult)="openSearchResult($event)"
+            (close)="closeSearchView()">
+          </app-workspace-search>
+      </ng-container>
+    </div>
 
     <div class="ast-content-right-col">
       <!-- 标题栏左段：正常情况下只显示标题；当右侧 Agent 面板被收起时，窗口按钮回退到此段显示。 -->
@@ -308,7 +312,7 @@
               <ast-api [apiInfo]="openedTab" (saved)="saveApi($event)"></ast-api>
               }
               @if (openedTab['nodeType']=='file') {
-              <div notebook [data]="openedTab" (saved)="saveText($event)" (contentChanged)="onContentChanged(openedTab)"></div>
+              <div notebook [data]="openedTab" [reveal]="openedTab.reveal" (saved)="saveText($event)" (contentChanged)="onContentChanged(openedTab)"></div>
               }
               @if (openedTab['type']=='api-community') {
               <app-api-explorer [currentDisplayViewId]="4" style="overflow: auto;" (viewOut)="apiSelected($event)"></app-api-explorer>

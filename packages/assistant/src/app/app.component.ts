@@ -852,6 +852,16 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     this.contentComp()?.shrinkExplorer();
   }
 
+  /** Activity-bar Explorer entry: show the file tree in the content sidebar. */
+  openContentExplorer(): void {
+    this.contentComp()?.openExplorerView();
+  }
+
+  /** Activity-bar and menu Search entry: show the search view. */
+  openContentSearch(): void {
+    this.contentComp()?.openSearchView();
+  }
+
   /** Agent 面板右上角 overview 图标：翻转 overview 面板 */
   onOverviewToggle(): void {
     this.layoutService.overviewOpen.update(v => !v);
@@ -1101,7 +1111,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
       // 'import-api' is intentionally not handled: its menu item is commented out.
       case 'search':
-        this.toggleDisplayViewId(2);
+        this.openContentSearch();
         break;
       case 'terminal':
         this.toggleTerminal();

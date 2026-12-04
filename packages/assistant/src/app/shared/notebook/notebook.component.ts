@@ -1,5 +1,5 @@
-import { Component, computed, model, OnInit, output, Signal } from "@angular/core";
-import { AstTreeNode } from "../model";
+import { Component, computed, input, model, OnInit, output, Signal } from "@angular/core";
+import { AstTreeNode, EditorReveal } from "../model";
 import { ApiNoteBookComponent } from "./openapi/api-notebook.component";
 import { EditorComponent } from "./editor/editor.component";
 
@@ -14,6 +14,7 @@ import { EditorComponent } from "./editor/editor.component";
 export class NoteBookComponent implements OnInit {
 
     data = model<AstTreeNode>()
+    readonly reveal = input<EditorReveal | null>(null);
     readonly saved = output();
     readonly contentChanged = output<void>();
 
