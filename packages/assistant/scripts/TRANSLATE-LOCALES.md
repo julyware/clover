@@ -133,9 +133,10 @@ so new keys land next to the same neighbours as in the source.
 
 ## Translate every locale in one command
 
-The PowerShell runner walks its locale list in order. By default it aligns each
-locale, translates only the strings that locale is missing, and prints a coverage
-table at the end:
+The PowerShell runner walks every supported locale in order: all 29 locales of
+`SUPPORTED_LOCALES` except the source. By default it aligns each locale,
+translates only the strings that locale is missing, and prints a coverage table
+at the end:
 
 ```powershell
 & .\packages\assistant\scripts\translate-locales.ps1
@@ -158,7 +159,7 @@ at all.
 | `-Mode Incremental` | Default. Align, then translate missing strings only. |
 | `-Mode Reorder` | Align key order only; never contacts the API. |
 | `-Mode Full` | Retranslate every string and overwrite existing values. |
-| `-Locale` | Process these locales instead of the built-in list. |
+| `-Locale` | Process these locales instead of all 29. |
 | `-StartLocale` | Resume at this locale instead of the first one. |
 | `-Source` | Translate from another locale; defaults to `en-US`. |
 | `-DryRun` | Report drift and coverage without writing a file or sending a request. |
@@ -190,6 +191,19 @@ failure. Configure the translation endpoint and credentials in the local
 environment before starting. The script does not read or print credentials. A run
 that leaves a locale with missing or extra strings warns and exits non-zero, which
 makes it usable as a check; `-DryRun` only warns.
+
+Set `CLOVER_LOCALE_DIR` to run the same workflow against another i18n directory,
+for example a sibling repository that keeps one directory per package:
+
+```powershell
+$env:CLOVER_LOCALE_DIR = 'C:\path\to\packages\signin\public\i18n'
+& .\packages\assistant\scripts\translate-locales.ps1 -Mode Full
+```
+
+The default list still covers all 29 supported locales; if the directory holds a
+different set, pass `-Locale` with the locales it actually contains. A missing file
+for a listed locale stops the run, and a file the list does not cover is reported
+as skipped.
 
 ## Manual workflow
 

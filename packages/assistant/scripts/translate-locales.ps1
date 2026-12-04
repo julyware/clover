@@ -1,11 +1,13 @@
 <#
 .SYNOPSIS
-Translates the assistant locale files, in one command, for every target locale.
+Translates the assistant locale files, in one command, for every supported locale.
 
 .DESCRIPTION
 Runs packages/assistant/scripts/translate-locales.mjs for each locale in turn and
 prints a coverage report at the end. A failure stops the run; locales that already
-finished keep their translations, and -StartLocale resumes from there.
+finished keep their translations, and -StartLocale resumes from there. By default
+it covers all 29 supported locales except the source. Point CLOVER_LOCALE_DIR at
+another i18n directory to run the same workflow there.
 
 Modes:
   Incremental  Align the key order with the source locale, translate only the
@@ -13,14 +15,15 @@ Modes:
                cheap everyday mode: a locale that is already complete sends no
                translation request at all.
   Reorder      Align the key order only. Never contacts the translation API.
-  Full         Translate every string and overwrite existing values. Needs as many
-               requests as the whole source locale, so prefer Incremental.
+  Full         Translate every string and overwrite existing values. Use this for
+               a locale whose strings are still the English source text.
 
 .PARAMETER Mode
 Incremental (default), Reorder, or Full.
 
 .PARAMETER Locale
-Restrict the run to these locales. Defaults to the built-in list below.
+Run these locales instead of every supported one. Useful for a single locale, or
+for an i18n directory that does not hold the full set.
 
 .PARAMETER StartLocale
 Resume at this locale instead of the first one in the list.
@@ -89,27 +92,37 @@ else {
   Join-Path $repositoryRoot 'packages\assistant\public\i18n'
 }
 
-# Locales that still receive translations. de-DE, es-ES, es-MX, fr-CA, fr-FR,
-# it-IT, ja-JP, pt-BR, zh-CN, and zh-TW are maintained by hand and are left out on
-# purpose; pass -Locale to include them.
+# Every supported locale except the source, in the order used by
+# packages/assistant/src/app/shared/i18n/locale.util.ts. Restrict a run with
+# -Locale instead of editing this list.
 $defaultLocales = @(
-  'pt-PT',
-  'ko-KR',
   'en-GB',
+  'zh-CN',
+  'zh-TW',
+  'ko-KR',
+  'de-DE',
+  'es-ES',
+  'es-MX',
+  'fr-FR',
+  'fr-CA',
+  'it-IT',
+  'pt-BR',
+  'pt-PT',
+  'ja-JP',
+  'hi-IN',
+  'ar-SA',
   'ru-RU',
   'nl-NL',
   'tr-TR',
   'id-ID',
-  'vi-VN',
   'th-TH',
+  'vi-VN',
   'pl-PL',
   'uk-UA',
   'sv-SE',
   'da-DK',
   'nb-NO',
   'fi-FI',
-  'hi-IN',
-  'ar-SA',
   'he-IL',
   'bn-BD'
 )
@@ -180,6 +193,11 @@ if (-not (Test-Path -LiteralPath $sourcePath -PathType Leaf)) {
 }
 $sourceIds = [System.Collections.Generic.HashSet[string]]::new([string[]](Get-LocaleLeafIds -Path $sourcePath))
 
+$availableLocales = @(Get-ChildItem -LiteralPath $localeDirectory -Filter '*.json' -File |
+  ForEach-Object { $_.BaseName } |
+  Where-Object { $_ -ne $Source } |
+  Sort-Object)
+
 $selected = @($defaultLocales)
 if ($Locale) {
   $selected = @($Locale)
@@ -187,6 +205,19 @@ if ($Locale) {
     if (-not (Test-Path -LiteralPath (Join-Path $localeDirectory "$name.json") -PathType Leaf)) {
       throw "Unknown locale '$name'. No such file: $localeDirectory\$name.json"
     }
+  }
+}
+else {
+  # The default list is a fixed copy of the supported locales. Fail loudly when a
+  # file is missing, and warn when a file exists that the list does not cover, so
+  # a newly added locale is never skipped without a trace.
+  $absent = @($selected | Where-Object { $availableLocales -notcontains $_ })
+  if ($absent.Count -gt 0) {
+    throw "No locale file for: $($absent -join ', '). Directory: $localeDirectory. Add the locales with -Locale if this directory does not hold them."
+  }
+  $uncovered = @($availableLocales | Where-Object { $selected -notcontains $_ })
+  if ($uncovered.Count -gt 0) {
+    Write-Warning "Not covered by the default locale list, so skipped: $($uncovered -join ', '). Pass -Locale to include them."
   }
 }
 if ($selected -contains $Source) {
