@@ -11,10 +11,14 @@ import {
   buildTranslatedDictionary,
   collectStringLeaves,
   countMisorderedKeys,
+  countMissingLeaves,
   detectEol,
   detectIndent,
+  existingTranslations,
   jsonPointer,
   keyOrderOf,
+  mergeKeyOrder,
+  missingAnchors,
   normalizeEndpoint,
   reorderDictionary,
   redactSecrets,
@@ -105,7 +109,7 @@ test('translation validation enforces exact IDs, non-empty values, and protected
   );
 });
 
-test('translation output keeps the source structure and key order', () => {
+test('translation output keeps the target order and inserts new keys in place', () => {
   const source = { first: 'First', nested: { second: 'Second' }, added: 'Added' };
   const target = { nested: { second: 'Deuxième' }, first: 'Premier' };
   const records = collectStringLeaves(source);
@@ -118,10 +122,10 @@ test('translation output keeps the source structure and key order', () => {
   const result = buildTranslatedDictionary(source, target, records, translated);
   assert.deepEqual(result, {
     nested: { second: 'Segundo' },
-    first: 'Primero',
     added: 'Agregado',
+    first: 'Primero',
   });
-  assert.deepEqual(Object.keys(result), ['nested', 'first', 'added']);
+  assert.deepEqual(Object.keys(result), ['nested', 'added', 'first']);
   assert.deepEqual(source, { first: 'First', nested: { second: 'Second' }, added: 'Added' });
 });
 
@@ -188,6 +192,43 @@ test('reorderDictionary aligns key order without adding or dropping keys', () =>
   assert.deepEqual(Object.keys(reordered.app), ['title', 'help']);
   assert.deepEqual(reordered, { app: { title: 'Titre', help: 'Aide' }, tail: 'Queue' });
   assert.deepEqual(target, { app: { help: 'Aide', title: 'Titre' }, tail: 'Queue' });
+});
+
+test('mergeKeyOrder places new keys next to their source neighbours', () => {
+  assert.deepEqual(mergeKeyOrder(['a', 'b', 'c', 'd'], ['a', 'c', 'd']), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(mergeKeyOrder(['a', 'b', 'c'], ['a', 'c']), ['a', 'b', 'c']);
+  assert.deepEqual(mergeKeyOrder(['a', 'b', 'c'], ['b', 'c']), ['a', 'b', 'c']);
+  assert.deepEqual(mergeKeyOrder(['a', 'b', 'c'], []), ['a', 'b', 'c']);
+  assert.deepEqual(mergeKeyOrder(['a', 'x', 'y', 'b'], ['a', 'b']), ['a', 'x', 'y', 'b']);
+  assert.deepEqual(mergeKeyOrder(['a', 'b'], ['b', 'a']), ['b', 'a']);
+});
+
+test('missingAnchors collapses a missing subtree and reports its neighbour', () => {
+  const source = {
+    app: { title: 'Title', hello: 'Hello', help: 'Help' },
+    search: { title: 'Search', placeholder: 'Search files' },
+    tail: 'Tail',
+    extra: 'Extra',
+  };
+  const target = { app: { title: 'Titre', help: 'Aide' }, tail: 'Queue' };
+
+  assert.deepEqual(missingAnchors(source, target), [
+    { id: '/app/hello', after: '/app/title', parent: '/app', subtree: false },
+    { id: '/search', after: '/app', parent: null, subtree: true },
+    { id: '/extra', after: '/tail', parent: null, subtree: false },
+  ]);
+  assert.equal(countMissingLeaves(source, target), 4);
+});
+
+test('existingTranslations skips blanks and broken placeholders', () => {
+  const source = [
+    { id: '/a', path: ['a'], source: 'Hello {{name}}' },
+    { id: '/b', path: ['b'], source: 'Blank' },
+    { id: '/c', path: ['c'], source: 'Broken {{name}}' },
+  ];
+  const target = { a: 'Bonjour {{name}}', b: '   ', c: 'Cassé' };
+
+  assert.deepEqual([...existingTranslations(target, source)], [['/a', 'Bonjour {{name}}']]);
 });
 
 test('key order comparison spots moved keys at any depth', () => {
@@ -301,5 +342,90 @@ test('one-command run translates, validates, and resumes without changing the lo
     if (previousEnvironment.key === undefined) delete process.env.CLOVER_TRANSLATION_API_KEY;
     else process.env.CLOVER_TRANSLATION_API_KEY = previousEnvironment.key;
     fs.rmSync(temporaryDirectory, { recursive: true, force: true });
+  }
+});
+
+test('incremental run translates only the strings the target is missing', async () => {
+  const fixtureDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'clover-i18n-missing-'));
+  const workDirectory = path.join(fixtureDirectory, 'work');
+  fs.writeFileSync(path.join(fixtureDirectory, 'en-US.json'), `${JSON.stringify({
+    app: { title: 'Title', hello: 'Hello {{name}}', help: 'Help', blank: 'Blank' },
+    tail: 'Tail',
+  }, null, 2)}\n`);
+  fs.writeFileSync(path.join(fixtureDirectory, 'xx-XX.json'), `${JSON.stringify({
+    app: { title: 'Titre', help: 'Aide', blank: '  ' },
+    tail: 'Queue',
+  }, null, 2)}\n`);
+
+  const requests = [];
+  const server = createServer(async (request, response) => {
+    let body = '';
+    for await (const chunk of request) {
+      body += chunk;
+    }
+    const payload = JSON.parse(body);
+    const prompt = JSON.parse(payload.messages[1].content);
+    requests.push(prompt.strings.map(({ id, text }) => ({ id, text })));
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.end(JSON.stringify({
+      choices: [{
+        message: {
+          content: JSON.stringify({
+            translations: prompt.strings.map(({ id, text }) => ({
+              id,
+              translation: text.replace('Hello', 'Bonjour').replace('Blank', 'Vide'),
+            })),
+          }),
+        },
+      }],
+    }));
+  });
+
+  const previousDirectory = process.env.CLOVER_LOCALE_DIR;
+  const previousEnvironment = {
+    endpoint: process.env.CLOVER_TRANSLATION_API_URL,
+    model: process.env.CLOVER_TRANSLATION_MODEL,
+    key: process.env.CLOVER_TRANSLATION_API_KEY,
+  };
+
+  try {
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    const address = server.address();
+    process.env.CLOVER_LOCALE_DIR = fixtureDirectory;
+    process.env.CLOVER_TRANSLATION_API_URL = `http://127.0.0.1:${address.port}/v1/chat/completions`;
+    process.env.CLOVER_TRANSLATION_MODEL = 'local-test-model';
+    delete process.env.CLOVER_TRANSLATION_API_KEY;
+
+    await runCli(['run', '--locale', 'xx-XX', '--work-dir', workDirectory, '--missing', '--write']);
+
+    assert.deepEqual(requests, [[
+      { id: '/app/hello', text: 'Hello {{name}}' },
+      { id: '/app/blank', text: 'Blank' },
+    ]]);
+
+    const written = JSON.parse(fs.readFileSync(path.join(fixtureDirectory, 'xx-XX.json'), 'utf8'));
+    assert.deepEqual(written, {
+      app: { title: 'Titre', hello: 'Bonjour {{name}}', help: 'Aide', blank: 'Vide' },
+      tail: 'Queue',
+    });
+    assert.deepEqual(Object.keys(written.app), ['title', 'hello', 'help', 'blank']);
+
+    await runCli(['run', '--locale', 'xx-XX', '--work-dir', workDirectory, '--missing', '--write']);
+    assert.equal(requests.length, 1);
+  } finally {
+    if (server.listening) {
+      server.close();
+      await once(server, 'close');
+    }
+    if (previousDirectory === undefined) delete process.env.CLOVER_LOCALE_DIR;
+    else process.env.CLOVER_LOCALE_DIR = previousDirectory;
+    if (previousEnvironment.endpoint === undefined) delete process.env.CLOVER_TRANSLATION_API_URL;
+    else process.env.CLOVER_TRANSLATION_API_URL = previousEnvironment.endpoint;
+    if (previousEnvironment.model === undefined) delete process.env.CLOVER_TRANSLATION_MODEL;
+    else process.env.CLOVER_TRANSLATION_MODEL = previousEnvironment.model;
+    if (previousEnvironment.key === undefined) delete process.env.CLOVER_TRANSLATION_API_KEY;
+    else process.env.CLOVER_TRANSLATION_API_KEY = previousEnvironment.key;
+    fs.rmSync(fixtureDirectory, { recursive: true, force: true });
   }
 });
