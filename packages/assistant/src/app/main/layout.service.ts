@@ -8,6 +8,9 @@ import { Injectable, signal } from '@angular/core';
  */
 export type DockMode = 'agent-first' | 'content-first';
 
+/** content-first 左栏视图：文件树 / 搜索 / 插件 */
+export type ContentSidebarView = 'explorer' | 'search' | 'plugins';
+
 @Injectable({ providedIn: 'root' })
 export class LayoutService {
   /** 当前 dock 布局模式，唯一真源 */
@@ -29,6 +32,9 @@ export class LayoutService {
     // Toggle the state of the AST content panel. If a value is provided, set it to that value; otherwise, toggle the current state.
     this.astContentPanelOpen.update(v => value !== undefined ? value : !v);
   }
+
+  /** content-first 左栏当前视图，App 活动栏与 Content 面板共用 */
+  readonly contentSidebarView = signal<ContentSidebarView>('explorer');
 
   /** 左侧会话侧边栏是否收起 */
   readonly sidebarCollapsed = signal(false);

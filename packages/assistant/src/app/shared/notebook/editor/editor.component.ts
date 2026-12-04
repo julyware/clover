@@ -14,7 +14,7 @@ import {sql} from "@codemirror/lang-sql"
 import {yaml} from "@codemirror/lang-yaml"
 import { rust } from "@codemirror/lang-rust"
 import { renderMarkdown } from '../../utils/markdown.util';
-import { AstTreeNode } from '../../model';
+import { AstTreeNode, EditorReveal } from '../../model';
 
 @Component({
     selector: 'ast-editor',
@@ -30,10 +30,12 @@ import { AstTreeNode } from '../../model';
 export class EditorComponent implements OnInit, AfterViewInit {
   textEditorView = viewChild<ElementRef<HTMLElement>>('textEditor');
   data = input<AstTreeNode>();
+  readonly reveal = input<EditorReveal | null>(null);
   readonly saved = output<AstTreeNode>();
   readonly contentChanged = output<void>();
 
   private isUpdatingContent = false;
+  private lastRevealNonce = 0;
   private editorView!: EditorView;
   originalNewlineType!: string;
   
@@ -56,11 +58,20 @@ export class EditorComponent implements OnInit, AfterViewInit {
         }
       }
     });
+
+    effect(() => {
+      const reveal = this.reveal();
+      if (!reveal || reveal.nonce === this.lastRevealNonce) return;
+      // The tab may be switching from display:none, so defer the scroll until
+      // the browser has laid the editor out again.
+      setTimeout(() => this.applyPendingReveal(), 0);
+    });
   }
   
   ngAfterViewInit() {
     // 初始化预览内容
     this.getEditorContentAndUpdatePreview()
+    this.applyPendingReveal();
   }
 
   ngOnInit() {
@@ -122,6 +133,28 @@ export class EditorComponent implements OnInit, AfterViewInit {
     // 初始化预览内容
     this.getEditorContentAndUpdatePreview()
     // this.updatePreviewContent();
+  }
+
+  /**
+   * Scrolls to the pending search hit and selects the matched text.
+   * Runs once per reveal nonce, after the tab is laid out.
+   */
+  private applyPendingReveal(): void {
+    const reveal = this.reveal();
+    if (!reveal || !this.editorView || reveal.nonce === this.lastRevealNonce) return;
+
+    this.lastRevealNonce = reveal.nonce;
+    const doc = this.editorView.state.doc;
+    const lineNumber = Math.min(Math.max(1, reveal.line), doc.lines);
+    const line = doc.line(lineNumber);
+    const from = line.from + Math.min(Math.max(0, reveal.column - 1), line.length);
+    const to = Math.min(line.to, from + Math.max(0, reveal.length));
+
+    this.editorView.dispatch({
+      selection: { anchor: from, head: to },
+      effects: EditorView.scrollIntoView(from, { y: 'center' }),
+    });
+    this.editorView.focus();
   }
 
   private getParser() {

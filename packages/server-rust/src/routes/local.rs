@@ -29,6 +29,7 @@ pub fn public_router() -> Router<AppState> {
 pub fn protected_router() -> Router<AppState> {
     Router::new()
         .route("/api/local/scan", file_route("scan"))
+        .route("/api/local/search", file_route("search"))
         .route("/api/local/roots", file_route("roots"))
         .route("/api/local/listDir", file_route("listDir"))
         .route("/api/local/readFile", file_route("readFile"))
@@ -95,6 +96,10 @@ async fn handle_file(state: &AppState, action: &str, body: Value) -> Response {
                 .filter_map(|item| item.as_str().map(str::to_string))
                 .collect()
         }),
+        search: body
+            .get("search")
+            .cloned()
+            .and_then(|value| serde_json::from_value(value).ok()),
         request_id: text("requestId"),
     };
 

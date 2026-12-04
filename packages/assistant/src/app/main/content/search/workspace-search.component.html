@@ -1,0 +1,108 @@
+@let translationRevision = translationRevisionSignal();
+
+<div class="workspace-search" role="search">
+  <div class="search-header">
+    <span class="search-title">{{ 'workspace.content.searchView.title' | translate: translationRevision }}</span>
+    <button type="button" class="search-icon-button" [title]="'workspace.content.searchView.close' | translate: translationRevision"
+      (click)="requestClose()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+
+  @if (!root()) {
+    <div class="search-empty">
+      <p>{{ 'workspace.content.searchView.noFolder' | translate: translationRevision }}</p>
+    </div>
+  } @else {
+    <div class="search-input-row">
+      <svg class="search-input-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input #searchInput class="search-input" type="text" autocomplete="off" spellcheck="false"
+        [ngModel]="query()" (ngModelChange)="onQueryInput($event)" (keydown)="onKeydown($event)"
+        [placeholder]="'workspace.content.searchView.placeholder' | translate: translationRevision"
+        [attr.aria-label]="'workspace.content.searchView.placeholder' | translate: translationRevision" />
+      @if (query()) {
+        <button type="button" class="search-clear"
+          [title]="'workspace.content.searchView.clear' | translate: translationRevision"
+          (click)="clearSearch()">×</button>
+      }
+    </div>
+
+    <div class="search-options">
+      <button type="button" class="search-option" [class.active]="caseSensitive()"
+        [attr.aria-pressed]="caseSensitive()"
+        [title]="'workspace.content.searchView.caseSensitive' | translate: translationRevision"
+        (click)="toggleCaseSensitive()">Aa</button>
+      <button type="button" class="search-option" [class.active]="wholeWord()"
+        [attr.aria-pressed]="wholeWord()"
+        [title]="'workspace.content.searchView.wholeWord' | translate: translationRevision"
+        (click)="toggleWholeWord()">ab</button>
+      <button type="button" class="search-option search-option-mono" [class.active]="useRegex()"
+        [attr.aria-pressed]="useRegex()"
+        [title]="'workspace.content.searchView.regex' | translate: translationRevision"
+        (click)="toggleRegex()">.*</button>
+      <button type="button" class="search-option" [class.active]="showFilters()"
+        [attr.aria-pressed]="showFilters()"
+        [title]="'workspace.content.searchView.filters' | translate: translationRevision"
+        (click)="toggleFilters()">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5h18l-7 8v6l-4 2v-8z"></path>
+        </svg>
+      </button>
+    </div>
+
+    @if (showFilters()) {
+      <div class="search-filters">
+        <input class="search-filter-input" type="text" autocomplete="off" spellcheck="false"
+          [ngModel]="includeText()" (ngModelChange)="onIncludeInput($event)"
+          [placeholder]="'workspace.content.searchView.includePlaceholder' | translate: translationRevision" />
+        <input class="search-filter-input" type="text" autocomplete="off" spellcheck="false"
+          [ngModel]="excludeText()" (ngModelChange)="onExcludeInput($event)"
+          [placeholder]="'workspace.content.searchView.excludePlaceholder' | translate: translationRevision" />
+      </div>
+    }
+
+    <div class="search-status" [class.error]="state() === 'error'" aria-live="polite">
+      @if (state() === 'error') {
+        {{ errorMessage() }}
+      } @else {
+        {{ summary() }}
+      }
+      @if (state() === 'ready' && results().truncated) {
+        <div class="search-truncated">{{ truncatedMessage() }}</div>
+      }
+    </div>
+
+    <div class="search-results custom-scroll">
+      @if (state() === 'ready' && results().files.length > 0) {
+        @for (file of results().files; track (file.path || file.nodeId || file.relativePath)) {
+          <div class="search-file">
+            <button type="button" class="search-file-header" [title]="file.path || file.relativePath"
+              (click)="openFile(file)">
+              <span class="search-file-name">{{ file.relativePath }}</span>
+              <span class="search-file-count">{{ fileMatchCount(file) }}</span>
+            </button>
+            @for (match of file.matches; track match.line + ':' + match.column + ':' + match.length) {
+              <button type="button" class="search-match" (click)="openMatch(file, match)"
+                [title]="'workspace.content.searchView.openMatch' | translate: translationRevision">
+                <span class="search-match-line">{{ match.line }}</span>
+                <span class="search-match-text">@for (segment of highlightSegments(match); track $index) {@if (segment.match) {<mark>{{ segment.text }}</mark>} @else {<span>{{ segment.text }}</span>}}</span>
+              </button>
+            }
+          </div>
+        }
+      } @else if (state() === 'idle') {
+        <div class="search-empty">{{ 'workspace.content.searchView.typingHint' | translate: translationRevision }}</div>
+      } @else if (state() === 'ready') {
+        <div class="search-empty">{{ 'workspace.content.searchView.noResults' | translate: translationRevision }}</div>
+      }
+    </div>
+  }
+</div>

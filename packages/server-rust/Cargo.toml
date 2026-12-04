@@ -41,6 +41,7 @@ mime_guess = { version = "2", optional = true }
 notify.workspace = true
 percent-encoding = { version = "2", optional = true }
 portable-pty.workspace = true
+regex = "1"
 rust-embed = { version = "8", optional = true }
 serde.workspace = true
 serde_json.workspace = true

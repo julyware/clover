@@ -1,5 +1,5 @@
 @if(fileType()=='ospec') {
     <div api-notebook [data]="data()"></div>
 } @else if(fileType()=='text') {
-    <ast-editor [data]="data()" (saved)="saveText($event)" (contentChanged)="contentChanged.emit()" />
+    <ast-editor [data]="data()" [reveal]="reveal()" (saved)="saveText($event)" (contentChanged)="contentChanged.emit()" />
 }

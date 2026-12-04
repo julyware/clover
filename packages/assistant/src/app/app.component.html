@@ -47,7 +47,14 @@
           </div>
         }
         @if(dockMode() === 'content-first') {
-          <div data-svg-wrapper="" data-layer="search-btn" class="btn-svg SearchBtn" [title]="'app.menu.search' | translate: translationRevision" (click)="toggleDisplayViewId(2)">
+          <div data-svg-wrapper="" data-layer="explorer-btn" class="btn-svg ExplorerBtn" [class.active]="layoutService.contentSidebarView() === 'explorer'"
+          [title]="'app.menu.explorer' | translate: translationRevision" (click)="openContentExplorer()">
+            <svg class="icon" width="26" height="24">
+              <use href="#icon-folder"></use>
+            </svg>
+          </div>
+          <div data-svg-wrapper="" data-layer="search-btn" class="btn-svg SearchBtn" [class.active]="layoutService.contentSidebarView() === 'search'"
+          [title]="'app.menu.search' | translate: translationRevision" (click)="openContentSearch()">
             <svg class="icon" width="26" height="25">
               <use href="#icon-search"></use>
             </svg>

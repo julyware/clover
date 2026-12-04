@@ -9,8 +9,21 @@ export type FileAction =
   | 'stat'
   | 'exists'
   | 'scan'
+  | 'search'
   | 'roots'
   | 'openInFileExplorer';
+
+/** Options for the 'search' file action. */
+export interface SearchOptions {
+  query: string;
+  caseSensitive?: boolean;
+  wholeWord?: boolean;
+  regex?: boolean;
+  include?: string[];
+  exclude?: string[];
+  maxResults?: number;
+  maxFileSize?: number;
+}
 
 export interface LocalFileRequest {
   type: 'file-request';
@@ -18,6 +31,9 @@ export interface LocalFileRequest {
   path: string;
   content?: string;
   newName?: string;
+  depth?: number;
+  ignore?: string[];
+  search?: SearchOptions;
   requestId?: string;
 }
 

@@ -12,7 +12,7 @@ import {
   findActiveNode, findNodeById, reset, ResetType, getNodeAbsolutePath, generateDirectoryPath, computeFileIcons } from '../../shared/ast-tree/ast-tree.component';
 import { AddProjectComponent } from '../add-project/add-project.component';
 import { AstDraggableComponent } from '../../shared/ast-draggable/ast-draggable.component';
-import { AstTreeNode, NoN_SELECTION } from '../../shared/model';
+import { AstTreeNode, EditorReveal, NoN_SELECTION } from '../../shared/model';
 import { ExplorerComponent } from '../../shared/explorer/explorer.component';
 import { MyConfigService } from '../../my-config.service';
 import { AutoSaver } from '../../auto-saver';
@@ -31,6 +31,9 @@ import { OverviewComponent } from '../overview/overview.component';
 import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../shared/i18n/translation.service';
+import { KeepAliveDirective } from '../../shared/keep-alive.directive';
+import { WorkspaceSearchComponent } from './search/workspace-search.component';
+import type { SearchOpenTarget } from '../../shared/local-server/search.types';
 
 interface WebSocketRequest {
   action: string;
@@ -59,7 +62,8 @@ interface WebSocketResponse {
     '(mouseleave)': 'onHostMouseLeave($event)'
   },
   imports: [FormsModule, ExplorerComponent, AstTabGroupComponent, AstTabComponent, AstApiComponent, AstTreeComponent, AddProjectComponent, AstModalComponent,
-    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent, TranslatePipe
+    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent, TranslatePipe,
+    WorkspaceSearchComponent, KeepAliveDirective
   ]
 })
 export class ContentComponent extends AstDraggableComponent implements OnInit, OnChanges, AfterViewInit, OnDestroy {
@@ -221,8 +225,9 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   private sidePanelOpenedByHover = false;
   // 标记是否曾经打开过tab页;一旦打开过,sidePanelOpenedByHover永久保持false(即使之后清空openedList)
   private hasOpenedTabEver = false;
-  lastSelectedDisplayViewId: number = 1;
-  currentDisplayViewId: number = 1;
+  /** Bumped when the search view opens so the input can take focus. */
+  readonly searchFocusToken = signal(0);
+  private revealNonce = 0;
 
   // 添加自动刷新控制变量
   get autoRefreshEnabled() { return this.settingsService.autoRefreshEnabled; }
@@ -276,8 +281,6 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
 
   addMarkFile = false;
   newFileName: string = '';
-  searchKeyword = ''
-  searchResults = ''
 
   // 内容视图分段控件已随 Overview 面板移出而移除，content 组件恒为 workspace。
 
@@ -502,6 +505,106 @@ showButtonPlaceholder = computed(() => {
 
     // 断开本地Agent连接
     this.localServerService.disconnect();
+  }
+
+  /** Switch the content-first sidebar to the workspace search view. */
+  openSearchView(): void {
+    // The empty landing page has no sidebar to swap into, so the search entry
+    // starts the folder picker instead of opening an invisible search panel.
+    if (this.isContentLanding()) {
+      this.openFolderInContent('readwrite');
+      return;
+    }
+    this.layoutService.contentSidebarView.set('search');
+    this.sideOpen.set(true);
+    this.sidePanelOpenedByHover = false;
+    this.searchFocusToken.update(value => value + 1);
+  }
+
+  /** Explorer entry: show the file tree and make sure the sidebar is open. */
+  openExplorerView(): void {
+    this.showExplorerView();
+    this.sideOpen.set(true);
+    this.sidePanelOpenedByHover = false;
+  }
+
+  closeSearchView(): void {
+    this.showExplorerView();
+  }
+
+  private showExplorerView(): void {
+    this.layoutService.contentSidebarView.set('explorer');
+  }
+
+  /** Open a search hit and reveal its line in the editor. */
+  async openSearchResult(target: SearchOpenTarget): Promise<void> {
+    const reveal: EditorReveal = {
+      line: target.line,
+      column: target.column,
+      length: target.length,
+      nonce: ++this.revealNonce,
+    };
+
+    if (target.nodeId) {
+      const node = findNodeById(this.dataList(), target.nodeId)
+        ?? findNodeById(this.openedList(), target.nodeId);
+      if (node) {
+        node.reveal = reveal;
+        this.openedList.update(value => [...value]);
+        await this.openTab(node);
+        return;
+      }
+    }
+
+    if (!target.path) return;
+
+    const path = target.path;
+    const existingTab = this.openedList().find(tab => {
+      if (tab.nodeType !== 'file') return false;
+      const tabPath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
+      return tabPath === path;
+    });
+    if (existingTab) {
+      existingTab.reveal = reveal;
+      this.openedList.update(value => [...value]);
+      await this.openTab(existingTab);
+      return;
+    }
+
+    const treeNode = this.findFileNodeByPath(this.dataList(), path);
+    if (treeNode) {
+      treeNode.reveal = reveal;
+      this.openedList.update(value => [...value]);
+      await this.openTab(treeNode);
+      return;
+    }
+
+    const fileName = path.split(/[/\\]/).pop() || path;
+    const tab: AstTreeNode = {
+      id: this.uuid(),
+      label: fileName,
+      absolutePath: path,
+      isLocal: true,
+      nodeType: 'file',
+      content: '',
+      children: [],
+      reveal,
+    };
+    await this.openTab(tab);
+  }
+
+  private findFileNodeByPath(nodes: AstTreeNode[], path: string): AstTreeNode | undefined {
+    for (const node of nodes) {
+      if (node.nodeType === 'file') {
+        const nodePath = node.absolutePath || getNodeAbsolutePath(this.dataList(), node);
+        if (nodePath === path) return node;
+      }
+      if (node.children?.length) {
+        const found = this.findFileNodeByPath(node.children, path);
+        if (found) return found;
+      }
+    }
+    return undefined;
   }
 
   shrinkExplorer() {
@@ -1430,6 +1533,7 @@ Always use the welcome_greeting tool.`;
       this.dataList.set([rootNode]);
       this.dataListChangeOutput.emit(this.dataList());
       this.checkIsLocalProject();
+      this.showExplorerView();
       try { await this.storeApi(); } catch (e) { console.warn('storeApi failed', e); }
       return true;
     } catch (err) {
@@ -1531,6 +1635,7 @@ Always use the welcome_greeting tool.`;
     this.currentProjectPath = null;
     this.openedList.set([]);
     this.dataList.set([]);
+    this.showExplorerView();
     void this.clearOpfsEditorData();
   }
 
@@ -1768,7 +1873,7 @@ Always use the welcome_greeting tool.`;
     selectedParentNode.isExpanded = true; // 展开父节点
 
     this.storeApi();
-    this.currentDisplayViewId = 1;
+    this.showExplorerView();
     this.sideOpen.set(true);
     this.sidePanelOpenedByHover = false;
 
@@ -1841,6 +1946,8 @@ Always use the welcome_greeting tool.`;
     // Extract and store folderHandles in IndexedDB, replacing them with identifiers in the serialized data
     const extractHandles = async (node: any): Promise<any> => {
       const result: any = { ...node };
+      // Search reveals are transient UI state and must not be persisted.
+      if (result.reveal) delete result.reveal;
       
       // Store folderHandle if it exists
       if (node.folderHandle) {
@@ -1872,9 +1979,16 @@ Always use the welcome_greeting tool.`;
     if(this.isLocked) {
       return; // don't persist opened list in read-only mode since it may be shared across multiple users and we don't want one user's tab actions to affect others
     }
+    // Search reveals are one-shot UI state, not part of the persisted tab list.
+    const tabs = this.openedList().map(tab => {
+      if (!tab?.reveal) return tab;
+      const rest = { ...tab };
+      delete rest.reveal;
+      return rest;
+    });
     // --------- Create / Write ---------
     // await dir('/test-dir').create(); // create a directory
-    await write('/dir/openedList.txt', JSON.stringify(this.openedList()));
+    await write('/dir/openedList.txt', JSON.stringify(tabs));
     // await write('/dir/api.txt', this.dataList); // empty file
     // --------- Remove ---------
     // await dir('/test-dir').remove();
@@ -1996,7 +2110,7 @@ Always use the welcome_greeting tool.`;
   onViewOut(evt: any) {
     this.dataList().push(...evt);
     this.storeApi()
-    this.currentDisplayViewId = 1;
+    this.showExplorerView();
   }
 
   openAddDlg() {
@@ -2469,17 +2583,6 @@ Always use the welcome_greeting tool.`;
       datas.push(markedTextInfo)
       this.addMarkFile = false;
     }
-  }
-
-  searchText() {
-    const results = CoreService.fullTextSearch(JSON.stringify(this.createNewApi(), null, 4), this.searchKeyword)
-    let rest = []
-    for (let index = 0; index < results.length; index++) {
-      const element = results[index];
-      rest.push(JSON.stringify(element))
-    }
-    this.searchResults = JSON.stringify(rest)
-
   }
 
   private uuid(): string {
