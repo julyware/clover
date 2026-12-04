@@ -50,16 +50,22 @@ test('target compatibility allows missing keys but rejects extras and type misma
   );
 });
 
-test('splitBatches respects the character budget without dropping records', () => {
+test('splitBatches budgets the request entries instead of the manifest records', () => {
   const records = [
     { id: '/a', path: ['a'], source: 'one' },
     { id: '/b', path: ['b'], source: 'two' },
     { id: '/c', path: ['c'], source: 'three' },
   ];
-  const batches = splitBatches(records, JSON.stringify(records[0]).length + 1);
+  const entryChars = (record) => JSON.stringify({ id: record.id, text: record.source }).length;
+  const recordChars = (record) => JSON.stringify(record).length;
 
-  assert.deepEqual(batches.flat(), records);
-  assert.equal(batches.length, 3);
+  const tight = splitBatches(records, entryChars(records[0]) + 1);
+  assert.deepEqual(tight.flat(), records);
+  assert.equal(tight.length, 3);
+
+  const roomForTwo = entryChars(records[0]) + 1 + entryChars(records[1]);
+  assert.equal(splitBatches(records, roomForTwo).length, 2);
+  assert.ok(roomForTwo < recordChars(records[0]) + recordChars(records[1]));
 });
 
 test('translation validation enforces exact IDs, non-empty values, and protected tokens', () => {
@@ -187,6 +193,7 @@ test('API error summaries provide useful details without exposing the API key', 
 
 test('one-command run translates, validates, and resumes without changing the locale by default', async () => {
   let requestCount = 0;
+  let firstPayload = null;
   const server = createServer(async (request, response) => {
     let body = '';
     for await (const chunk of request) {
@@ -195,6 +202,7 @@ test('one-command run translates, validates, and resumes without changing the lo
 
     const payload = JSON.parse(body);
     const prompt = JSON.parse(payload.messages[1].content);
+    firstPayload ??= prompt;
     requestCount += 1;
     response.writeHead(200, { 'content-type': 'application/json' });
     response.end(JSON.stringify({
@@ -247,6 +255,7 @@ test('one-command run translates, validates, and resumes without changing the lo
     assert.equal(results.translations.length, manifest.records.length);
     assert.ok(requestCount > 1);
     assert.ok(requestCount < manifest.records.length);
+    assert.deepEqual(Object.keys(firstPayload.strings[0]), ['id', 'text']);
 
     const requestsAfterFirstRun = requestCount;
     await runCli(['run', '--locale', 'ar-SA', '--work-dir', workDirectory]);
