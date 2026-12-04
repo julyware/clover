@@ -187,6 +187,18 @@ export class AcpService {
    * instance never boots a selection, so it starts resolved.
    */
   private readonly bootPending = signal<boolean>(!this.readOnly);
+  /**
+   * True once the persisted "which session was open" answer is known. Distinct
+   * from {@link bootPending}: that one also stays true while the restored
+   * session is still loading (which can take seconds), whereas this flag flips
+   * as soon as the answer arrives.
+   *
+   * Only used to time the first paint: the panel picks its pane (welcome vs.
+   * chat) from that answer, so revealing the shell before it is known shows a
+   * chat shell that is swapped for the welcome screen a moment later — the
+   * composer jumps ~400px (J2).
+   */
+  readonly selectionResolved = signal<boolean>(this.readOnly);
 
   /** True while the selected agent's subprocess is starting and ACP initialize is in flight. */
   readonly isAgentStarting = computed(() => {
@@ -1143,6 +1155,7 @@ export class AcpService {
    */
   beginBoot(): void {
     this.bootPending.set(true);
+    this.selectionResolved.set(false);
   }
 
   /**
