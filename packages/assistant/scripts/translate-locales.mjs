@@ -772,6 +772,12 @@ function delay(milliseconds) {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
+function isTimeoutError(error) {
+  const message = error?.message ?? '';
+  return error?.name === 'TimeoutError'
+    || /aborted due to timeout|timed? ?out/i.test(message);
+}
+
 async function requestBatch(batch, manifest, api, batchNumber, verboseHttp) {
   const prompt = buildTranslationPrompt(manifest, batch);
   const request = {
@@ -834,7 +840,13 @@ async function requestBatch(batch, manifest, api, batchNumber, verboseHttp) {
       }
       const retryable = error.retryable !== false;
       if (attempt === 3 || !retryable) {
-        throw new Error(`Batch ${batchNumber} failed after ${attempt} attempt(s): ${error.message}`, { cause: error });
+        const hint = isTimeoutError(error)
+          ? ` Raise CLOVER_TRANSLATION_TIMEOUT_MS (currently ${api.timeoutMs} ms) for a slow provider, or lower --max-chars to send smaller requests.`
+          : '';
+        throw new Error(
+          `Batch ${batchNumber} failed after ${attempt} attempt(s): ${error.message}.${hint}`,
+          { cause: error },
+        );
       }
       await delay(500 * (2 ** (attempt - 1)));
     }

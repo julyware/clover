@@ -40,6 +40,14 @@ Character budget per request, passed through as --max-chars (default 12000).
 
 .PARAMETER Concurrency
 Concurrent requests per locale, passed through as --concurrency (default 2).
+Lower it to 1 when the provider rate-limits or queues one of two parallel
+requests.
+
+.PARAMETER TimeoutMs
+Per-request timeout in milliseconds, applied as CLOVER_TRANSLATION_TIMEOUT_MS
+(default 120000). Raise it when a large batch is aborted with "the operation was
+aborted due to timeout"; lower --max-chars has the same effect from the other
+side.
 
 .EXAMPLE
 .\translate-locales.ps1
@@ -76,7 +84,9 @@ param(
 
   [int]$MaxChars,
 
-  [int]$Concurrency
+  [int]$Concurrency,
+
+  [int]$TimeoutMs
 )
 
 $ErrorActionPreference = 'Stop'
@@ -280,6 +290,13 @@ function Get-LocaleSteps {
 $report = New-Object System.Collections.Generic.List[object]
 $completed = 0
 
+# The translator reads the timeout from the environment, so set it for the loop
+# and restore the previous value afterwards.
+$previousTimeout = $env:CLOVER_TRANSLATION_TIMEOUT_MS
+if ($PSBoundParameters.ContainsKey('TimeoutMs')) {
+  $env:CLOVER_TRANSLATION_TIMEOUT_MS = "$TimeoutMs"
+}
+
 Push-Location $repositoryRoot
 try {
   for ($index = $startIndex; $index -lt $selected.Count; $index += 1) {
@@ -302,6 +319,9 @@ try {
 }
 finally {
   Pop-Location
+  if ($PSBoundParameters.ContainsKey('TimeoutMs')) {
+    $env:CLOVER_TRANSLATION_TIMEOUT_MS = $previousTimeout
+  }
 }
 
 Write-Output "`n=== Coverage ($Source) ==="
