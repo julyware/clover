@@ -1226,10 +1226,6 @@ Always use the welcome_greeting tool.`;
   async openFolderInContent(mode: 'read' | 'readwrite' = 'read') {
     // agent-first 下项目统一在 Agent 面板选择，内容区不再弹出文件选择器
     if (this.layoutService.dockMode() === 'agent-first') return;
-    // 已有项目时打开文件夹会覆盖 dataList：只有存在未保存的 tab 才需要确认
-    if (this.hasLoadedTree() && !this.confirmDiscardUnsavedChanges()) {
-      return;
-    }
     // Open the FilePickerDialog for folder selection
     const picker = this.filePicker();
     if (picker) {
@@ -1420,8 +1416,13 @@ Always use the welcome_greeting tool.`;
   async onFilePickerSelected(result: { path: string; kind: 'folder' | 'file' }) {
     if (result.kind === 'folder') {
       const path = result.path;
+      // 用户已经选定文件夹、即将替换当前项目：此时才在有未保存修改时确认
+      const replacesCurrentProject = this.hasLoadedTree() && path !== this.getContentRootPath();
+      if (replacesCurrentProject && !this.confirmDiscardUnsavedChanges()) {
+        return;
+      }
       // 替换已有项目前先断开旧项目的终端与文件监听，避免旧 cwd / 旧 watch 残留
-      if (this.hasLoadedTree() && path !== this.getContentRootPath()) {
+      if (replacesCurrentProject) {
         this.disconnectTerminal.emit();
         this.localServerService.disconnect();
       }
