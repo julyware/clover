@@ -526,12 +526,19 @@ type ChatInputError =
      * Shrinkable so a narrow composer truncates the label instead of pushing
      * the toolbar (and the whole panel) wider. The title attribute on each
      * trigger keeps the full value reachable on hover.
+     *
+     * max-width is load-bearing: as a form control a button is sized by its
+     * max-content width and ignores flex shrinking, so without it the button
+     * overflows its (already narrower) flex parent and paints on top of the
+     * next sibling — the label never gets to ellipsize either.
      */
     .toolbar-tag-btn {
       display: flex;
       align-items: center;
       gap: 4px;
       min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
       height: 26px;
       padding: 0 8px;
       border: 1px solid var(--vscode-border-color);
