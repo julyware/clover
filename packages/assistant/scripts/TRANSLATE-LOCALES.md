@@ -100,30 +100,96 @@ lacks, which means the source structure has to be a superset of the target's.
 Choose a source that already matches the key set of `en-US` to avoid a
 structure mismatch.
 
-## Translate all configured locales serially
+## Translate only the missing strings
 
-The PowerShell runner processes its configured locales in order and stops at
-the first non-zero exit code:
+Adding keys to the source locale leaves every other locale behind. `--missing`
+restricts the manifest to the strings a target locale lacks, so the endpoint sees
+only the new keys instead of the whole file:
+
+```powershell
+node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --missing --write
+```
+
+Strings that the target holds as an empty or whitespace-only value, and strings
+whose placeholders no longer match the source, count as missing and are
+refreshed. Everything else is reused as is, so existing translations are never
+sent again and cannot drift.
+
+`apply` inserts a new key at the position it occupies in the source locale and
+leaves the rest of the file, its key order, and its formatting untouched. A
+missing object is reported once as a whole subtree instead of listing every leaf.
+Without `--write` the command only describes the pending insertions:
+
+```
+Validated 953 translations for ja-JP. 23 new string(s) to insert in 5 place(s):
+/app/menu/explorer (after /app/menu/community); /workspace/content/searchView
+(whole subtree after /workspace/content/searchKeywords); and 3 more. No locale
+file changed; re-run with --write to apply.
+```
+
+The flag is opt-in: without it `extract` and `run` still cover every string, which
+retranslates existing translations. Run `reorder` first when a locale has drifted,
+so new keys land next to the same neighbours as in the source.
+
+## Translate every locale in one command
+
+The PowerShell runner walks its locale list in order. By default it aligns each
+locale, translates only the strings that locale is missing, and prints a coverage
+table at the end:
 
 ```powershell
 & .\packages\assistant\scripts\translate-locales.ps1
 ```
 
-If it stops at a locale, resume from that locale so earlier completed locales
-are skipped. For example, to retry Korean and then continue through the rest:
+For each locale it runs `reorder --write` followed by `run --missing --write`, so
+one command covers the whole workflow: key order is realigned first, and only the
+difference is sent to the API. A locale that is already complete costs no request
+at all.
+
+```powershell
+& .\packages\assistant\scripts\translate-locales.ps1 -DryRun
+& .\packages\assistant\scripts\translate-locales.ps1 -Locale ja-JP,ko-KR
+& .\packages\assistant\scripts\translate-locales.ps1 -Mode Reorder
+& .\packages\assistant\scripts\translate-locales.ps1 -Mode Full
+```
+
+| Option | Effect |
+| --- | --- |
+| `-Mode Incremental` | Default. Align, then translate missing strings only. |
+| `-Mode Reorder` | Align key order only; never contacts the API. |
+| `-Mode Full` | Retranslate every string and overwrite existing values. |
+| `-Locale` | Process these locales instead of the built-in list. |
+| `-StartLocale` | Resume at this locale instead of the first one. |
+| `-Source` | Translate from another locale; defaults to `en-US`. |
+| `-DryRun` | Report drift and coverage without writing a file or sending a request. |
+| `-MaxChars`, `-Concurrency` | Pass through to `--max-chars` and `--concurrency`. |
+
+The closing report lists every processed locale with its remaining missing and
+extra string counts:
+
+```
+=== Coverage (en-US) ===
+Locale   Missing  Extra
+ko-KR          0      0
+ar-SA          0      0
+```
+
+If it stops at a locale, resume from that locale so earlier completed locales are
+skipped. For example, to retry Korean and then continue through the rest:
 
 ```powershell
 & .\packages\assistant\scripts\translate-locales.ps1 -StartLocale ko-KR
 ```
 
 The locale's successfully translated batches are reused from the temporary work
-directory. Starting from the beginning instead may retranslate already-written
-locales.
+directory, so a resumed run does not pay for completed batches again.
 
 Each locale is written as soon as its translation succeeds. If a later locale
-fails, earlier locale files remain updated; rerun the script after resolving
-the failure. Configure the translation endpoint and credentials in the local
-environment before starting. The script does not read or print credentials.
+fails, earlier locale files remain updated; rerun the script after resolving the
+failure. Configure the translation endpoint and credentials in the local
+environment before starting. The script does not read or print credentials. A run
+that leaves a locale with missing or extra strings warns and exits non-zero, which
+makes it usable as a check; `-DryRun` only warns.
 
 ## Manual workflow
 
@@ -169,3 +235,7 @@ to avoid overwriting newer edits.
 ```powershell
 node --test packages/assistant/scripts/translate-locales.test.mjs
 ```
+
+Tests that need a specific locale layout point `CLOVER_LOCALE_DIR` at a fixture
+directory; the variable is only read when a command runs, so it never affects the
+repository files.

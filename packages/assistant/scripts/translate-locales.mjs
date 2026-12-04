@@ -8,7 +8,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDir, '..', '..', '..');
-const localeDirectory = path.join(repositoryRoot, 'packages', 'assistant', 'public', 'i18n');
+const defaultLocaleDirectory = path.join(repositoryRoot, 'packages', 'assistant', 'public', 'i18n');
+
+function localeDirectory() {
+  return process.env.CLOVER_LOCALE_DIR
+    ? path.resolve(process.env.CLOVER_LOCALE_DIR)
+    : defaultLocaleDirectory;
+}
 const placeholderPattern = /\{\{\s*[^{}]+\s*\}\}|\{[A-Za-z_][\w.-]*\}|%(?:\d+\$)?[sdif]/g;
 const markupPattern = /<\/?[A-Za-z][^>]*>/g;
 const inlineCodePattern = /`[^`]*`/g;
@@ -194,6 +200,94 @@ export function validateTranslationRows(records, translations, { allowPartial = 
   return translatedById;
 }
 
+export function mergeKeyOrder(sourceKeys, targetKeys) {
+  const result = [...targetKeys];
+  sourceKeys.forEach((key, index) => {
+    if (result.includes(key)) {
+      return;
+    }
+
+    let insertAt = -1;
+    for (let previous = index - 1; previous >= 0; previous -= 1) {
+      const at = result.indexOf(sourceKeys[previous]);
+      if (at >= 0) {
+        insertAt = at + 1;
+        break;
+      }
+    }
+    if (insertAt < 0) {
+      insertAt = result.length;
+      for (let next = index + 1; next < sourceKeys.length; next += 1) {
+        const at = result.indexOf(sourceKeys[next]);
+        if (at >= 0) {
+          insertAt = at;
+          break;
+        }
+      }
+    }
+    result.splice(insertAt, 0, key);
+  });
+  return result;
+}
+
+export function missingAnchors(source, target, segments = [], anchors = []) {
+  const sourceKeys = Object.keys(source);
+  const targetKeys = isPlainObject(target) ? Object.keys(target) : [];
+  const targetKeySet = new Set(targetKeys);
+
+  sourceKeys.forEach((key, index) => {
+    if (targetKeySet.has(key)) {
+      const targetValue = target[key];
+      if (isPlainObject(source[key]) && isPlainObject(targetValue)) {
+        missingAnchors(source[key], targetValue, [...segments, key], anchors);
+      }
+      return;
+    }
+
+    let anchor = null;
+    for (let previous = index - 1; previous >= 0; previous -= 1) {
+      if (targetKeySet.has(sourceKeys[previous])) {
+        anchor = jsonPointer([...segments, sourceKeys[previous]]);
+        break;
+      }
+    }
+    anchors.push({
+      id: jsonPointer([...segments, key]),
+      after: anchor,
+      parent: segments.length > 0 ? jsonPointer(segments) : null,
+      subtree: isPlainObject(source[key]),
+    });
+  });
+  return anchors;
+}
+
+export function countMissingLeaves(source, target) {
+  const targetIds = new Set(collectStringLeaves(target).map((record) => record.id));
+  return collectStringLeaves(source).filter((record) => !targetIds.has(record.id)).length;
+}
+
+export function existingTranslations(dictionary, source) {
+  const sourceById = new Map(source.map((record) => [record.id, record.source]));
+  const existing = new Map();
+  for (const record of collectStringLeaves(dictionary)) {
+    if (!record.source.trim()) {
+      continue;
+    }
+
+    const sourceText = sourceById.get(record.id);
+    if (sourceText === undefined) {
+      continue;
+    }
+    try {
+      assertProtectedTokens(sourceText, record.source, record.id);
+    } catch {
+      continue;
+    }
+    existing.set(record.id, record.source);
+  }
+  return existing;
+}
+
 export function buildTranslatedDictionary(source, target, records, translatedById) {
   assertTargetCompatible(source, target, 'target');
 
@@ -208,10 +302,7 @@ export function buildTranslatedDictionary(source, target, records, translatedByI
 
     const result = {};
     const targetKeys = isPlainObject(targetValue) ? Object.keys(targetValue) : [];
-    const orderedKeys = [
-      ...targetKeys,
-      ...Object.keys(sourceValue).filter((key) => !Object.prototype.hasOwnProperty.call(targetValue || {}, key)),
-    ];
+    const orderedKeys = mergeKeyOrder(Object.keys(sourceValue), targetKeys);
     for (const key of orderedKeys) {
       result[key] = merge(sourceValue[key], targetValue?.[key], [...segments, key]);
     }
@@ -354,7 +445,7 @@ function localeFilePath(locale) {
   if (!/^[a-z]{2}-[A-Z]{2}$/.test(locale)) {
     throw new Error(`Invalid locale name: ${locale}`);
   }
-  const filePath = path.join(localeDirectory, `${locale}.json`);
+  const filePath = path.join(localeDirectory(), `${locale}.json`);
   if (!fs.existsSync(filePath)) {
     throw new Error(`Locale file does not exist: ${filePath}`);
   }
@@ -363,9 +454,9 @@ function localeFilePath(locale) {
 
 function assertOutputIsNotLocaleFile(outputPath) {
   const output = path.resolve(outputPath);
-  const protectedLocaleFiles = fs.readdirSync(localeDirectory)
+  const protectedLocaleFiles = fs.readdirSync(localeDirectory())
     .filter((name) => name.endsWith('.json'))
-    .map((name) => path.resolve(localeDirectory, name));
+    .map((name) => path.resolve(localeDirectory(), name));
   if (protectedLocaleFiles.includes(output)) {
     throw new Error('Use --write with the apply command to modify a locale JSON file.');
   }
@@ -399,6 +490,27 @@ function readManifest(filePath) {
       throw new Error('Translation manifest contains an invalid or duplicate record.');
     }
     seen.add(record.id);
+  }
+
+  if (value.pendingIds !== undefined) {
+    if (!Array.isArray(value.pendingIds) || !value.pendingIds.every((id) => typeof id === 'string')) {
+      throw new Error('Translation manifest has an invalid pendingIds list.');
+    }
+    const pending = new Set(value.pendingIds);
+    if (pending.size !== value.pendingIds.length || value.pendingIds.some((id) => !seen.has(id))) {
+      throw new Error('Translation manifest pendingIds contains a duplicate or unknown id.');
+    }
+  }
+
+  if (value.existing !== undefined) {
+    if (!isPlainObject(value.existing)) {
+      throw new Error('Translation manifest has an invalid existing map.');
+    }
+    for (const [id, translation] of Object.entries(value.existing)) {
+      if (typeof translation !== 'string' || !seen.has(id)) {
+        throw new Error(`Translation manifest existing map has an invalid entry: ${id}`);
+      }
+    }
   }
 
   return { manifest: value, content };
@@ -446,6 +558,10 @@ function parseCliArguments(args) {
       options.verboseHttp = true;
       continue;
     }
+    if (argument === '--missing') {
+      options.missing = true;
+      continue;
+    }
     if (!argument.startsWith('--')) {
       throw new Error(`Unexpected argument: ${argument}`);
     }
@@ -462,11 +578,11 @@ function parseCliArguments(args) {
   }
 
   const allowedOptions = {
-    extract: ['locale', 'source', 'out'],
+    extract: ['locale', 'source', 'out', 'missing'],
     translate: ['manifest', 'out', 'max-chars', 'concurrency', 'verboseHttp'],
     apply: ['manifest', 'translations', 'write'],
     reorder: ['locale', 'source', 'write'],
-    run: ['locale', 'source', 'max-chars', 'concurrency', 'verboseHttp', 'write', 'work-dir'],
+    run: ['locale', 'source', 'max-chars', 'concurrency', 'verboseHttp', 'write', 'work-dir', 'missing'],
   }[command];
   for (const name of Object.keys(options)) {
     if (name !== 'command' && !allowedOptions.includes(name)) {
@@ -509,8 +625,13 @@ Source locale:
   extract, reorder, and run accept --source <locale> to translate from a locale
   other than en-US. translate and apply reject it and read the manifest instead.
 
+Incremental:
+  Add --missing to extract or run to send only the strings the target locale
+  lacks; existing translations and empty values are refreshed, not retranslated.
+
 Examples:
   node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write
+  node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write --missing
   node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write --verbose-http
   node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP --write
   node packages/assistant/scripts/translate-locales.mjs extract --locale ja-JP --out <manifest.json>
@@ -540,20 +661,36 @@ async function extractCommand(options) {
   const targetFile = parseJsonFile(targetPath, 'target locale');
   assertTargetCompatible(sourceFile.value, targetFile.value, targetLocale);
 
-  if (Object.keys(targetFile.value).length === 0) {
+  if (Object.keys(targetFile.value).length === 0 && !options.missing) {
     throw new Error(`Target locale ${targetLocale} is empty; refusing to build a translation manifest.`);
   }
 
+  const records = collectStringLeaves(sourceFile.value);
   const manifest = {
     version: 1,
     sourceLocale,
     targetLocale,
     sourceSha256: sha256(sourceFile.content),
     targetSha256: sha256(targetFile.content),
-    records: collectStringLeaves(sourceFile.value),
+    records,
   };
+
+  if (options.missing) {
+    const existing = existingTranslations(targetFile.value, records);
+    manifest.existing = Object.fromEntries(existing);
+    manifest.pendingIds = records.map((record) => record.id).filter((id) => !existing.has(id));
+  }
+
   writeJsonAtomically(outputPath, manifest, 2);
-  console.log(`Extracted ${manifest.records.length} strings for ${targetLocale} to ${outputPath}`);
+  if (manifest.pendingIds) {
+    const reused = records.length - manifest.pendingIds.length;
+    console.log(
+      `Extracted ${records.length} strings for ${targetLocale}: ${manifest.pendingIds.length} to translate, ${reused} already present. Manifest: ${outputPath}`,
+    );
+  } else {
+    console.log(`Extracted ${records.length} strings for ${targetLocale} to ${outputPath}`);
+  }
+  return manifest;
 }
 
 function loadApiConfiguration() {
@@ -748,29 +885,41 @@ async function translateCommand(options) {
   const maxChars = positiveInteger(options['max-chars'], 'max-chars', 12000);
   const concurrency = positiveInteger(options.concurrency, 'concurrency', 2);
   const api = loadApiConfiguration();
-  const batches = splitBatches(manifest.records, maxChars);
   const manifestHash = sha256(content);
   const translatedById = readExistingResults(outputPath, manifest, manifestHash);
-  const pendingBatches = batches
-    .map((batch, index) => ({ index, records: batch.filter(({ id }) => !translatedById.has(id)) }))
-    .filter(({ records }) => records.length > 0);
+  if (manifest.existing) {
+    for (const [id, translation] of Object.entries(manifest.existing)) {
+      if (!translatedById.has(id)) {
+        translatedById.set(id, translation);
+      }
+    }
+  }
 
-  console.log(`${manifest.targetLocale}: ${translatedById.size}/${manifest.records.length} translations cached; ${pendingBatches.length} batch(es) to request.`);
+  const remaining = manifest.records.filter((record) => !translatedById.has(record.id));
+  const batches = splitBatches(remaining, maxChars);
+  const reused = translatedById.size;
+  console.log(`${manifest.targetLocale}: ${reused}/${manifest.records.length} translations reused; ${remaining.length} string(s) in ${batches.length} batch(es) to request.`);
+  if (batches.length === 0) {
+    saveResults(outputPath, manifest, manifestHash, translatedById);
+    console.log(`All ${manifest.records.length} strings for ${manifest.targetLocale} are already translated.`);
+    return;
+  }
   let nextBatch = 0;
   async function worker() {
-    while (nextBatch < pendingBatches.length) {
-      const { index, records } = pendingBatches[nextBatch];
+    while (nextBatch < batches.length) {
+      const batch = batches[nextBatch];
+      const batchNumber = nextBatch + 1;
       nextBatch += 1;
-      const rows = await requestBatch(records, manifest, api, index + 1, Boolean(options.verboseHttp));
+      const rows = await requestBatch(batch, manifest, api, batchNumber, Boolean(options.verboseHttp));
       for (const { id, translation } of rows) {
         translatedById.set(id, translation);
       }
       saveResults(outputPath, manifest, manifestHash, translatedById);
-      console.log(`Completed batch ${index + 1}/${batches.length} (${translatedById.size}/${manifest.records.length}).`);
+      console.log(`Completed batch ${batchNumber}/${batches.length} (${translatedById.size}/${manifest.records.length}).`);
     }
   }
 
-  const workerCount = Math.min(concurrency, pendingBatches.length);
+  const workerCount = Math.min(concurrency, batches.length);
   const outcomes = await Promise.allSettled(Array.from({ length: workerCount }, () => worker()));
   const failures = outcomes.filter((outcome) => outcome.status === 'rejected');
   if (failures.length > 0) {
@@ -797,6 +946,8 @@ function applyCommand(options) {
   }
 
   const translatedById = validateTranslationRows(manifest.records, result.translations);
+  const anchors = missingAnchors(sourceFile.value, targetFile.value);
+  const inserted = countMissingLeaves(sourceFile.value, targetFile.value);
   const translatedDictionary = buildTranslatedDictionary(
     sourceFile.value,
     targetFile.value,
@@ -805,12 +956,27 @@ function applyCommand(options) {
   );
   const indent = detectIndent(targetFile.content);
   if (!options.write) {
-    console.log(`Validated ${translatedById.size} translations for ${manifest.targetLocale}. No locale file changed; re-run with --write to apply.`);
+    console.log(`Validated ${translatedById.size} translations for ${manifest.targetLocale}.${describeAnchors(anchors, inserted)} No locale file changed; re-run with --write to apply.`);
     return;
   }
 
   writeJsonAtomically(targetPath, translatedDictionary, indent, detectEol(targetFile.content));
-  console.log(`Applied ${translatedById.size} translations to ${targetPath} (source: ${sourcePath}).`);
+  const untouched = translatedById.size - inserted;
+  console.log(`Applied ${translatedById.size} translations to ${targetPath} (source: ${sourcePath}).${inserted > 0 ? ` Inserted ${inserted} new string(s) in ${anchors.length} place(s); ${untouched} existing value(s) left untouched.` : ''}`);
+}
+
+function describeAnchors(anchors, inserted) {
+  if (anchors.length === 0) {
+    return '';
+  }
+  const preview = anchors.slice(0, 5).map(({ id, after, parent, subtree }) => {
+    const where = after
+      ? `after ${after}`
+      : parent ? `at the start of ${parent}` : 'at the top level';
+    return `${id} (${subtree ? 'whole subtree ' : ''}${where})`;
+  });
+  const rest = anchors.length - preview.length;
+  return ` ${inserted} new string(s) to insert in ${anchors.length} place(s): ${preview.join('; ')}${rest > 0 ? `; and ${rest} more` : ''}.`;
 }
 
 function reorderCommand(options) {
@@ -859,19 +1025,28 @@ async function runCommand(options) {
   const workRoot = options['work-dir']
     ? path.resolve(options['work-dir'])
     : path.join(os.tmpdir(), 'clover-locale-translations');
+  // The mode is part of the path because a --missing manifest carries the
+  // existing-translation snapshot, so its hash never matches a full manifest and
+  // the cached result file would be rejected on the next run.
+  const modeSuffix = options.missing ? '-missing' : '';
   const workDir = path.join(
     workRoot,
     `${sourceLocale}-to-${targetLocale}`,
-    `${sha256(sourceContent).slice(0, 12)}-${sha256(targetContent).slice(0, 12)}`,
+    `${sha256(sourceContent).slice(0, 12)}-${sha256(targetContent).slice(0, 12)}${modeSuffix}`,
   );
   const manifestPath = path.join(workDir, 'manifest.json');
   const resultPath = path.join(workDir, 'translations.json');
 
-  await extractCommand({
+  const manifest = await extractCommand({
     locale: targetLocale,
     source: sourceLocale,
     out: manifestPath,
+    missing: options.missing,
   });
+  if (options.missing && manifest.pendingIds.length === 0) {
+    console.log(`${targetLocale} already has every string from ${sourceLocale}; no request was sent.`);
+    return;
+  }
   await translateCommand({
     manifest: manifestPath,
     out: resultPath,
