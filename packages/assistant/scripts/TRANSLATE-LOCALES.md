@@ -1,14 +1,15 @@
 # Batch locale translation
 
-The script extracts string leaves from `en-US.json`, identifies each value by its
-JSON Pointer path, sends configurable batches to an OpenAI-compatible
-`/chat/completions` endpoint, validates the response, and can write the
-translations back into the target locale while preserving its indentation and
-the source key order.
+The script extracts string leaves from the source locale (`en-US.json` by default),
+identifies each value by its JSON Pointer path, sends configurable batches to an
+OpenAI-compatible `/chat/completions` endpoint, validates the response, and can
+write the translations back into the target locale while preserving its
+indentation and the source key order.
 
 The `extract` and `apply` commands run locally. Only `translate` sends source
-strings and key paths to the configured endpoint. Do not use an endpoint unless
-its data-handling policy is acceptable for the strings being translated.
+strings together with their JSON Pointer ids to the configured endpoint. Do not
+use an endpoint unless its data-handling policy is acceptable for the strings
+being translated.
 
 ## Configure the translation endpoint
 
@@ -61,6 +62,26 @@ Without `--write`, the locale file is not changed:
 node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP
 ```
 
+## Translate from a different source locale
+
+`extract` and `run` accept `--source`, which defaults to `en-US`:
+
+```powershell
+node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --source de-DE --write
+```
+
+The source must be an existing file in `packages/assistant/public/i18n` and must
+differ from `--locale`. Only the source locale is sent to the translation
+endpoint; the target locale is read solely to check its structure and to record
+its hash.
+
+`translate` and `apply` reject `--source`; they read the source locale from the
+manifest, so extract a fresh manifest to change the source language. The target
+may omit keys the source contains, but it must not contain keys the source
+lacks, which means the source structure has to be a superset of the target's.
+Choose a source that already matches the key set of `en-US` to avoid a
+structure mismatch.
+
 ## Translate all configured locales serially
 
 The PowerShell runner processes its configured locales in order and stops at
@@ -107,8 +128,9 @@ translation result and dry-run output, then apply it explicitly:
 node packages/assistant/scripts/translate-locales.mjs apply --manifest $manifest --translations $result --write
 ```
 
-`translate` defaults to 12,000 serialized record characters per request and two
-concurrent requests. Tune these limits for the configured provider:
+`translate` defaults to about 12,000 characters for the serialized `strings`
+array of each request and two concurrent requests. Tune these limits for the
+configured provider:
 
 ```powershell
 node packages/assistant/scripts/translate-locales.mjs translate --manifest $manifest --out $result --max-chars 18000 --concurrency 3

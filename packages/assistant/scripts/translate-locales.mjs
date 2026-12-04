@@ -127,6 +127,10 @@ export function assertTargetCompatible(source, target, targetLocale) {
   visit(source, target, []);
 }
 
+function toRequestEntry({ id, source }) {
+  return { id, text: source };
+}
+
 export function splitBatches(records, maxChars) {
   if (!Number.isInteger(maxChars) || maxChars < 1) {
     throw new Error('--max-chars must be a positive integer.');
@@ -137,14 +141,15 @@ export function splitBatches(records, maxChars) {
   let batchChars = 0;
 
   for (const record of records) {
-    const recordChars = JSON.stringify(record).length;
-    if (batch.length > 0 && batchChars + recordChars > maxChars) {
+    const entryChars = JSON.stringify(toRequestEntry(record)).length;
+    const separatorChars = batch.length > 0 ? 1 : 0;
+    if (batch.length > 0 && batchChars + separatorChars + entryChars > maxChars) {
       batches.push(batch);
       batch = [];
       batchChars = 0;
     }
+    batchChars += (batch.length > 0 ? 1 : 0) + entryChars;
     batch.push(record);
-    batchChars += recordChars;
   }
 
   if (batch.length > 0) {
@@ -445,10 +450,14 @@ function printHelp() {
   console.log(`Batch locale translation
 
 Commands:
-  extract   Build a path-addressed manifest from en-US and a target locale
+  extract   Build a path-addressed manifest from a source locale and a target locale
   translate Send manifest batches to an OpenAI-compatible chat-completions API
   apply     Validate returned translations; add --write to update the locale
   run       Extract, translate, validate, and optionally update a locale
+
+Source locale:
+  extract and run accept --source <locale> to translate from a locale other than en-US.
+  translate and apply reject it and read the source locale from the manifest.
 
 Examples:
   node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write
@@ -539,12 +548,12 @@ function buildTranslationPrompt(manifest, batch) {
     'Use natural, concise UI language appropriate for this locale.',
     'Keep product names, programming terms, commands, URLs, file paths, and code unchanged when appropriate.',
     'Preserve every placeholder, HTML tag, inline-code span, and URL exactly.',
-    'Do not translate ids or paths. Return one translation for every input id, with no extras.',
+    'Do not translate ids. Return one translation for every input id, with no extras.',
     'Return only valid JSON in this exact shape: {"translations":[{"id":"<id>","translation":"<translated text>"}]}.',
   ].join(' ');
   const user = JSON.stringify({
     targetLocale: manifest.targetLocale,
-    strings: batch.map(({ id, path: keyPath, source }) => ({ id, path: keyPath, text: source })),
+    strings: batch.map((record) => toRequestEntry(record)),
   });
   return { system, user };
 }
