@@ -100,12 +100,12 @@
       "profile": "Profilo",
       "search": "Cerca",
       "settings": "Impostazioni",
+      "shareFeedback": "Condividi feedback",
       "signIn": "Accedi",
       "signOut": "Esci",
       "skills": "Competenze",
       "terminal": "Terminale",
-      "view": "Visualizza",
-      "shareFeedback": "Condividi feedback"
+      "view": "Visualizza"
     },
     "notifications": {
       "empty": "Nessuna notifica",
@@ -328,6 +328,7 @@
       "sessions": "Sessioni",
       "noSessions": "Nessuna sessione",
       "backToSessions": "Torna alle sessioni",
+      "closeChat": "Chiudi chat",
       "overview": "Panoramica",
       "skills": "Competenze",
       "mcpServers": "Server MCP",
@@ -341,14 +342,34 @@
       "failedToAddProject": "Impossibile aggiungere il progetto: {{detail}}",
       "failedToLoadSession": "Impossibile caricare la sessione",
       "failedToResumeSession": "Impossibile riprendere la sessione",
-      "unknownError": "Errore sconosciuto",
-      "closeChat": "Chiudi chat"
+      "unknownError": "Errore sconosciuto"
     },
     "content": {
       "workspace": "Area di lavoro",
       "overview": "Panoramica",
       "openFolder": "Apri cartella",
       "openFile": "Apri file",
+      "openTerminal": "Apri terminale",
+      "openChat": "Apri chat",
+      "start": "Inizia",
+      "recent": "Recenti",
+      "more": "Altro…",
+      "welcomeTagline": "Fai alla luce",
+      "walkthroughs": "Procedure guidate",
+      "walkthrough": {
+        "openFolder": {
+          "title": "Apri una cartella",
+          "description": "Sfoglia una cartella locale e inizia a modificarne i file."
+        },
+        "chat": {
+          "title": "Chiedi all'agente",
+          "description": "Chatta con l'agente per creare, rifattorizzare e spiegare il codice."
+        },
+        "terminal": {
+          "title": "Apri un terminale",
+          "description": "Esegui comandi nella tua shell, partendo dalla tua cartella home."
+        }
+      },
       "empty": {
         "title": "NESSUN FILE O CARTELLA APERTO",
         "description": "Non hai ancora aperto una cartella o un file.",
@@ -404,27 +425,6 @@
         "created": "Creato: {{name}}",
         "createFailed": "Creazione non riuscita: {{detail}}",
         "externalFileUpdated": "File modificato esternamente. Contenuto aggiornato."
-      },
-      "openTerminal": "Apri terminale",
-      "openChat": "Apri chat",
-      "start": "Inizia",
-      "recent": "Recenti",
-      "more": "Altro…",
-      "welcomeTagline": "Fai alla luce",
-      "walkthroughs": "Procedure guidate",
-      "walkthrough": {
-        "openFolder": {
-          "title": "Apri una cartella",
-          "description": "Sfoglia una cartella locale e inizia a modificarne i file."
-        },
-        "chat": {
-          "title": "Chiedi all'agente",
-          "description": "Chatta con l'agente per creare, rifattorizzare e spiegare il codice."
-        },
-        "terminal": {
-          "title": "Apri un terminale",
-          "description": "Esegui comandi nella tua shell, partendo dalla tua cartella home."
-        }
       }
     },
     "overview": {
@@ -1118,6 +1118,18 @@
     "localFiles": "File locali"
   },
   "dialogs": {
+    "about": {
+      "version": "Versione {{version}}",
+      "description": "Clover è uno spazio di lavoro AI tutto in uno per gli sviluppatori, che riunisce modifica del codice, collaborazione con gli agenti e uso degli strumenti in un unico spazio di lavoro.",
+      "license": "Licenza",
+      "repository": "Repository",
+      "checkUpdate": "Verifica aggiornamenti",
+      "checking": "Verifica in corso…",
+      "upToDate": "Sei aggiornato",
+      "available": "La versione {{version}} è disponibile",
+      "download": "Scarica",
+      "checkFailed": "Verifica non riuscita, riprova più tardi"
+    },
     "importProject": {
       "title": "Importa API",
       "fromApiDefinition": "Da definizione API",
@@ -1177,18 +1189,6 @@
         "connected": "Connesso a {{url}}",
         "switchedToLocal": "Tornato al server locale"
       }
-    },
-    "about": {
-      "version": "Versione {{version}}",
-      "description": "Clover è uno spazio di lavoro AI tutto in uno per gli sviluppatori, che riunisce modifica del codice, collaborazione con gli agenti e uso degli strumenti in un unico spazio di lavoro.",
-      "license": "Licenza",
-      "repository": "Repository",
-      "checkUpdate": "Verifica aggiornamenti",
-      "checking": "Verifica in corso…",
-      "upToDate": "Sei aggiornato",
-      "available": "La versione {{version}} è disponibile",
-      "download": "Scarica",
-      "checkFailed": "Verifica non riuscita, riprova più tardi"
     }
   }
 }

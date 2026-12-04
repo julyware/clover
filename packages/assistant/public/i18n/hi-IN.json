@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "भाषा",
-            "description": "प्रदर्शन भाषा बदलें"
-        },
         "categories": {
             "advanced": "उन्नत",
             "appearance": "रूप",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "उन्नत सेटिंग्स"
+        },
+        "language": {
+            "label": "भाषा",
+            "description": "प्रदर्शन भाषा बदलें"
         },
         "common": {
             "back": "वापस",

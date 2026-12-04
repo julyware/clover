@@ -100,12 +100,12 @@
             "profile": "Profil",
             "search": "Rechercher",
             "settings": "Paramètres",
+            "shareFeedback": "Partager des commentaires",
             "signIn": "Se connecter",
             "signOut": "Se déconnecter",
             "skills": "Compétences",
             "terminal": "Terminal",
-            "view": "Affichage",
-            "shareFeedback": "Partager des commentaires"
+            "view": "Affichage"
         },
         "notifications": {
             "empty": "Aucune notification",
@@ -328,6 +328,7 @@
             "sessions": "Sessions",
             "noSessions": "Aucune session",
             "backToSessions": "Retour aux sessions",
+            "closeChat": "Fermer le chat",
             "overview": "Vue d'ensemble",
             "skills": "Compétences",
             "mcpServers": "Serveurs MCP",
@@ -341,14 +342,34 @@
             "failedToAddProject": "Impossible d'ajouter le projet : {{detail}}",
             "failedToLoadSession": "Impossible de charger la session",
             "failedToResumeSession": "Impossible de reprendre la session",
-            "unknownError": "Erreur inconnue",
-            "closeChat": "Fermer le chat"
+            "unknownError": "Erreur inconnue"
         },
         "content": {
             "workspace": "Espace de travail",
             "overview": "Vue d'ensemble",
             "openFolder": "Ouvrir un dossier",
             "openFile": "Ouvrir un fichier",
+            "openTerminal": "Ouvrir le terminal",
+            "openChat": "Ouvrir le chat",
+            "start": "Démarrer",
+            "recent": "Récents",
+            "more": "Plus…",
+            "welcomeTagline": "Créez en toute clarté",
+            "walkthroughs": "Visites guidées",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Ouvrir un dossier",
+                    "description": "Parcourez un dossier local et commencez à modifier ses fichiers."
+                },
+                "chat": {
+                    "title": "Demandez à l'agent",
+                    "description": "Discutez avec l'agent pour créer, refactoriser et expliquer du code."
+                },
+                "terminal": {
+                    "title": "Ouvrir un terminal",
+                    "description": "Exécutez des commandes dans votre shell, en partant de votre répertoire personnel."
+                }
+            },
             "empty": {
                 "title": "AUCUN DOSSIER/FICHIER OUVERT",
                 "description": "Vous n'avez pas encore ouvert de dossier ni de fichier.",
@@ -404,27 +425,6 @@
                 "created": "Créé : {{name}}",
                 "createFailed": "Échec de la création : {{detail}}",
                 "externalFileUpdated": "Fichier modifié en externe. Contenu mis à jour."
-            },
-            "openTerminal": "Ouvrir le terminal",
-            "openChat": "Ouvrir le chat",
-            "start": "Démarrer",
-            "recent": "Récents",
-            "more": "Plus…",
-            "welcomeTagline": "Créez en toute clarté",
-            "walkthroughs": "Visites guidées",
-            "walkthrough": {
-                "openFolder": {
-                    "title": "Ouvrir un dossier",
-                    "description": "Parcourez un dossier local et commencez à modifier ses fichiers."
-                },
-                "chat": {
-                    "title": "Demandez à l'agent",
-                    "description": "Discutez avec l'agent pour créer, refactoriser et expliquer du code."
-                },
-                "terminal": {
-                    "title": "Ouvrir un terminal",
-                    "description": "Exécutez des commandes dans votre shell, en partant de votre répertoire personnel."
-                }
             }
         },
         "overview": {
@@ -1118,6 +1118,18 @@
         "localFiles": "Fichiers locaux"
     },
     "dialogs": {
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover est un espace de travail IA tout-en-un pour les développeurs, réunissant l’édition de code, la collaboration avec les agents et l’utilisation d’outils dans un seul espace de travail.",
+            "license": "Licence",
+            "repository": "Dépôt",
+            "checkUpdate": "Rechercher des mises à jour",
+            "checking": "Vérification…",
+            "upToDate": "Vous êtes à jour",
+            "available": "La version {{version}} est disponible",
+            "download": "Télécharger",
+            "checkFailed": "Échec de la vérification. Veuillez réessayer plus tard."
+        },
         "importProject": {
             "title": "Importer une API",
             "fromApiDefinition": "Depuis une définition d’API",
@@ -1177,18 +1189,6 @@
                 "connected": "Connecté à {{url}}",
                 "switchedToLocal": "Retour au serveur local"
             }
-        },
-        "about": {
-            "version": "Version {{version}}",
-            "description": "Clover est un espace de travail IA tout-en-un pour les développeurs, réunissant l’édition de code, la collaboration avec les agents et l’utilisation d’outils dans un seul espace de travail.",
-            "license": "Licence",
-            "repository": "Dépôt",
-            "checkUpdate": "Rechercher des mises à jour",
-            "checking": "Vérification…",
-            "upToDate": "Vous êtes à jour",
-            "available": "La version {{version}} est disponible",
-            "download": "Télécharger",
-            "checkFailed": "Échec de la vérification. Veuillez réessayer plus tard."
         }
     }
 }

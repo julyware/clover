@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Språk",
-            "description": "Endre visningsspråket"
-        },
         "categories": {
             "advanced": "Avansert",
             "appearance": "Utseende",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Avanserte innstillinger"
+        },
+        "language": {
+            "label": "Språk",
+            "description": "Endre visningsspråket"
         },
         "common": {
             "back": "Tilbake",

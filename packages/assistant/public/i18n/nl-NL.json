@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Taal",
-            "description": "De weergavetaal wijzigen"
-        },
         "categories": {
             "advanced": "Geavanceerd",
             "appearance": "Weergave",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Geavanceerde instellingen"
+        },
+        "language": {
+            "label": "Taal",
+            "description": "De weergavetaal wijzigen"
         },
         "common": {
             "back": "Terug",

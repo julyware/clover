@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Мова",
-            "description": "Змінити мову інтерфейсу"
-        },
         "categories": {
             "advanced": "Розширені",
             "appearance": "Вигляд",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Розширені налаштування"
+        },
+        "language": {
+            "label": "Мова",
+            "description": "Змінити мову інтерфейсу"
         },
         "common": {
             "back": "Назад",

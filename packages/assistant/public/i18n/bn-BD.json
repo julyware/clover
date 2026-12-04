@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "ভাষা",
-            "description": "প্রদর্শনের ভাষা পরিবর্তন করুন"
-        },
         "categories": {
             "advanced": "উন্নত",
             "appearance": "চেহারা",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "উন্নত সেটিংস"
+        },
+        "language": {
+            "label": "ভাষা",
+            "description": "প্রদর্শনের ভাষা পরিবর্তন করুন"
         },
         "common": {
             "back": "ফিরুন",

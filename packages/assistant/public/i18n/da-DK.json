@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Sprog",
-            "description": "Skift visningssprog"
-        },
         "categories": {
             "advanced": "Avanceret",
             "appearance": "Udseende",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Avancerede indstillinger"
+        },
+        "language": {
+            "label": "Sprog",
+            "description": "Skift visningssprog"
         },
         "common": {
             "back": "Tilbage",

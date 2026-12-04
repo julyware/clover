@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "اللغة",
-            "description": "تغيير لغة العرض"
-        },
         "categories": {
             "advanced": "متقدم",
             "appearance": "المظهر",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "إعدادات متقدمة"
+        },
+        "language": {
+            "label": "اللغة",
+            "description": "تغيير لغة العرض"
         },
         "common": {
             "back": "رجوع",

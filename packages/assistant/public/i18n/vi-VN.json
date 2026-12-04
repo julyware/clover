@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Ngôn ngữ",
-            "description": "Thay đổi ngôn ngữ hiển thị"
-        },
         "categories": {
             "advanced": "Nâng cao",
             "appearance": "Giao diện",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Cài đặt nâng cao"
+        },
+        "language": {
+            "label": "Ngôn ngữ",
+            "description": "Thay đổi ngôn ngữ hiển thị"
         },
         "common": {
             "back": "Quay lại",

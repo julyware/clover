@@ -10,9 +10,13 @@ import {
   assertTargetCompatible,
   buildTranslatedDictionary,
   collectStringLeaves,
+  countMisorderedKeys,
+  detectEol,
   detectIndent,
   jsonPointer,
+  keyOrderOf,
   normalizeEndpoint,
+  reorderDictionary,
   redactSecrets,
   runCli,
   sha256,
@@ -169,6 +173,30 @@ test('protected token checks preserve URLs and markup as well as placeholders', 
 test('indent detection retains two-space and four-space locale formatting', () => {
   assert.equal(detectIndent('{\n  "a": {\n    "b": "c"\n  }\n}'), 2);
   assert.equal(detectIndent('{\n    "a": {\n        "b": "c"\n    }\n}'), 4);
+});
+
+test('line ending detection keeps the locale file style', () => {
+  assert.equal(detectEol('{\r\n  "a": "b"\r\n}\r\n'), '\r\n');
+  assert.equal(detectEol('{\n  "a": "b"\n}\n'), '\n');
+});
+
+test('reorderDictionary aligns key order without adding or dropping keys', () => {
+  const source = { app: { title: 'Title', hello: 'Hello', help: 'Help' }, tail: 'Tail' };
+  const target = { app: { help: 'Aide', title: 'Titre' }, tail: 'Queue' };
+
+  const reordered = reorderDictionary(source, target);
+  assert.deepEqual(Object.keys(reordered.app), ['title', 'help']);
+  assert.deepEqual(reordered, { app: { title: 'Titre', help: 'Aide' }, tail: 'Queue' });
+  assert.deepEqual(target, { app: { help: 'Aide', title: 'Titre' }, tail: 'Queue' });
+});
+
+test('key order comparison spots moved keys at any depth', () => {
+  const before = { app: { help: 'a', title: 'b' }, tail: 'c' };
+  const after = { app: { title: 'b', help: 'a' }, tail: 'c' };
+
+  assert.deepEqual(keyOrderOf(after), ['/app', '/app/title', '/app/help', '/tail']);
+  assert.equal(countMisorderedKeys(keyOrderOf(before), keyOrderOf(after)), 2);
+  assert.equal(countMisorderedKeys(keyOrderOf(after), keyOrderOf(after)), 0);
 });
 
 test('endpoint normalization accepts a base URL or a full chat-completions URL', () => {

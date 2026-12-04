@@ -100,12 +100,12 @@
       "profile": "Perfil",
       "search": "Pesquisar",
       "settings": "Configurações",
+      "shareFeedback": "Compartilhar feedback",
       "signIn": "Entrar",
       "signOut": "Sair",
       "skills": "Habilidades",
       "terminal": "Terminal",
-      "view": "Exibir",
-      "shareFeedback": "Compartilhar feedback"
+      "view": "Exibir"
     },
     "notifications": {
       "empty": "Nenhuma notificação",
@@ -328,6 +328,7 @@
       "sessions": "Sessões",
       "noSessions": "Nenhuma sessão",
       "backToSessions": "Voltar às sessões",
+      "closeChat": "Fechar chat",
       "overview": "Visão geral",
       "skills": "Habilidades",
       "mcpServers": "Servidores MCP",
@@ -341,14 +342,34 @@
       "failedToAddProject": "Falha ao adicionar projeto: {{detail}}",
       "failedToLoadSession": "Falha ao carregar sessão",
       "failedToResumeSession": "Falha ao retomar sessão",
-      "unknownError": "Erro desconhecido",
-      "closeChat": "Fechar chat"
+      "unknownError": "Erro desconhecido"
     },
     "content": {
       "workspace": "Espaço de trabalho",
       "overview": "Visão geral",
       "openFolder": "Abrir pasta",
       "openFile": "Abrir arquivo",
+      "openTerminal": "Abrir terminal",
+      "openChat": "Abrir chat",
+      "start": "Iniciar",
+      "recent": "Recentes",
+      "more": "Mais…",
+      "welcomeTagline": "Faça na luz",
+      "walkthroughs": "Tutoriais",
+      "walkthrough": {
+        "openFolder": {
+          "title": "Abrir uma pasta",
+          "description": "Navegue por uma pasta local e comece a editar seus arquivos."
+        },
+        "chat": {
+          "title": "Pergunte ao agente",
+          "description": "Converse com o agente para criar, refatorar e explicar código."
+        },
+        "terminal": {
+          "title": "Abrir um terminal",
+          "description": "Execute comandos no seu shell, começando pelo diretório home."
+        }
+      },
       "empty": {
         "title": "NENHUMA PASTA/ARQUIVO ABERTO",
         "description": "Você ainda não abriu uma pasta ou arquivo.",
@@ -404,27 +425,6 @@
         "created": "Criado: {{name}}",
         "createFailed": "Falha ao criar: {{detail}}",
         "externalFileUpdated": "Arquivo alterado externamente. Conteúdo atualizado."
-      },
-      "openTerminal": "Abrir terminal",
-      "openChat": "Abrir chat",
-      "start": "Iniciar",
-      "recent": "Recentes",
-      "more": "Mais…",
-      "welcomeTagline": "Faça na luz",
-      "walkthroughs": "Tutoriais",
-      "walkthrough": {
-        "openFolder": {
-          "title": "Abrir uma pasta",
-          "description": "Navegue por uma pasta local e comece a editar seus arquivos."
-        },
-        "chat": {
-          "title": "Pergunte ao agente",
-          "description": "Converse com o agente para criar, refatorar e explicar código."
-        },
-        "terminal": {
-          "title": "Abrir um terminal",
-          "description": "Execute comandos no seu shell, começando pelo diretório home."
-        }
       }
     },
     "overview": {
@@ -1118,6 +1118,18 @@
     "localFiles": "Arquivos locais"
   },
   "dialogs": {
+    "about": {
+      "version": "Versão {{version}}",
+      "description": "O Clover é um workspace de IA tudo em um para desenvolvedores, reunindo edição de código, colaboração com agentes e uso de ferramentas em um só lugar.",
+      "license": "Licença",
+      "repository": "Repositório",
+      "checkUpdate": "Verificar atualizações",
+      "checking": "Verificando…",
+      "upToDate": "Você está na versão mais recente",
+      "available": "A versão {{version}} está disponível",
+      "download": "Baixar",
+      "checkFailed": "Falha na verificação. Tente novamente mais tarde."
+    },
     "importProject": {
       "title": "Importar API",
       "fromApiDefinition": "De definição de API",
@@ -1177,18 +1189,6 @@
         "connected": "Conectado a {{url}}",
         "switchedToLocal": "Alternado de volta para o servidor local"
       }
-    },
-    "about": {
-      "version": "Versão {{version}}",
-      "description": "O Clover é um workspace de IA tudo em um para desenvolvedores, reunindo edição de código, colaboração com agentes e uso de ferramentas em um só lugar.",
-      "license": "Licença",
-      "repository": "Repositório",
-      "checkUpdate": "Verificar atualizações",
-      "checking": "Verificando…",
-      "upToDate": "Você está na versão mais recente",
-      "available": "A versão {{version}} está disponível",
-      "download": "Baixar",
-      "checkFailed": "Falha na verificação. Tente novamente mais tarde."
     }
   }
 }

@@ -100,12 +100,12 @@
             "profile": "Perfil",
             "search": "Buscar",
             "settings": "Configuración",
+            "shareFeedback": "Compartir comentarios",
             "signIn": "Iniciar sesión",
             "signOut": "Cerrar sesión",
             "skills": "Habilidades",
             "terminal": "Terminal",
-            "view": "Ver",
-            "shareFeedback": "Compartir comentarios"
+            "view": "Ver"
         },
         "notifications": {
             "empty": "No hay notificaciones",
@@ -328,6 +328,7 @@
             "sessions": "Sesiones",
             "noSessions": "No hay sesiones",
             "backToSessions": "Volver a sesiones",
+            "closeChat": "Cerrar chat",
             "overview": "Resumen",
             "skills": "Habilidades",
             "mcpServers": "Servidores MCP",
@@ -341,14 +342,34 @@
             "failedToAddProject": "No se pudo agregar el proyecto: {{detail}}",
             "failedToLoadSession": "No se pudo cargar la sesión",
             "failedToResumeSession": "No se pudo reanudar la sesión",
-            "unknownError": "Error desconocido",
-            "closeChat": "Cerrar chat"
+            "unknownError": "Error desconocido"
         },
         "content": {
             "workspace": "Espacio de trabajo",
             "overview": "Resumen",
             "openFolder": "Abrir carpeta",
             "openFile": "Abrir archivo",
+            "openTerminal": "Abrir terminal",
+            "openChat": "Abrir chat",
+            "start": "Iniciar",
+            "recent": "Recientes",
+            "more": "Más…",
+            "welcomeTagline": "Hazlo a la luz",
+            "walkthroughs": "Tutoriales",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Abrir una carpeta",
+                    "description": "Explora una carpeta local y empieza a editar sus archivos."
+                },
+                "chat": {
+                    "title": "Pregunta al agente",
+                    "description": "Chatea con el agente para crear, refactorizar y explicar código."
+                },
+                "terminal": {
+                    "title": "Abrir una terminal",
+                    "description": "Ejecuta comandos en tu shell, comenzando desde tu directorio de inicio."
+                }
+            },
             "empty": {
                 "title": "NO HAY CARPETA NI ARCHIVO ABIERTOS",
                 "description": "Aún no has abierto una carpeta ni un archivo.",
@@ -404,27 +425,6 @@
                 "created": "Creado: {{name}}",
                 "createFailed": "No se pudo crear: {{detail}}",
                 "externalFileUpdated": "El archivo se modificó externamente. El contenido se actualizó."
-            },
-            "openTerminal": "Abrir terminal",
-            "openChat": "Abrir chat",
-            "start": "Iniciar",
-            "recent": "Recientes",
-            "more": "Más…",
-            "welcomeTagline": "Hazlo a la luz",
-            "walkthroughs": "Tutoriales",
-            "walkthrough": {
-                "openFolder": {
-                    "title": "Abrir una carpeta",
-                    "description": "Explora una carpeta local y empieza a editar sus archivos."
-                },
-                "chat": {
-                    "title": "Pregunta al agente",
-                    "description": "Chatea con el agente para crear, refactorizar y explicar código."
-                },
-                "terminal": {
-                    "title": "Abrir una terminal",
-                    "description": "Ejecuta comandos en tu shell, comenzando desde tu directorio de inicio."
-                }
             }
         },
         "overview": {
@@ -1118,6 +1118,18 @@
         "localFiles": "Archivos locales"
     },
     "dialogs": {
+        "about": {
+            "version": "Versión {{version}}",
+            "description": "Clover es un espacio de trabajo de IA todo en uno para desarrolladores, que reúne la edición de código, la colaboración con agentes y el uso de herramientas en un solo espacio de trabajo.",
+            "license": "Licencia",
+            "repository": "Repositorio",
+            "checkUpdate": "Buscar actualizaciones",
+            "checking": "Comprobando…",
+            "upToDate": "Estás actualizado",
+            "available": "La versión {{version}} está disponible",
+            "download": "Descargar",
+            "checkFailed": "No se pudo comprobar. Inténtalo de nuevo más tarde."
+        },
         "importProject": {
             "title": "Importar API",
             "fromApiDefinition": "Desde una definición de API",
@@ -1177,18 +1189,6 @@
                 "connected": "Conectado a {{url}}",
                 "switchedToLocal": "Se volvió a cambiar al servidor local"
             }
-        },
-        "about": {
-            "version": "Versión {{version}}",
-            "description": "Clover es un espacio de trabajo de IA todo en uno para desarrolladores, que reúne la edición de código, la colaboración con agentes y el uso de herramientas en un solo espacio de trabajo.",
-            "license": "Licencia",
-            "repository": "Repositorio",
-            "checkUpdate": "Buscar actualizaciones",
-            "checking": "Comprobando…",
-            "upToDate": "Estás actualizado",
-            "available": "La versión {{version}} está disponible",
-            "download": "Descargar",
-            "checkFailed": "No se pudo comprobar. Inténtalo de nuevo más tarde."
         }
     }
 }
