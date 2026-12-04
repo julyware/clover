@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Kieli",
-            "description": "Vaihda näyttökieltä"
-        },
         "categories": {
             "advanced": "Lisäasetukset",
             "appearance": "Ulkoasu",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Lisäasetukset"
+        },
+        "language": {
+            "label": "Kieli",
+            "description": "Vaihda näyttökieltä"
         },
         "common": {
             "back": "Takaisin",

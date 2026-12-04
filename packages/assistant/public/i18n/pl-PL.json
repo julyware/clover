@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Język",
-            "description": "Zmień język wyświetlania"
-        },
         "categories": {
             "advanced": "Zaawansowane",
             "appearance": "Wygląd",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Ustawienia zaawansowane"
+        },
+        "language": {
+            "label": "Język",
+            "description": "Zmień język wyświetlania"
         },
         "common": {
             "back": "Wstecz",

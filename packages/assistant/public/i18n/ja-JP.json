@@ -100,12 +100,12 @@
             "profile": "プロフィール",
             "search": "検索",
             "settings": "設定",
+            "shareFeedback": "フィードバックを共有",
             "signIn": "サインイン",
             "signOut": "サインアウト",
             "skills": "スキル",
             "terminal": "ターミナル",
-            "view": "表示",
-            "shareFeedback": "フィードバックを共有"
+            "view": "表示"
         },
         "notifications": {
             "empty": "通知はありません",
@@ -328,6 +328,7 @@
             "sessions": "セッション",
             "noSessions": "セッションなし",
             "backToSessions": "セッションに戻る",
+            "closeChat": "チャットを閉じる",
             "overview": "概要",
             "skills": "スキル",
             "mcpServers": "MCP サーバー",
@@ -341,14 +342,34 @@
             "failedToAddProject": "プロジェクトの追加に失敗しました: {{detail}}",
             "failedToLoadSession": "セッションの読み込みに失敗しました",
             "failedToResumeSession": "セッションの再開に失敗しました",
-            "unknownError": "不明なエラー",
-            "closeChat": "チャットを閉じる"
+            "unknownError": "不明なエラー"
         },
         "content": {
             "workspace": "ワークスペース",
             "overview": "概要",
             "openFolder": "フォルダーを開く",
             "openFile": "ファイルを開く",
+            "openTerminal": "ターミナルを開く",
+            "openChat": "チャットを開く",
+            "start": "開始",
+            "recent": "最近",
+            "more": "その他…",
+            "welcomeTagline": "光の中で行う",
+            "walkthroughs": "ウォークスルー",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "フォルダーを開く",
+                    "description": "ローカルフォルダーを参照し、そのファイルの編集を開始します。"
+                },
+                "chat": {
+                    "title": "エージェントに質問",
+                    "description": "エージェントとチャットして、コードの作成、リファクタリング、説明を行います。"
+                },
+                "terminal": {
+                    "title": "ターミナルを開く",
+                    "description": "ホームディレクトリから始めて、シェルでコマンドを実行します。"
+                }
+            },
             "empty": {
                 "title": "フォルダー/ファイルが開かれていません",
                 "description": "フォルダーまたはファイルをまだ開いていません。",
@@ -404,27 +425,6 @@
                 "created": "作成しました: {{name}}",
                 "createFailed": "作成に失敗しました: {{detail}}",
                 "externalFileUpdated": "ファイルが外部で変更されました。内容を更新しました。"
-            },
-            "openTerminal": "ターミナルを開く",
-            "openChat": "チャットを開く",
-            "start": "開始",
-            "recent": "最近",
-            "more": "その他…",
-            "welcomeTagline": "光の中で行う",
-            "walkthroughs": "ウォークスルー",
-            "walkthrough": {
-                "openFolder": {
-                    "title": "フォルダーを開く",
-                    "description": "ローカルフォルダーを参照し、そのファイルの編集を開始します。"
-                },
-                "chat": {
-                    "title": "エージェントに質問",
-                    "description": "エージェントとチャットして、コードの作成、リファクタリング、説明を行います。"
-                },
-                "terminal": {
-                    "title": "ターミナルを開く",
-                    "description": "ホームディレクトリから始めて、シェルでコマンドを実行します。"
-                }
             }
         },
         "overview": {
@@ -1118,6 +1118,18 @@
         "localFiles": "ローカルファイル"
     },
     "dialogs": {
+        "about": {
+            "version": "バージョン {{version}}",
+            "description": "Clover は開発者向けのオールインワン AI ワークスペースで、コード編集、エージェント連携、ツール利用を 1 つのワークスペースに統合します。",
+            "license": "ライセンス",
+            "repository": "リポジトリ",
+            "checkUpdate": "更新を確認",
+            "checking": "確認中…",
+            "upToDate": "最新の状態です",
+            "available": "バージョン {{version}} が利用可能です",
+            "download": "ダウンロード",
+            "checkFailed": "確認に失敗しました。後でもう一度お試しください。"
+        },
         "importProject": {
             "title": "API をインポート",
             "fromApiDefinition": "API 定義から",
@@ -1177,18 +1189,6 @@
                 "connected": "{{url}} に接続しました",
                 "switchedToLocal": "ローカルサーバーに戻しました"
             }
-        },
-        "about": {
-            "version": "バージョン {{version}}",
-            "description": "Clover は開発者向けのオールインワン AI ワークスペースで、コード編集、エージェント連携、ツール利用を 1 つのワークスペースに統合します。",
-            "license": "ライセンス",
-            "repository": "リポジトリ",
-            "checkUpdate": "更新を確認",
-            "checking": "確認中…",
-            "upToDate": "最新の状態です",
-            "available": "バージョン {{version}} が利用可能です",
-            "download": "ダウンロード",
-            "checkFailed": "確認に失敗しました。後でもう一度お試しください。"
         }
     }
 }

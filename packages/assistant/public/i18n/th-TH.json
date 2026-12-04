@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "ภาษา",
-            "description": "เปลี่ยนภาษาที่แสดง"
-        },
         "categories": {
             "advanced": "ขั้นสูง",
             "appearance": "รูปลักษณ์",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "การตั้งค่าขั้นสูง"
+        },
+        "language": {
+            "label": "ภาษา",
+            "description": "เปลี่ยนภาษาที่แสดง"
         },
         "common": {
             "back": "กลับ",

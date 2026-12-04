@@ -100,12 +100,12 @@
             "profile": "Profil",
             "search": "Suchen",
             "settings": "Einstellungen",
+            "shareFeedback": "Feedback geben",
             "signIn": "Anmelden",
             "signOut": "Abmelden",
             "skills": "Fähigkeiten",
             "terminal": "Terminal",
-            "view": "Ansicht",
-            "shareFeedback": "Feedback geben"
+            "view": "Ansicht"
         },
         "notifications": {
             "empty": "Keine Benachrichtigungen",
@@ -328,6 +328,7 @@
             "sessions": "Sitzungen",
             "noSessions": "Keine Sitzungen",
             "backToSessions": "Zurück zu den Sitzungen",
+            "closeChat": "Chat schließen",
             "overview": "Übersicht",
             "skills": "Fähigkeiten",
             "mcpServers": "MCP-Server",
@@ -341,14 +342,34 @@
             "failedToAddProject": "Projekt konnte nicht hinzugefügt werden: {{detail}}",
             "failedToLoadSession": "Sitzung konnte nicht geladen werden",
             "failedToResumeSession": "Sitzung konnte nicht fortgesetzt werden",
-            "unknownError": "Unbekannter Fehler",
-            "closeChat": "Chat schließen"
+            "unknownError": "Unbekannter Fehler"
         },
         "content": {
             "workspace": "Arbeitsbereich",
             "overview": "Übersicht",
             "openFolder": "Ordner öffnen",
             "openFile": "Datei öffnen",
+            "openTerminal": "Terminal öffnen",
+            "openChat": "Chat öffnen",
+            "start": "Starten",
+            "recent": "Zuletzt verwendet",
+            "more": "Mehr…",
+            "welcomeTagline": "Im Licht arbeiten",
+            "walkthroughs": "Einführungen",
+            "walkthrough": {
+                "openFolder": {
+                    "title": "Ordner öffnen",
+                    "description": "Durchsuchen Sie einen lokalen Ordner und beginnen Sie, seine Dateien zu bearbeiten."
+                },
+                "chat": {
+                    "title": "Den Agenten fragen",
+                    "description": "Chatten Sie mit dem Agenten, um Code zu erstellen, umzugestalten und zu erklären."
+                },
+                "terminal": {
+                    "title": "Ein Terminal öffnen",
+                    "description": "Führen Sie Befehle in Ihrer Shell aus, beginnend in Ihrem Home-Verzeichnis."
+                }
+            },
             "empty": {
                 "title": "KEIN ORDNER/KEINE DATEI GEÖFFNET",
                 "description": "Sie haben noch keinen Ordner oder keine Datei geöffnet.",
@@ -404,27 +425,6 @@
                 "created": "Erstellt: {{name}}",
                 "createFailed": "Erstellen fehlgeschlagen: {{detail}}",
                 "externalFileUpdated": "Datei extern geändert. Inhalt aktualisiert."
-            },
-            "openTerminal": "Terminal öffnen",
-            "openChat": "Chat öffnen",
-            "start": "Starten",
-            "recent": "Zuletzt verwendet",
-            "more": "Mehr…",
-            "welcomeTagline": "Im Licht arbeiten",
-            "walkthroughs": "Einführungen",
-            "walkthrough": {
-                "openFolder": {
-                    "title": "Ordner öffnen",
-                    "description": "Durchsuchen Sie einen lokalen Ordner und beginnen Sie, seine Dateien zu bearbeiten."
-                },
-                "chat": {
-                    "title": "Den Agenten fragen",
-                    "description": "Chatten Sie mit dem Agenten, um Code zu erstellen, umzugestalten und zu erklären."
-                },
-                "terminal": {
-                    "title": "Ein Terminal öffnen",
-                    "description": "Führen Sie Befehle in Ihrer Shell aus, beginnend in Ihrem Home-Verzeichnis."
-                }
             }
         },
         "overview": {
@@ -1118,6 +1118,18 @@
         "localFiles": "Lokale Dateien"
     },
     "dialogs": {
+        "about": {
+            "version": "Version {{version}}",
+            "description": "Clover ist ein All-in-One-KI-Workspace für Entwickler, der Codebearbeitung, Agentenzusammenarbeit und Toolnutzung in einem einzigen Workspace vereint.",
+            "license": "Lizenz",
+            "repository": "Repository",
+            "checkUpdate": "Nach Updates suchen",
+            "checking": "Wird geprüft…",
+            "upToDate": "Sie sind auf dem neuesten Stand",
+            "available": "Version {{version}} ist verfügbar",
+            "download": "Herunterladen",
+            "checkFailed": "Prüfung fehlgeschlagen, bitte später erneut versuchen"
+        },
         "importProject": {
             "title": "API importieren",
             "fromApiDefinition": "Aus API-Definition",
@@ -1177,18 +1189,6 @@
                 "connected": "Verbunden mit {{url}}",
                 "switchedToLocal": "Zurück zum lokalen Server gewechselt"
             }
-        },
-        "about": {
-            "version": "Version {{version}}",
-            "description": "Clover ist ein All-in-One-KI-Workspace für Entwickler, der Codebearbeitung, Agentenzusammenarbeit und Toolnutzung in einem einzigen Workspace vereint.",
-            "license": "Lizenz",
-            "repository": "Repository",
-            "checkUpdate": "Nach Updates suchen",
-            "checking": "Wird geprüft…",
-            "upToDate": "Sie sind auf dem neuesten Stand",
-            "available": "Version {{version}} ist verfügbar",
-            "download": "Herunterladen",
-            "checkFailed": "Prüfung fehlgeschlagen, bitte später erneut versuchen"
         }
     }
 }

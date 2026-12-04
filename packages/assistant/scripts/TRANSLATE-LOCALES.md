@@ -62,9 +62,27 @@ Without `--write`, the locale file is not changed:
 node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP
 ```
 
+## Realign the key order of a locale
+
+Hand edits drift: a locale can hold the right keys in a different order than the
+source. Keep every locale physically aligned with the source before adding new
+strings, otherwise a new key lands next to a neighbour that only exists in one
+file. `reorder` rewrites a locale so every object follows the source key order,
+keeping values, missing keys, indentation, and line endings as they are:
+
+```powershell
+node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP
+node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP --write
+```
+
+Without `--write` the command only reports how many key positions differ and how
+many strings the target still misses. Keys the target does not have stay missing;
+`reorder` never copies source text into a locale, so it complements translation
+instead of replacing it.
+
 ## Translate from a different source locale
 
-`extract` and `run` accept `--source`, which defaults to `en-US`:
+`extract`, `reorder`, and `run` accept `--source`, which defaults to `en-US`:
 
 ```powershell
 node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --source de-DE --write

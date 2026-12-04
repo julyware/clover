@@ -221,6 +221,53 @@ export function buildTranslatedDictionary(source, target, records, translatedByI
   return merge(source, target, []);
 }
 
+export function reorderDictionary(source, target) {
+  if (!isPlainObject(source) || !isPlainObject(target)) {
+    throw new Error('Both locales must contain a JSON object.');
+  }
+  return reorderValue(source, target);
+}
+
+function reorderValue(sourceValue, targetValue) {
+  if (!isPlainObject(sourceValue) || !isPlainObject(targetValue)) {
+    return targetValue;
+  }
+
+  const result = {};
+  for (const key of Object.keys(sourceValue)) {
+    if (Object.prototype.hasOwnProperty.call(targetValue, key)) {
+      result[key] = reorderValue(sourceValue[key], targetValue[key]);
+    }
+  }
+  return result;
+}
+
+export function keyOrderOf(dictionary, segments = [], order = []) {
+  for (const [key, value] of Object.entries(dictionary)) {
+    const keyPath = [...segments, key];
+    order.push(jsonPointer(keyPath));
+    if (isPlainObject(value)) {
+      keyOrderOf(value, keyPath, order);
+    }
+  }
+  return order;
+}
+
+export function countMisorderedKeys(before, after) {
+  const length = Math.min(before.length, after.length);
+  let count = 0;
+  for (let index = 0; index < length; index += 1) {
+    if (before[index] !== after[index]) {
+      count += 1;
+    }
+  }
+  return count;
+}
+
+export function detectEol(text) {
+  return text.includes('\r\n') ? '\r\n' : '\n';
+}
+
 export function detectIndent(text) {
   const indents = text
     .split(/\r?\n/)
@@ -285,12 +332,13 @@ function parseJsonFile(filePath, description) {
   }
 }
 
-function writeJsonAtomically(filePath, value, indent = 2) {
+function writeJsonAtomically(filePath, value, indent = 2, eol = '\n') {
   const absolutePath = path.resolve(filePath);
   fs.mkdirSync(path.dirname(absolutePath), { recursive: true });
   const temporaryPath = `${absolutePath}.${process.pid}.${randomUUID()}.tmp`;
+  const serialized = `${JSON.stringify(value, null, indent)}\n`;
   try {
-    fs.writeFileSync(temporaryPath, `${JSON.stringify(value, null, indent)}\n`, {
+    fs.writeFileSync(temporaryPath, eol === '\n' ? serialized : serialized.replace(/\n/g, eol), {
       encoding: 'utf8',
       flag: 'wx',
     });
@@ -383,7 +431,7 @@ function parseCliArguments(args) {
   if (!command || command === '--help' || command === '-h') {
     return { command: 'help' };
   }
-  if (!['extract', 'translate', 'apply', 'run'].includes(command)) {
+  if (!['extract', 'translate', 'apply', 'run', 'reorder'].includes(command)) {
     throw new Error(`Unknown command: ${command}`);
   }
 
@@ -417,6 +465,7 @@ function parseCliArguments(args) {
     extract: ['locale', 'source', 'out'],
     translate: ['manifest', 'out', 'max-chars', 'concurrency', 'verboseHttp'],
     apply: ['manifest', 'translations', 'write'],
+    reorder: ['locale', 'source', 'write'],
     run: ['locale', 'source', 'max-chars', 'concurrency', 'verboseHttp', 'write', 'work-dir'],
   }[command];
   for (const name of Object.keys(options)) {
@@ -453,15 +502,17 @@ Commands:
   extract   Build a path-addressed manifest from a source locale and a target locale
   translate Send manifest batches to an OpenAI-compatible chat-completions API
   apply     Validate returned translations; add --write to update the locale
+  reorder   Rewrite a target locale so its key order follows the source locale
   run       Extract, translate, validate, and optionally update a locale
 
 Source locale:
-  extract and run accept --source <locale> to translate from a locale other than en-US.
-  translate and apply reject it and read the source locale from the manifest.
+  extract, reorder, and run accept --source <locale> to translate from a locale
+  other than en-US. translate and apply reject it and read the manifest instead.
 
 Examples:
   node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write
   node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write --verbose-http
+  node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP --write
   node packages/assistant/scripts/translate-locales.mjs extract --locale ja-JP --out <manifest.json>
   node packages/assistant/scripts/translate-locales.mjs translate --manifest <manifest.json> --out <translations.json> --verbose-http
   node packages/assistant/scripts/translate-locales.mjs apply --manifest <manifest.json> --translations <translations.json>
@@ -758,8 +809,40 @@ function applyCommand(options) {
     return;
   }
 
-  writeJsonAtomically(targetPath, translatedDictionary, indent);
+  writeJsonAtomically(targetPath, translatedDictionary, indent, detectEol(targetFile.content));
   console.log(`Applied ${translatedById.size} translations to ${targetPath} (source: ${sourcePath}).`);
+}
+
+function reorderCommand(options) {
+  const targetLocale = requiredOption(options, 'locale');
+  const sourceLocale = options.source || 'en-US';
+  if (sourceLocale === targetLocale) {
+    throw new Error('Source and target locales must be different.');
+  }
+
+  const sourcePath = localeFilePath(sourceLocale);
+  const targetPath = localeFilePath(targetLocale);
+  const sourceFile = parseJsonFile(sourcePath, 'source locale');
+  const targetFile = parseJsonFile(targetPath, 'target locale');
+  assertTargetCompatible(sourceFile.value, targetFile.value, targetLocale);
+
+  const reordered = reorderDictionary(sourceFile.value, targetFile.value);
+  const misordered = countMisorderedKeys(keyOrderOf(targetFile.value), keyOrderOf(reordered));
+  const missing = collectStringLeaves(sourceFile.value).length - collectStringLeaves(targetFile.value).length;
+  const summary = `${targetLocale}: ${misordered} key position(s) differ from ${sourceLocale}`
+    + `${missing > 0 ? `, ${missing} string(s) missing in the target` : ''}.`;
+
+  if (misordered === 0) {
+    console.log(`${summary} Nothing to reorder.`);
+    return;
+  }
+  if (!options.write) {
+    console.log(`${summary} No locale file changed; re-run with --write to apply.`);
+    return;
+  }
+
+  writeJsonAtomically(targetPath, reordered, detectIndent(targetFile.content), detectEol(targetFile.content));
+  console.log(`${summary} Reordered ${targetPath} to follow ${sourcePath}.`);
 }
 
 async function runCommand(options) {
@@ -820,6 +903,10 @@ export async function runCli(args = process.argv.slice(2)) {
   }
   if (options.command === 'apply') {
     applyCommand(options);
+    return;
+  }
+  if (options.command === 'reorder') {
+    reorderCommand(options);
     return;
   }
   if (options.command === 'run') {

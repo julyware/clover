@@ -129,10 +129,6 @@
         }
     },
     "settings": {
-        "language": {
-            "label": "Dil",
-            "description": "Görüntüleme dilini değiştir"
-        },
         "categories": {
             "advanced": "Gelişmiş",
             "appearance": "Görünüm",
@@ -140,6 +136,10 @@
         },
         "advanced": {
             "title": "Gelişmiş Ayarlar"
+        },
+        "language": {
+            "label": "Dil",
+            "description": "Görüntüleme dilini değiştir"
         },
         "common": {
             "back": "Geri",
