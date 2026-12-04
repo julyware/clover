@@ -27,6 +27,21 @@ $env:CLOVER_TRANSLATION_MODEL = 'your-model'
 If the URL does not end in `/chat/completions`, the script appends that path.
 The endpoint must use HTTPS; HTTP is accepted only for localhost. Credentials
 must be supplied through `CLOVER_TRANSLATION_API_KEY`, not embedded in the URL.
+
+`CLOVER_TRANSLATION_TIMEOUT_MS` sets the per-request timeout and defaults to
+120000 ms. A batch that aborts with `The operation was aborted due to timeout`
+means the provider needed longer than that; raise the timeout or lower
+`--max-chars` so each request carries fewer strings:
+
+```powershell
+$env:CLOVER_TRANSLATION_TIMEOUT_MS = 300000
+& .\packages\assistant\scripts\translate-locales.ps1 -TimeoutMs 300000
+```
+
+The PowerShell runner also exposes it as `-TimeoutMs`, which sets the variable
+for the run and restores it afterwards. Successful batches are written to the
+work directory as they complete, so a failed locale resumes from the batch that
+failed rather than from the beginning.
 The service must return an OpenAI-compatible response whose
 `choices[0].message.content` is JSON in this shape:
 
