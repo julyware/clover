@@ -61,6 +61,16 @@ function newRequestId(): string {
 export class AcpSseService {
   /** 当前事件流的取消句柄。 */
   private abortController: AbortController | null = null;
+  /**
+   * 事件流世代号（自增，每次 `connect()` 递增一次）。
+   *
+   * 旧世代的残留动作一律作废：`abort`、重连定时器回调、帧处理都先比对世代，
+   * 只有「当代」才允许改动状态。没有这道栅栏时，上一轮流遗留的重连定时器
+   * （`clearTimeout` 拦不住已经开始执行的异步体）会对新会话执行一次
+   * `connect → beginConnect → teardownStream`，把**刚建立的新流**掐断，
+   * 回放标记 `session_loaded` 随之丢失，消息区要等 10s 兜底超时才有内容。
+   */
+  private streamGeneration = 0;
   private baseUrl = '';
   private _currentSessionId = '';
   private _currentAgentId: string | undefined;
@@ -176,16 +186,22 @@ export class AcpSseService {
     agentId?: string,
     options: { resume?: boolean; takeover?: boolean } = {},
   ): Promise<void> {
-    this.beginConnect(sessionId, agentId, options);
-    await this.connectStream(sessionId, agentId, options.takeover ?? false);
+    const generation = this.beginConnect(sessionId, agentId, options);
+    await this.connectStream(sessionId, agentId, options.takeover ?? false, generation);
   }
 
-  /** 连接前的状态重置（不触发 disconnect 回调）。 */
+  /**
+   * 连接前的状态重置（不触发 disconnect 回调）。
+   *
+   * 返回本次连接的世代号：`teardownStream()` 先递增世代，于是所有仍在飞行中
+   * 的旧连接/旧重连回调立刻变成空操作。
+   */
   private beginConnect(
     sessionId: string,
     agentId: string | undefined,
     options: { resume?: boolean; takeover?: boolean },
-  ): void {
+  ): number {
+    const generation = ++this.streamGeneration;
     this.teardownStream();
 
     const resume = options.resume ?? true;
@@ -211,6 +227,8 @@ export class AcpSseService {
     this.sessionId.set(sessionId);
     this.connectionState.set('connecting');
     this.error.set(null);
+
+    return generation;
   }
 
   /**
@@ -224,12 +242,21 @@ export class AcpSseService {
     sessionId: string,
     agentId: string | undefined,
     takeover: boolean,
+    generation: number,
   ): Promise<void> {
     const controller = new AbortController();
-    this.abortController = controller;
 
     try {
       const token = await this.localServerService.getToken();
+
+      // 等 token 期间可能已经发生新的 connect（切会话 / 显式重连）：
+      // 本次建流作废，且**不能**登记控制器，否则会顶掉新流的句柄。
+      if (generation !== this.streamGeneration) {
+        controller.abort();
+        return;
+      }
+      this.abortController = controller;
+
       const headers: Record<string, string> = {
         Accept: 'text/event-stream',
         Authorization: `Bearer ${token}`,
@@ -242,6 +269,13 @@ export class AcpSseService {
       const url = `${this.baseUrl}/api/acp/stream/${encodeURIComponent(sessionId)}${query}`;
 
       const response = await openSseRequest(url, { headers, signal: controller.signal });
+
+      // 等响应头期间被新连接取代（teardown 会 abort，通常会走 catch；
+      // 这里兜住「未被 abort 但已过期」的响应）。
+      if (generation !== this.streamGeneration) {
+        controller.abort();
+        return;
+      }
 
       if (response.status === 409) {
         // 另一个标签页持有该会话：不再重连
@@ -262,7 +296,7 @@ export class AcpSseService {
 
       this.reconnectAttempts = 0;
       // 后台消费：connect() 不能等整个流结束
-      void this.pumpStream(response.body, controller.signal);
+      void this.pumpStream(response.body, controller.signal, generation);
     } catch (error) {
       // 冲突：markSuperseded 会 abort 掉 controller，必须在这里显式重新抛出，
       // 否则调用方（load/resume）会误以为流已建立。
@@ -270,7 +304,11 @@ export class AcpSseService {
         throw error;
       }
       if (controller.signal.aborted) {
-        // 主动 disconnect：不算连接失败
+        // 主动 disconnect / 被新世代取代：不算连接失败
+        return;
+      }
+      if (generation !== this.streamGeneration) {
+        // 本轮已被取代：错误属于旧流，不能写进当前会话的状态。
         return;
       }
       console.error('[ACP SSE] Failed to connect (stream):', error);
@@ -283,10 +321,17 @@ export class AcpSseService {
   }
 
   /** 消费事件流；正常 EOF 或网络错误时按游标重连。 */
-  private async pumpStream(body: ReadableStream<Uint8Array>, signal: AbortSignal): Promise<void> {
+  private async pumpStream(
+    body: ReadableStream<Uint8Array>,
+    signal: AbortSignal,
+    generation: number,
+  ): Promise<void> {
+    const stale = () => generation !== this.streamGeneration;
+
     try {
       for await (const frame of readSseFrames(body, signal)) {
-        if (signal.aborted) return;
+        // 世代过期 = 这条流已被新连接接管：帧和游标都不再属于当前会话。
+        if (signal.aborted || stale()) return;
 
         if (frame.id) this.lastEventId = frame.id;
         if (!frame.data) continue;
@@ -298,14 +343,14 @@ export class AcpSseService {
         }
       }
     } catch (error) {
-      if (signal.aborted) return;
+      if (signal.aborted || stale()) return;
       console.error('[ACP SSE] Stream error:', error);
     }
 
-    if (signal.aborted || this.superseded()) return;
+    if (signal.aborted || stale() || this.superseded()) return;
 
     this.handleError('SSE connection error');
-    this.attemptReconnect();
+    this.attemptReconnect(generation);
   }
 
   private handleEvent(event: ServerEvent): void {
@@ -382,7 +427,10 @@ export class AcpSseService {
     this.onErrorCallback?.(message, source, acpSessionId);
   }
 
-  private attemptReconnect(): void {
+  private attemptReconnect(generation: number): void {
+    // 这一轮流已经被新的 connect 取代：重连责任归新流。
+    if (generation !== this.streamGeneration) return;
+
     if (this.superseded()) {
       // 会话已归别的标签页所有：重连只会把对方踢掉，形成抢锁循环。
       console.warn('[ACP SSE] Not reconnecting: session is owned by another client');
@@ -402,6 +450,11 @@ export class AcpSseService {
     console.log(`[ACP SSE] Reconnecting in ${delay}ms (attempt ${this.reconnectAttempts})`);
 
     this.reconnectTimeout = setTimeout(async () => {
+      this.reconnectTimeout = null;
+      // `clearTimeout` 拦不住已经进入回调的定时器：世代比对是最后一道闸，
+      // 否则旧世代会 connect → beginConnect → teardownStream，把新会话刚
+      // 建好的流 abort 掉（空白 14s 的直接成因）。
+      if (generation !== this.streamGeneration || this.superseded()) return;
       try {
         await this.connect(this._currentSessionId, this._currentAgentId);
       } catch (error) {
@@ -450,6 +503,8 @@ export class AcpSseService {
   }
 
   disconnect(): void {
+    // 作废当前世代：仍在飞行中的流与重连回调都会变成空操作。
+    this.streamGeneration++;
     this.teardownStream();
     this.connectionState.set('disconnected');
     this.sessionId.set(null);

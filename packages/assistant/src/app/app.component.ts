@@ -277,10 +277,35 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     });
     // 首次渲染完成后再显示应用外壳：index.html 用 .clover-booting 遮住服务端首屏，
     // 避免刷新时先闪出默认布局（agent-first）再切到保存的布局（如 content-first）。
+    //
+    // 还要等「上次打开的会话」决议完成再揭幕：ACP 面板在决议前只能先按“加载中”
+    // 渲染聊天面板，决议若是“没有会话”再翻成欢迎页，输入区会上下跳 399px。
+    // 这段时间页面本来就是隐藏的，晚 ~150ms 揭幕即可把这次翻转吃掉；
+    // 上限 800ms，后端慢的时候不能一直白屏。
     afterNextRender(() => {
-      if (typeof document !== 'undefined') {
-        document.documentElement.classList.remove('clover-booting');
-      }
+      if (typeof document === 'undefined') return;
+      const root = document.documentElement;
+      let revealed = false;
+      const reveal = () => {
+        if (revealed) return;
+        revealed = true;
+        root.classList.remove('clover-booting');
+      };
+      const cap = setTimeout(reveal, 800);
+
+      const waitForSelection = () => {
+        if (revealed) return;
+        if (!this.acpService.selectionResolved()) {
+          requestAnimationFrame(waitForSelection);
+          return;
+        }
+        // 多等一帧：信号落地后 Angular 还要跑一次变更检测才把面板换好。
+        requestAnimationFrame(() => {
+          clearTimeout(cap);
+          reveal();
+        });
+      };
+      requestAnimationFrame(waitForSelection);
     });
     afterNextRender(() => {
       if (chrome && chrome.tabs) {

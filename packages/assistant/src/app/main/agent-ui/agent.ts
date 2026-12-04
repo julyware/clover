@@ -433,6 +433,11 @@ export class AgentComponent {
     this.acpService.isRestoringPreviousSession.set(true);
     try {
       const p = await this.acpService.getSelectedProject();
+      // 持久化选择已尘埃落定，面板该显示欢迎页还是聊天面板此刻就定了：
+      // 有会话 → 聊天面板（稳定，不会再翻）；无会话 → 紧跟其后的 finishBoot()
+      // 会让欢迎页顶上来。提前放行首屏揭幕（AppComponent 的 .clover-booting），
+      // 恢复会话再慢也不会白屏等待。
+      this.acpService.selectionResolved.set(true);
       if (p.selectedProject) this.acpService.selectedProjectPath.set(p.selectedProject);
 
       if (!p.selectedSessionId) {
@@ -474,6 +479,11 @@ export class AgentComponent {
         }
       }
     } finally {
+      // 走到这里，「上次打开的会话」要么已经拿到、要么已经失败判空 —— 无论哪种，
+      // 面板该显示欢迎页还是聊天面板都已确定，可以让首屏揭幕（AppComponent 的
+      // .clover-booting 在等这个信号）。放在 finally 是为了让请求失败的路径也能揭幕，
+      // 不至于靠 800ms 兜底。
+      this.acpService.selectionResolved.set(true);
       // Whatever happened above, the selection is no longer unknown: let the
       // sidebar highlight resolve (even if it resolves to New Task). A session
       // load that is still in flight keeps `isLoading` true on its own.
