@@ -65,6 +65,26 @@ pub async fn spawn_agent(
         }
     }
 
+    // Copilot resolves GitHub credentials before it can answer ACP's
+    // `initialize`. Supply the GitHub CLI token to the child only (never to
+    // disk and never to other agents) when no token environment is set.
+    match crate::acp::auth::resolve_copilot_token(command, args, env).await {
+        crate::acp::auth::CopilotToken::Resolved(token) => {
+            tracing::info!(
+                "[ACP AgentProcess] [{label}] injecting ephemeral GitHub token for Copilot ({})",
+                crate::acp::auth::COPILOT_TOKEN_ENV
+            );
+            process.env(crate::acp::auth::COPILOT_TOKEN_ENV, token);
+        }
+        crate::acp::auth::CopilotToken::Unavailable(error) => {
+            tracing::warn!(
+                "[ACP AgentProcess] [{label}] no Copilot token injected; gh auth token failed: {error}"
+            );
+        }
+        crate::acp::auth::CopilotToken::NotCopilot
+        | crate::acp::auth::CopilotToken::AlreadyConfigured => {}
+    }
+
     let mut child = process.spawn()?;
     let pid = child.id().unwrap_or(0);
     let stdin = child.stdin.take().ok_or_else(|| {
