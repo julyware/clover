@@ -1,4 +1,9 @@
-//! ACP: agent probing, process lifecycle, JSON-RPC transport, registry.
+//! ACP: agent probing, process lifecycle, protocol connection, registry.
+//!
+//! The protocol itself (JSON-RPC framing, typed v1 messages, request
+//! correlation) is implemented by the `agent-client-protocol` crate; the
+//! modules here cover process management, probing/installation and the
+//! server-side session/event model.
 
 pub mod activity;
 pub mod client;
@@ -6,7 +11,6 @@ pub mod install;
 pub mod probe;
 pub mod process;
 pub mod registry;
-pub mod rpc;
 pub mod sessions;
 pub mod sse;
 pub mod stores;

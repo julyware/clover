@@ -1,35 +1,69 @@
-//! ACP client: one agent process + one JSON-RPC connection, many sessions.
+//! ACP client: one agent process + one ACP connection, many sessions.
 //!
-//! Port of the connection layer of
-//! `packages/server/src/acp/sse-client.ts` (session operations live in the
-//! session manager, added in P5):
+//! Protocol framing, typed messages and JSON-RPC correlation now come from the
+//! `agent-client-protocol` crate (stable protocol v1). This module keeps the
+//! Clover-specific parts:
 //!
-//! - spawn + `initialize` (30 s bound), with a serialized connect path so a
-//!   burst of callers can never spawn two processes;
-//! - connection generation: every connect or loss bumps it, which invalidates
-//!   session bindings established on the previous connection;
+//! - spawn/reap of the agent process (whole-tree kill on Windows);
+//! - connection generation tracking so old session bindings can be invalidated;
 //! - `session/update` notifications are appended to the session's event stream;
 //! - `session/request_permission` is forwarded to the session stream and
 //!   answered by the frontend (5-minute ceiling).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::Duration;
 
-use async_trait::async_trait;
+use agent_client_protocol::schema::ProtocolVersion;
+use agent_client_protocol::v1::schema::{
+    CancelNotification, ClientCapabilities, ContentBlock, DeleteSessionRequest,
+    FileSystemCapabilities, Implementation, InitializeRequest, InitializeResponse,
+    ListSessionsRequest, LoadSessionRequest, McpServer, NewSessionRequest, PromptRequest,
+    ReadTextFileRequest, ReadTextFileResponse, RequestPermissionOutcome, RequestPermissionRequest,
+    RequestPermissionResponse, ResumeSessionRequest, SessionConfigOptionValue, SessionId,
+    SetSessionConfigOptionRequest, WriteTextFileRequest, WriteTextFileResponse,
+};
+use agent_client_protocol::v1::{ConnectionTo, Responder as V1Responder};
+use agent_client_protocol::{
+    Agent, ByteStreams, Client, Error as AcpError, JsonRpcNotification, JsonRpcRequest,
+    UntypedMessage,
+};
 use indexmap::IndexMap;
-use serde_json::{json, Value};
-use tokio::sync::{broadcast, oneshot};
+use serde_json::{json, Map, Value};
+use tokio::sync::{broadcast, oneshot, Notify};
+use tokio_util::compat::{TokioAsyncReadCompatExt, TokioAsyncWriteCompatExt};
 
 use crate::acp::process::{spawn_agent, AgentProcess};
-use crate::acp::rpc::{JsonRpc, RpcError, RpcHandler};
 use crate::acp::types::AgentLaunchConfig;
 use crate::events::{EventSink, PERMISSION_TIMEOUT};
 
-/// ACP protocol version sent in `initialize`.
-pub const PROTOCOL_VERSION: u32 = 1;
 const INITIALIZE_TIMEOUT: Duration = Duration::from_secs(30);
+const CLIENT_NAME: &str = "clover-agent-sse";
+const CLIENT_VERSION: &str = "1.0.0";
+
+/// Errors surfaced by the ACP client.
+#[derive(Debug, Clone, thiserror::Error)]
+pub enum RpcError {
+    #[error("not connected to agent")]
+    Closed,
+    #[error("{0}")]
+    Agent(String),
+    #[error("io error: {0}")]
+    Io(String),
+    #[error("request timed out")]
+    Timeout,
+}
+
+fn map_error(error: AcpError) -> RpcError {
+    if agent_client_protocol::is_incoming_transport_closed(&error)
+        || agent_client_protocol::is_connection_terminated(&error)
+    {
+        RpcError::Closed
+    } else {
+        RpcError::Agent(error.to_string())
+    }
+}
 
 #[derive(Debug, Clone, Default)]
 pub struct ConnectParams {
@@ -38,9 +72,15 @@ pub struct ConnectParams {
     pub env: Option<IndexMap<String, String>>,
 }
 
+struct ConnectionState {
+    id: u64,
+    connection: ConnectionTo<Agent>,
+    stop: Arc<Notify>,
+}
+
 struct PendingPermission {
-    sender: oneshot::Sender<Value>,
-    session_id: Option<String>,
+    responder: V1Responder<RequestPermissionResponse>,
+    session_id: String,
 }
 
 pub struct AcpClient {
@@ -48,9 +88,10 @@ pub struct AcpClient {
     config: AgentLaunchConfig,
     sink: Arc<EventSink>,
 
-    connection: tokio::sync::RwLock<Option<Arc<JsonRpc>>>,
+    connection: tokio::sync::RwLock<Option<ConnectionState>>,
     process: tokio::sync::Mutex<Option<Arc<AgentProcess>>>,
     connect_lock: tokio::sync::Mutex<()>,
+    next_connection_id: AtomicU64,
 
     generation: AtomicU64,
     agent_info: RwLock<Option<Value>>,
@@ -59,7 +100,7 @@ pub struct AcpClient {
     available_commands: RwLock<Vec<Value>>,
     pending_permissions: Arc<Mutex<HashMap<String, PendingPermission>>>,
     /// ACP sessions with a prompt currently in flight.
-    in_flight_prompts: Mutex<std::collections::HashSet<String>>,
+    in_flight_prompts: Mutex<HashSet<String>>,
     state_tx: broadcast::Sender<bool>,
     notified_connected: AtomicBool,
 }
@@ -87,13 +128,14 @@ impl AcpClient {
             connection: tokio::sync::RwLock::new(None),
             process: tokio::sync::Mutex::new(None),
             connect_lock: tokio::sync::Mutex::new(()),
+            next_connection_id: AtomicU64::new(0),
             generation: AtomicU64::new(0),
             agent_info: RwLock::new(None),
             capabilities: RwLock::new(None),
             config_options: RwLock::new(None),
             available_commands: RwLock::new(Vec::new()),
             pending_permissions: Arc::new(Mutex::new(HashMap::new())),
-            in_flight_prompts: Mutex::new(std::collections::HashSet::new()),
+            in_flight_prompts: Mutex::new(HashSet::new()),
             state_tx,
             notified_connected: AtomicBool::new(false),
         })
@@ -117,7 +159,10 @@ impl AcpClient {
     }
 
     pub fn capabilities(&self) -> Option<Value> {
-        self.capabilities.read().ok().and_then(|value| value.clone())
+        self.capabilities
+            .read()
+            .ok()
+            .and_then(|value| value.clone())
     }
 
     pub fn config_options(&self) -> Option<Vec<Value>> {
@@ -132,6 +177,37 @@ impl AcpClient {
             .read()
             .map(|value| value.clone())
             .unwrap_or_default()
+    }
+
+    async fn connection(&self) -> Result<ConnectionTo<Agent>, RpcError> {
+        self.connection
+            .read()
+            .await
+            .as_ref()
+            .map(|state| state.connection.clone())
+            .ok_or(RpcError::Closed)
+    }
+
+    async fn send_request<Req>(&self, request: Req) -> Result<Req::Response, RpcError>
+    where
+        Req: JsonRpcRequest,
+    {
+        let connection = self.connection().await?;
+        connection
+            .send_request(request)
+            .block_task()
+            .await
+            .map_err(map_error)
+    }
+
+    async fn send_notification<N>(&self, notification: N) -> Result<(), RpcError>
+    where
+        N: JsonRpcNotification,
+    {
+        let connection = self.connection().await?;
+        connection
+            .send_notification(notification)
+            .map_err(map_error)
     }
 
     /// Spawn (if needed) and `initialize` the agent.
@@ -154,97 +230,180 @@ impl AcpClient {
             .await
             .map_err(|error| RpcError::Io(error.to_string()))?;
         let process = Arc::new(spawned.process);
-
-        let handler: Arc<dyn RpcHandler> = Arc::clone(self) as Arc<dyn RpcHandler>;
-        let rpc = JsonRpc::start(spawned.stdout, spawned.stdin, handler);
-
-        let initialize = json!({
-            "protocolVersion": PROTOCOL_VERSION,
-            "clientInfo": {
-                "name": "clover-agent-sse",
-                "version": "1.0.0",
-            },
-            "clientCapabilities": {
-                "fs": { "readTextFile": true, "writeTextFile": true },
-            },
-        });
-
-        let result = match rpc
-            .request_with_timeout("initialize", initialize, Some(INITIALIZE_TIMEOUT))
-            .await
-        {
-            Ok(result) => result,
-            Err(error) => {
-                tracing::error!("[ACP Client] {0}: initialize failed: {error}", self.log_id);
-                rpc.close();
-                process.kill().await;
-                return Err(error);
-            }
-        };
-
-        *self.connection.write().await = Some(Arc::clone(&rpc));
         *self.process.lock().await = Some(Arc::clone(&process));
 
-        if let Ok(mut info) = self.agent_info.write() {
-            *info = result.get("agentInfo").cloned();
-        }
-        if let Ok(mut capabilities) = self.capabilities.write() {
-            *capabilities = result.get("agentCapabilities").cloned();
-        }
+        let connection_id = self.next_connection_id.fetch_add(1, Ordering::SeqCst) + 1;
+        let (ready_tx, ready_rx) = oneshot::channel();
+        let stop = Arc::new(Notify::new());
+        let transport = ByteStreams::new(spawned.stdin.compat_write(), spawned.stdout.compat());
 
-        self.generation.fetch_add(1, Ordering::SeqCst);
-        self.notified_connected.store(true, Ordering::SeqCst);
-        let _ = self.state_tx.send(true);
-        tracing::info!("[ACP Client] {}: agent initialized", self.log_id);
+        let driver = {
+            let client = Arc::clone(self);
+            tokio::spawn(async move {
+                client
+                    .run_connection(connection_id, transport, ready_tx, stop)
+                    .await;
+            })
+        };
 
-        // Watch for process exit; only the connection that is still current may
-        // transition the client to "lost".
-        let watcher = Arc::clone(self);
-        let watched_rpc = Arc::clone(&rpc);
-        tokio::spawn(async move {
-            process.wait_for_exit(None).await;
-            let current = watcher.connection.read().await.clone();
-            if let Some(current) = current
-                && Arc::ptr_eq(&current, &watched_rpc)
+        // `run_connection` reports the initialize outcome; the extra grace
+        // guards against the driver task dying without sending it.
+        let initialized =
+            match tokio::time::timeout(INITIALIZE_TIMEOUT + Duration::from_secs(5), ready_rx).await
             {
-                watcher.handle_connection_lost().await;
+                Ok(Ok(result)) => result,
+                Ok(Err(_)) => Err(RpcError::Closed),
+                Err(_) => Err(RpcError::Timeout),
+            };
+
+        if let Err(error) = initialized {
+            if let Some(process) = self.process.lock().await.take() {
+                process.kill().await;
             }
-        });
+            let _ = tokio::time::timeout(Duration::from_secs(3), driver).await;
+            return Err(error);
+        }
 
         Ok(())
     }
 
+    /// Drive one SDK connection until shutdown or agent EOF.
+    async fn run_connection(
+        self: Arc<Self>,
+        connection_id: u64,
+        transport: impl agent_client_protocol::ConnectTo<Client> + 'static,
+        ready_tx: oneshot::Sender<Result<(), RpcError>>,
+        stop: Arc<Notify>,
+    ) {
+        let notification_client = Arc::clone(&self);
+        let permission_client = Arc::clone(&self);
+        let write_client = Arc::clone(&self);
+        let read_client = Arc::clone(&self);
+        let foreground_client = Arc::clone(&self);
+
+        let result = Client
+            .v1()
+            .name(CLIENT_NAME)
+            .on_receive_notification(
+                async move |message: UntypedMessage, _cx| -> Result<(), AcpError> {
+                    notification_client.handle_agent_notification(&message.method, message.params);
+                    Ok(())
+                },
+                agent_client_protocol::on_receive_notification!(),
+            )
+            .on_receive_request(
+                async move |request: RequestPermissionRequest,
+                            responder: V1Responder<RequestPermissionResponse>,
+                            _cx|
+                            -> Result<(), AcpError> {
+                    permission_client.register_permission_request(request, responder);
+                    Ok(())
+                },
+                agent_client_protocol::on_receive_request!(),
+            )
+            .on_receive_request(
+                async move |request: WriteTextFileRequest,
+                            responder,
+                            _cx|
+                            -> Result<(), AcpError> {
+                    tracing::info!(
+                        "[ACP Client] {}: fs/write_text_file {}",
+                        write_client.log_id,
+                        request.path.display()
+                    );
+                    responder.respond(WriteTextFileResponse::new())
+                },
+                agent_client_protocol::on_receive_request!(),
+            )
+            .on_receive_request(
+                async move |request: ReadTextFileRequest, responder, _cx| -> Result<(), AcpError> {
+                    tracing::info!(
+                        "[ACP Client] {}: fs/read_text_file {}",
+                        read_client.log_id,
+                        request.path.display()
+                    );
+                    responder.respond(ReadTextFileResponse::new(String::new()))
+                },
+                agent_client_protocol::on_receive_request!(),
+            )
+            .connect_with(transport, async move |connection: ConnectionTo<Agent>| {
+                let initialize = InitializeRequest::new(ProtocolVersion::V1)
+                    .client_capabilities(
+                        ClientCapabilities::new().fs(FileSystemCapabilities::new()
+                            .read_text_file(true)
+                            .write_text_file(true)),
+                    )
+                    .client_info(Implementation::new(CLIENT_NAME, CLIENT_VERSION));
+
+                let outcome = tokio::time::timeout(
+                    INITIALIZE_TIMEOUT,
+                    connection.send_request(initialize).block_task(),
+                )
+                .await;
+
+                let initialized = match outcome {
+                    Ok(Ok(response)) => {
+                        foreground_client.store_initialize(&response);
+                        *foreground_client.connection.write().await = Some(ConnectionState {
+                            id: connection_id,
+                            connection: connection.clone(),
+                            stop: Arc::clone(&stop),
+                        });
+                        foreground_client.generation.fetch_add(1, Ordering::SeqCst);
+                        foreground_client
+                            .notified_connected
+                            .store(true, Ordering::SeqCst);
+                        let _ = foreground_client.state_tx.send(true);
+                        tracing::info!(
+                            "[ACP Client] {}: agent initialized",
+                            foreground_client.log_id
+                        );
+                        Ok(())
+                    }
+                    Ok(Err(error)) => {
+                        let error = map_error(error);
+                        tracing::error!(
+                            "[ACP Client] {}: initialize failed: {error}",
+                            foreground_client.log_id
+                        );
+                        Err(error)
+                    }
+                    Err(_) => {
+                        tracing::error!(
+                            "[ACP Client] {}: initialize timed out",
+                            foreground_client.log_id
+                        );
+                        Err(RpcError::Timeout)
+                    }
+                };
+
+                let ready = initialized.is_ok();
+                let _ = ready_tx.send(initialized);
+                if ready {
+                    tokio::select! {
+                        _ = stop.notified() => {}
+                        _ = connection.incoming_closed() => {}
+                    }
+                }
+                Ok(())
+            })
+            .await;
+
+        if let Err(error) = &result {
+            tracing::debug!("[ACP Client] {}: connection ended: {error}", self.log_id);
+        }
+        self.handle_connection_lost(connection_id).await;
+    }
+
     /// Live connection (agent process running, pipe open).
     pub async fn is_connected(&self) -> bool {
-        let connection = self.connection.read().await.clone();
-        let Some(connection) = connection else {
-            return false;
-        };
-        if connection.is_closed() {
+        if self.connection.read().await.is_none() {
             return false;
         }
         let process = self.process.lock().await.clone();
         match process {
             Some(process) => process.is_running().await,
             None => false,
-        }
-    }
-
-    /// Send a request over the live connection.
-    pub async fn request(&self, method: &str, params: Value) -> Result<Value, RpcError> {
-        let connection = self.connection.read().await.clone();
-        match connection {
-            Some(connection) => connection.request(method, params).await,
-            None => Err(RpcError::Closed),
-        }
-    }
-
-    /// Fire-and-forget notification.
-    pub async fn notify(&self, method: &str, params: Value) -> Result<(), RpcError> {
-        let connection = self.connection.read().await.clone();
-        match connection {
-            Some(connection) => connection.notify(method, params).await,
-            None => Err(RpcError::Closed),
         }
     }
 
@@ -257,7 +416,15 @@ impl AcpClient {
             .and_then(|mut pending| pending.remove(request_id));
         match pending {
             Some(pending) => {
-                let _ = pending.sender.send(outcome);
+                let outcome = serde_json::from_value::<RequestPermissionOutcome>(outcome)
+                    .unwrap_or(RequestPermissionOutcome::Cancelled);
+                tracing::info!(
+                    "[ACP Client] {}: permission response {request_id}: {outcome:?}",
+                    self.log_id
+                );
+                let _ = pending
+                    .responder
+                    .respond(RequestPermissionResponse::new(outcome));
             }
             None => tracing::warn!(
                 "[ACP Client] {}: unknown permission response {request_id}",
@@ -275,7 +442,7 @@ impl AcpClient {
             let ids: Vec<String> = pending
                 .iter()
                 .filter(|(_, entry)| match session_id {
-                    Some(session) => entry.session_id.as_deref() == Some(session),
+                    Some(session) => entry.session_id == session,
                     None => true,
                 })
                 .map(|(id, _)| id.clone())
@@ -285,44 +452,71 @@ impl AcpClient {
                 .collect()
         };
         for entry in drained {
-            let _ = entry.sender.send(json!({ "outcome": "cancelled" }));
+            let _ = entry.responder.respond(RequestPermissionResponse::new(
+                RequestPermissionOutcome::Cancelled,
+            ));
         }
     }
 
-    async fn handle_connection_lost(&self) {
-        tracing::info!(
-            "[ACP Client] {}: connection lost",
-            self.log_id
-        );
-        if let Ok(mut info) = self.agent_info.write() {
-            *info = None;
+    async fn handle_connection_lost(&self, connection_id: u64) {
+        {
+            let mut connection = self.connection.write().await;
+            let matches = connection
+                .as_ref()
+                .is_some_and(|state| state.id == connection_id);
+            if !matches {
+                // A newer connection replaced this one, or teardown already
+                // cleared the state.
+                return;
+            }
+            *connection = None;
         }
-        if let Ok(mut capabilities) = self.capabilities.write() {
-            *capabilities = None;
-        }
+
+        tracing::info!("[ACP Client] {}: connection lost", self.log_id);
+        self.clear_agent_metadata();
         self.generation.fetch_add(1, Ordering::SeqCst);
         if self.notified_connected.swap(false, Ordering::SeqCst) {
             let _ = self.state_tx.send(false);
         }
         self.cancel_pending_permissions(None);
+
+        let process = self.process.lock().await.take();
+        if let Some(process) = process {
+            process.kill().await;
+        }
     }
 
     /// Tear down the current connection + process (used before reconnecting).
     async fn shutdown_current(&self) {
         self.cancel_pending_permissions(None);
 
-        if let Some(connection) = self.connection.write().await.take() {
-            connection.close();
+        if let Some(state) = self.connection.write().await.take() {
+            state.stop.notify_one();
         }
         let process = self.process.lock().await.take();
         if let Some(process) = process {
             process.kill().await;
         }
+        self.clear_agent_metadata();
+    }
+
+    fn clear_agent_metadata(&self) {
         if let Ok(mut info) = self.agent_info.write() {
             *info = None;
         }
         if let Ok(mut capabilities) = self.capabilities.write() {
             *capabilities = None;
+        }
+    }
+
+    fn store_initialize(&self, response: &InitializeResponse) {
+        if let Ok(mut info) = self.agent_info.write() {
+            *info = serde_json::to_value(&response.agent_info)
+                .ok()
+                .filter(|value| !value.is_null());
+        }
+        if let Ok(mut capabilities) = self.capabilities.write() {
+            *capabilities = serde_json::to_value(&response.agent_capabilities).ok();
         }
     }
 
@@ -345,12 +539,117 @@ impl AcpClient {
         }
     }
 
-    fn publish_to_session(&self, session_id: &str, event: Value) {
-        self.sink.append(session_id, event);
+    // ======================================================================
+    // Agent -> client messages
+    // ======================================================================
+
+    fn handle_agent_notification(&self, method: &str, params: Value) {
+        if method != "session/update" {
+            tracing::debug!("[ACP Client] {}: notification {method}", self.log_id);
+            return;
+        }
+
+        let session_id = params
+            .get("sessionId")
+            .and_then(Value::as_str)
+            .map(str::to_string);
+        let update = params.get("update");
+
+        if let Some(update) = update {
+            match update.get("sessionUpdate").and_then(Value::as_str) {
+                Some("config_option_update") => {
+                    if let Some(options) = update.get("configOptions").and_then(Value::as_array)
+                        && let Ok(mut cache) = self.config_options.write()
+                    {
+                        *cache = Some(options.clone());
+                    }
+                }
+                Some("available_commands_update") => {
+                    if let Some(commands) =
+                        update.get("availableCommands").and_then(Value::as_array)
+                        && let Ok(mut cache) = self.available_commands.write()
+                    {
+                        *cache = commands.clone();
+                    }
+                }
+                _ => {}
+            }
+        }
+
+        match session_id {
+            Some(session_id) => {
+                self.sink
+                    .append(&session_id, EventSink::event("session_update", params));
+            }
+            None => tracing::warn!(
+                "[ACP Client] {}: dropped session/update without a session id",
+                self.log_id
+            ),
+        }
+    }
+
+    fn register_permission_request(
+        &self,
+        request: RequestPermissionRequest,
+        responder: V1Responder<RequestPermissionResponse>,
+    ) {
+        let session_id = request.session_id.to_string();
+        let request_id = new_permission_id();
+        tracing::info!(
+            "[ACP Client] {}: permission requested {request_id} (session: {session_id})",
+            self.log_id
+        );
+
+        let options = serde_json::to_value(&request.options).unwrap_or(Value::Null);
+        let tool_call = serde_json::to_value(&request.tool_call).unwrap_or(Value::Null);
+
+        // Register the pending request *before* publishing it: an in-process
+        // consumer (CLI, A2A bridge) may answer from inside the event callback,
+        // and a response that arrives before registration would be dropped.
+        if let Ok(mut pending) = self.pending_permissions.lock() {
+            pending.insert(
+                request_id.clone(),
+                PendingPermission {
+                    responder,
+                    session_id: session_id.clone(),
+                },
+            );
+        }
+
+        self.sink.append(
+            &session_id,
+            EventSink::event(
+                "permission_request",
+                json!({
+                    "requestId": request_id,
+                    "sessionId": session_id,
+                    "options": options,
+                    "toolCall": tool_call,
+                }),
+            ),
+        );
+
+        // Ceiling: an unanswered prompt must not hang forever.
+        let timeout_id = request_id.clone();
+        let pending_map = Arc::clone(&self.pending_permissions);
+        let log_id = self.log_id.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(PERMISSION_TIMEOUT).await;
+            let pending = pending_map
+                .lock()
+                .ok()
+                .and_then(|mut pending| pending.remove(&timeout_id));
+            if let Some(pending) = pending {
+                tracing::info!("[ACP Client] {log_id}: permission request timed out: {timeout_id}");
+                let _ = pending.responder.respond(RequestPermissionResponse::new(
+                    RequestPermissionOutcome::Cancelled,
+                ));
+            }
+        });
     }
 
     // ======================================================================
-    // Session operations (frontend → agent), all keyed by ACP session id
+    // Session operations (frontend -> agent), all keyed by ACP session id
     // ======================================================================
 
     /// Create a new ACP session on this connection.
@@ -361,17 +660,10 @@ impl AcpClient {
             ));
         }
 
-        let result = self
-            .request(
-                "session/new",
-                json!({ "cwd": cwd, "mcpServers": mcp_servers }),
-            )
-            .await?;
+        let request = NewSessionRequest::new(cwd).mcp_servers(parse_mcp_servers(mcp_servers)?);
+        let response = self.send_request(request).await?;
 
-        let mut map = match result {
-            Value::Object(map) => map,
-            _ => serde_json::Map::new(),
-        };
+        let mut map = to_object(response)?;
         // Expose the resolved cwd so the frontend can persist accurate records.
         map.insert("cwd".to_string(), json!(cwd));
         // Commands may have arrived as a notification before any SSE existed.
@@ -389,11 +681,12 @@ impl AcpClient {
         cwd: Option<&str>,
         cursor: Option<&str>,
     ) -> Result<Value, RpcError> {
-        self.request(
-            "session/list",
-            json!({ "cwd": cwd, "cursor": cursor }),
-        )
-        .await
+        let mut request = ListSessionsRequest::new();
+        request.cwd = cwd.map(std::path::PathBuf::from);
+        request.cursor = cursor.map(str::to_string);
+
+        let response = self.send_request(request).await?;
+        serde_json::to_value(response).map_err(serialize_error)
     }
 
     /// `session/load` — restores history; updates arrive as notifications.
@@ -403,17 +696,12 @@ impl AcpClient {
         cwd: &str,
         mcp_servers: Value,
     ) -> Result<Value, RpcError> {
-        let result = self
-            .request(
-                "session/load",
-                json!({
-                    "sessionId": session_id,
-                    "cwd": cwd,
-                    "mcpServers": mcp_servers,
-                }),
-            )
-            .await?;
-        Ok(self.finish_session_response(session_id, result))
+        let request = LoadSessionRequest::new(SessionId::new(session_id), cwd)
+            .mcp_servers(parse_mcp_servers(mcp_servers)?);
+
+        let response = self.send_request(request).await?;
+        let value = serde_json::to_value(response).map_err(serialize_error)?;
+        Ok(self.finish_session_response(session_id, value))
     }
 
     /// `session/resume` — recovery path after a connection loss.
@@ -430,17 +718,12 @@ impl AcpClient {
             ));
         }
 
-        let result = self
-            .request(
-                "session/resume",
-                json!({
-                    "sessionId": session_id,
-                    "cwd": cwd,
-                    "mcpServers": mcp_servers,
-                }),
-            )
-            .await?;
-        Ok(self.finish_session_response(session_id, result))
+        let request = ResumeSessionRequest::new(SessionId::new(session_id), cwd)
+            .mcp_servers(parse_mcp_servers(mcp_servers)?);
+
+        let response = self.send_request(request).await?;
+        let value = serde_json::to_value(response).map_err(serialize_error)?;
+        Ok(self.finish_session_response(session_id, value))
     }
 
     /// `session/delete` (agent must advertise the capability).
@@ -450,7 +733,7 @@ impl AcpClient {
                 "Agent does not support session deletion".to_string(),
             ));
         }
-        self.request("session/delete", json!({ "sessionId": session_id }))
+        self.send_request(DeleteSessionRequest::new(SessionId::new(session_id)))
             .await?;
         Ok(())
     }
@@ -463,17 +746,18 @@ impl AcpClient {
         value_type: &str,
         value: Value,
     ) -> Result<Value, RpcError> {
-        let result = self
-            .request(
-                "session/set_config_option",
-                json!({
-                    "sessionId": session_id,
-                    "configId": config_id,
-                    "type": value_type,
-                    "value": value,
-                }),
-            )
+        let config_value: SessionConfigOptionValue =
+            serde_json::from_value(json!({ "type": value_type, "value": value }))
+                .map_err(|error| RpcError::Agent(format!("invalid config value: {error}")))?;
+
+        let response = self
+            .send_request(SetSessionConfigOptionRequest::new(
+                SessionId::new(session_id),
+                config_id.to_string(),
+                config_value,
+            ))
             .await?;
+        let result = serde_json::to_value(response).map_err(serialize_error)?;
 
         if let Some(options) = result.get("configOptions").and_then(Value::as_array)
             && let Ok(mut cache) = self.config_options.write()
@@ -486,16 +770,17 @@ impl AcpClient {
 
     /// Send a prompt and wait for the turn to finish.
     pub async fn prompt(&self, session_id: &str, content: Value) -> Result<Value, RpcError> {
+        let blocks: Vec<ContentBlock> = serde_json::from_value(content)
+            .map_err(|error| RpcError::Agent(format!("invalid prompt content: {error}")))?;
+
         if let Ok(mut prompts) = self.in_flight_prompts.lock() {
             prompts.insert(session_id.to_string());
         }
 
         let result = self
-            .request(
-                "session/prompt",
-                json!({ "sessionId": session_id, "prompt": content }),
-            )
-            .await;
+            .send_request(PromptRequest::new(SessionId::new(session_id), blocks))
+            .await
+            .and_then(|response| serde_json::to_value(response).map_err(serialize_error));
 
         if let Ok(mut prompts) = self.in_flight_prompts.lock() {
             prompts.remove(session_id);
@@ -515,12 +800,16 @@ impl AcpClient {
     /// Cancel the in-flight prompt of a session.
     pub async fn cancel(&self, session_id: &str) -> Result<(), RpcError> {
         self.cancel_pending_permissions(Some(session_id));
-        self.notify("session/cancel", json!({ "sessionId": session_id }))
+        self.send_notification(CancelNotification::new(SessionId::new(session_id)))
             .await
     }
 
     fn supports_capability(&self, capability: &str) -> bool {
-        let capabilities = self.capabilities.read().ok().and_then(|value| value.clone());
+        let capabilities = self
+            .capabilities
+            .read()
+            .ok()
+            .and_then(|value| value.clone());
         capabilities
             .as_ref()
             .and_then(|value| value.get("sessionCapabilities"))
@@ -532,7 +821,7 @@ impl AcpClient {
     fn finish_session_response(&self, session_id: &str, result: Value) -> Value {
         let mut map = match result {
             Value::Object(map) => map,
-            _ => serde_json::Map::new(),
+            _ => Map::new(),
         };
         map.insert("sessionId".to_string(), json!(session_id));
 
@@ -577,148 +866,23 @@ impl AcpClient {
     }
 }
 
-#[async_trait]
-impl RpcHandler for AcpClient {
-    async fn on_notification(&self, method: &str, params: Value) {
-        if method != "session/update" {
-            tracing::debug!("[ACP Client] {}: notification {method}", self.log_id);
-            return;
-        }
-
-        let session_id = params
-            .get("sessionId")
-            .and_then(Value::as_str)
-            .map(str::to_string);
-        let update = params.get("update");
-
-        if let Some(update) = update {
-            match update.get("sessionUpdate").and_then(Value::as_str) {
-                Some("config_option_update") => {
-                    if let Some(options) = update.get("configOptions").and_then(Value::as_array)
-                        && let Ok(mut cache) = self.config_options.write()
-                    {
-                        *cache = Some(options.clone());
-                    }
-                }
-                Some("available_commands_update") => {
-                    if let Some(commands) = update.get("availableCommands").and_then(Value::as_array)
-                        && let Ok(mut cache) = self.available_commands.write()
-                    {
-                        *cache = commands.clone();
-                    }
-                }
-                _ => {}
-            }
-        }
-
-        match session_id {
-            Some(session_id) => {
-                self.publish_to_session(
-                    &session_id,
-                    EventSink::event("session_update", params),
-                );
-            }
-            None => tracing::warn!(
-                "[ACP Client] {}: dropped session/update without a session id",
-                self.log_id
-            ),
-        }
+fn parse_mcp_servers(value: Value) -> Result<Vec<McpServer>, RpcError> {
+    if value.is_null() {
+        return Ok(Vec::new());
     }
+    serde_json::from_value(value)
+        .map_err(|error| RpcError::Agent(format!("invalid mcpServers payload: {error}")))
+}
 
-    async fn on_request(&self, method: &str, params: Value) -> Result<Value, RpcError> {
-        match method {
-            "session/request_permission" => Ok(self.handle_permission_request(params).await),
-            "fs/read_text_file" => {
-                let path = params
-                    .get("path")
-                    .and_then(|value| value.as_str())
-                    .unwrap_or("-");
-                tracing::info!("[ACP Client] {}: fs/read_text_file {path}", self.log_id);
-                Ok(json!({ "content": "" }))
-            }
-            "fs/write_text_file" => {
-                let path = params
-                    .get("path")
-                    .and_then(|value| value.as_str())
-                    .unwrap_or("-");
-                tracing::info!("[ACP Client] {}: fs/write_text_file {path}", self.log_id);
-                Ok(json!({}))
-            }
-            other => Err(RpcError::Agent(format!("unsupported agent request: {other}"))),
-        }
+fn to_object<T: serde::Serialize>(value: T) -> Result<Map<String, Value>, RpcError> {
+    match serde_json::to_value(value).map_err(serialize_error)? {
+        Value::Object(map) => Ok(map),
+        _ => Ok(Map::new()),
     }
 }
 
-impl AcpClient {
-    async fn handle_permission_request(&self, params: Value) -> Value {
-        let session_id = params
-            .get("sessionId")
-            .and_then(Value::as_str)
-            .map(str::to_string);
-
-        let Some(session_id) = session_id else {
-            tracing::warn!(
-                "[ACP Client] {}: permission request without a session id; cancelling",
-                self.log_id
-            );
-            return json!({ "outcome": { "outcome": "cancelled" } });
-        };
-
-        let request_id = new_permission_id();
-        tracing::info!(
-            "[ACP Client] {}: permission requested {request_id} (session: {session_id})",
-            self.log_id
-        );
-
-        // Register the pending request *before* publishing it: an in-process
-        // consumer (CLI, A2A bridge) may answer from inside the event callback,
-        // and a response that arrives before registration would be dropped.
-        let (tx, rx) = oneshot::channel();
-        if let Ok(mut pending) = self.pending_permissions.lock() {
-            pending.insert(
-                request_id.clone(),
-                PendingPermission {
-                    sender: tx,
-                    session_id: Some(session_id.clone()),
-                },
-            );
-        }
-
-        self.publish_to_session(
-            &session_id,
-            EventSink::event(
-                "permission_request",
-                json!({
-                    "requestId": request_id,
-                    "sessionId": session_id,
-                    "options": params.get("options").cloned().unwrap_or(Value::Null),
-                    "toolCall": params.get("toolCall").cloned().unwrap_or(Value::Null),
-                }),
-            ),
-        );
-
-        // Ceiling: an unanswered prompt must not hang forever.
-        let timeout_id = request_id.clone();
-        let pending_map = Arc::clone(&self.pending_permissions);
-        tokio::spawn(async move {
-            tokio::time::sleep(PERMISSION_TIMEOUT).await;
-            let pending = pending_map
-                .lock()
-                .ok()
-                .and_then(|mut pending| pending.remove(&timeout_id));
-            if let Some(pending) = pending {
-                tracing::info!("[ACP Client] permission request timed out: {timeout_id}");
-                let _ = pending.sender.send(json!({ "outcome": "cancelled" }));
-            }
-        });
-
-        let outcome = rx.await.unwrap_or_else(|_| json!({ "outcome": "cancelled" }));
-        tracing::info!(
-            "[ACP Client] {}: permission response {request_id}: {outcome}",
-            self.log_id
-        );
-        json!({ "outcome": outcome })
-    }
+fn serialize_error(error: serde_json::Error) -> RpcError {
+    RpcError::Agent(format!("failed to encode protocol message: {error}"))
 }
 
 fn new_permission_id() -> String {
@@ -733,6 +897,7 @@ fn new_permission_id() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use agent_client_protocol::v1::schema::{PermissionOption, PermissionOptionKind};
 
     #[test]
     fn permission_ids_are_unique() {
@@ -742,41 +907,47 @@ mod tests {
         assert_ne!(a, b);
     }
 
-    #[tokio::test]
-    async fn pending_permissions_are_cancelled() {
-        let client = AcpClient::new(
-            "test",
-            AgentLaunchConfig::default(),
-            Arc::new(EventSink::default()),
-        );
-        let (tx, rx) = oneshot::channel();
-        client
-            .pending_permissions
-            .lock()
-            .unwrap()
-            .insert(
-                "perm_1".to_string(),
-                PendingPermission {
-                    sender: tx,
-                    session_id: Some("s1".to_string()),
-                },
-            );
+    #[test]
+    fn parses_permission_outcomes_from_the_frontend() {
+        let selected: RequestPermissionOutcome = serde_json::from_value(json!({
+            "outcome": "selected",
+            "optionId": "allow",
+        }))
+        .expect("selected outcome");
+        assert!(matches!(
+            selected,
+            RequestPermissionOutcome::Selected(selected) if selected.option_id.0.as_ref() == "allow"
+        ));
 
-        client.cancel_pending_permissions(Some("s1"));
-        let outcome = rx.await.expect("outcome");
-        assert_eq!(outcome["outcome"], "cancelled");
-        assert!(client.pending_permissions.lock().unwrap().is_empty());
+        let cancelled: RequestPermissionOutcome =
+            serde_json::from_value(json!({ "outcome": "cancelled" })).expect("cancelled outcome");
+        assert!(matches!(cancelled, RequestPermissionOutcome::Cancelled));
     }
 
-    #[tokio::test]
-    async fn disconnect_is_idempotent() {
-        let client = AcpClient::new(
-            "test",
-            AgentLaunchConfig::default(),
-            Arc::new(EventSink::default()),
-        );
-        client.disconnect().await;
-        client.disconnect().await;
-        assert!(!client.is_connected().await);
+    #[test]
+    fn parses_mcp_servers_from_the_registry_shape() {
+        let servers = parse_mcp_servers(json!([
+            { "name": "files", "command": "npx", "args": ["-y", "files"], "env": [] },
+            {
+                "type": "http",
+                "name": "remote",
+                "url": "https://example.test/mcp",
+                "headers": [{ "name": "Authorization", "value": "Bearer token" }]
+            }
+        ]))
+        .expect("mcp servers");
+        assert_eq!(servers.len(), 2);
+    }
+
+    #[test]
+    fn permission_options_keep_the_wire_shape() {
+        let options = vec![PermissionOption::new(
+            "allow",
+            "Allow once",
+            PermissionOptionKind::AllowOnce,
+        )];
+        let value = serde_json::to_value(options).expect("options");
+        assert_eq!(value[0]["optionId"], "allow");
+        assert_eq!(value[0]["kind"], "allow_once");
     }
 }

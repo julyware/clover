@@ -25,8 +25,8 @@ default = []
 web-ui = ["dep:rust-embed", "dep:mime_guess", "dep:percent-encoding"]
 
 [dependencies]
+agent-client-protocol.workspace = true
 anyhow.workspace = true
-async-trait.workspace = true
 axum.workspace = true
 base64.workspace = true
 chrono.workspace = true
@@ -50,6 +50,7 @@ subtle.workspace = true
 tar.workspace = true
 thiserror = "2"
 tokio.workspace = true
+tokio-util.workspace = true
 tokio-stream = { version = "0.1", features = ["sync"] }
 tower-http.workspace = true
 tracing.workspace = true

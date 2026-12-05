@@ -109,7 +109,13 @@ rl.on('line', async (line) => {
         id,
         result: {
           configOptions: [
-            { id: params?.configId ?? 'model', currentValue: params?.value ?? '' },
+            {
+              id: params?.configId ?? 'model',
+              name: 'Model',
+              type: 'select',
+              currentValue: params?.value ?? '',
+              options: [{ value: params?.value ?? '', name: String(params?.value ?? '') }],
+            },
           ],
         },
       });
