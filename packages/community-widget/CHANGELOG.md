@@ -1,5 +1,16 @@
 # @julyware/community-widget
 
+## 3.1.0
+
+### Minor Changes
+
+- 0d3881f: fix some bugs
+
+### Patch Changes
+
+- Updated dependencies [0d3881f]
+  - @julyware/common@3.1.0
+
 ## 3.0.0
 
 ### Major Changes

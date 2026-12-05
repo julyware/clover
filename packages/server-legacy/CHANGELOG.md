@@ -1,5 +1,11 @@
 # @julyware/clover-server
 
+## 3.1.0
+
+### Minor Changes
+
+- 0d3881f: fix some bugs
+
 ## 3.0.0
 
 ### Major Changes
