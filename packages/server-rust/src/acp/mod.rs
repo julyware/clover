@@ -6,6 +6,7 @@
 //! server-side session/event model.
 
 pub mod activity;
+mod auth;
 pub mod client;
 pub mod install;
 pub mod probe;

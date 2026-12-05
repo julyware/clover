@@ -2,6 +2,7 @@ import { logger } from '../helpers/logger.js';
 import { client, type ClientApp, type ClientConnection, PROTOCOL_VERSION } from '@agentclientprotocol/sdk';
 import type * as acp from '@agentclientprotocol/sdk';
 import { AgentProcess } from './agent-process.js';
+import { COPILOT_TOKEN_ENV, withCopilotToken } from './agent-auth.js';
 import { getSharedEventSink } from '../events/in-process-event-sink.js';
 import type { EventSink } from '../events/event-sink.js';
 
@@ -120,9 +121,20 @@ export class SseAcpClient {
       this.clientConnection = null;
     }
 
-    // 1. Spawn agent process
+    // 1. Spawn agent process. Copilot needs a GitHub token before it can
+    // answer `initialize`; give it an ephemeral one when none is configured.
+    const auth = await withCopilotToken(command, args, env);
+    if (auth.injected) {
+      logger.log(
+        `[SSE ACP Client] Injected ephemeral GitHub token for Copilot (${COPILOT_TOKEN_ENV}) (agent: ${this.logId})`,
+      );
+    } else if (auth.error) {
+      logger.warn(
+        `[SSE ACP Client] No Copilot token injected; gh auth token failed (agent: ${this.logId}): ${auth.error}`,
+      );
+    }
     this.agentProcess = new AgentProcess(this.logId);
-    this.agentProcess.spawn({ command, args, env });
+    this.agentProcess.spawn({ command, args, env: auth.env });
 
     // 2. Create stdio-based ACP stream
     const stream = this.agentProcess.createStream();
