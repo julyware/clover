@@ -19,13 +19,13 @@ use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use axum::{Json, Router};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::acp::stores::iso_now;
 use crate::projects::{
-    ProjectInfo, ProjectRecord, SelectedProject, TaskRecord, merge_objects, read_projects,
-    read_selected, read_tasks, session_matches, stamp_session, write_projects, write_selected,
-    write_tasks,
+    ProjectInfo, ProjectRecord, SelectedProject, TaskRecord, dedupe_sessions, merge_objects,
+    read_projects, read_selected, read_tasks, session_matches, stamp_session, write_projects,
+    write_selected, write_tasks,
 };
 use crate::server::AppState;
 
@@ -78,7 +78,7 @@ async fn add_project(State(state): State<AppState>, Json(body): Json<Value>) -> 
         let task = ProjectInfo::task(TaskRecord {
             name,
             path: text("path").unwrap_or_default(),
-            sessions,
+            sessions: dedupe_sessions(sessions),
             id,
             created_at: Some(created_at),
         });
@@ -108,7 +108,7 @@ async fn add_project(State(state): State<AppState>, Json(body): Json<Value>) -> 
     projects.push(ProjectInfo::project(ProjectRecord {
         name,
         path: project_path,
-        sessions,
+        sessions: dedupe_sessions(sessions),
     }));
     write_projects(&state.state_dir, &projects);
     Json(json!({ "success": true, "projects": projects })).into_response()
@@ -183,13 +183,13 @@ async fn save_session(State(state): State<AppState>, Json(body): Json<Value>) ->
             && project
                 .sessions
                 .iter()
-                .any(|entry| session_matches(entry, session_id, agent_id))
+                .any(|entry| session_matches(entry, session_id))
     });
     if let Some(owner) = owner {
         let index = projects[owner]
             .sessions
             .iter()
-            .position(|entry| session_matches(entry, session_id, agent_id))
+            .position(|entry| session_matches(entry, session_id))
             .unwrap_or(0);
         projects[owner].sessions[index] =
             merge_objects(&projects[owner].sessions[index], &stamped);
@@ -207,13 +207,13 @@ async fn save_session(State(state): State<AppState>, Json(body): Json<Value>) ->
             && task
                 .sessions
                 .iter()
-                .any(|entry| session_matches(entry, session_id, agent_id))
+                .any(|entry| session_matches(entry, session_id))
     });
     if let Some(owner) = owner {
         let index = tasks[owner]
             .sessions
             .iter()
-            .position(|entry| session_matches(entry, session_id, agent_id))
+            .position(|entry| session_matches(entry, session_id))
             .unwrap_or(0);
         tasks[owner].sessions[index] = merge_objects(&tasks[owner].sessions[index], &stamped);
         if let Some(title) = session
