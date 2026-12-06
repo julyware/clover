@@ -1153,7 +1153,20 @@
             "upToDate": "当前已是最新版本",
             "available": "发现新版本 {{version}}",
             "download": "前往下载",
-            "checkFailed": "检查失败，请稍后重试"
+            "checkFailed": "检查失败，请稍后重试",
+            "build": "构建 #{{commit}}（{{channel}}）",
+            "platform": "平台：",
+            "runtime": "运行时：",
+            "configuration": "配置目录：",
+            "documentation": "文档",
+            "releaseNotes": "发布说明",
+            "reportIssue": "报告问题",
+            "copyright": "版权所有 © {{year}} Julyware 贡献者",
+            "licenseLine": "基于 MIT 许可证发布",
+            "trademarkLine": "第三方 Agent 与模型图标归其各自厂商所有。",
+            "close": "关闭",
+            "copyInfo": "复制版本信息",
+            "copied": "已复制"
         },
         "importProject": {
             "title": "导入 API",

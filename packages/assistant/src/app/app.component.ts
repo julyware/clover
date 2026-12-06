@@ -36,10 +36,12 @@ import { AgentComponent } from './main/agent-ui/agent';
 import { KeepAliveDirective } from './shared/keep-alive.directive';
 import { DockMode, LayoutService } from './main/layout.service';
 import { OverviewComponent } from './main/overview/overview.component';
-import { APP_VERSION } from '../app-version';
+import { APP_BUILD_CHANNEL, APP_BUILD_COMMIT, APP_VERSION } from '../app-version';
 import { TranslatePipe } from './shared/i18n/translate.pipe';
 import { TranslationService } from './shared/i18n/translation.service';
 import { CLOVER_URLS } from './shared/clover-urls';
+import { describePlatform } from './shared/about-info';
+import { copyText } from './shared/clipboard.util';
 
 /** Dock 布局项标识，与模板中 #dockIcon 的 @case 分支一一对应 */
 type DockItemId = DockMode;
@@ -191,6 +193,29 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   showRagManager = signal<boolean>(false);
   /** Whether the About dialog is open. */
   showAbout = signal<boolean>(false);
+  /** Commit this bundle was built from, shown as "Build #<commit>". */
+  protected readonly buildCommit = APP_BUILD_COMMIT;
+  /** Release channel baked in at build time ("release", "nightly", ...). */
+  protected readonly buildChannel = APP_BUILD_CHANNEL;
+  /** OS + architecture of the machine the UI runs on, e.g. "Windows x86_64". */
+  protected readonly platformLabel = describePlatform(
+    typeof navigator === 'undefined' ? '' : navigator.userAgent,
+  );
+  /** Tauri version reported by the desktop shell; empty in a plain browser. */
+  private readonly tauriVersion = signal<string>('');
+  /** Runtime line of the About dialog: "Tauri 2.13.0" on desktop, "Web" in a browser. */
+  protected readonly runtimeLabel = computed(() => {
+    const tauri = this.tauriVersion();
+    if (tauri) return `Tauri ${tauri}`;
+    return this.isDesktopShell() ? 'Tauri' : 'Web';
+  });
+  /** Desktop state directory, mirroring `clover_server::paths::clover_dir()`. */
+  protected readonly configPathLabel = '~/.clover';
+  /** Year for the About copyright line. */
+  protected readonly copyrightYear = new Date().getFullYear();
+  /** True briefly after the version info was copied, so the footer can confirm it. */
+  protected readonly aboutInfoCopied = signal<boolean>(false);
+  private aboutCopyTimer?: number;
 
   /** GitHub 仓库：About 与检查更新共用同一个数据源，避免版本号写死。 */
   private static readonly RELEASES_LATEST_URL =
@@ -514,6 +539,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   }
 
   ngOnDestroy(): void {
+    this.clearAboutCopyTimer();
     if (this.desktopAuthRefreshTimer !== undefined) {
       window.clearInterval(this.desktopAuthRefreshTimer);
       this.desktopAuthRefreshTimer = undefined;
@@ -1503,11 +1529,57 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   openAbout(): void {
     this.updateCheckState.set('idle');
     this.latestVersion.set('');
+    void this.resolveTauriVersion();
     this.showAbout.set(true);
   }
 
   closeAbout(): void {
     this.showAbout.set(false);
+    this.aboutInfoCopied.set(false);
+    this.clearAboutCopyTimer();
+  }
+
+  /** Read the Tauri runtime version lazily: only the desktop shell can report it. */
+  private async resolveTauriVersion(): Promise<void> {
+    if (!this.isDesktopShell() || this.tauriVersion()) return;
+    try {
+      const { getTauriVersion } = await import('@tauri-apps/api/app');
+      this.tauriVersion.set(await getTauriVersion());
+    } catch (error) {
+      console.error('Failed to read the Tauri version:', error);
+    }
+  }
+
+  /** Copy the build/platform block so it can be pasted into a bug report. */
+  protected copyAboutInfo(): void {
+    const lines = [
+      `Clover ${this.version}`,
+      `Build #${this.buildCommit || 'unknown'} (${this.buildChannel})`,
+      `Platform: ${this.platformLabel}`,
+      `Runtime: ${this.runtimeLabel()}`,
+      `Configuration: ${this.configPathLabel}`,
+    ];
+
+    void copyText(lines.join('\n')).then(copied => {
+      if (!copied) return;
+      this.aboutInfoCopied.set(true);
+      this.clearAboutCopyTimer();
+      this.aboutCopyTimer = window.setTimeout(() => {
+        this.aboutInfoCopied.set(false);
+        this.aboutCopyTimer = undefined;
+      }, 1600);
+    });
+  }
+
+  private clearAboutCopyTimer(): void {
+    if (this.aboutCopyTimer === undefined) return;
+    window.clearTimeout(this.aboutCopyTimer);
+    this.aboutCopyTimer = undefined;
+  }
+
+  /** Open the documentation site outside the app. */
+  protected openDocumentation(): void {
+    void this.openExternalUrl(CLOVER_URLS.help);
   }
 
   /**
