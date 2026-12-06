@@ -1153,7 +1153,20 @@
             "upToDate": "You are up to date",
             "available": "Version {{version}} is available",
             "download": "Download",
-            "checkFailed": "Check failed, please try again later"
+            "checkFailed": "Check failed, please try again later",
+            "build": "Build #{{commit}} ({{channel}})",
+            "platform": "Platform:",
+            "runtime": "Runtime:",
+            "configuration": "Configuration:",
+            "documentation": "Documentation",
+            "releaseNotes": "Release Notes",
+            "reportIssue": "Report an Issue",
+            "copyright": "Copyright © {{year}} Julyware contributors",
+            "licenseLine": "Licensed under the MIT License",
+            "trademarkLine": "Third-party agent and model icons belong to their respective vendors.",
+            "close": "Close",
+            "copyInfo": "Copy version information",
+            "copied": "Copied"
         },
         "importProject": {
             "title": "Import API",

@@ -455,60 +455,111 @@
 </ast-modal>
 
 <!-- About Clover Dialog -->
-<ast-modal [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
+<ast-modal class="about-modal" [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
            modalSize="medium" [draggable]="true"
            (close)="closeAbout()">
   <div class="ast-modal-body about-modal-body">
     <div class="about-dialog">
       <div class="about-brand">
-        <div class="about-logo" aria-hidden="true">C</div>
+        <div class="about-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="40" height="40" fill="none">
+            <circle cx="16" cy="16" r="16" fill="rgba(255, 255, 255, 0.12)" />
+            <g transform="translate(2,2)" fill="#ffffff">
+              <path d="M14 13.2c-2.6-3.4-1.6-7.4 1.9-8.4 3.5-1 5.8 2.2 4.6 5.5-.6 1.7-2.6 3.3-4.6 4.3z" />
+              <path d="M14.8 13.6c3.4-2.6 7.4-1.6 8.4 1.9 1 3.5-2.2 5.8-5.5 4.6-1.7-.6-3.3-2.6-4.3-4.6z" />
+              <path d="M14 14.8c2.6 3.4 1.6 7.4-1.9 8.4-3.5 1-5.8-2.2-4.6-5.5.6-1.7 2.6-3.3 4.6-4.3z" />
+              <path d="M13.2 14.4c-3.4 2.6-7.4 1.6-8.4-1.9-1-3.5 2.2-5.8 5.5-4.6 1.7.6 3.3 2.6 4.3 4.6z" />
+            </g>
+          </svg>
+        </div>
         <div class="about-identity">
-          <div class="about-name">Clover</div>
-          <div class="about-version">{{ 'dialogs.about.version' | translate: { version: version }: translationRevision }}</div>
+          <div class="about-title">Clover {{ version }}</div>
+          @if (buildCommit) {
+            <div class="about-build">
+              {{ 'dialogs.about.build' | translate: { commit: buildCommit, channel: buildChannel }: translationRevision }}
+            </div>
+          }
+          <p class="about-tagline">{{ 'dialogs.about.description' | translate: translationRevision }}</p>
         </div>
       </div>
 
-      <p class="about-description">{{ 'dialogs.about.description' | translate: translationRevision }}</p>
-
       <dl class="about-meta">
         <div class="about-meta-row">
-          <dt>{{ 'dialogs.about.license' | translate: translationRevision }}</dt>
-          <dd>MIT</dd>
+          <dt>{{ 'dialogs.about.platform' | translate: translationRevision }}</dt>
+          <dd>{{ platformLabel }}</dd>
         </div>
         <div class="about-meta-row">
-          <dt>{{ 'dialogs.about.repository' | translate: translationRevision }}</dt>
-          <dd>
-            <a href="https://github.com/julyware/clover" target="_blank" rel="noopener noreferrer">github.com/julyware/clover</a>
-          </dd>
+          <dt>{{ 'dialogs.about.runtime' | translate: translationRevision }}</dt>
+          <dd>{{ runtimeLabel() }}</dd>
+        </div>
+        <div class="about-meta-row">
+          <dt>{{ 'dialogs.about.configuration' | translate: translationRevision }}</dt>
+          <dd>{{ configPathLabel }}</dd>
         </div>
       </dl>
 
-      <div class="about-update">
-        <button type="button" class="ast-confirm-btn about-check-btn" (click)="checkForUpdate()"
+      <div class="about-links">
+        <button type="button" class="about-link" (click)="openDocumentation()">
+          {{ 'dialogs.about.documentation' | translate: translationRevision }}
+        </button>
+        <button type="button" class="about-link" (click)="openFeedbackPage()">
+          {{ 'dialogs.about.reportIssue' | translate: translationRevision }}
+        </button>
+        <button type="button" class="about-link" (click)="checkForUpdate()"
                 [disabled]="updateCheckState() === 'checking'">
           @switch (updateCheckState()) {
             @case ('checking') { {{ 'dialogs.about.checking' | translate: translationRevision }} }
             @default { {{ 'dialogs.about.checkUpdate' | translate: translationRevision }} }
           }
         </button>
+        <button type="button" class="about-link" (click)="openReleasesPage()">
+          {{ 'dialogs.about.releaseNotes' | translate: translationRevision }}
+        </button>
+      </div>
 
-        @if (updateCheckState() === 'upToDate') {
-          <span class="about-update-result about-update-ok">
+      @switch (updateCheckState()) {
+        @case ('upToDate') {
+          <p class="about-update-result about-update-ok">
             {{ 'dialogs.about.upToDate' | translate: translationRevision }}
-          </span>
-        } @else if (updateCheckState() === 'available') {
-          <span class="about-update-result about-update-available">
+          </p>
+        }
+        @case ('available') {
+          <p class="about-update-result about-update-available">
             {{ 'dialogs.about.available' | translate: { version: latestVersion() }: translationRevision }}
             <button type="button" class="about-download-link" (click)="openReleasesPage()">
               {{ 'dialogs.about.download' | translate: translationRevision }}
             </button>
-          </span>
-        } @else if (updateCheckState() === 'error') {
-          <span class="about-update-result about-update-error">
-            {{ 'dialogs.about.checkFailed' | translate: translationRevision }}
-          </span>
+          </p>
         }
+        @case ('error') {
+          <p class="about-update-result about-update-error">
+            {{ 'dialogs.about.checkFailed' | translate: translationRevision }}
+          </p>
+        }
+      }
+
+      <div class="about-legal">
+        <div>{{ 'dialogs.about.copyright' | translate: { year: copyrightYear }: translationRevision }}</div>
+        <div>{{ 'dialogs.about.licenseLine' | translate: translationRevision }}</div>
+        <div>{{ 'dialogs.about.trademarkLine' | translate: translationRevision }}</div>
       </div>
     </div>
+  </div>
+
+  <div class="ast-describe-btns about-footer">
+    <button type="button" class="about-copy-btn" (click)="copyAboutInfo()"
+            [title]="(aboutInfoCopied() ? 'dialogs.about.copied' : 'dialogs.about.copyInfo') | translate: translationRevision">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+      </svg>
+    </button>
+    @if (aboutInfoCopied()) {
+      <span class="about-copied-toast">{{ 'dialogs.about.copied' | translate: translationRevision }}</span>
+    }
+    <button type="button" class="ast-confirm-btn about-close-btn" (click)="closeAbout()">
+      <span class="ast-confirm">{{ 'dialogs.about.close' | translate: translationRevision }}</span>
+    </button>
   </div>
 </ast-modal>
