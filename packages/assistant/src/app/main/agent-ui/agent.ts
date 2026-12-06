@@ -931,7 +931,23 @@ export class AgentComponent {
       qwen: 'QW',
       augment: 'AU',
     };
-    return icons[agentId || ''] || '??';
+    const normalizedId = agentId?.trim();
+    if (!normalizedId) return '??';
+    const icon = icons[normalizedId.toLowerCase()];
+    if (icon) return icon;
+
+    const agentName = this.getAgentName(normalizedId);
+    const label = agentName === 'Unknown' ? normalizedId : agentName;
+    const words = label
+      .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+      .split(/[\s._/-]+/)
+      .filter(Boolean);
+
+    if (words.length === 0) return '??';
+    return (words.length > 1
+      ? `${words[0][0]}${words[1][0]}`
+      : words[0].slice(0, 2)
+    ).toUpperCase();
   }
 
   getRelativeTime(dateStr?: string): string {

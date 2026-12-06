@@ -225,7 +225,10 @@ async fn task_add_upserts_and_keeps_created_at() {
                 "name": "First task",
                 "type": "task",
                 "path": "",
-                "sessions": [{ "sessionId": "s1", "agentId": "a1" }]
+                "sessions": [
+                    { "sessionId": "s1", "agentId": "a1" },
+                    { "sessionId": "s1", "agentId": "a2" }
+                ]
             }),
         )
         .await;
@@ -237,6 +240,10 @@ async fn task_add_upserts_and_keeps_created_at() {
     assert!(created_at.ends_with('Z'), "{created_at}");
     assert_eq!(body["task"]["type"], "task");
     assert_eq!(body["task"]["id"], "t1");
+    assert_eq!(
+        body["task"]["sessions"].as_array().expect("sessions").len(),
+        1
+    );
 
     let (status, _) = server
         .post(
@@ -363,7 +370,7 @@ async fn sessions_are_upserted_into_projects_and_tasks() {
                 "projectPath": path_text(&workspace),
                 "session": {
                     "sessionId": "s1",
-                    "agentId": "a1",
+                    "agentId": "a2",
                     "title": "Hello again",
                     "updatedAt": "2020-01-01T00:00:00.000Z"
                 }

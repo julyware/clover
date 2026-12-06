@@ -12,10 +12,11 @@
 //! Sessions are opaque objects (`sessionId`, `agentId`, `title`, `updatedAt`,
 //! plus whatever the caller sends), so they stay [`serde_json::Value`].
 
+use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::acp::stores::iso_now;
 
@@ -82,7 +83,7 @@ impl ProjectInfo {
         ProjectRecord {
             name: self.name,
             path: self.path,
-            sessions: self.sessions,
+            sessions: dedupe_sessions(self.sessions),
         }
     }
 
@@ -91,7 +92,7 @@ impl ProjectInfo {
         TaskRecord {
             name: self.name,
             path: self.path,
-            sessions: self.sessions,
+            sessions: dedupe_sessions(self.sessions),
             id: self.id.unwrap_or_default(),
             created_at: self.created_at,
         }
@@ -138,11 +139,12 @@ fn project_from_value(item: Value) -> Option<ProjectInfo> {
     Some(ProjectInfo::project(ProjectRecord {
         name: text("name"),
         path: text("path"),
-        sessions: map
-            .get("sessions")
-            .and_then(Value::as_array)
-            .cloned()
-            .unwrap_or_default(),
+        sessions: dedupe_sessions(
+            map.get("sessions")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default(),
+        ),
     }))
 }
 
@@ -174,7 +176,7 @@ pub fn read_tasks(state_dir: &Path) -> Vec<ProjectInfo> {
         let right = b.created_at.as_deref().and_then(parse_ms).unwrap_or(0);
         right.cmp(&left)
     });
-    tasks
+    dedupe_tasks(tasks)
 }
 
 /// Tolerant task parser; `createdAt` is kept only when it is a string.
@@ -191,11 +193,12 @@ fn task_from_value(item: Value) -> Option<ProjectInfo> {
     Some(ProjectInfo::task(TaskRecord {
         name: text("name"),
         path: text("path"),
-        sessions: map
-            .get("sessions")
-            .and_then(Value::as_array)
-            .cloned()
-            .unwrap_or_default(),
+        sessions: dedupe_sessions(
+            map.get("sessions")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default(),
+        ),
         id: text("id"),
         created_at: map
             .get("createdAt")
@@ -205,9 +208,8 @@ fn task_from_value(item: Value) -> Option<ProjectInfo> {
 }
 
 pub fn write_tasks(state_dir: &Path, tasks: &[ProjectInfo]) {
-    let records: Vec<TaskRecord> = tasks
-        .iter()
-        .cloned()
+    let records: Vec<TaskRecord> = dedupe_tasks(tasks.to_vec())
+        .into_iter()
         .map(ProjectInfo::into_task_record)
         .collect();
     write_json(&tasks_file(state_dir), &records);
@@ -257,10 +259,42 @@ pub fn stamp_session(session: &Value) -> Value {
     }
 }
 
-/// Does `session` belong to the given `sessionId` + `agentId` pair?
-pub fn session_matches(session: &Value, session_id: &str, agent_id: &str) -> bool {
+/// Keep the first session for each non-empty `sessionId`.
+pub fn dedupe_sessions(sessions: Vec<Value>) -> Vec<Value> {
+    let mut seen = HashSet::new();
+    sessions
+        .into_iter()
+        .filter(|session| {
+            let Some(session_id) = session.get("sessionId").and_then(Value::as_str) else {
+                return true;
+            };
+            if session_id.is_empty() {
+                return true;
+            }
+            seen.insert(session_id.to_string())
+        })
+        .collect()
+}
+
+fn dedupe_tasks(tasks: Vec<ProjectInfo>) -> Vec<ProjectInfo> {
+    let mut seen = HashSet::new();
+    tasks
+        .into_iter()
+        .filter_map(|mut task| {
+            if let Some(id) = task.id.as_deref().filter(|id| !id.is_empty())
+                && !seen.insert(id.to_string())
+            {
+                return None;
+            }
+            task.sessions = dedupe_sessions(task.sessions);
+            Some(task)
+        })
+        .collect()
+}
+
+/// Does `session` belong to the given `sessionId`?
+pub fn session_matches(session: &Value, session_id: &str) -> bool {
     session.get("sessionId").and_then(Value::as_str) == Some(session_id)
-        && session.get("agentId").and_then(Value::as_str) == Some(agent_id)
 }
 
 fn parse_ms(value: &str) -> Option<i64> {
@@ -416,8 +450,39 @@ mod tests {
     #[test]
     fn session_matching_is_exact() {
         let session = json!({ "sessionId": "s1", "agentId": "a1" });
-        assert!(session_matches(&session, "s1", "a1"));
-        assert!(!session_matches(&session, "s1", "a2"));
-        assert!(!session_matches(&json!({}), "s1", "a1"));
+        assert!(session_matches(&session, "s1"));
+        assert!(!session_matches(&json!({}), "s1"));
+    }
+
+    #[test]
+    fn reads_deduplicate_task_ids_and_session_ids() {
+        let dir = temp_dir("dedupe");
+        std::fs::write(
+            tasks_file(&dir),
+            r#"[
+                {"id":"t1","name":"First","sessions":[{"sessionId":"s1","agentId":"a1"},{"sessionId":"s1","agentId":"a2"}]},
+                {"id":"t1","name":"Duplicate","sessions":[]},
+                {"id":"t2","name":"Second","sessions":[{"sessionId":"s2","agentId":"a1"}]}
+            ]"#,
+        )
+        .expect("seed tasks");
+
+        let tasks = read_tasks(&dir);
+        assert_eq!(tasks.len(), 2);
+        assert_eq!(tasks[0].id.as_deref(), Some("t1"));
+        assert_eq!(tasks[0].name, "First");
+        assert_eq!(tasks[0].sessions.len(), 1);
+        assert_eq!(tasks[0].sessions[0]["agentId"], "a1");
+
+        std::fs::write(
+            projects_file(&dir),
+            r#"[{"name":"Project","path":"/project","sessions":[{"sessionId":"s1","agentId":"a1"},{"sessionId":"s1","agentId":"a2"}]}]"#,
+        )
+        .expect("seed projects");
+        let projects = read_projects(&dir);
+        assert_eq!(projects[0].sessions.len(), 1);
+        assert_eq!(projects[0].sessions[0]["agentId"], "a1");
+
+        let _ = std::fs::remove_dir_all(&dir);
     }
 }

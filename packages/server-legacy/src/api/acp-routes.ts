@@ -72,6 +72,25 @@ const TASKS_FILE = join(PROJECTS_DIR, 'tasks.json');
 const SELECTED_FILE = join(PROJECTS_DIR, 'selected.json');
 const AGENT_CONFIG_FILE = join(PROJECTS_DIR, 'agent-config.json');
 
+function dedupeSessions(sessions: ProjectSession[]): ProjectSession[] {
+  const seen = new Set<string>();
+  return sessions.filter(session => {
+    if (seen.has(session.sessionId)) return false;
+    seen.add(session.sessionId);
+    return true;
+  });
+}
+
+function dedupeTasks(tasks: ProjectInfo[]): ProjectInfo[] {
+  const seen = new Set<string>();
+  return tasks.filter(task => {
+    if (!task.id) return true;
+    if (seen.has(task.id)) return false;
+    seen.add(task.id);
+    return true;
+  }).map(task => ({ ...task, sessions: dedupeSessions(task.sessions || []) }));
+}
+
 /**
  * 临时开关：会话所有权栅栏（`requireSessionOwner`）。
  *
@@ -94,7 +113,7 @@ function readProjects(): ProjectInfo[] {
       name: p.name,
       path: p.path,
       type: 'project' as const,
-      sessions: p.sessions || [],
+      sessions: dedupeSessions(p.sessions || []),
     }));
   } catch {
     return [];
@@ -106,7 +125,7 @@ function writeProjects(projects: ProjectInfo[]): void {
   const data = projects.filter(p => p.type === 'project').map(p => ({
     name: p.name,
     path: p.path,
-    sessions: p.sessions,
+    sessions: dedupeSessions(p.sessions || []),
   }));
   writeFileSync(PROJECTS_FILE, JSON.stringify(data, null, 2));
 }
@@ -116,11 +135,11 @@ function readTasks(): ProjectInfo[] {
   try {
     const raw = JSON.parse(readFileSync(TASKS_FILE, 'utf-8'));
     const tasks = Array.isArray(raw) ? raw : [];
-    return tasks
+    return dedupeTasks(tasks
       .map((t: any) => ({ ...t, type: 'task' as const }))
       .sort((a: ProjectInfo, b: ProjectInfo) =>
         new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-      );
+      ));
   } catch {
     return [];
   }
@@ -128,10 +147,10 @@ function readTasks(): ProjectInfo[] {
 
 function writeTasks(tasks: ProjectInfo[]): void {
   mkdirSync(PROJECTS_DIR, { recursive: true });
-  const data = tasks.map(t => ({
+  const data = dedupeTasks(tasks).map(t => ({
     name: t.name,
     path: t.path,
-    sessions: t.sessions,
+    sessions: dedupeSessions(t.sessions || []),
     id: t.id,
     createdAt: t.createdAt,
   }));
@@ -1291,7 +1310,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
           name,
           path: projectPath || '',
           type: 'task',
-          sessions: sessions || [],
+          sessions: dedupeSessions(sessions || []),
           id,
           // createdAt 由服务端统一生成，调用方不再传入；
           // 已存在的任务保留最初的创建时间（重复保存不应改写创建时刻）。
@@ -1325,7 +1344,12 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
           res.status(409).json({ error: 'Project already exists' });
           return;
         }
-        projects.push({ name, path: projectPath, type: 'project', sessions: sessions || [] });
+        projects.push({
+          name,
+          path: projectPath,
+          type: 'project',
+          sessions: dedupeSessions(sessions || []),
+        });
         writeProjects(projects);
         res.json({ success: true, projects });
       } catch (error) {
@@ -1403,8 +1427,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
         updatedAt: session.updatedAt || toIsoTimestamp(),
       };
 
-      const matches = (s: ProjectSession) =>
-        s.sessionId === session.sessionId && s.agentId === session.agentId;
+      const matches = (s: ProjectSession) => s.sessionId === session.sessionId;
 
       // 1. 已包含该会话的 project 记录
       const projects = readProjects();
