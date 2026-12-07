@@ -14,7 +14,12 @@ use tauri::{
 
 /// Label of the main window declared in `tauri.conf.json`.
 const MAIN_WINDOW_LABEL: &str = "main";
-const DESKTOP_AUTH_API: &str = "https://192.168.153.1/api/auth/desktop";
+/// 认证服务的生产域名。
+///
+/// 桌面端是 Rust，读不到前端常量，两边只能手动保持一致 —— 对应
+/// `packages/assistant/src/app/shared/clover-urls.ts` 的 `CLOVER_EXTERNAL_BASE_URL`。
+/// 改域名时两处都要动，否则桌面端登录会落到旧主机上。
+const DESKTOP_AUTH_BASE: &str = "https://julyware.com";
 const DESKTOP_KEYRING_SERVICE: &str = "com.julyware.clover";
 
 /// Desktop-only state file inside `~/.clover`: the last window size/position.
@@ -358,6 +363,14 @@ fn clear_desktop_credentials() -> Result<(), String> {
     delete_desktop_secret("desktop-logout-pending")
 }
 
+/// 拼出认证服务下的绝对地址（如 `/api/auth/desktop/token`）。
+///
+/// 主机名只在 `DESKTOP_AUTH_BASE` 写一次：原来 `.../api/auth/desktop` 与
+/// `.../api/auth/profile` 各写了一遍 IP，改域名时漏一处就只在某个接口上出错。
+fn desktop_auth_url(path: &str) -> String {
+    format!("{DESKTOP_AUTH_BASE}{path}")
+}
+
 fn desktop_http_client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .timeout(Duration::from_secs(15))
@@ -370,7 +383,7 @@ async fn desktop_profile(
     access_token: &str,
 ) -> Result<DesktopAuthProfile, String> {
     client
-        .get("https://192.168.153.1/api/auth/profile")
+        .get(desktop_auth_url("/api/auth/profile"))
         .bearer_auth(access_token)
         .send()
         .await
@@ -389,7 +402,7 @@ async fn exchange_desktop_auth(
 ) -> Result<DesktopAuthSession, String> {
     let client = desktop_http_client()?;
     let pair = client
-        .post(format!("{DESKTOP_AUTH_API}/token"))
+        .post(desktop_auth_url("/api/auth/desktop/token"))
         .json(&DesktopExchangeRequest {
             device_code: &device_code,
             code_verifier: &code_verifier,
@@ -426,7 +439,7 @@ async fn restore_desktop_auth() -> Result<Option<DesktopAuthSession>, String> {
 
     if read_desktop_secret("desktop-logout-pending")?.as_deref() == Some("true") {
         let response = client
-            .post(format!("{DESKTOP_AUTH_API}/logout"))
+            .post(desktop_auth_url("/api/auth/desktop/logout"))
             .json(&DesktopLogoutRequest {
                 refresh_token: &refresh_token,
                 access_token: None,
@@ -456,7 +469,7 @@ async fn restore_desktop_auth() -> Result<Option<DesktopAuthSession>, String> {
         }
     };
     let response = client
-        .post(format!("{DESKTOP_AUTH_API}/token/refresh"))
+        .post(desktop_auth_url("/api/auth/desktop/token/refresh"))
         .json(&DesktopRefreshRequest {
             refresh_token: &refresh_token,
             request_id: &request_id,
@@ -497,7 +510,7 @@ async fn logout_desktop_auth(access_token: Option<String>) -> Result<bool, Strin
     write_desktop_secret("desktop-logout-pending", "true")?;
 
     let response = match desktop_http_client()?
-        .post(format!("{DESKTOP_AUTH_API}/logout"))
+        .post(desktop_auth_url("/api/auth/desktop/logout"))
         .json(&DesktopLogoutRequest {
             refresh_token: &refresh_token,
             access_token: access_token.as_deref(),
