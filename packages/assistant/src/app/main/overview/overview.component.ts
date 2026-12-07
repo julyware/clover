@@ -110,9 +110,8 @@ export class OverviewComponent {
     this.translationRevisionSignal();
     const usage = this.acpService.usage();
     if (!usage) return '—';
-    const total = usage.totalTokens ?? (usage.inputTokens ?? 0) + (usage.outputTokens ?? 0);
-    return total
-      ? this.translations.translate('workspace.overview.tokensValue', { count: this.formatCount(total) })
+    return usage.used !== undefined
+      ? this.translations.translate('workspace.overview.tokensValue', { count: this.formatCount(usage.used) })
       : '—';
   });
 
@@ -127,10 +126,14 @@ export class OverviewComponent {
     }
     const usage = this.acpService.usage();
     if (!usage) return this.translations.translate('workspace.overview.noUsageYet');
-    return this.translations.translate('workspace.overview.inputOutput', {
-      input: this.formatCount(usage.inputTokens ?? 0),
-      output: this.formatCount(usage.outputTokens ?? 0),
-    });
+    const details: string[] = [];
+    if (usage.size !== undefined) {
+      details.push(this.translations.translate('workspace.overview.tokensValue', { count: this.formatCount(usage.size) }));
+    }
+    if (usage.cost) {
+      details.push(`${this.formatCost(usage.cost.amount)} ${usage.cost.currency}`);
+    }
+    return details.length > 0 ? details.join(' · ') : this.translations.translate('workspace.overview.noUsageYet');
   });
 
   readonly overviewPlanProgress = computed(() => {
@@ -157,5 +160,9 @@ export class OverviewComponent {
     if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
     if (n >= 1_000) return `${(n / 1_000).toFixed(1).replace(/\.0$/, '')}k`;
     return String(n);
+  }
+
+  private formatCost(amount: number): string {
+    return new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 6 }).format(amount);
   }
 }

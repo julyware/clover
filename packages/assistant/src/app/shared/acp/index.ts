@@ -48,6 +48,7 @@ export type {
   CurrentModeUpdate,
   ConfigOptionUpdate,
   SessionInfoUpdate,
+  UsageInfo,
   UsageUpdate,
   // Proxy message types
   ProxyMessage,

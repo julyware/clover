@@ -18,6 +18,7 @@ import {
   ToolCallStatus,
   ToolKind,
   ConfigOption,
+  UsageInfo,
 } from './acp.model';
 import type { AgentConfig, AgentStatusInfo } from './acp-agent.types';
 import { LocalServerService } from '../local-server/local-server.service';
@@ -257,7 +258,7 @@ export class AcpService {
   readonly currentModelId = signal<string | null>(null);
 
   // Usage
-  readonly usage = signal<{ inputTokens?: number; outputTokens?: number; totalTokens?: number } | null>(null);
+  readonly usage = signal<UsageInfo | null>(null);
 
   // Slash commands
   readonly availableCommands = signal<Array<{ name: string; description: string; input?: unknown }>>([]);
@@ -1743,7 +1744,11 @@ export class AcpService {
         break;
 
       case 'usage_update':
-        this.usage.set(update.usage ?? null);
+        this.usage.set({
+          used: update.used,
+          size: update.size,
+          cost: update.cost,
+        });
         break;
 
       case 'available_commands_update':

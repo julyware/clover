@@ -710,6 +710,7 @@
         "chat": {
             "grep": "Grep",
             "glob": "Glob",
+            "usage": "Usage",
             "allStepsCollapsed": "All steps collapsed",
             "allStepsExpanded": "All steps expanded",
             "interrupted": "Interrupted",
