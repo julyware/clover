@@ -4,6 +4,7 @@ import { LocalServerService } from '../local-server/local-server.service';
 import { uuid } from '../uuid.util';
 import { openSseRequest, readSseFrames } from './sse-transport';
 import type { AgentConfig, AgentStatusInfo } from './acp-agent.types';
+import type { UsageInfo } from './acp.model';
 
 // Agent 类型与后端 acp-agent.types.ts 保持单一来源（经 @julyware/clover-server/acp 转发）。
 export type { AgentConfig, AgentRuntimeStatus, AgentStatusInfo } from './acp-agent.types';
@@ -990,6 +991,7 @@ export class AcpSseService {
     agentId: string;
     title?: string;
     updatedAt?: string;
+    usage?: UsageInfo;
   }): Promise<any> {
     return this.postNoAuth('/api/projects/save-session', { projectPath, session });
   }

@@ -219,6 +219,11 @@ export interface ProjectSession {
   agentId: string;
   title?: string;
   updatedAt?: string;
+  usage?: {
+    used?: number;
+    size?: number;
+    cost?: { amount: number; currency: string };
+  };
 }
 
 export interface ProjectInfo {
