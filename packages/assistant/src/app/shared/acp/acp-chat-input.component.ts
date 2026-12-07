@@ -1784,10 +1784,11 @@ export class AcpChatInputComponent {
 
     // Add user message immediately for instant visual feedback (show raw input, not expanded skill)
     const nonTextBlocks = content.filter(b => b.type !== 'text');
-    this.acpService.addUserMessage(
+    const userMessageId = this.acpService.addUserMessage(
       rawText,
       nonTextBlocks.length > 0 ? nonTextBlocks : undefined
     );
+    const isCompactCommand = attachments.length === 0 && /^\/compact(?:\s|$)/i.test(text);
 
     // Set a provisional session title early so task/session record creation
     // can use it for the fresh session; it is replaced once the agent's (LLM)
@@ -1804,9 +1805,15 @@ export class AcpChatInputComponent {
         const mcpServersPayload = selectedNames.length > 0 ? selectedNames : undefined;
         await this.acpService.ensureChatSession(cwd, mcpServersPayload);
       }
+      if (isCompactCommand) {
+        this.acpService.markCompactCommandPending(userMessageId);
+      }
       await this.acpService.sendPrompt(content);
       this.attachments.set([]);
     } catch (error) {
+      if (isCompactCommand) {
+        this.acpService.clearCompactCommandPending(userMessageId);
+      }
       console.error('[ACP Chat] Failed to send message:', error);
       this.setMessageError(error instanceof Error ? error.message : String(error));
     }

@@ -714,6 +714,7 @@
             "allStepsCollapsed": "已折叠所有步骤",
             "allStepsExpanded": "已展开所有步骤",
             "interrupted": "已中断",
+            "compactComplete": "上下文压缩完成",
             "fileChanged": "已更改 {{count}} 个文件",
             "filesChanged": "已更改 {{count}} 个文件",
             "unmodifiedLine": "{{count}} 行未修改",

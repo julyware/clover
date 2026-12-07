@@ -714,6 +714,7 @@
             "allStepsCollapsed": "All steps collapsed",
             "allStepsExpanded": "All steps expanded",
             "interrupted": "Interrupted",
+            "compactComplete": "Compact complete",
             "fileChanged": "{{count}} file changed",
             "filesChanged": "{{count}} files changed",
             "unmodifiedLine": "{{count}} unmodified line",

@@ -17,9 +17,10 @@ import { TranslatePipe } from '../i18n/translate.pipe';
 import { TranslationService } from '../i18n/translation.service';
 
 export interface MessageGroup {
-  type: 'user' | 'assistant' | 'intermediate' | 'error' | 'interrupted';
+  type: 'user' | 'assistant' | 'intermediate' | 'error' | 'interrupted' | 'compact-complete';
   messages: AcpMessage[];
   isNew?: boolean;
+  id?: string;
 }
 
 /** Distance (px) from the bottom under which the overflow button is hidden. */
@@ -181,6 +182,21 @@ export class AcpChatComponent implements OnDestroy {
     // belong to the round currently streaming so they render expanded.
     const turnOpen = processing || this.acpService.loadingSessionId() !== null;
     const groups = this.groupMessages(messages, { openTail: turnOpen });
+    const sessionId = this.acpService.sessionState().sessionId;
+    const compactMarkers = this.acpService.compactCompletedMarkers()
+      .filter(marker => marker.sessionId === sessionId);
+    for (const marker of compactMarkers) {
+      const groupIndex = groups.findIndex(group =>
+        group.messages.some(message => message.id === marker.afterMessageId)
+      );
+      if (groupIndex >= 0) {
+        groups.splice(groupIndex + 1, 0, {
+          type: 'compact-complete',
+          messages: [],
+          id: `compact-complete-${marker.afterMessageId}`,
+        });
+      }
+    }
 
     if (processing) {
       let tailStart = 0;
@@ -575,7 +591,7 @@ export class AcpChatComponent implements OnDestroy {
   }
 
   trackByGroupIndex(index: number, group: MessageGroup): string {
-    return group.messages[0]?.id ?? `group-${index}`;
+    return group.id ?? group.messages[0]?.id ?? `group-${index}`;
   }
 
   formatTime(date: Date): string {
