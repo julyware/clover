@@ -452,6 +452,78 @@ async fn sessions_are_upserted_into_projects_and_tasks() {
 }
 
 #[tokio::test]
+async fn session_usage_round_trips_for_projects_and_tasks() {
+    let home = TestHome::new();
+    let server = spawn(&home).await;
+    let workspace = home.workspace("usage");
+    let usage = json!({
+        "used": 34391,
+        "size": 1048576,
+        "cost": { "amount": 0.000048, "currency": "USD" }
+    });
+
+    let (status, _) = server
+        .post(
+            "/api/projects/add",
+            json!({ "name": "Usage", "path": path_text(&workspace) }),
+        )
+        .await;
+    assert_eq!(status, 200);
+
+    let (status, body) = server
+        .post(
+            "/api/projects/save-session",
+            json!({
+                "projectPath": path_text(&workspace),
+                "session": { "sessionId": "project-session", "agentId": "agent", "usage": usage }
+            }),
+        )
+        .await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(body["session"]["usage"], usage);
+    assert_eq!(
+        home.read_json("projects.json")[0]["sessions"][0]["usage"],
+        usage
+    );
+    let (_, body) = server.post("/api/projects", json!({})).await;
+    assert_eq!(body["projects"][0]["sessions"][0]["usage"], usage);
+
+    let (status, _) = server
+        .post(
+            "/api/projects/add",
+            json!({
+                "id": "usage-task",
+                "name": "Usage task",
+                "type": "task",
+                "path": path_text(&workspace),
+                "sessions": [{ "sessionId": "task-session", "agentId": "agent" }]
+            }),
+        )
+        .await;
+    assert_eq!(status, 200);
+
+    let (status, body) = server
+        .post(
+            "/api/projects/save-session",
+            json!({
+                "projectPath": path_text(&workspace),
+                "session": { "sessionId": "task-session", "agentId": "agent", "usage": usage }
+            }),
+        )
+        .await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(body["session"]["usage"], usage);
+    assert_eq!(
+        home.read_json("tasks.json")[0]["sessions"][0]["usage"],
+        usage
+    );
+    let (_, body) = server.post("/api/tasks", json!({})).await;
+    assert_eq!(body["tasks"][0]["sessions"][0]["usage"], usage);
+
+    server.handle.shutdown().await;
+}
+
+#[tokio::test]
 async fn selected_project_round_trip() {
     let home = TestHome::new();
     let server = spawn(&home).await;

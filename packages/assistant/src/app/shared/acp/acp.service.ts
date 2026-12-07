@@ -91,6 +91,7 @@ export interface ProjectSessionInfo {
   updatedAt?: string;
   /** MCP server names bound to this session, persisted so they survive page reloads. */
   mcpServers?: string[];
+  usage?: UsageInfo;
 }
 
 export interface ProjectInfo {
@@ -548,6 +549,29 @@ export class AcpService {
       if (found) return found;
     }
     return null;
+  }
+
+  private persistSessionUsage(sessionId: string, usage: UsageInfo): void {
+    if (this.readOnly) return;
+
+    const updateUsage = (record: ProjectInfo): ProjectInfo => ({
+      ...record,
+      sessions: (record.sessions ?? []).map(session =>
+        session.sessionId === sessionId ? { ...session, usage } : session
+      ),
+    });
+    this.projects.update(records => records.map(updateUsage));
+    this.tasks.update(records => records.map(updateUsage));
+
+    const owner = [...this.projects(), ...this.tasks()]
+      .find(record => record.sessions?.some(session => session.sessionId === sessionId));
+    const session = owner?.sessions.find(item => item.sessionId === sessionId);
+    if (!owner || !session) {
+      console.warn(`[ACP] Cannot persist usage: no project or task record for session ${sessionId}`);
+      return;
+    }
+
+    void this.saveSessionToProject(owner.path, { ...session, usage });
   }
 
   /** 按当前 agentId 把最新 configOptions 持久化到服务端
@@ -1449,6 +1473,7 @@ export class AcpService {
     this.processingStartTime.set(null);
     // 会话标题：从项目/任务记录取回；记录存在但无标题时清空，避免残留上一个会话的标题
     const loaded = this.findSessionRecord(sessionId);
+    this.usage.set(loaded?.usage ?? null);
     if (loaded) {
       this.sessionState.update(s => ({ ...s, title: loaded.title }));
     }
@@ -1543,6 +1568,7 @@ export class AcpService {
     this.processingStartTime.set(null);
     // 会话标题：从项目/任务记录取回；记录存在但无标题时清空，避免残留上一个会话的标题
     const resumed = this.findSessionRecord(sessionId);
+    this.usage.set(resumed?.usage ?? null);
     if (resumed) {
       this.sessionState.update(s => ({ ...s, title: resumed.title }));
     }
@@ -1743,13 +1769,17 @@ export class AcpService {
         }
         break;
 
-      case 'usage_update':
-        this.usage.set({
+      case 'usage_update': {
+        const usage: UsageInfo = {
           used: update.used,
           size: update.size,
           cost: update.cost,
-        });
+        };
+        this.usage.set(usage);
+        const sessionId = this.sessionState().sessionId;
+        if (sessionId) this.persistSessionUsage(sessionId, usage);
         break;
+      }
 
       case 'available_commands_update':
         this.availableCommands.set(update.availableCommands);
