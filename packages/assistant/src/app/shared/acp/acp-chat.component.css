@@ -125,6 +125,23 @@
   contain: none;
 }
 
+.acp-chat-usage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 2px 12px;
+  color: var(--vscode-foreground);
+  font-size: var(--vscode-small-font-size);
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.usage-cost::before {
+  content: '·';
+  margin-right: 6px;
+}
+
 /*
  * The transcript viewport is mounted at all times (including while a session
  * loads) so the virtual scroll strategy keeps its measurements; the loading and

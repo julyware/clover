@@ -148,6 +148,21 @@
       </ng-container>
   </cdk-virtual-scroll-viewport>
 
+  @if (acpService.usage(); as usage) {
+    <div class="acp-chat-usage" role="status" [attr.aria-label]="'acp.chat.usage' | translate: translationRevision">
+      <span>{{ 'acp.chat.usage' | translate: translationRevision }}</span>
+      @if (usage.used !== undefined) {
+        <span>{{ formatUsageTokens(usage.used) }}</span>
+      }
+      @if (usage.size !== undefined) {
+        <span class="usage-capacity">/ {{ formatUsageTokens(usage.size) }}</span>
+      }
+      @if (usage.cost; as cost) {
+        <span class="usage-cost">{{ cost.amount | number: '1.2-6' }} {{ cost.currency }}</span>
+      }
+    </div>
+  }
+
   <app-acp-prompt-timeline
     [groups]="groupedMessages()"
     [currentGroupIndex]="currentGroupIndex()"

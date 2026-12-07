@@ -710,6 +710,7 @@
         "chat": {
             "grep": "Grep",
             "glob": "Glob",
+            "usage": "用量",
             "allStepsCollapsed": "已折叠所有步骤",
             "allStepsExpanded": "已展开所有步骤",
             "interrupted": "已中断",

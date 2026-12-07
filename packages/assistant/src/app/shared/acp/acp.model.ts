@@ -246,9 +246,14 @@ export interface SessionInfoUpdate {
   _meta?: Record<string, unknown>;
 }
 
-export interface UsageUpdate {
+export interface UsageInfo {
+  used?: number;
+  size?: number;
+  cost?: { amount: number; currency: string };
+}
+
+export interface UsageUpdate extends UsageInfo {
   sessionUpdate: 'usage_update';
-  usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number };
   _meta?: Record<string, unknown>;
 }
 

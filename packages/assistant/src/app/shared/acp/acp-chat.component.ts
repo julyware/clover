@@ -138,6 +138,12 @@ export class AcpChatComponent implements OnDestroy {
     return files.reduce((sum, f) => sum + f.deletions, 0);
   }
 
+  formatUsageTokens(value: number): string {
+    return this.translations.translate('workspace.overview.tokensValue', {
+      count: new Intl.NumberFormat().format(value),
+    });
+  }
+
   /** Display path shown in the header of an edit tool call's diff panel. */
   editFilePath(message: AcpMessage): string {
     const cwd = this.acpService.sessionState().cwd || this.acpService.selectedProjectPath() || undefined;
