@@ -148,7 +148,9 @@ export class AcpService {
   });
 
   readonly messages = signal<AcpMessage[]>([]);
+  readonly compactCompletedMarkers = signal<Array<{ sessionId: string; afterMessageId: string }>>([]);
   readonly plans = signal<Map<string, AcpPlan>>(new Map());
+  private readonly pendingCompactCommands = new Map<string, string>();
 
   /**
    * ACP session ids with a prompt currently in flight.
@@ -633,13 +635,17 @@ export class AcpService {
     });
 
     this.sseService.onPromptComplete((stopReason, acpSessionId) => {
+      const targetSessionId = acpSessionId ?? this.sessionState().sessionId;
       // 事件按 ACP session 路由，与当前视图无关：先用事件自己的 id 熄灭处理中
       // 状态，这样「切走之后才跑完」的后台会话也能正确清掉，而不只是当前会话。
-      this.markSessionProcessing(acpSessionId ?? this.sessionState().sessionId, false);
+      this.markSessionProcessing(targetSessionId, false);
+      if (targetSessionId) {
+        this.completePendingCompactCommand(targetSessionId, stopReason);
+      }
 
       // 会话级的善后只对当前视图做：旧会话的 prompt_complete 仍可能迟到，
       // 不能让它清掉当前会话的计时、todos 与标题刷新。
-      if (acpSessionId && acpSessionId !== this.sessionState().sessionId) {
+      if (targetSessionId && targetSessionId !== this.sessionState().sessionId) {
         return;
       }
       this.processingStartTime.set(null);
@@ -999,6 +1005,39 @@ export class AcpService {
     await this.sseService.sendPrompt(sessionId, content);
   }
 
+  markCompactCommandPending(messageId: string): void {
+    const sessionId = this.sessionState().sessionId;
+    if (!sessionId) {
+      throw new Error('Cannot track compact command without an active session');
+    }
+    this.pendingCompactCommands.set(sessionId, messageId);
+  }
+
+  clearCompactCommandPending(messageId: string): void {
+    for (const [sessionId, pendingMessageId] of this.pendingCompactCommands) {
+      if (pendingMessageId === messageId) {
+        this.pendingCompactCommands.delete(sessionId);
+      }
+    }
+  }
+
+  private completePendingCompactCommand(sessionId: string, stopReason: string): void {
+    const messageId = this.pendingCompactCommands.get(sessionId);
+    if (!messageId) return;
+    this.pendingCompactCommands.delete(sessionId);
+    if (stopReason !== 'end_turn') return;
+
+    this.compactCompletedMarkers.update(markers => [...markers, { sessionId, afterMessageId: messageId }]);
+
+    const isCurrentSession = sessionId === this.sessionState().sessionId;
+    const previousUsage = isCurrentSession ? this.usage() : this.findSessionRecord(sessionId)?.usage;
+    const resetUsage: UsageInfo = { ...(previousUsage ?? {}), used: 0 };
+    if (isCurrentSession) {
+      this.usage.set(resetUsage);
+    }
+    this.persistSessionUsage(sessionId, resetUsage);
+  }
+
   // ============================================================================
   // Session title synchronization
   // ============================================================================
@@ -1118,14 +1157,16 @@ export class AcpService {
    * Adds a user message to the messages list immediately for instant visual feedback.
    * Called by the chat input component before the async session creation / prompt send.
    */
-  addUserMessage(content: string, contentBlocks?: ContentBlock[]): void {
+  addUserMessage(content: string, contentBlocks?: ContentBlock[]): string {
+    const id = uuid();
     this.messages.update(msgs => [...msgs, {
-      id: uuid(),
+      id,
       role: 'user',
       content,
       contentBlocks,
       timestamp: new Date()
     }]);
+    return id;
   }
 
   async cancel(): Promise<void> {

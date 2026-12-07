@@ -23,6 +23,10 @@
           <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.interrupted' | translate: translationRevision">
             <span class="interrupted-label">{{ 'acp.chat.interrupted' | translate: translationRevision }}</span>
           </div>
+        } @else if (group.type === 'compact-complete') {
+          <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.compactComplete' | translate: translationRevision">
+            <span class="interrupted-label">{{ 'acp.chat.compactComplete' | translate: translationRevision }}</span>
+          </div>
         } @else {
           @for (message of group.messages; track trackByMessageId($index, message)) {
             <div class="acp-message" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'" [class.error]="message.role === 'error'">
