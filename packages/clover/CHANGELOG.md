@@ -1,5 +1,11 @@
 # @julyware/clover
 
+## 3.2.0
+
+### Minor Changes
+
+- 8dce747: fix some bugs
+
 ## 3.1.0
 
 ### Minor Changes
