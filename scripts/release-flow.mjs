@@ -578,7 +578,10 @@ function commitRelease() {
 
   commit(
     `[virtualagent] chore: release ${version}`,
-    `Bump every @julyware/* package to ${version} (changesets fixed group) and sync the Cargo workspace version.`,
+    [
+      `Bump every @julyware/* package to ${version} (changesets fixed group)`,
+      'and sync the Cargo workspace version.',
+    ].join('\n'),
   );
   log(`committed ${version}`);
 }
