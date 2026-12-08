@@ -43,6 +43,10 @@ jobs:
       release_id: ${{ steps.draft.outputs.id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Release-note generation needs commits and tags since the previous release.
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Resolve release tag
         id: release
@@ -69,6 +73,14 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Releasing $tag"
 
+      - name: Generate release notes
+        shell: bash
+        run: |
+          node scripts/generate-release-notes.mjs \
+            --version "${{ steps.release.outputs.version }}" \
+            --tag "${{ steps.release.outputs.tag }}" \
+            --output "$RUNNER_TEMP/release-notes.md"
+
       - name: Create or reuse the draft release
         id: draft
         shell: bash
@@ -93,14 +105,6 @@ jobs:
             echo "Reusing release $id for $tag"
           else
             notes="$RUNNER_TEMP/release-notes.md"
-            printf '%s\n' \
-              'Clover desktop installers.' \
-              '' \
-              'Download the package for your platform below:' \
-              '- Windows: `.msi` or `-setup.exe`' \
-              '- macOS: `.dmg` (Apple Silicon / Intel)' \
-              '- Linux: `.AppImage`, `.deb` or `.rpm`' \
-              > "$notes"
 
             # The tag existence was verified above; the API would otherwise create the
             # tag from the default branch.

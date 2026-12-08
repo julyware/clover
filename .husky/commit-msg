@@ -1,0 +1,3 @@
+#!/bin/sh
+# Validate the commit message with conventional commits.
+pnpm exec commitlint --edit "$1"
