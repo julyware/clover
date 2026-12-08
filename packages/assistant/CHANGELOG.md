@@ -1,5 +1,11 @@
 # @julyware/clover-ui
 
+## 3.3.0
+
+### Minor Changes
+
+- a78696c: fix some bugs
+
 ## 3.2.0
 
 ### Minor Changes

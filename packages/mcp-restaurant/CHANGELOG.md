@@ -1,5 +1,11 @@
 # @clover/mcp-restaurant
 
+## 1.3.0
+
+### Minor Changes
+
+- a78696c: fix some bugs
+
 ## 1.2.0
 
 ### Minor Changes
