@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.4.0
+
+### Minor Changes
+
+- 4c01b1b: fix some bugs
+
 ## 1.3.0
 
 ### Minor Changes

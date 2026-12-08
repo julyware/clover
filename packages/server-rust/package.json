@@ -1,6 +1,6 @@
 {
   "name": "@julyware/clover-cli",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "description": "Clover local server and agent CLI, shipped as native binaries",
   "license": "MIT",
   "repository": {
