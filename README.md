@@ -73,7 +73,7 @@ pnpm --filter ./packages/assistant serve:ssr:clover  # Run SSR server
 
 # server-rust local proxy (crate `clover-server`)
 pnpm build:web && pnpm stage:web                # Stage the Angular UI for embedding
-cargo run -p clover-server --features web-ui -- serve   # API + web UI at 127.0.0.1:4200
+cargo run -p clover-server -- serve             # API + web UI at 127.0.0.1:4200
 cargo run -p clover-server -- run "summarise this repo" --agent codex
 cargo test --workspace                          # Rust unit + integration tests
 node scripts/parity.mjs                         # Diff old TS server vs Rust server

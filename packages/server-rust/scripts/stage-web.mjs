@@ -2,8 +2,8 @@
 // Stages the built Angular app for the `web-ui` cargo feature.
 //
 // `rust-embed` reads `packages/server-rust/web` at compile time, so the assets
-// must be copied there before `cargo build --features web-ui` (build-npm.mjs
-// does it automatically). Source maps are never staged: the production build
+// must be copied there before the `web-ui` build (on by default; build-npm.mjs
+// and build.rs stage them automatically). Source maps are never staged: the production build
 // does not emit them, and this filter keeps stray ones out of the binary.
 //
 // Usage:

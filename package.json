@@ -6,7 +6,7 @@
     "prepare": "husky",
     "build": "node scripts/build-with-timer.mjs",
     "build:server": "pnpm --filter @julyware/clover-server build",
-    "build:clover": "cargo build --release -p clover-server --features web-ui",
+    "build:clover": "cargo build --release -p clover-server",
     "build:web": "pnpm --filter @julyware/clover-ui run build:web",
     "stage:web": "node packages/server-rust/scripts/stage-web.mjs",
     "build:cli:npm": "pnpm run build:web && node packages/server-rust/scripts/build-npm.mjs",
