@@ -3,14 +3,14 @@
     "allow": [
       "Read(//c/Users/zhang/.claude/plugins/marketplaces/understand-anything/understand-anything-plugin/**)",
       "Bash(node \"D:\\\\programs\\\\node-v24.16.0-win-x64\\\\node_modules\\\\pnpm\\\\bin\\\\pnpm.mjs\" install --no-frozen-lockfile)",
-      "Bash(mkdir -p \"D:\\\\code\\\\web\\\\assistant\\\\packages\\\\assistant/.understand-anything/intermediate\")",
-      "Bash(mkdir -p \"D:\\\\code\\\\web\\\\assistant\\\\packages\\\\assistant/.understand-anything/tmp\")",
+      "Bash(mkdir -p \"D:\\\\code\\\\web\\\\assistant\\\\packages\\\\clover/.understand-anything/intermediate\")",
+      "Bash(mkdir -p \"D:\\\\code\\\\web\\\\assistant\\\\packages\\\\clover/.understand-anything/tmp\")",
       "Bash(npx pnpm:*)",
       "Bash(node -e \"const p = require\\(''./packages/core/package.json''\\); console.log\\(JSON.stringify\\(p.scripts,null,2\\)\\)\")",
       "Bash(npx tsc:*)",
       "Read(//c/Users/zhang/.claude/**)",
       "Read(//c/Users/zhang/**)",
-      "Bash(find D:/code/web/assistant/packages/assistant -maxdepth 2 -type f -not -path */node_modules/* -not -path */.git/* -not -path */dist/*)",
+      "Bash(find D:/code/web/assistant/packages/clover -maxdepth 2 -type f -not -path */node_modules/* -not -path */.git/* -not -path */dist/*)",
       "Bash(node -e \":*)",
       "Bash(ls -la ~/.claude/skills/understand-anything*/)",
       "Bash(npm root:*)",
@@ -32,7 +32,7 @@
       "Bash(node \"C:/Users/zhang/.claude/plugins/marketplaces/understand-anything/understand-anything-plugin/skills/understand/extract-structure.mjs\" \".understand-anything/tmp/extract-input-8.json\" \".understand-anything/tmp/extract-output-8.json\")",
       "Bash(python \"C:/Users/zhang/.claude/plugins/marketplaces/understand-anything/understand-anything-plugin/skills/understand/merge-batch-graphs.py\" \".\")",
       "Bash(node:*)",
-      "Bash(GRAPH_DIR=\"D:/code/web/assistant/packages/assistant\" npx vite --host 127.0.0.1)"
+      "Bash(GRAPH_DIR=\"D:/code/web/assistant/packages/clover\" npx vite --host 127.0.0.1)"
     ]
   }
 }

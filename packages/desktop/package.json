@@ -1,7 +1,7 @@
 {
   "name": "@julyware/clover-desktop",
   "version": "3.4.0",
-  "description": "Clover desktop shell (Tauri v2) — bundles the Angular UI built from packages/assistant",
+  "description": "Clover desktop shell (Tauri v2) — bundles the Angular UI built from packages/clover",
   "private": true,
   "scripts": {
     "dev": "tauri dev",

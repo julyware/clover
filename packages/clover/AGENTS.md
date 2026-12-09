@@ -1,20 +1,20 @@
-# packages/assistant agent guidance
+# packages/clover agent guidance
 
-This is a package-level AI instruction file for the `packages/assistant` workspace package.
+This is a package-level AI instruction file for the `packages/clover` workspace package.
 
 ## What this package is
 
 - Angular 21 application / library package with server-side rendering support.
-- Package name is `clover` in `packages/assistant/package.json`.
+- Package name is `@julyware/clover-ui` in `packages/clover/package.json`.
 - Built output is `dist/clover`.
 - Intended to run as both a web app and an embeddable library via `src/index.ts`.
 
 ## Key behaviors
 
-- `pnpm --filter ./packages/assistant start` runs `ng serve --host=0.0.0.0 --ssl`.
-- `pnpm --filter ./packages/assistant build` runs `ng build`, then `node scripts/inline-styles.mjs`, then `tsc -p tsconfig.declaration.json`.
-- `pnpm --filter ./packages/assistant test` runs `ng test`.
-- `pnpm --filter ./packages/assistant serve:ssr:clover` starts the SSR server from `dist/clover/server/server.mjs`.
+- `pnpm --filter ./packages/clover start` runs `ng serve --host=0.0.0.0 --ssl`.
+- `pnpm --filter ./packages/clover build` runs `ng build`, then `node scripts/inline-styles.mjs`, then `tsc -p tsconfig.declaration.json`.
+- `pnpm --filter ./packages/clover test` runs `ng test`.
+- `pnpm --filter ./packages/clover serve:ssr:clover` starts the SSR server from `dist/clover/server/server.mjs`.
 - `src/main.ts` initializes the browser app and reads initial data via `opfs-tools`.
 - `src/main.server.ts` and `src/server.ts` implement SSR rendering and an Express server.
 - `src/index.ts` exports `Clover(domId, doc?, fileName?)` for third-party embedding.
@@ -45,14 +45,14 @@ This is a package-level AI instruction file for the `packages/assistant` workspa
 After implementing code changes, run the following to verify correctness:
 
 ```bash
-pnpm --filter ./packages/assistant build
+pnpm --filter ./packages/clover build
 ```
 
 This runs `ng build` + `scripts/inline-styles.mjs` + `tsc`, which validates TypeScript compilation, Angular template compilation, and CSS inlining.
 
 ### Test command status
 
-`pnpm --filter ./packages/assistant test` (`ng test --watch=false`) has **pre-existing failures** unrelated to feature changes (Chrome extension type stubs missing, Angular 21 API deprecations in spec files). Do not rely on it for verification until the test files are fixed.
+`pnpm --filter ./packages/clover test` (`ng test --watch=false`) has **pre-existing failures** unrelated to feature changes (Chrome extension type stubs missing, Angular 21 API deprecations in spec files). Do not rely on it for verification until the test files are fixed.
 
 ## Useful note
 

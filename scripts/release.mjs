@@ -1,5 +1,5 @@
 // scripts/release.mjs
-// Bumps versions from pending changesets (if any), then publishes the three JS
+// Bumps versions from pending changesets (if any), then publishes the two JS
 // packages with pnpm.
 //
 // `@julyware/clover-server` is the frozen TypeScript implementation that now
@@ -13,8 +13,7 @@
 // manifest at publish time and the CLI itself is published from CI (it needs
 // binaries for five platforms). The Cargo workspace version is synced to the
 // same version so `clover --version` matches the npm package. Tagging is the
-// last step of a release; see the printed instructions or
-// packages/server-rust/README.md.
+// last step of a release; see the printed instructions.
 import { execFileSync, execSync } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -38,7 +37,7 @@ execFileSync(process.execPath, [join(process.cwd(), 'scripts/sync-cargo-version.
 });
 
 execSync(
-  'pnpm -r publish --no-git-checks --filter @julyware/clover-server --filter @julyware/clover-ui --filter @julyware/clover',
+  'pnpm -r publish --no-git-checks --filter @julyware/clover-server --filter @julyware/clover-ui',
   { stdio: 'inherit' },
 );
 

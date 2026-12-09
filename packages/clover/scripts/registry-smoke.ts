@@ -3,10 +3,10 @@
  *
  * 不进入 ng build（tsconfig 仅含 src/**）。运行方式（仓库根目录、PowerShell）：
  *   & (Get-ChildItem node_modules\.pnpm\@esbuild+win32-x64*\node_modules\@esbuild\win32-x64\esbuild.exe).FullName `
- *       packages\assistant\scripts\registry-smoke.ts --bundle --platform=node --format=cjs `
- *       --alias:@angular/core=./packages/assistant/scripts/angular-stub.ts `
- *       --outfile=packages\assistant\scripts\registry-smoke.cjs
- *   node packages\assistant\scripts\registry-smoke.cjs
+ *       packages\clover\scripts\registry-smoke.ts --bundle --platform=node --format=cjs `
+ *       --alias:@angular/core=./packages/clover/scripts/angular-stub.ts `
+ *       --outfile=packages\clover\scripts\registry-smoke.cjs
+ *   node packages\clover\scripts\registry-smoke.cjs
  */
 import {
   buildLocalConfig,

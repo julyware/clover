@@ -287,7 +287,7 @@ test('one-command run translates, validates, and resumes without changing the lo
 
   const temporaryDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'clover-i18n-test-'));
   const workDirectory = path.join(temporaryDirectory, 'work');
-  const targetLocalePath = path.resolve('packages/assistant/public/i18n/ar-SA.json');
+  const targetLocalePath = path.resolve('packages/clover/public/i18n/ar-SA.json');
   const targetLocaleBefore = fs.readFileSync(targetLocalePath, 'utf8');
   const previousEnvironment = {
     endpoint: process.env.CLOVER_TRANSLATION_API_URL,
@@ -311,7 +311,7 @@ test('one-command run translates, validates, and resumes without changing the lo
       '--concurrency', '2',
     ]);
 
-    const sourceContent = fs.readFileSync(path.resolve('packages/assistant/public/i18n/en-US.json'), 'utf8');
+    const sourceContent = fs.readFileSync(path.resolve('packages/clover/public/i18n/en-US.json'), 'utf8');
     const workDir = path.join(
       workDirectory,
       'en-US-to-ar-SA',

@@ -17,7 +17,7 @@ const MAIN_WINDOW_LABEL: &str = "main";
 /// 认证服务的生产域名。
 ///
 /// 桌面端是 Rust，读不到前端常量，两边只能手动保持一致 —— 对应
-/// `packages/assistant/src/app/shared/clover-urls.ts` 的 `CLOVER_EXTERNAL_BASE_URL`。
+/// `packages/clover/src/app/shared/clover-urls.ts` 的 `CLOVER_EXTERNAL_BASE_URL`。
 /// 改域名时两处都要动，否则桌面端登录会落到旧主机上。
 const DESKTOP_AUTH_BASE: &str = "https://julyware.com";
 const DESKTOP_KEYRING_SERVICE: &str = "com.julyware.clover";

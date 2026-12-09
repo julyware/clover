@@ -9,8 +9,8 @@
 
 背景：本文件是 LLM 根据以下两张 UI 位图手工转换成的静态矢量图，用于主题预览
 缩略图（Settings 主题库卡片）与浮层放大预览。两张位图与本 SVG 的关系：
-  - packages/assistant/base01.png：welcome 变体（欢迎页），对应 variant() === 'welcome'
-  - packages/assistant/base02.png：chat 变体（会话页），对应 variant() === 'chat'
+  - packages/clover/base01.png：welcome 变体（欢迎页），对应 variant() === 'welcome'
+  - packages/clover/base02.png：chat 变体（会话页），对应 variant() === 'chat'
   - 两张位图均为 1763 x 805 像素，即 viewBox="0 0 1763 805"，坐标 1:1 对应，无需缩放换算。
 
 当 UI 改版、上述位图被替换成新截图时，请把以下 prompt 完整发给 LLM（或由 agent
@@ -23,9 +23,9 @@ PROMPT START
 任务：把两张 UI 截图转换/同步为一个 Angular 内联模板 SVG 矢量图。
 
 输入：
-  1. packages/assistant/base01.png（welcome 页面截图，1763x805）
-  2. packages/assistant/base02.png（chat 会话页面截图，1763x805）
-  3. 现有文件 packages/assistant/src/app/shared/acp/theme-preview-svg.component.html
+  1. packages/clover/base01.png（welcome 页面截图，1763x805）
+  2. packages/clover/base02.png（chat 会话页面截图，1763x805）
+  3. 现有文件 packages/clover/src/app/shared/acp/theme-preview-svg.component.html
      与其同名 .css（若是首次生成则无此文件）
 
 输出：更新后的 theme-preview-svg.component.html（Angular 模板语法）+ 配套 .css。
@@ -92,7 +92,7 @@ PROMPT START
     foreignObject；位图仍为 1763x805 时不得改变 viewBox 尺寸。
   - 控制流块之外不得放只属于某一变体的元素；两变体各自完整渲染。
   - 配套 .css 的类要覆盖模板中用到的全部 class。
-  - 运行 pnpm --filter ./packages/assistant build 验证编译通过。
+  - 运行 pnpm --filter ./packages/clover build 验证编译通过。
   - 用 Read 把更新后的 SVG 渲染结果与两张位图逐区域比对（侧边栏、顶栏、
     主内容、composer、角落按钮），修正明显偏差的坐标。
 

@@ -8,7 +8,7 @@
 //
 // Usage:
 //   node scripts/stage-web.mjs
-//   node scripts/stage-web.mjs --src packages/assistant/dist/clover/browser
+//   node scripts/stage-web.mjs --src packages/clover/dist/clover/browser
 //   node scripts/stage-web.mjs --out /tmp/clover-web
 
 import {
@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const PACKAGE_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REPO_ROOT = resolve(PACKAGE_DIR, '../..');
-const DEFAULT_SOURCE = join(REPO_ROOT, 'packages/assistant/dist/clover/browser');
+const DEFAULT_SOURCE = join(REPO_ROOT, 'packages/clover/dist/clover/browser');
 const DEFAULT_TARGET = join(PACKAGE_DIR, 'web');
 
 function fail(message) {

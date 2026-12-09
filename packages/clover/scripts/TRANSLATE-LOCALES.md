@@ -35,7 +35,7 @@ means the provider needed longer than that; raise the timeout or lower
 
 ```powershell
 $env:CLOVER_TRANSLATION_TIMEOUT_MS = 300000
-& .\packages\assistant\scripts\translate-locales.ps1 -TimeoutMs 300000
+& .\packages\clover\scripts\translate-locales.ps1 -TimeoutMs 300000
 ```
 
 The PowerShell runner also exposes it as `-TimeoutMs`, which sets the variable
@@ -63,7 +63,7 @@ the translations, then previews the result. Add `--write` to update the locale
 only after all batches pass validation:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write
+node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --write
 ```
 
 Add `--verbose-http` to inspect every request and response. The intermediate
@@ -74,7 +74,7 @@ different location.
 Without `--write`, the locale file is not changed:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP
+node packages/clover/scripts/translate-locales.mjs run --locale ja-JP
 ```
 
 ## Realign the key order of a locale
@@ -86,8 +86,8 @@ file. `reorder` rewrites a locale so every object follows the source key order,
 keeping values, missing keys, indentation, and line endings as they are:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP
-node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP --write
+node packages/clover/scripts/translate-locales.mjs reorder --locale ja-JP
+node packages/clover/scripts/translate-locales.mjs reorder --locale ja-JP --write
 ```
 
 Without `--write` the command only reports how many key positions differ and how
@@ -100,10 +100,10 @@ instead of replacing it.
 `extract`, `reorder`, and `run` accept `--source`, which defaults to `en-US`:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --source de-DE --write
+node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --source de-DE --write
 ```
 
-The source must be an existing file in `packages/assistant/public/i18n` and must
+The source must be an existing file in `packages/clover/public/i18n` and must
 differ from `--locale`. Only the source locale is sent to the translation
 endpoint; the target locale is read solely to check its structure and to record
 its hash.
@@ -122,7 +122,7 @@ restricts the manifest to the strings a target locale lacks, so the endpoint see
 only the new keys instead of the whole file:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --missing --write
+node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --missing --write
 ```
 
 Strings that the target holds as an empty or whitespace-only value, and strings
@@ -154,7 +154,7 @@ translates only the strings that locale is missing, and prints a coverage table
 at the end:
 
 ```powershell
-& .\packages\assistant\scripts\translate-locales.ps1
+& .\packages\clover\scripts\translate-locales.ps1
 ```
 
 For each locale it runs `reorder --write` followed by `run --missing --write`, so
@@ -163,10 +163,10 @@ difference is sent to the API. A locale that is already complete costs no reques
 at all.
 
 ```powershell
-& .\packages\assistant\scripts\translate-locales.ps1 -DryRun
-& .\packages\assistant\scripts\translate-locales.ps1 -Locale ja-JP,ko-KR
-& .\packages\assistant\scripts\translate-locales.ps1 -Mode Reorder
-& .\packages\assistant\scripts\translate-locales.ps1 -Mode Full
+& .\packages\clover\scripts\translate-locales.ps1 -DryRun
+& .\packages\clover\scripts\translate-locales.ps1 -Locale ja-JP,ko-KR
+& .\packages\clover\scripts\translate-locales.ps1 -Mode Reorder
+& .\packages\clover\scripts\translate-locales.ps1 -Mode Full
 ```
 
 | Option | Effect |
@@ -194,7 +194,7 @@ If it stops at a locale, resume from that locale so earlier completed locales ar
 skipped. For example, to retry Korean and then continue through the rest:
 
 ```powershell
-& .\packages\assistant\scripts\translate-locales.ps1 -StartLocale ko-KR
+& .\packages\clover\scripts\translate-locales.ps1 -StartLocale ko-KR
 ```
 
 The locale's successfully translated batches are reused from the temporary work
@@ -212,7 +212,7 @@ for example a sibling repository that keeps one directory per package:
 
 ```powershell
 $env:CLOVER_LOCALE_DIR = 'C:\path\to\packages\signin\public\i18n'
-& .\packages\assistant\scripts\translate-locales.ps1 -Mode Full
+& .\packages\clover\scripts\translate-locales.ps1 -Mode Full
 ```
 
 The default list still covers all 29 supported locales; if the directory holds a
@@ -229,16 +229,16 @@ translation result:
 $manifest = Join-Path $env:TEMP 'ja-JP.manifest.json'
 $result = Join-Path $env:TEMP 'ja-JP.translations.json'
 
-node packages/assistant/scripts/translate-locales.mjs extract --locale ja-JP --out $manifest
-node packages/assistant/scripts/translate-locales.mjs translate --manifest $manifest --out $result
-node packages/assistant/scripts/translate-locales.mjs apply --manifest $manifest --translations $result
+node packages/clover/scripts/translate-locales.mjs extract --locale ja-JP --out $manifest
+node packages/clover/scripts/translate-locales.mjs translate --manifest $manifest --out $result
+node packages/clover/scripts/translate-locales.mjs apply --manifest $manifest --translations $result
 ```
 
 The last command validates the full result without changing files. Review the
 translation result and dry-run output, then apply it explicitly:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs apply --manifest $manifest --translations $result --write
+node packages/clover/scripts/translate-locales.mjs apply --manifest $manifest --translations $result --write
 ```
 
 `translate` defaults to about 12,000 characters for the serialized `strings`
@@ -246,7 +246,7 @@ array of each request and two concurrent requests. Tune these limits for the
 configured provider:
 
 ```powershell
-node packages/assistant/scripts/translate-locales.mjs translate --manifest $manifest --out $result --max-chars 18000 --concurrency 3
+node packages/clover/scripts/translate-locales.mjs translate --manifest $manifest --out $result --max-chars 18000 --concurrency 3
 ```
 
 Add `--verbose-http` to print each request body and response (including retries)
@@ -262,7 +262,7 @@ to avoid overwriting newer edits.
 ## Tests
 
 ```powershell
-node --test packages/assistant/scripts/translate-locales.test.mjs
+node --test packages/clover/scripts/translate-locales.test.mjs
 ```
 
 Tests that need a specific locale layout point `CLOVER_LOCALE_DIR` at a fixture
