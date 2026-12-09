@@ -3,7 +3,7 @@
 Translates the assistant locale files, in one command, for every supported locale.
 
 .DESCRIPTION
-Runs packages/assistant/scripts/translate-locales.mjs for each locale in turn and
+Runs packages/clover/scripts/translate-locales.mjs for each locale in turn and
 prints a coverage report at the end. A failure stops the run; locales that already
 finished keep their translations, and -StartLocale resumes from there. By default
 it covers all 29 supported locales except the source. Point CLOVER_LOCALE_DIR at
@@ -99,11 +99,11 @@ $localeDirectory = if ($env:CLOVER_LOCALE_DIR) {
   (Resolve-Path $env:CLOVER_LOCALE_DIR).Path
 }
 else {
-  Join-Path $repositoryRoot 'packages\assistant\public\i18n'
+  Join-Path $repositoryRoot 'packages\clover\public\i18n'
 }
 
 # Every supported locale except the source, in the order used by
-# packages/assistant/src/app/shared/i18n/locale.util.ts. Restrict a run with
+# packages/clover/src/app/shared/i18n/locale.util.ts. Restrict a run with
 # -Locale instead of editing this list.
 $defaultLocales = @(
   'en-GB',

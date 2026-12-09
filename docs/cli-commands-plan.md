@@ -3,7 +3,7 @@
 > 目标文件：`C:\Users\zhang\clover\packages\server\src\cli.ts`（命令入口）
 > 输入清单：`C:\Users\zhang\clover-site\packages\official-site\design\DOCS-COMMANDS-CONFIG.md` §1.6 的 21 条去重命令
 > 参考源码：`C:\Users\zhang\clover`（Clover 本体，**不是** clover-site 官网）
-> 状态：**已实现**。整理日期：2026-11-15；第四十一轮：`init` 不做；第四十二轮：移除预置 agent 列表表述；第四十三轮：`connect`（含 `agent add`）、`config`、`changelog` 不做；第四十四轮：`open` 不做，CLI 只剩 `run` / `serve`，无变体；第四十七轮：Ardot 画布已按本方案同步；第四十八轮：核实源码后确认 `clover.toml` 与三条 `CLOVER_*` 在源码中并不存在，画布配置页已整体改写为 `~/.clover/acp.json` + 真实 env（`PORT` / `EDITOR_TOKEN_SECRET` / `CLOVER_READONLY`），本方案随之取消 `config.ts` 内部配置层；**第四十九轮：按本方案在 `packages/server` 与 `packages/clover` 落地 `clover run` / `clover serve` 两条命令（含 39 个单元测试），站点源码 `DocsPage.tsx` / `MarketingPages.tsx` 的旧文案仍待另开一轮对齐**
+> 状态：**已实现**。整理日期：2026-11-15；第四十一轮：`init` 不做；第四十二轮：移除预置 agent 列表表述；第四十三轮：`connect`（含 `agent add`）、`config`、`changelog` 不做；第四十四轮：`open` 不做，CLI 只剩 `run` / `serve`，无变体；第四十七轮：Ardot 画布已按本方案同步；第四十八轮：核实源码后确认 `clover.toml` 与三条 `CLOVER_*` 在源码中并不存在，画布配置页已整体改写为 `~/.clover/acp.json` + 真实 env（`PORT` / `EDITOR_TOKEN_SECRET` / `CLOVER_READONLY`），本方案随之取消 `config.ts` 内部配置层；**第四十九轮：按本方案在 `packages/server` 与 `packages/clover-example` 落地 `clover run` / `clover serve` 两条命令（含 39 个单元测试），站点源码 `DocsPage.tsx` / `MarketingPages.tsx` 的旧文案仍待另开一轮对齐**
 > 统计口径（与清单 §1.6 一致）：✅ **3 条**有价值 / ⚠️ 0 条 / ❌ **18 条**无实现价值
 > **agent 数据来源**：仅 `~/.clover/acp.json`（由服务端 / Web UI 安装维护），CLI 不注册、不改写；不引用任何「内置模板 / 预置 agent」概念。
 > **配置策略**：没有 `clover config` 子命令；**第四十八轮起连内部配置层都不需要**——`run` / `serve` 直接复用源码现成 env key（`PORT` / `EDITOR_TOKEN_SECRET` / `CLOVER_READONLY`），不新增 `CLOVER_*` 配置键、不引入配置文件、不引入 TOML 解析。`~/.clover/acp.json` 只读。
@@ -26,7 +26,7 @@
 现状有两个硬约束：
 
 1. `cli.ts` 只有 52 行，手写解析 `-h` / `-v` / `-p`，**没有任何子命令**，全仓也没有 commander / yargs 之类的解析库。
-2. `packages/clover/src/server.ts:19-34` 跑完 `processCliArgs` 后**无条件** `createServer()` 启动 Express + Vite。所以新增子命令必须同时给它加「执行完就退出」的分支，否则 `clover run` 会顺手把 Web 服务拉起来。
+2. `packages/clover-example/src/server.ts:19-34` 跑完 `processCliArgs` 后**无条件** `createServer()` 启动 Express + Vite。所以新增子命令必须同时给它加「执行完就退出」的分支，否则 `clover run` 会顺手把 Web 服务拉起来。
 
 好消息是：会话、prompt 流式执行的能力在 `packages/server/src/acp/` 里已经齐备，`run` **可以完全不启动 HTTP 服务**（`AcpSessionManager.promptAndWait` + 进程内 `EventSink` 即可）。经过四轮收敛，CLI 是**只读 + 两件事**：不写 `acp.json`、不写配置、不注册 agent、不安装任何东西，只负责「跑一次任务」和「起服务」。
 
@@ -77,11 +77,11 @@
 - **零依赖**：继续手写解析，不引入 commander / yargs（避免改 `package.json` 与 `pnpm-lock.yaml`、避免发布包体积变化）。
 - **文件组织**：`cli.ts` 只留分派 + help 文本 + 未知子命令报错；命令实现只放 `packages/server/src/cli/commands/{run,serve}.ts`。**第四十八轮决定不需要 `config.ts`** —— `run` / `serve` 直接复用源码现成 env key（`PORT` / `EDITOR_TOKEN_SECRET` / `CLOVER_READONLY`），不引入新配置层、不引入配置文件、不引入 TOML 解析。`index.ts` 只需按需导出一个 `runCliCommand`，不必把 acp 内部模块补进 public exports——同包内用相对路径 `./acp/...` 导入即可，tsup / esbuild 都会打进产物。
 
-### 2.2 `packages/clover/src/server.ts` 的退出分支
+### 2.2 `packages/clover-example/src/server.ts` 的退出分支
 
 - 在 `cliResult.shouldExit` 判断之后、`:40` 的 `isDev` / `createViteServer` **之前**插入：若带 `command` → `await runCliCommand(command)` → `process.exit(code)`。
 - 必须早于 Vite 分支：子命令不该触发 dev server 的 HTTPS 证书探测与中间件装配。
-- 构建侧不用改：`packages/clover/scripts/build-server.mjs` 用 esbuild `bundle: true` 从 `src/server.ts` 打包成 `dist-server/server.js`（即 `bin.clover`），新增模块会被自动打进去；`@julyware/clover-server` 侧 tsup 以 `src/index.ts` 为入口同理。
+- 构建侧不用改：`packages/clover-example/scripts/build-server.mjs` 用 esbuild `bundle: true` 从 `src/server.ts` 打包成 `dist-server/server.js`（即 `bin.clover`），新增模块会被自动打进去；`@julyware/clover-server` 侧 tsup 以 `src/index.ts` 为入口同理。
 
 ### 2.3 可直接复用的现成能力（零改动）
 
@@ -147,7 +147,7 @@ try {
 
 - `serve` 与「无参数」都走现有 `createServer({...})`，**不复制任何装配逻辑**；只把 `--port/-p`、`--host`、`--readonly` 转发成 `PORT` / `CLOVER_READONLY` 等既有 env。
 - **第四十四轮：`open [path]` 不实现。** 保留节号记录影响：不做目录校验 + 启服务 + 跨平台拉浏览器的组合动作；不调用 `start` / `open` / `xdg-open`；无 GUI 环境的兼容逻辑也不再需要。误输入 `open` 按未知子命令报错。
-- 设计稿原先写 `http://localhost:7717`，**第四十八轮已按源码改为 `5178`**（发布包 `defaultPort`，见 `packages/clover/src/server.ts:29`）；`--port` 仍可覆盖。发布包 5178 与 server 包 4200 的不一致仍待产品决策，见 §7 风险 7。
+- 设计稿原先写 `http://localhost:7717`，**第四十八轮已按源码改为 `5178`**（发布包 `defaultPort`，见 `packages/clover-example/src/server.ts:29`）；`--port` 仍可覆盖。发布包 5178 与 server 包 4200 的不一致仍待产品决策，见 §7 风险 7。
 
 ### 3.5 ~~`clover config …`~~（不做）
 
@@ -175,8 +175,8 @@ try {
 | 持久化配置 | **只有 `~/.clover/acp.json`**（JSON，`{ version, agents[] }`），仅存已安装 agent | `packages/server/src/acp/acp-config-store.ts` |
 | `clover.toml` | **全仓零命中** —— 无 TOML 解析、无读写、无任何引用 | — |
 | `CLOVER_AGENT` / `CLOVER_THEME` / `CLOVER_ROOT` | **全仓零命中** | — |
-| 真实 env | `PORT`、`EDITOR_TOKEN_SECRET` / `CLOVER_TOKEN_SECRET`、`CLOVER_READONLY`、`CLOVER_LOG_*`、`CLOVER_ENFORCE_*` | `packages/server/src/server.ts`、`packages/clover/src/server.ts`、`helpers/log-file.ts` |
-| 端口默认值 | `5178`（clover 发布包）/ `4200`（server 包），env key 均为 `PORT` | `packages/clover/src/server.ts:29` |
+| 真实 env | `PORT`、`EDITOR_TOKEN_SECRET` / `CLOVER_TOKEN_SECRET`、`CLOVER_READONLY`、`CLOVER_LOG_*`、`CLOVER_ENFORCE_*` | `packages/server/src/server.ts`、`packages/clover-example/src/server.ts`、`helpers/log-file.ts` |
+| 端口默认值 | `5178`（clover 发布包）/ `4200`（server 包），env key 均为 `PORT` | `packages/clover-example/src/server.ts:29` |
 | 鉴权 | `TokenManager` 签发短期令牌（`Authorization: Bearer` 或 `?token=`），密钥来自 `EDITOR_TOKEN_SECRET` | `packages/server/src/local/auth.ts`、`api/middleware.ts` |
 
 **因此 CLI 不需要新增配置层**：
@@ -190,7 +190,7 @@ try {
 
 **设计稿侧已同步**（Ardot 画布 `745566579563408`）：Configuration 页由 `clover.toml` 改为 `~/.clover/acp.json`（`agents[].id` / `.command` / `.env`），环境变量示例改为 `PORT` / `EDITOR_TOKEN_SECRET` / `CLOVER_READONLY`；Self-hosting 页端口 7717 → 5178、SECURITY 提示改为令牌鉴权口径。详见 `DOCS-COMMANDS-CONFIG.md` §2 / §5.4 / §5.5。
 
-> **仍待拍板**：`packages/clover/src/server.ts` 的 `defaultPort` 是 `5178`、`packages/server` 是 `4200`，两者不一致（发布包与内嵌 server 包）。设计稿按发布包口径写 5178；是否统一为单一默认值需产品决策，见 §7 风险 7。
+> **仍待拍板**：`packages/clover-example/src/server.ts` 的 `defaultPort` 是 `5178`、`packages/server` 是 `4200`，两者不一致（发布包与内嵌 server 包）。设计稿按发布包口径写 5178；是否统一为单一默认值需产品决策，见 §7 风险 7。
 
 ---
 
@@ -205,11 +205,11 @@ try {
 | ~~`packages/server/src/cli/config.ts`~~ | **第四十八轮取消**：不新增配置层，直接复用现成 env key | — 取消 |
 | `packages/server/src/index.ts` | 导出 `runCliCommand` / `processCliArgs` 及命令选项类型 | ✅ 已改 |
 | `packages/server/src/helpers/logger.ts` | 新增 `setLoggerConsoleTarget`：CLI 把库日志挪到 stderr，stdout 只留 agent 输出 | ✅ 已加 |
-| `packages/clover/src/server.ts` | 子命令在 Vite / Express 之前分流：`run` 执行完退出，`serve` 继续走默认启动路径 | ✅ 已改 |
+| `packages/clover-example/src/server.ts` | 子命令在 Vite / Express 之前分流：`run` 执行完退出，`serve` 继续走默认启动路径 | ✅ 已改 |
 | `packages/server/src/cli/cli.test.ts` + `commands/{run,serve}.test.ts` + `test/setup.ts`（新增） | 单元测试（§6），共 39 个用例 | ✅ 已加 |
 | `packages/server/vitest.config.ts`（新增） | `environment: 'node'`，只收 `src/cli/**/*.test.ts` | ✅ 已加 |
 | `packages/server/package.json` | 补 `test` / `test:watch` 脚本与 vitest devDep（`4.1.12`） | ✅ 已改 |
-| `packages/clover/package.json` | 未改：`clover` bin 继续复用 `dist-server/server.js` | — 无需 |
+| `packages/clover-example/package.json` | 未改：`clover` bin 继续复用 `dist-server/server.js` | — 无需 |
 | `README.md` / `README.zh.md` | 补 CLI 命令文档（只有 `run` / `serve`） | ⬜ 待办 |
 | 本文件 `docs/cli-commands-plan.md` | 方案（第四十一至四十九轮修订） | ✅ 已更新 |
 
@@ -219,8 +219,8 @@ try {
 
 ### 6.1 现状与目标
 
-- **第四十九轮之前**：`packages/server` 与 `packages/clover` 都没有 test 脚本；全仓 17 个 `*.spec.ts` 全在 `packages/assistant`（Angular TestBed + vitest `^4.1.10`），且无 `vitest.config.*`。
-- **第四十九轮已落地**：`packages/server` 补上 vitest 基建与 39 个 CLI 用例；`packages/assistant` 的既有测试不受影响。
+- **第四十九轮之前**：`packages/server` 与 `packages/clover-example` 都没有 test 脚本；全仓 17 个 `*.spec.ts` 全在 `packages/clover`（Angular TestBed + vitest `^4.1.10`），且无 `vitest.config.*`。
+- **第四十九轮已落地**：`packages/server` 补上 vitest 基建与 39 个 CLI 用例；`packages/clover` 的既有测试不受影响。
 - 测试对象只有两块：**分派器**、**`run` / `serve` 两条命令**（第四十八轮起不再有独立的配置解析测试——没有 `config.ts` 了）。被判无价值的 18 条不写专门用例，也不测功能。
 - 硬约束：不启动真实服务、不监听端口、不 spawn 真实 agent 子进程、**不读写真实 `~/.clover`**、不依赖网络。
 
@@ -327,7 +327,7 @@ packages/server/src/cli/
 4. `sessions.destroy()` / `registry.destroy()` 不执行会留下 agent 子进程，CLI 不退出。
 5. Windows 下 `probePathCommand` 的 shim 逻辑虽在源码中，但 CLI 已不探测 agent，此风险不再参与 CLI 路径。
 6. esbuild 打包时 `node-pty`、`vite` 是 external，新增代码不要引入 Node 22 之外的 API 或浏览器侧假设。
-7. **发布包默认端口 5178 vs server 包 4200 不一致**（`packages/clover/src/server.ts:29` / `packages/server/src/server.ts:146`），属产品口径不是代码问题。设计稿已按发布包写 5178；是否统一为单一默认值需拍板。**原「7717 vs 5178」「`clover.toml` vs `acp.json`」两项已于第四十八轮关闭**——前者按源码改为 5178，后者按源码改为 `acp.json`。
+7. **发布包默认端口 5178 vs server 包 4200 不一致**（`packages/clover-example/src/server.ts:29` / `packages/server/src/server.ts:146`），属产品口径不是代码问题。设计稿已按发布包写 5178；是否统一为单一默认值需拍板。**原「7717 vs 5178」「`clover.toml` vs `acp.json`」两项已于第四十八轮关闭**——前者按源码改为 5178，后者按源码改为 `acp.json`。
 8. 无参数行为必须保持「启动服务」，否则破坏现有用户与 `serve:ssr` 脚本。
 9. 被砍掉的 `init` / `connect` / `agent` / `config` / `changelog` / `open` 一律走未知子命令分支，任何路径都不得提示用户去运行它们。
 10. 不存在任何预置 agent 候选：CLI 帮助与报错都不得暗示有内置列表可挑或可安装。

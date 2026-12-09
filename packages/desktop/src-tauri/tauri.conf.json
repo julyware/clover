@@ -7,7 +7,7 @@
     "beforeDevCommand": "pnpm --filter @julyware/clover-ui run start",
     "devUrl": "http://localhost:4200",
     "beforeBuildCommand": "pnpm --filter @julyware/clover-ui run build:web",
-    "frontendDist": "../../assistant/dist/clover/browser"
+    "frontendDist": "../../clover/dist/clover/browser"
   },
   "app": {
     "windows": [

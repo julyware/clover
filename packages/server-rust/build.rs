@@ -6,7 +6,7 @@
 //! 1. create `web/` when it is missing, so `cargo build --features web-ui`
 //!    never fails just because nothing was staged yet;
 //! 2. when a production Angular build exists at
-//!    `packages/assistant/dist/clover/browser`, stage it into `web/` so a plain
+//!    `packages/clover/dist/clover/browser`, stage it into `web/` so a plain
 //!    `cargo build` produces a CLI that actually serves the UI.
 //!
 //! `scripts/stage-web.mjs` remains the explicit path for the npm packages: it
@@ -37,10 +37,10 @@ fn main() {
     stage_web(&manifest_dir, &web);
 }
 
-/// Copy `packages/assistant/dist/clover/browser` into `web/` when the staged
+/// Copy `packages/clover/dist/clover/browser` into `web/` when the staged
 /// copy is not there yet. Never clobbers an explicit `stage-web.mjs` run.
 fn stage_web(manifest_dir: &Path, web: &Path) {
-    let source = manifest_dir.join("../../packages/assistant/dist/clover/browser");
+    let source = manifest_dir.join("../../packages/clover/dist/clover/browser");
     if web.join("index.html").is_file() || !source.join("index.html").is_file() {
         return;
     }

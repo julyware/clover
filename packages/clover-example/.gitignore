@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/dist-server
 /dist-lib
 /dist-app
 /tmp
@@ -43,5 +44,3 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
-
-.genkit

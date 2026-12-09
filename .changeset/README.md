@@ -1,6 +1,6 @@
 # Changesets 使用说明
 
-本仓库使用 [Changesets](https://github.com/changesets/changesets) 管理发版与版本号升级。所有 `packages/*` 下的子包（含私有包）组成一个固定分组，始终使用同一版本号，一次提交统一升级；对外发布时只发布 `@julyware/clover-server`、`@julyware/clover-ui`、`@julyware/clover` 三个包。
+本仓库使用 [Changesets](https://github.com/changesets/changesets) 管理发版与版本号升级。所有 `packages/*` 下的子包（含私有包）组成一个固定分组，始终使用同一版本号，一次提交统一升级；对外发布时只发布 `@julyware/clover-server`、`@julyware/clover-ui` 两个包；`@julyware/clover-example` 为私有示例包，不参与发布。
 
 ## 相关命令
 
@@ -8,7 +8,7 @@
 pnpm changeset          # 交互式添加变更说明（选择 patch / minor / major）
 pnpm version-packages   # 执行 changeset version：统一 bump 所有子包版本 + 更新 CHANGELOG + 同步内部依赖
 pnpm login              # 发布前登录 npm（必须用 pnpm login，不要用 npm login）
-pnpm release            # 先 version-packages，再发布三个包（会触发各包 prepublishOnly 构建）
+pnpm release            # 先 version-packages，再发布两个包（会触发各包 prepublishOnly 构建）
 pnpm release:flow       # 一键串起以上全部步骤，并打 tag、监听 CI（见第 5 节）
 ```
 
@@ -60,7 +60,7 @@ pnpm release
 
 > 必须使用 `pnpm login`（不要用 `npm login`）。`npm login` 生成的 token 在账号开启 `auth-and-writes` 2FA 时，发布需要 OTP 校验，`pnpm` 会将其显示为误导性的 `404 Not Found`；`pnpm login` 可直接用于 `pnpm release`。
 
-等价于先执行 `pnpm version-packages`，再对三个发布包执行 publish（publish 时会先跑各包的 `prepublishOnly` 构建）。
+等价于先执行 `pnpm version-packages`，再对两个发布包执行 publish（publish 时会先跑各包的 `prepublishOnly` 构建）。
 
 ### 4. 发布二进制（tag）
 
@@ -98,7 +98,7 @@ pnpm release:flow
 | Version bump | `pnpm version-packages`，并校验所有 `@julyware/*` 与 Cargo 版本一致 |
 | Release commit | 只暂存 `package.json` / `CHANGELOG.md` / `Cargo.toml` / `Cargo.lock`，bot 身份提交 |
 | Push | `git push origin main` |
-| npm publish | `pnpm release` 发布三个 JS 包（`--skip-npm` 跳过） |
+| npm publish | `pnpm release` 发布两个 JS 包（`--skip-npm` 跳过） |
 | Tags | 按目标打并推送 `clover-cli-vX.Y.Z` / `clover-desktop-vX.Y.Z` |
 | CI | 并行 `gh run watch` 两个 workflow，任一失败即退出非零 |
 | Verify | 轮询 npm dist-tags，列出 draft Release 产物；可选发布 |
@@ -135,6 +135,6 @@ pnpm release:flow --dry-run             # 只做预检并打印计划，不写�
 
 ## 其他说明
 
-- 所有子包（含私有包）统一版本号同步升级；发布时仅发布 `@julyware/clover-server`、`@julyware/clover-ui`、`@julyware/clover` 三个包。
+- 所有子包（含私有包）统一版本号同步升级；发布时仅发布 `@julyware/clover-server`、`@julyware/clover-ui` 两个包；`@julyware/clover-example` 为私有示例包，不发布。
 - 二进制产物走 tag：`clover-cli-vX.Y.Z`（npm）与 `clover-desktop-vX.Y.Z`（GitHub Releases），见上一节。
 - 若某个改动不需要发版，可运行 `pnpm changeset add --empty` 生成空 changeset 跳过该包。

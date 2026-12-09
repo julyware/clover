@@ -11,7 +11,7 @@ name: Release Desktop
 # releases are independent from the CLI tag (`clover-cli-v*`), although both
 # use the same changesets version.
 #
-# Optional signing secrets (see packages/desktop/README.md):
+# Optional signing secrets:
 #   APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY,
 #   APPLE_ID, APPLE_PASSWORD, APPLE_TEAM_ID
 #   TAURI_SIGNING_PRIVATE_KEY, TAURI_SIGNING_PRIVATE_KEY_PASSWORD (updater)

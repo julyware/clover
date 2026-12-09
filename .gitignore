@@ -45,8 +45,8 @@ testem.log
 Thumbs.db
 
 # Build generated files
-packages/assistant/src/inlined-styles.ts
-packages/assistant/src/app-version.ts
+packages/clover/src/inlined-styles.ts
+packages/clover/src/app-version.ts
 packages/mcp-restaurant/dist
 
 # Rust (Cargo workspace root: target dir is shared by every crate)

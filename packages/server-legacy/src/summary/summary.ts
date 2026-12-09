@@ -20,7 +20,7 @@
  * - `lightningcss` (native addon, transitive dep of `@tailwindcss/vite` / `vite`)
  *   cannot be bundled by esbuild.
  * - Pre-existing changes (not ours): `nginx-conf/shared-locations.conf`,
- *   `packages/assistant/src/main.server.ts`, `pnpm-workspace.yaml` (excluded
+ *   `packages/clover/src/main.server.ts`, `pnpm-workspace.yaml` (excluded
  *   from commit).
  *
  * ## Work State
@@ -29,7 +29,7 @@
  * - Created `packages/agent/` (14 source files + tsup/tsconfig configs);
  *   builds CJS + ESM + DTS.
  * - Refactored `packages/editor/src/server/server.ts` (86 lines) and
- *   `packages/assistant/src/server.ts` (85 lines) to use `@clover/agent`.
+ *   `packages/clover/src/server.ts` (85 lines) to use `@clover/agent`.
  * - Deleted `packages/editor/src/server/agent/` (5 files moved to agent pkg).
  * - Updated package.jsons: added `@clover/agent`, removed
  *   `uuid`/`ws`/`@a2a-js/sdk`/`@types/uuid`.
@@ -58,6 +58,6 @@
  *
  * ### Out of scope / unchanged
  * - `nginx-conf/shared-locations.conf` (pre-existing)
- * - `packages/assistant/src/main.server.ts` (pre-existing)
+ * - `packages/clover/src/main.server.ts` (pre-existing)
  * - `pnpm-workspace.yaml` (always excluded from git)
  */

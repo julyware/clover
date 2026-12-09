@@ -23,7 +23,7 @@ path = "src/main.rs"
 # and must not carry a second copy.
 default = ["web-ui"]
 # Embeds the built Angular UI (`web/`, staged by scripts/stage-web.mjs, or by
-# build.rs from `packages/assistant/dist/clover/browser` when that build
+# build.rs from `packages/clover/dist/clover/browser` when that build
 # exists) so the CLI can serve the app from a single binary.
 web-ui = ["dep:rust-embed", "dep:mime_guess", "dep:percent-encoding"]
 

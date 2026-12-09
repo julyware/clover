@@ -1,11 +1,27 @@
+# @julyware/community-widget
 
-  # UI Design from Diagram
+The React UI widget set used by the Clover interface. This is an internal dependency of Clover; most users do not need to install it directly.
 
-  This is a code bundle for UI Design from Diagram. The original project is available at https://www.figma.com/design/2fC4QgEm3D06cgTFvP01fL/UI-Design-from-Diagram.
+[简体中文](README.zh.md)
 
-  ## Running the code
+## Install
 
-  Run `npm i` to install the dependencies.
+```bash
+npm i @julyware/community-widget
+```
 
-  Run `npm run dev` to start the development server.
-  
+Requires React 18.
+
+## Basic usage
+
+```ts
+import { loadCommunityWidget } from '@julyware/community-widget';
+
+await loadCommunityWidget();
+```
+
+`loadCommunityWidget()` loads the widget bundle on demand.
+
+## Documentation
+
+- [Clover overview](../../README.md)

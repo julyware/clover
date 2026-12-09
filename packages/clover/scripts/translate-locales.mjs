@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = path.resolve(scriptDir, '..', '..', '..');
-const defaultLocaleDirectory = path.join(repositoryRoot, 'packages', 'assistant', 'public', 'i18n');
+const defaultLocaleDirectory = path.join(repositoryRoot, 'packages', 'clover', 'public', 'i18n');
 
 function localeDirectory() {
   return process.env.CLOVER_LOCALE_DIR
@@ -630,14 +630,14 @@ Incremental:
   lacks; existing translations and empty values are refreshed, not retranslated.
 
 Examples:
-  node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write
-  node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write --missing
-  node packages/assistant/scripts/translate-locales.mjs run --locale ja-JP --write --verbose-http
-  node packages/assistant/scripts/translate-locales.mjs reorder --locale ja-JP --write
-  node packages/assistant/scripts/translate-locales.mjs extract --locale ja-JP --out <manifest.json>
-  node packages/assistant/scripts/translate-locales.mjs translate --manifest <manifest.json> --out <translations.json> --verbose-http
-  node packages/assistant/scripts/translate-locales.mjs apply --manifest <manifest.json> --translations <translations.json>
-  node packages/assistant/scripts/translate-locales.mjs apply --manifest <manifest.json> --translations <translations.json> --write
+  node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --write
+  node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --write --missing
+  node packages/clover/scripts/translate-locales.mjs run --locale ja-JP --write --verbose-http
+  node packages/clover/scripts/translate-locales.mjs reorder --locale ja-JP --write
+  node packages/clover/scripts/translate-locales.mjs extract --locale ja-JP --out <manifest.json>
+  node packages/clover/scripts/translate-locales.mjs translate --manifest <manifest.json> --out <translations.json> --verbose-http
+  node packages/clover/scripts/translate-locales.mjs apply --manifest <manifest.json> --translations <translations.json>
+  node packages/clover/scripts/translate-locales.mjs apply --manifest <manifest.json> --translations <translations.json> --write
 
 Translation requests require:
   CLOVER_TRANSLATION_API_URL   Service base URL or full chat-completions URL

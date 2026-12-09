@@ -64,7 +64,7 @@ pub async fn execute(args: ServeArgs, global_port: Option<u16>) -> ExitCode {
 }
 
 /// `./dist/clover/browser` when present — the layout produced by
-/// `pnpm --filter ./packages/assistant build`. When it is absent `clover serve`
+/// `pnpm --filter ./packages/clover build`. When it is absent `clover serve`
 /// falls back to the assets embedded in the binary (`web-ui` feature).
 fn default_static_dir() -> Option<PathBuf> {
     let candidate = Path::new("dist/clover/browser");

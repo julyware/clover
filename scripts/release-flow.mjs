@@ -37,7 +37,7 @@ const WORKFLOWS = { cli: 'publish-clover-cli.yml', desktop: 'release-desktop.yml
 const TAG_PREFIX = { cli: 'clover-cli-v', desktop: 'clover-desktop-v' };
 
 // Published by `pnpm release` (scripts/release.mjs).
-const NPM_LIBS = ['@julyware/clover-server', '@julyware/clover-ui', '@julyware/clover'];
+const NPM_LIBS = ['@julyware/clover-server', '@julyware/clover-ui'];
 // Published by the clover-cli workflow (root package + five platform packages).
 const NPM_CLI = [
   '@julyware/clover-cli',

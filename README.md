@@ -1,6 +1,8 @@
-# Clover Monorepo
+# Clover
 
 A universal development solution combining a browser web app with a local proxy Agent, built on the ACP protocol.
+
+[简体中文](README.zh.md)
 
 ## Screenshots
 
@@ -10,102 +12,47 @@ A universal development solution combining a browser web app with a local proxy 
 | <img src="docs/screenshots/AI-driven-theme-generate.png" alt="AI-driven theme generation with live preview" width="100%"><br><sub>AI-driven theme generation with live preview</sub> | <img src="docs/screenshots/agent-first-main.png" alt="ACP chat with visible tool calls" width="100%"><br><sub>ACP chat with visible tool calls</sub> |
 | <img src="docs/screenshots/content-first-sessions.png" alt="Editor, file tree and project sessions side by side" width="100%"><br><sub>Editor, file tree and project sessions side by side</sub> | <img src="docs/screenshots/multi-agent-collaboration.png" alt="Multi-agent collaboration with pipeline, parallel and voluntary-claim orchestration" width="100%"><br><sub>Multi-agent collaboration — pipeline, parallel and voluntary-claim orchestration</sub> |
 
-## Repo Structure
+## Features
 
-```
-clover-monorepo/
-├── packages/
-│   ├── server-rust/            # Local proxy server (crate `clover-server`, Rust)
-│   │                           # axum + WebSocket + ACP + PTY + CLI `clover`
-│   ├── server-legacy/          # Legacy TypeScript server (@julyware/clover-server)
-│   │                           # Express + node-pty; kept for one release cycle
-│   ├── assistant/              # Main app UI: Angular 21 + SSR (@julyware/clover-ui)
-│   │                           # Editor / terminal / ACP client UI
-│   ├── desktop/                # Tauri v2 desktop shell (crate `Clover64`)
-│   │                           # Bundles the Angular build from assistant/
-│   ├── common/                 # Shared TypeScript library (@julyware/common)
-│   ├── community-widget/       # Community widget
-│   ├── clover/                 # Clover
-├── docs/                       # Design documents
-├── .opencode/plans/            # Feature plan documents
-├── scripts/                    # Build scripts (build-with-timer.mjs, parity.mjs)
-├── static/                     # Static assets
-├── Cargo.toml                  # Rust workspace (server-rust + desktop/src-tauri)
-├── pnpm-workspace.yaml         # pnpm workspace config
-├── package.json                # Root package.json
-└── README.md
-```
+- **Bring your own agent** — OpenCode, Claude Code, Codex CLI, Gemini CLI, Qwen Code, Augment Code, and any other ACP-compatible agent.
+- **Agent-first chat** with visible tool calls, plus an editor, file tree and project sessions side by side.
+- **Multi-agent collaboration** with pipeline, parallel and voluntary-claim orchestration.
+- **AI-driven themes** generated and previewed live.
+- Works in the browser or as a desktop app, backed by a local server that keeps your code on your machine.
 
-## Tech Stack
+## Install
 
-- **Package Manager**: pnpm workspace + Cargo workspace
-- **Runtime**: Node.js >= 22 (frontend / legacy server) and Rust (local server + desktop shell)
-- **Frontend**: Angular 21 (SSR), TypeScript, Tailwind CSS
-- **Proxy Agent**: Rust — axum, WebSocket, ACP (Agent Client Protocol), portable-pty
-- **Desktop shell**: Tauri v2 (`packages/desktop/src-tauri`, crate `Clover64`)
-- **Build Tools**: Cargo, tsup (legacy server), Angular CLI
-
-> **Redis Note**: Redis is an optional dependency of the legacy TypeScript server that requires a separate Redis service deployment. By default, the application runs in memory mode without Redis subscriptions. To enable Redis, set the environment variable `REDIS_USE_MEMORY_FALLBACK=false`.
-
-## Getting Started
+### Command-line (CLI)
 
 ```bash
-# Install dependencies
-pnpm install
-
-# Start dev servers for all packages
-pnpm dev
-
-# Build the local proxy server (Rust)
-cargo build -p clover-server
-
-# Build everything
-pnpm build
+npm i -g @julyware/clover-cli
 ```
 
-### Key Package Commands
+The matching native binary for your platform is installed automatically. Supported platforms: Windows x64, macOS (Intel and Apple Silicon), Linux x64 and arm64 (glibc).
+
+### Desktop app
+
+Installers are published on the project's GitHub Releases page. Download the package for your platform and run it:
+
+| Platform | Installer |
+|---|---|
+| Windows x64 | `.msi` / NSIS `-setup.exe` |
+| macOS (Intel / Apple Silicon) | `.dmg` |
+| Linux x64 | `.AppImage` / `.deb` / `.rpm` |
+
+> Installers are currently unsigned: macOS Gatekeeper may block the app and Windows SmartScreen may warn. Auto-update is not enabled yet, so install new versions manually from Releases.
+
+## Quick start
 
 ```bash
-# assistant main app
-pnpm --filter ./packages/assistant start        # Dev server (HTTPS)
-pnpm --filter ./packages/assistant build        # Build + style inlining + type declarations
-pnpm --filter ./packages/assistant serve:ssr:clover  # Run SSR server
-
-# server-rust local proxy (crate `clover-server`)
-pnpm build:web && pnpm stage:web                # Stage the Angular UI for embedding
-cargo run -p clover-server -- serve             # API + web UI at 127.0.0.1:4200
-cargo run -p clover-server -- run "summarise this repo" --agent codex
-cargo test --workspace                          # Rust unit + integration tests
-node scripts/parity.mjs                         # Diff old TS server vs Rust server
-
-# desktop shell (crate `Clover64`)
-pnpm --filter @julyware/clover-desktop dev       # Dev app (window loads ng serve on 4200)
-pnpm --filter @julyware/clover-desktop build     # Installers (.msi / .dmg / .AppImage …)
-cargo build --release -p Clover64 --features custom-protocol  # Standalone exe
-
-# legacy TS server (frozen, kept for one release cycle)
-pnpm --filter ./packages/server-legacy build    # tsup build
-pnpm --filter ./packages/server-legacy dev      # Watch build
-pnpm --filter ./packages/server-legacy test     # vitest run (CLI tests)
+clover serve                          # start the local server and web UI
+clover run "summarise this repo"      # run one task with an installed agent, then exit
+clover run --agent codex "…"          # pick a specific agent
 ```
 
-## CLI
+Running `clover` with no arguments is the same as `clover serve`. Once the server is up, open `http://127.0.0.1:4200` in your browser. Agents are installed and managed from the web UI; `clover run` uses the agents that are already installed.
 
-The published `clover` binary (Rust) exposes two commands:
-
-```bash
-clover run "summarise the open PRs"   # Run one task with an installed agent, then exit
-clover run --agent codex "…"           # Pick a specific agent
-clover serve                           # Start the local server (same as no arguments)
-```
-
-Build it with `cargo build --release -p clover-server`; the GUI is packaged
-separately as the `Clover64` crate by Tauri.
-
-`clover run` drives the ACP session in-process — it never starts the web
-server. Agent output goes to stdout (so it can be piped), library logs go to
-stderr. Agents come from `~/.clover/acp.json`, which the web UI maintains; the
-CLI never installs or modifies them.
+### CLI options
 
 | Option | Applies to | Description |
 |--------|------------|-------------|
@@ -116,13 +63,12 @@ CLI never installs or modifies them.
 | `-p, --port N` | `serve` | Set the server port |
 | `--readonly` | `serve` | Serve in read-only mode (no file writes) |
 
-## Root Scripts
+## Documentation
 
-| Command | Description |
-|---------|-------------|
-| `pnpm build` | Build all packages (with timer) |
-| `pnpm build:server` | Build the legacy @julyware/clover-server only |
-| `pnpm build:clover` | Build the Rust `clover` CLI (`cargo build --release -p clover-server`) |
-| `pnpm parity` | Diff the legacy TS server against the Rust server (all stages) |
-| `pnpm dev` | Start all packages' dev servers in parallel |
-| `pnpm test` | Run all packages' tests in parallel |
+- [CLI (`@julyware/clover-cli`)](packages/server-rust/README.md)
+- [Desktop app](packages/desktop/README.md)
+- [Embeddable UI (`@julyware/clover-ui`)](packages/clover/README.md)
+
+## License
+
+MIT

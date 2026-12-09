@@ -9,7 +9,7 @@
 |---|---|
 | 传输层 | Rust 内置 axum，**保持现有 HTTP/WS 契约**（不改 Tauri IPC） |
 | A2A | 放到最后（P8，可单独砍掉） |
-| CLI 产物 | 与 GUI 分离打包：`clover`（CLI）与 `Clover64`（GUI）两个二进制；CLI 另以 npm 包发布（`@julyware/clover-cli` + 按平台拆分的二进制子包，见 `packages/server-rust/README.md`） |
+| CLI 产物 | 与 GUI 分离打包：`clover`（CLI）与 `Clover64`（GUI）两个二进制；CLI 另以 npm 包发布（`@julyware/clover-cli` + 按平台拆分的二进制子包） |
 | 旧实现 | `packages/server` 改名 `packages/server-legacy`，保留一个版本周期 |
 | Cargo 组织 | 仓库根单一 workspace，`target/` 与 `Cargo.lock` 上移到根 |
 | crate 数量 | **保持一个 crate**（lib + bin），不拆分 |
@@ -210,7 +210,7 @@ node scripts/parity.mjs --keep          # 保留沙箱与服务日志
 7. GUI 开发构建与 `ng serve` 抢 4200：内嵌服务会先绑定 `devUrl` 的端口。现在开发构建跳过 `devUrl` 端口（4200 → 4201），发布构建不受影响。
 8. Windows 发布版（`windows_subsystem = "windows"`，无控制台）在初始化 agent 列表时会为每个 ACP agent 弹出一个独立控制台窗口（`cmd.exe` shim 也算一个）。新增 `crate::subprocess::HideConsole`（`CREATE_NO_WINDOW`），应用于 agent 启动、探活（`where` / `run_capture`）、安装命令、`tar` 解包与 `taskkill`；子进程的子孙进程继承无控制台会话，`cmd.exe → node` 链路也保持隐藏。
 9. 跨域访问 A2A 失败（同源正常）：A2A SDK 的 card 与 JSON-RPC 请求都带 `A2A-Version` 头，而 CORS 的 `Access-Control-Allow-Headers` 没列它，浏览器预检直接拒绝。新旧实现的允许头统一补上 `A2A-Version` / `A2A-Extensions`；parity 增加 A2A card 的跨域预检用例。
-10. 改完 legacy 包后 `ng serve` 仍返回旧 CORS 头：dev server 把 `@julyware/clover-server` 预打包进 `.angular/cache/<ver>/<project>/vite/deps_ssr/`，Vite 只按 lockfile/config 做缓存键，不跟踪 linked workspace 包的 `dist/` 变化。需要 `ng cache clean` 后重启（见 `packages/server-legacy/README.md`）。
+10. 改完 legacy 包后 `ng serve` 仍返回旧 CORS 头：dev server 把 `@julyware/clover-server` 预打包进 `.angular/cache/<ver>/<project>/vite/deps_ssr/`，Vite 只按 lockfile/config 做缓存键，不跟踪 linked workspace 包的 `dist/` 变化。需要 `ng cache clean` 后重启。
 
 ### 6.2 P9 收口清单
 

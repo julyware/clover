@@ -1,11 +1,26 @@
+# @julyware/clover-ui
 
-  # UI Design from Image
+The embeddable Clover UI component. It lets a host page mount the Clover editor and chat interface inside an existing DOM element.
 
-  This is a code bundle for UI Design from Image. The original project is available at https://www.figma.com/design/72cP2YwtbJVuD77tPEeRav/UI-Design-from-Image.
+[简体中文](README.zh.md)
 
-  ## Running the code
+## Install
 
-  Run `npm i` to install the dependencies.
+```bash
+npm i @julyware/clover-ui
+```
 
-  Run `npm run dev` to start the development server.
-  
+## Basic usage
+
+```ts
+import { Clover } from '@julyware/clover-ui';
+
+// Mount the UI into an element with id "root"
+Clover('root');
+```
+
+`Clover(domId, doc?, fileName?)` takes the id of a container element that must already exist. Pass a document and its file name as optional arguments to open content on startup. Styles are injected automatically.
+
+## Documentation
+
+- [Clover overview](../../README.md)
