@@ -20,13 +20,18 @@ The desktop app is a separate binary (`Clover64`, see `packages/desktop/src-taur
 
 ```bash
 pnpm build:web                    # build the frontend (production, no source maps)
-pnpm stage:web                    # copy it to packages/server-rust/web/
-cargo build --release -p clover-server --features web-ui
+cargo build --release -p clover-server
 target/release/clover serve       # open http://127.0.0.1:4200 in a browser
 ```
 
-- `web-ui` is an optional feature, off by default: the desktop app depends on this crate as a library, so it does not carry an extra copy of the frontend.
-- Assets are embedded at compile time via `rust-embed`; `scripts/build-npm.mjs` runs `stage-web.mjs` automatically.
+- `web-ui` is on by default, so a plain `cargo build` produces a CLI that serves the app.
+- Assets are embedded at compile time via `rust-embed`; `build.rs` stages
+  `packages/assistant/dist/clover/browser` into `web/` when nothing was staged
+  yet, and `scripts/stage-web.mjs` (run by `scripts/build-npm.mjs`) remains the
+  explicit path for the npm packages. Building with no frontend build at all
+  still works: `/` then serves a short "not embedded" page.
+- The desktop app depends on this crate with `default-features = false`: it
+  ships the same frontend through Tauri and must not carry a second copy.
 - `clover serve --static-dir <dir>` still prefers an external directory, which is convenient for frontend debugging.
 - `clover run` does not start an HTTP server; its behavior is unchanged.
 
@@ -34,13 +39,13 @@ target/release/clover serve       # open http://127.0.0.1:4200 in a browser
 
 ```bash
 # Run from the repo root (Cargo workspace)
-cargo run -p clover-server --features web-ui -- serve   # API + embedded Web UI
+cargo run -p clover-server -- serve                     # API + embedded Web UI
 cargo run -p clover-server -- serve -p 4321
 cargo run -p clover-server -- serve --readonly
 cargo run -p clover-server -- serve --static-dir dist/clover/browser
 cargo run -p clover-server -- run "summarise this repo" --agent codex
 cargo test -p clover-server
-cargo build --release -p clover-server --features web-ui   # target/release/clover
+cargo build --release -p clover-server                    # target/release/clover
 ```
 
 Running `clover` with no arguments is equivalent to `clover serve`; `-h/--help`, `-v/--version` and `-p/--port` behave as in the old CLI.
@@ -69,7 +74,8 @@ The launcher can also point directly at any binary via `CLOVER_CLI_BIN=/path/to/
 
 ```bash
 # Current platform (release build, output written to packages/server-rust/npm/<platform>/)
-# Builds the frontend and stages it to packages/server-rust/web/ first, then compiles with --features web-ui
+# Builds the frontend, stages it to packages/server-rust/web/, then compiles the CLI
+# (the web-ui feature is on by default, so no extra flag is needed)
 pnpm build:cli:npm
 
 # Frontend only / staging only
@@ -120,7 +126,7 @@ git push origin clover-cli-v0.1.6
 `.github/workflows/publish-clover-cli.yml` first checks that the tag matches the version in `package.json`
 and fails immediately otherwise, so there is no second path that "bumps the version independently".
 The frontend is built only once, in a separate `web` job, and passed to the 5 platforms as an artifact;
-the binaries embed those assets via `--features web-ui` (about 6 MiB more).
+the binaries embed those assets via the `web-ui` feature (about 6 MiB more).
 The publish script itself only uploads already-built packages:
 
 ```bash

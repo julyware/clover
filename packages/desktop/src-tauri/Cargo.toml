@@ -24,7 +24,10 @@ tauri-build = { version = "2", features = [] }
 custom-protocol = ["tauri/custom-protocol"]
 
 [dependencies]
-clover-server = { workspace = true }
+# `default-features = false`: the CLI's default `web-ui` feature embeds the
+# Angular build into `clover-server`, but the desktop shell already ships those
+# assets through Tauri — enabling it here would bundle a second copy.
+clover-server = { workspace = true, default-features = false }
 tauri = { version = "2", features = [] }
 tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
