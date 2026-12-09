@@ -11,8 +11,8 @@
 // optionalDependencies, so npm installs just the binary for the current
 // platform. Publish everything with `scripts/publish-npm.mjs`.
 //
-// The binary is built with `--features web-ui`, so `clover serve` hosts the
-// Angular UI without any extra files. `scripts/stage-web.mjs` copies the
+// The binary is built with the `web-ui` feature (a clover-server default), so
+// `clover serve` hosts the Angular UI without any extra files. `scripts/stage-web.mjs` copies the
 // production build into `packages/server-rust/web` first; pass
 // `--web-prebuilt` in CI to reuse an artifact that was staged in another job.
 //
@@ -140,9 +140,10 @@ function buildBinary(target) {
     ? resolve(REPO_ROOT, process.env.CARGO_TARGET_DIR)
     : join(REPO_ROOT, 'target');
 
+  // `web-ui` is a default feature of clover-server: the CLI always embeds the
+  // staged assets, so no `--features` flag is needed here.
   process.stdout.write(
-    `[build-npm] cargo build --release -p clover-server --bin clover ` +
-      `--features web-ui --target ${target}\n`,
+    `[build-npm] cargo build --release -p clover-server --bin clover --target ${target}\n`,
   );
   execFileSync(
     'cargo',
@@ -153,8 +154,6 @@ function buildBinary(target) {
       'clover-server',
       '--bin',
       'clover',
-      '--features',
-      'web-ui',
       '--target',
       target,
     ],

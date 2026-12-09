@@ -75,7 +75,7 @@ pnpm --filter ./packages/assistant serve:ssr:clover  # 运行 SSR 服务
 
 # server-rust 本地代理（crate `clover-server`）
 pnpm build:web && pnpm stage:web                # 构建并 staging 前端资源（内嵌用）
-cargo run -p clover-server --features web-ui -- serve   # API + Web UI（127.0.0.1:4200）
+cargo run -p clover-server -- serve             # API + Web UI（127.0.0.1:4200）
 cargo run -p clover-server -- run "summarise this repo" --agent codex
 cargo test --workspace                          # Rust 单元 + 集成测试
 node scripts/parity.mjs                         # 新旧 server 逐字段对比

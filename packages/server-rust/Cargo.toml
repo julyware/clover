@@ -17,11 +17,14 @@ name = "clover"
 path = "src/main.rs"
 
 [features]
-default = []
-# Embeds the built Angular UI (`web/`, staged by scripts/stage-web.mjs) so
-# `clover serve` can host the app from a single binary. Off by default so the
-# desktop shell (which embeds the same assets through Tauri) does not carry a
-# second copy.
+# On by default: `clover` / `clover serve` must host the web UI out of the box,
+# so a plain `cargo build` produces a usable CLI. The desktop shell opts out
+# (`default-features = false`) because it embeds the same assets through Tauri
+# and must not carry a second copy.
+default = ["web-ui"]
+# Embeds the built Angular UI (`web/`, staged by scripts/stage-web.mjs, or by
+# build.rs from `packages/assistant/dist/clover/browser` when that build
+# exists) so the CLI can serve the app from a single binary.
 web-ui = ["dep:rust-embed", "dep:mime_guess", "dep:percent-encoding"]
 
 [dependencies]
