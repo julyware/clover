@@ -168,6 +168,11 @@
                     @if (agent.error) {
                       <span class="agent-error" [title]="agent.error">{{ agent.error }}</span>
                     }
+                    @if (signInFailure(); as failure) {
+                      @if (failure.agentId === agent.id) {
+                        <span class="agent-error" [title]="failure.message">{{ failure.message }}</span>
+                      }
+                    }
                     @if (installingAgentId() === agent.id && installStatusLine()) {
                       <span class="agent-install-log" [title]="installStatusLine()">{{ installStatusLine() }}</span>
                     }
@@ -208,6 +213,34 @@
                     <!-- Reserves the action button's width so the status badge
                          column starts at the same x in every row. -->
                     <span class="agent-install-slot" aria-hidden="true"></span>
+                  }
+                  @if (agent.authMethods?.length) {
+                    <button
+                      class="btn btn-secondary agent-signin-btn"
+                      (click)="toggleSignInMenu(agent.id, $event)"
+                      [disabled]="signingInAgentId() === agent.id || checkingAgentId() === agent.id || installingAgentId() !== null || uninstallingAgentId() !== null"
+                    >
+                      {{ (signingInAgentId() === agent.id ? 'settings.agents.signingIn' : 'settings.agents.signIn') | translate: translationRevision }}
+                    </button>
+                    <!-- Sign-in method picker: the agent advertises the methods
+                         (e.g. CodeBuddy: WeChat / Google / iOA), it drives the
+                         interactive part after one is picked. -->
+                    <div
+                      ast-menu
+                      [isOpen]="signInMenuAgentId() === agent.id"
+                      (isOpenChange)="onSignInMenuOpenChange(agent.id, $event)"
+                      [menuInitiator]="signInMenuInitiator"
+                      class="agent-add-dropdown ast-right-menu"
+                    >
+                      @for (method of agent.authMethods; track method.id) {
+                        <div class="ast-menu-every-item agent-menu-item" (click)="signInAgent(agent, method.id)">
+                          <div class="agent-menu-title">{{ method.name }}</div>
+                          @if (method.description) {
+                            <div class="agent-menu-desc">{{ method.description }}</div>
+                          }
+                        </div>
+                      }
+                    </div>
                   }
                   <button
                     class="btn btn-secondary agent-check-btn"

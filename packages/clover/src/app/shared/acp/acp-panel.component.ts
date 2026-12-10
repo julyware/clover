@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { AcpService } from './acp.service';
 import { AcpChatComponent } from './acp-chat.component';
 import { AcpChatInputComponent } from './acp-chat-input.component';
+import { AcpAuthPromptComponent } from './acp-auth-prompt.component';
 import { AcpPermissionDialogComponent } from './acp-permission-dialog.component';
 import { WELCOME_TABS, type WelcomeAction, type WelcomeTabId } from './welcome-presets';
 import { TranslatePipe } from '../i18n/translate.pipe';
@@ -24,6 +25,7 @@ import {
     CommonModule,
     AcpChatComponent,
     AcpChatInputComponent,
+    AcpAuthPromptComponent,
     AcpPermissionDialogComponent,
     TranslatePipe,
   ],

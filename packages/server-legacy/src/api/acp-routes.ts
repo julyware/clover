@@ -1,4 +1,8 @@
 import { logger } from '../helpers/logger.js';
+import {
+  AGENT_AUTH_REQUIRED_CODE,
+  AgentAuthRequiredError,
+} from '../acp/agent-auth.js';
 import { toIsoTimestamp, toPathTimestamp } from '../helpers/time.js';
 import type { Express, NextFunction, Request, Response } from 'express';
 import express from 'express';
@@ -47,6 +51,8 @@ import {
   SaveAgentConfigResponse,
   AddProjectRequest,
   AddProjectResponse,
+  AuthenticateAgentRequest,
+  AuthenticateAgentResponse,
   DeleteProjectRequest,
   DeleteProjectResponse,
   SaveSessionRequest,
@@ -65,6 +71,27 @@ import { join } from 'node:path';
 import { homedir } from 'node:os';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import type * as acp from '@agentclientprotocol/sdk';
+
+/**
+ * Send an ACP error response.
+ *
+ * An auth rejection is not a server failure: the agent demands a sign-in the
+ * client must perform before retrying. It is reported as `428 Precondition
+ * Required` with a machine-readable `code` and the agent's advertised methods,
+ * so the UI can offer the sign-in entry point instead of a dead end.
+ */
+function sendAcpError(res: Response, error: unknown, status = 500): void {
+  if (error instanceof AgentAuthRequiredError) {
+    res.status(428).json({
+      error: error.message,
+      code: AGENT_AUTH_REQUIRED_CODE,
+      agentId: error.agentId,
+      authMethods: error.authMethods,
+    } satisfies AcpErrorResponse);
+    return;
+  }
+  res.status(status).json({ error: (error as Error).message });
+}
 
 const PROJECTS_DIR = join(homedir(), '.clover');
 const PROJECTS_FILE = join(PROJECTS_DIR, 'projects.json');
@@ -553,7 +580,8 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       const result = await sessionManager.createAcpSession(agentId, cwd, resolvedMcpServers);
       res.json({ success: true, agentId, ...result } as CreateAcpSessionResponse);
     } catch (error) {
-      res.status(500).json({ error: (error as Error).message });
+      logger.error(`[ACP Routes] Create session error (agent: ${agentId}):`, error);
+      sendAcpError(res, error);
     }
   });
 
@@ -580,7 +608,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       res.json({ success: true, ...result } as ListAcpSessionsResponse);
     } catch (error) {
       logger.error(`[ACP Routes] List sessions error (agent: ${agentId}):`, error);
-      res.status(500).json({ error: (error as Error).message });
+      sendAcpError(res, error);
     }
   });
 
@@ -683,7 +711,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       res.json({ success: true, ...result } as AcpSessionLoadResponse);
     } catch (error) {
       logger.error(`[ACP Routes] Load session error (session: ${sessionId}):`, error);
-      res.status(500).json({ error: (error as Error).message });
+      sendAcpError(res, error);
     }
   });
 
@@ -720,7 +748,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       res.json({ success: true, ...result } as AcpSessionLoadResponse);
     } catch (error) {
       logger.error(`[ACP Routes] Resume session error (session: ${sessionId}):`, error);
-      res.status(500).json({ error: (error as Error).message });
+      sendAcpError(res, error);
     }
   });
 
@@ -747,7 +775,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       res.json({ success: true, message: 'Session deleted' });
     } catch (error) {
       logger.error(`[ACP Routes] Delete session error (session: ${sessionId}):`, error);
-      res.status(500).json({ error: (error as Error).message });
+      sendAcpError(res, error);
     }
   });
 
@@ -774,7 +802,7 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       res.json({ success: true, ...result });
     } catch (error) {
       logger.error(`[ACP Routes] Set config option error (session: ${sessionId}, config: ${configId}):`, error);
-      res.status(500).json({ error: (error as Error).message });
+      sendAcpError(res, error);
     }
   });
 
@@ -1068,6 +1096,47 @@ export function setupAcpRoutes(app: Express, options: AcpRouteOptions): void {
       }
     },
   );
+
+  /**
+   * POST /api/acp/authenticate
+   * 让 agent 走一次 ACP `authenticate` 握手（登录）。
+   *
+   * 连接级操作：凭证属于 agent 进程，登录一次即可解除它名下所有会话的
+   * `agent_auth_required`。agent 自己负责交互部分（浏览器 / 设备码），本端点
+   * 只是把阻塞等待转成 HTTP，因此超时预算放在 sse-client 里（5 分钟）。
+   */
+  app.post<
+    Record<string, string>,
+    AuthenticateAgentResponse | AcpErrorResponse,
+    AuthenticateAgentRequest,
+    any,
+    any
+  >('/api/acp/authenticate', async (req: Request, res: Response) => {
+    if (!registry) {
+      res.status(503).json({ error: 'Agent registry not initialized' });
+      return;
+    }
+
+    const agentId = typeof req.body?.agentId === 'string' ? req.body.agentId.trim() : '';
+    const methodId = typeof req.body?.methodId === 'string' ? req.body.methodId.trim() : '';
+    if (!agentId) {
+      res.status(400).json({ error: 'agentId is required' });
+      return;
+    }
+    if (!methodId) {
+      res.status(400).json({ error: 'methodId is required' });
+      return;
+    }
+
+    try {
+      const result = await registry.authenticate(agentId, methodId);
+      res.json({ success: true, ...(result as Record<string, unknown>) } as AuthenticateAgentResponse);
+    } catch (error) {
+      logger.error(`[ACP Routes] Authenticate error (agent: ${agentId}, method: ${methodId}):`, error);
+      const message = (error as Error).message;
+      sendAcpError(res, error, message.startsWith('Unknown agent') ? 404 : 500);
+    }
+  });
 
   /**
    * POST /api/acp/agents/install

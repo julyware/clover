@@ -19,6 +19,43 @@ export type ConnectionState = 'disconnected' | 'connecting' | 'connected' | 'err
  */
 export type ErrorSource = 'connection' | 'server';
 
+/** Sign-in method advertised by an agent (mirrors the server's AgentAuthMethod). */
+export interface AgentAuthMethod {
+  id: string;
+  name: string;
+  description?: string | null;
+  type?: string;
+}
+
+/** Error `code` the server reports when an agent refuses to work until sign-in. */
+export const AGENT_AUTH_REQUIRED_CODE = 'agent_auth_required';
+
+/** Machine-readable fields a server `error` event may carry beyond its message. */
+export interface ServerErrorDetails {
+  code?: string;
+  agentId?: string;
+  authMethods?: AgentAuthMethod[];
+}
+
+/**
+ * HTTP failure that keeps the machine-readable parts of the response.
+ *
+ * `message` stays human-readable; `code` / `authMethods` let callers branch on
+ * the failure kind (notably "agent needs a sign-in") instead of matching text.
+ */
+export class AcpHttpError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly code?: string,
+    readonly agentId?: string,
+    readonly authMethods: AgentAuthMethod[] = [],
+  ) {
+    super(message);
+    this.name = 'AcpHttpError';
+  }
+}
+
 export interface ServerEvent {
   type: string;
   payload: any;
@@ -107,7 +144,7 @@ export class AcpSseService {
   private onSessionUpdateCallback: ((update: any) => void) | null = null;
   private onPermissionRequestCallback: ((request: any) => void) | null = null;
   private onPromptCompleteCallback: ((stopReason: string, acpSessionId?: string) => void) | null = null;
-  private onErrorCallback: ((message: string, source: ErrorSource, acpSessionId?: string) => void) | null = null;
+  private onErrorCallback: ((message: string, source: ErrorSource, acpSessionId?: string, details?: ServerErrorDetails) => void) | null = null;
   private onDisconnectedCallback: (() => void) | null = null;
   private onStatusCallback: ((payload: any) => void) | null = null;
   /** Server-published "history replay complete" marker (`session_loaded` / `session_resumed`). */
@@ -137,7 +174,14 @@ export class AcpSseService {
     this.onPromptCompleteCallback = callback;
   }
 
-  onError(callback: (message: string, source: ErrorSource, acpSessionId?: string) => void): void {
+  onError(
+    callback: (
+      message: string,
+      source: ErrorSource,
+      acpSessionId?: string,
+      details?: ServerErrorDetails,
+    ) => void,
+  ): void {
     this.onErrorCallback = callback;
   }
 
@@ -406,7 +450,11 @@ export class AcpSseService {
         console.error('[ACP SSE] Server error:', event.payload.message);
         // payload.acpSessionId 标明错误属于哪个 ACP 会话：前端据此忽略
         // 其它会话的迟到错误（同 prompt_complete）。
-        this.handleError(event.payload.message, 'server', event.payload.acpSessionId);
+        this.handleError(event.payload.message, 'server', event.payload.acpSessionId, {
+          code: typeof event.payload.code === 'string' ? event.payload.code : undefined,
+          agentId: typeof event.payload.agentId === 'string' ? event.payload.agentId : undefined,
+          authMethods: Array.isArray(event.payload.authMethods) ? event.payload.authMethods : undefined,
+        });
         break;
 
       case 'heartbeat':
@@ -418,14 +466,19 @@ export class AcpSseService {
     }
   }
 
-  private handleError(message: string, source: ErrorSource = 'connection', acpSessionId?: string): void {
+  private handleError(
+    message: string,
+    source: ErrorSource = 'connection',
+    acpSessionId?: string,
+    details?: ServerErrorDetails,
+  ): void {
     // 只有连接级错误写入 error signal：acp.service 的 syncState 会周期性把
     // error() 同步进 sessionState().error，server 错误若写入会在 10s 内间接
     // 改掉 sessionState（要求保持不变），因此 server 错误只走回调。
     if (source === 'connection') {
       this.error.set(message);
     }
-    this.onErrorCallback?.(message, source, acpSessionId);
+    this.onErrorCallback?.(message, source, acpSessionId, details);
   }
 
   private attemptReconnect(generation: number): void {
@@ -538,7 +591,7 @@ export class AcpSseService {
     }
 
     if (!response.ok) {
-      throw new Error(await this.describeResponseError(response));
+      throw await this.buildResponseError(response);
     }
 
     return response.json();
@@ -556,7 +609,7 @@ export class AcpSseService {
     });
 
     if (!response.ok) {
-      throw new Error(await this.describeResponseError(response));
+      throw await this.buildResponseError(response);
     }
 
     return response.json();
@@ -574,22 +627,18 @@ export class AcpSseService {
     });
 
     if (!response.ok) {
-      throw new Error(await this.describeResponseError(response));
+      throw await this.buildResponseError(response);
     }
 
     return response.json();
   }
 
   /**
-   * Builds a friendly error message from a non-OK response. Servers may return
-   * JSON, plain text, or an HTML error page (e.g. Express body-parser 413), so
-   * the body is parsed defensively before falling back to the status code.
+   * Builds the error thrown for a non-OK response. The body is parsed once so
+   * both the message and the machine-readable fields (`code`, `agentId`,
+   * `authMethods`) come from the same read — a `Response` body cannot be read twice.
    */
-  private async describeResponseError(response: Response): Promise<string> {
-    if (response.status === 413) {
-      return 'Payload too large (413): reduce the attachment size or attach fewer files (max 10MB per file)';
-    }
-
+  private async buildResponseError(response: Response): Promise<AcpHttpError> {
     let text = '';
     try {
       text = await response.text();
@@ -597,16 +646,50 @@ export class AcpSseService {
       // ignore read errors
     }
 
+    let body: any = null;
     if (text.trim()) {
       try {
-        const json = JSON.parse(text);
-        if (typeof json?.error === 'string') return `${response.status}: ${json.error}`;
-        if (typeof json?.message === 'string') return `${response.status}: ${json.message}`;
+        body = JSON.parse(text);
       } catch {
-        // Not JSON, strip HTML tags to keep the message readable
-        const clean = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-        if (clean) return `${response.status}: ${clean.slice(0, 300)}`;
+        body = null;
       }
+    }
+
+    const authMethods: AgentAuthMethod[] = Array.isArray(body?.authMethods)
+      ? body.authMethods.filter((method: unknown): method is AgentAuthMethod => {
+          const candidate = method as AgentAuthMethod | null;
+          return !!candidate && typeof candidate.id === 'string' && candidate.id.length > 0;
+        })
+      : [];
+
+    return new AcpHttpError(
+      this.describeResponseError(response, text, body),
+      response.status,
+      typeof body?.code === 'string' ? body.code : undefined,
+      typeof body?.agentId === 'string' ? body.agentId : undefined,
+      authMethods,
+    );
+  }
+
+  /**
+   * Builds a friendly error message from a non-OK response. Servers may return
+   * JSON, plain text, or an HTML error page (e.g. Express body-parser 413), so
+   * the body is parsed defensively before falling back to the status code.
+   */
+  private describeResponseError(response: Response, text: string, body: any): string {
+    if (response.status === 413) {
+      return 'Payload too large (413): reduce the attachment size or attach fewer files (max 10MB per file)';
+    }
+
+    if (body && typeof body === 'object') {
+      if (typeof body.error === 'string') return `${response.status}: ${body.error}`;
+      if (typeof body.message === 'string') return `${response.status}: ${body.message}`;
+    }
+
+    if (text.trim() && !body) {
+      // Not JSON, strip HTML tags to keep the message readable
+      const clean = text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (clean) return `${response.status}: ${clean.slice(0, 300)}`;
     }
 
     return `HTTP ${response.status}${response.statusText ? ` ${response.statusText}` : ''}`;
@@ -749,6 +832,16 @@ export class AcpSseService {
   async checkAgent(agentId: string): Promise<AgentStatusInfo> {
     const result = await this.post(`/api/acp/agents/${encodeURIComponent(agentId)}/check`, {});
     return result.agent as AgentStatusInfo;
+  }
+
+  /**
+   * 让 agent 走一次 ACP `authenticate` 握手（登录）。
+   *
+   * 会阻塞到 agent 完成登录（浏览器 / 设备码交互），失败时抛出 `AcpHttpError`，
+   * 其中 `code = agent_auth_required` 表示仍未登录。
+   */
+  async authenticateAgent(agentId: string, methodId: string): Promise<any> {
+    return this.post('/api/acp/authenticate', { agentId, methodId });
   }
 
 
@@ -949,7 +1042,7 @@ export class AcpSseService {
     });
 
     if (!response.ok) {
-      throw new Error(await this.describeResponseError(response));
+      throw await this.buildResponseError(response);
     }
 
     return response.json();

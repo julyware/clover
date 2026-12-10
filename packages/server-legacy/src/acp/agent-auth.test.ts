@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { COPILOT_TOKEN_ENV, isGitHubCopilotAgent, withCopilotToken } from './agent-auth.js';
+import {
+  ACP_AUTH_REQUIRED_CODE,
+  AGENT_AUTH_REQUIRED_CODE,
+  AgentAuthRequiredError,
+  COPILOT_TOKEN_ENV,
+  isAgentAuthRequired,
+  isGitHubCopilotAgent,
+  toAgentAuthMethods,
+  withCopilotToken,
+} from './agent-auth.js';
 
 describe('agent-auth', () => {
   it('detects Copilot launch commands', () => {
@@ -55,5 +64,58 @@ describe('agent-auth', () => {
 
   it('uses a Copilot-specific environment variable', () => {
     expect(COPILOT_TOKEN_ENV).toBe('COPILOT_GITHUB_TOKEN');
+  });
+});
+describe('agent-auth (ACP sign-in)', () => {
+  it('recognizes the ACP auth-required error code', () => {
+    expect(isAgentAuthRequired({ code: ACP_AUTH_REQUIRED_CODE })).toBe(true);
+    expect(isAgentAuthRequired(Object.assign(new Error('Authentication required'), {
+      code: ACP_AUTH_REQUIRED_CODE,
+      data: { category: 'auth' },
+    }))).toBe(true);
+  });
+
+  it('recognizes agents that only tag the error category', () => {
+    // CodeBuddy sends { code: -32000, data: { category: 'auth' } }, but an agent
+    // may use its own code as long as the category is set.
+    expect(isAgentAuthRequired({ code: -32001, data: { category: 'auth' } })).toBe(true);
+  });
+
+  it('ignores unrelated failures', () => {
+    expect(isAgentAuthRequired(null)).toBe(false);
+    expect(isAgentAuthRequired('Authentication required')).toBe(false);
+    expect(isAgentAuthRequired({ code: -32601, data: { method: 'session/list' } })).toBe(false);
+    expect(isAgentAuthRequired(new Error('boom'))).toBe(false);
+  });
+
+  it('normalizes advertised auth methods for the wire', () => {
+    expect(toAgentAuthMethods(null)).toEqual([]);
+    expect(toAgentAuthMethods([
+      { id: 'external', name: 'Login with Google/Github', description: null },
+      // An entry without a name falls back to its id; an entry without an id is dropped.
+      { id: 'internal' },
+      { name: 'no id' },
+    ] as any)).toEqual([
+      { id: 'external', name: 'Login with Google/Github', description: null },
+      { id: 'internal', name: 'internal', description: null },
+    ]);
+  });
+
+  it('keeps the terminal type when the agent advertises one', () => {
+    expect(toAgentAuthMethods([
+      { id: 'term', name: 'Terminal login', type: 'terminal' },
+    ] as any)).toEqual([{ id: 'term', name: 'Terminal login', description: null, type: 'terminal' }]);
+  });
+
+  it('wraps an auth rejection with the methods to offer', () => {
+    const error = new AgentAuthRequiredError('agent:codebuddy-code', [
+      { id: 'external', name: 'Login with Google/Github', description: null },
+    ]);
+    expect(error).toBeInstanceOf(Error);
+    expect(error.name).toBe('AgentAuthRequiredError');
+    expect(error.code).toBe(AGENT_AUTH_REQUIRED_CODE);
+    expect(error.agentId).toBe('agent:codebuddy-code');
+    expect(error.message).toBe('Authentication required');
+    expect(error.authMethods.map(method => method.id)).toEqual(['external']);
   });
 });

@@ -2,7 +2,14 @@ import { logger } from '../helpers/logger.js';
 import { client, type ClientApp, type ClientConnection, PROTOCOL_VERSION } from '@agentclientprotocol/sdk';
 import type * as acp from '@agentclientprotocol/sdk';
 import { AgentProcess } from './agent-process.js';
-import { COPILOT_TOKEN_ENV, withCopilotToken } from './agent-auth.js';
+import {
+  AgentAuthRequiredError,
+  COPILOT_TOKEN_ENV,
+  isAgentAuthRequired,
+  toAgentAuthMethods,
+  withCopilotToken,
+  type AgentAuthMethod,
+} from './agent-auth.js';
 import { getSharedEventSink } from '../events/in-process-event-sink.js';
 import type { EventSink } from '../events/event-sink.js';
 
@@ -13,6 +20,13 @@ export interface SseAcpClientConfig {
 }
 
 const INITIALIZE_TIMEOUT_MS = 30_000;
+
+/**
+ * Sign-in is interactive (the agent opens a browser / device-code flow), so it
+ * gets a much larger budget than the handshake — but still bounded, otherwise a
+ * dismissed login would pin the HTTP request forever.
+ */
+const AUTHENTICATE_TIMEOUT_MS = 5 * 60_000;
 
 /**
  * SSE-based ACP Client that bridges the session event bus to an ACP agent process.
@@ -29,7 +43,26 @@ export class SseAcpClient {
   private agentProcess: AgentProcess | null = null;
   private clientApp: ClientApp | null = null;
   private clientConnection: ClientConnection | null = null;
+  /**
+   * Whether the ACP `initialize` handshake finished on the current connection.
+   *
+   * The SDK connection exists as soon as the process is spawned, so
+   * `clientConnection !== null` alone is NOT "usable": `agentCapabilities`,
+   * `authMethods` and the agent's session state are only known after
+   * `initialize` resolves. Requests issued in that window are answered against
+   * a half-initialized agent (observed with CodeBuddy: `session/list` answered
+   * "method not found", auth rejections returned without `authMethods`).
+   */
+  private initialized = false;
   private agentCapabilities: acp.AgentCapabilities | null = null;
+  /**
+   * Sign-in methods advertised by the agent's `initialize` response.
+   *
+   * Kept because agents reject `session/*` (and prompts) with ACP `-32000`
+   * while the user is signed out; the client needs the advertised methods to
+   * turn that error into a usable "sign in" entry point instead of a dead end.
+   */
+  private authMethods: acp.AuthMethod[] | null = null;
   private agentInfo: unknown = null;
   private configOptionsCache: acp.SessionConfigOption[] | null = null;
   /**
@@ -115,6 +148,7 @@ export class SseAcpClient {
     }
 
     // Clean up existing connection
+    this.initialized = false;
     if (this.agentProcess) {
       this.agentProcess.kill();
       this.agentProcess = null;
@@ -153,7 +187,11 @@ export class SseAcpClient {
     });
 
     // 6. Initialize the connection (bounded so a hanging agent cannot stall warmup)
-    let initResult: { agentInfo?: unknown; agentCapabilities?: acp.AgentCapabilities };
+    let initResult: {
+      agentInfo?: unknown;
+      agentCapabilities?: acp.AgentCapabilities;
+      authMethods?: acp.AuthMethod[];
+    };
     try {
       initResult = await SseAcpClient.withTimeout(
         this.clientConnection.agent.request('initialize', {
@@ -185,6 +223,10 @@ export class SseAcpClient {
     // 7. Store capabilities
     this.agentInfo = initResult.agentInfo ?? null;
     this.agentCapabilities = initResult.agentCapabilities ?? null;
+    this.authMethods = initResult.authMethods ?? null;
+
+    // The ACP handshake is complete: only now is the connection usable.
+    this.initialized = true;
 
     // 8. New connection → new generation: every session bound on the previous
     // connection becomes stale and has to be resumed before use.
@@ -200,8 +242,10 @@ export class SseAcpClient {
   }
 
   private handleConnectionLost(): void {
+    this.initialized = false;
     this.agentCapabilities = null;
     this.agentInfo = null;
+    this.authMethods = null;
     // Connection died: bump the generation so all session bindings on it are
     // considered stale (they are restored via session/resume on next use).
     this.generation++;
@@ -225,10 +269,15 @@ export class SseAcpClient {
   }
 
   /**
-   * Whether the agent connection is live right now.
+   * Whether the agent connection is live and usable right now.
+   *
+   * Requires the ACP `initialize` handshake to have completed: the raw
+   * subprocess/pipe pair alone is not enough (see `initialized`).
    */
   isConnected(): boolean {
-    return this.clientConnection !== null && (this.agentProcess?.isRunning() ?? false);
+    return this.initialized
+      && this.clientConnection !== null
+      && (this.agentProcess?.isRunning() ?? false);
   }
 
   getAgentInfo(): unknown {
@@ -237,6 +286,17 @@ export class SseAcpClient {
 
   getAgentCapabilities(): acp.AgentCapabilities | null {
     return this.agentCapabilities;
+  }
+
+  /**
+   * Sign-in methods advertised by the agent (empty when it needs no sign-in).
+   *
+   * The list comes from `initialize`, so it is only available while the agent
+   * process is connected — which is always the case when a request is rejected
+   * with an auth error.
+   */
+  getAuthMethods(): AgentAuthMethod[] {
+    return toAgentAuthMethods(this.authMethods);
   }
 
   // ==========================================================================
@@ -358,8 +418,63 @@ export class SseAcpClient {
   }
 
   // ==========================================================================
+  // Error mapping
+  // ==========================================================================
+
+  /**
+   * Convert an agent rejection into the error the rest of the stack expects.
+   *
+   * An auth rejection (`-32000` / `data.category === 'auth'`) is turned into
+   * {@link AgentAuthRequiredError} carrying the advertised sign-in methods, so
+   * the HTTP layer and the UI can offer a login entry point. Everything else is
+   * rethrown as-is (the ACP SDK's message is already meaningful).
+   */
+  private mapAgentError(error: unknown): Error {
+    if (isAgentAuthRequired(error)) {
+      return new AgentAuthRequiredError(
+        this.logId,
+        this.authMethods,
+        (error as Error)?.message || undefined,
+      );
+    }
+    return error instanceof Error ? error : new Error(String(error));
+  }
+
+  // ==========================================================================
   // Inbound operations (frontend -> agent), all keyed by ACP session id
   // ==========================================================================
+
+  /**
+   * Run the agent's ACP `authenticate` handshake.
+   *
+   * Connection-level (no session id): the credential belongs to the agent
+   * process, so one successful sign-in unblocks every session it hosts. The
+   * agent is expected to drive the interactive part itself (browser / device
+   * code) and resolve once the credential is stored.
+   */
+  async handleAuthenticate(methodId: string): Promise<any> {
+    if (!this.clientConnection) {
+      throw new Error('Not connected to agent');
+    }
+
+    logger.log(`[SSE ACP Client] Authenticating (agent: ${this.logId}, method: ${methodId})`);
+
+    try {
+      const result = await SseAcpClient.withTimeout(
+        this.clientConnection.agent.request('authenticate', { methodId }),
+        AUTHENTICATE_TIMEOUT_MS,
+        'authenticate',
+      );
+      logger.log(`[SSE ACP Client] Authenticated (agent: ${this.logId}, method: ${methodId})`);
+      return result ?? {};
+    } catch (error) {
+      logger.error(
+        `[SSE ACP Client] Authentication failed (agent: ${this.logId}, method: ${methodId}):`,
+        error,
+      );
+      throw this.mapAgentError(error);
+    }
+  }
 
   /**
    * Handle prompt request for a specific ACP session.
@@ -388,12 +503,13 @@ export class SseAcpClient {
 
       return { stopReason: result.stopReason, acpSessionId: sessionId };
     } catch (error) {
-      logger.error(`[SSE ACP Client] Prompt failed (session: ${sessionId}):`, error);
+      const mapped = this.mapAgentError(error);
+      logger.error(`[SSE ACP Client] Prompt failed (session: ${sessionId}):`, mapped);
       // 附带 ACP session id：调用方据此把「本轮结束」事件投递到该会话的频道
-      if (error && typeof error === 'object') {
-        (error as { acpSessionId?: string }).acpSessionId = sessionId;
+      if (mapped && typeof mapped === 'object') {
+        (mapped as { acpSessionId?: string }).acpSessionId = sessionId;
       }
-      throw error;
+      throw mapped;
     } finally {
       this.inFlightPrompts.delete(sessionId);
     }
@@ -460,10 +576,16 @@ export class SseAcpClient {
       throw new Error('cwd is required to create an ACP session');
     }
 
-    const sessionResponse = await this.clientConnection.agent.request('session/new', {
-      cwd,
-      mcpServers: params.mcpServers ?? [],
-    });
+    let sessionResponse: acp.NewSessionResponse;
+    try {
+      sessionResponse = await this.clientConnection.agent.request('session/new', {
+        cwd,
+        mcpServers: params.mcpServers ?? [],
+      });
+    } catch (error) {
+      logger.error(`[SSE ACP Client] Failed to create session (agent: ${this.logId}):`, error);
+      throw this.mapAgentError(error);
+    }
 
     logger.log(`[SSE ACP Client] Session created: ${sessionResponse.sessionId}`);
 
@@ -497,7 +619,7 @@ export class SseAcpClient {
       return result;
     } catch (error) {
       logger.error(`[SSE ACP Client] Failed to list sessions (agent: ${this.logId}):`, error);
-      throw error;
+      throw this.mapAgentError(error);
     }
   }
 
@@ -530,7 +652,7 @@ export class SseAcpClient {
       };
     } catch (error) {
       logger.error(`[SSE ACP Client] Failed to load session ${acpSessionId}:`, error);
-      throw error;
+      throw this.mapAgentError(error);
     }
   }
 
@@ -568,7 +690,7 @@ export class SseAcpClient {
       };
     } catch (error) {
       logger.error(`[SSE ACP Client] Failed to resume session ${acpSessionId}:`, error);
-      throw error;
+      throw this.mapAgentError(error);
     }
   }
 
@@ -596,7 +718,7 @@ export class SseAcpClient {
       logger.log(`[SSE ACP Client] Session deleted: ${acpSessionId}`);
     } catch (error) {
       logger.error(`[SSE ACP Client] Failed to delete session ${acpSessionId}:`, error);
-      throw error;
+      throw this.mapAgentError(error);
     }
   }
 
@@ -633,7 +755,7 @@ export class SseAcpClient {
       return result;
     } catch (error) {
       logger.error(`[SSE ACP Client] Failed to set config option (session: ${acpSessionId}, config: ${params.configId}):`, error);
-      throw error;
+      throw this.mapAgentError(error);
     }
   }
 
