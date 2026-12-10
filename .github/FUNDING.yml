@@ -1,0 +1,22 @@
+# These are supported funding model platforms
+# Only entries that are set are used; empty/blank values are ignored by GitHub.
+
+# GitHub Sponsors (requires an approved sponsors profile at https://github.com/sponsors/julyware)
+github: [julyware]
+
+# Other platforms: uncomment a line and add your username/handle to enable its sponsor link.
+# patreon: your-patreon-username
+# open_collective: your-collective-slug
+# ko_fi: your-kofi-username
+# tidelift: npm/@julyware/clover-cli
+# community_bridge: your-project-name
+# liberapay: your-liberapay-username
+# issuehunt: your-issuehunt-username
+# lfx_crowdfunding: your-lfx-project-name
+# polar: your-polar-org
+# buy_me_a_coffee: your-bmac-username
+# thanks_dev: your-thanks-dev-username
+
+# Custom sponsorship URLs (up to 4). URLs that contain a colon must be quoted.
+custom:
+  - "https://ifdian.net/a/magiccon"
