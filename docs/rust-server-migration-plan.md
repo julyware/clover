@@ -34,7 +34,7 @@
 
 ### 1.3 CLI：2 个子命令
 
-`clover run <prompt> [--agent --root --json --approve]`、`clover serve [-p --readonly]`；顶层 `-h/-v/-p`，无参数等价 `serve`。退出码 0 / 1 / 130。
+`clover run <prompt> [--agent --root --json --approve]`、`clover serve [-p --readonly --static-dir]`；顶层 `-h/-v/-p/--readonly/--static-dir`（无参数等价 `serve`，serve 选项写在顶层或子命令前同样有效）。退出码 0 / 1 / 130。
 
 ### 1.4 源码规模（非测试）
 

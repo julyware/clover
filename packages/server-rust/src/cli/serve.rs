@@ -9,10 +9,6 @@ use crate::server::{self, Config, PortPolicy};
 
 #[derive(Debug, Default, Args)]
 pub struct ServeArgs {
-    /// Set the server port (default 4200, or `PORT`)
-    #[arg(short = 'p', long, value_name = "N")]
-    pub port: Option<u16>,
-
     /// Serve in read-only mode (no file writes)
     #[arg(long)]
     pub readonly: bool,
@@ -24,13 +20,25 @@ pub struct ServeArgs {
     pub static_dir: Option<PathBuf>,
 }
 
+impl ServeArgs {
+    /// Fold the options given before the subcommand (`clover --readonly serve`)
+    /// into the ones given after it; the subcommand position wins, except for
+    /// `--readonly`, where either one enables it.
+    pub fn merged(self, outer: ServeArgs) -> ServeArgs {
+        ServeArgs {
+            readonly: self.readonly || outer.readonly,
+            static_dir: self.static_dir.or(outer.static_dir),
+        }
+    }
+}
+
 /// Resolve the effective port: `--port` > `PORT` env > 4200.
 fn resolve_port(explicit: Option<u16>) -> u16 {
     explicit.unwrap_or_else(server::default_port)
 }
 
-pub async fn execute(args: ServeArgs, global_port: Option<u16>) -> ExitCode {
-    let explicit = args.port.or(global_port);
+pub async fn execute(args: ServeArgs, port: Option<u16>) -> ExitCode {
+    let explicit = port;
     let port = resolve_port(explicit);
 
     let config = Config {

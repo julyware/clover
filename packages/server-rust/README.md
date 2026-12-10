@@ -23,11 +23,14 @@ Only the binary for your platform is downloaded.
 ```bash
 clover                                # same as `clover serve`
 clover serve                          # start the local server and web UI
-clover serve -p 4321                  # use a different port
-clover serve --readonly               # do not write any files
+clover -p 4321                        # use a different port
+clover --readonly                     # do not write any files
+clover serve --readonly -p 4321       # the same options work after `serve` too
 clover run "summarise this repo"      # run one task with an installed agent, then exit
 clover run --agent codex "…"          # pick a specific agent
 ```
+
+Serve options are accepted both with and without the `serve` subcommand, since bare `clover` is `clover serve`. Run options are only valid after `run`; `clover --root …` is a usage error.
 
 After `clover serve`, open `http://127.0.0.1:4200` in your browser (or the port you chose). The web UI is embedded in the binary, so no separate frontend install and no Node.js runtime is needed.
 
@@ -42,14 +45,15 @@ Agents are installed and managed from the web UI and stored under `~/.clover/acp
 
 ### Options
 
-| Option | Applies to | Description |
+| Option | Command | Description |
 |---|---|---|
-| `--agent <id>` | `run` | Run with this agent id (it must be installed) |
-| `--root <dir>` | `run` | Workspace directory (default: current directory) |
-| `--json` | `run` | Print raw session events as NDJSON |
-| `--approve` | `run` | Approve permission requests automatically (default: deny) |
-| `-p, --port N` | `serve` | Set the server port (default 4200) |
-| `--readonly` | `serve` | Serve in read-only mode (no file writes) |
+| `--agent <id>` | `clover run` | Run with this agent id (it must be installed) |
+| `--root <dir>` | `clover run` | Workspace directory (default: current directory) |
+| `--json` | `clover run` | Print raw session events as NDJSON |
+| `--approve` | `clover run` | Approve permission requests automatically (default: deny) |
+| `-p, --port N` | `clover` / `clover serve` | Set the server port (default 4200, or `PORT`) |
+| `--readonly` | `clover` / `clover serve` | Serve in read-only mode (no file writes) |
+| `--static-dir <dir>` | `clover` / `clover serve` | Serve built web assets from this directory (default: `./dist/clover/browser`, else the embedded UI) |
 
 ## Configuration
 

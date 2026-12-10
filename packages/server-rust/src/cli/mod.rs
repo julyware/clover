@@ -4,10 +4,14 @@
 //!
 //! ```text
 //! clover                          # same as `clover serve`
-//! clover [options]                # -h / -v / -p
+//! clover [options]                # -h / -v / -p, plus --readonly / --static-dir
 //! clover run <prompt> [options]    # one task, no HTTP server
 //! clover serve [options]          # start the local server
 //! ```
+//!
+//! The serve options are accepted in both positions: bare `clover --readonly`
+//! behaves exactly like `clover serve --readonly`, mirroring "no arguments is
+//! `serve`". Run options stay scoped to `run`.
 //!
 //! Exit codes: `0` success, `1` usage/ACP error, `130` interrupted.
 
@@ -31,8 +35,12 @@ use crate::logging::{self, ConsoleTarget};
 )]
 struct Cli {
     /// Set the server port (default 4200)
-    #[arg(short = 'p', long, value_name = "N")]
+    #[arg(short = 'p', long, value_name = "N", global = true)]
     port: Option<u16>,
+
+    /// Serve options, also accepted without the `serve` subcommand
+    #[command(flatten)]
+    serve: serve::ServeArgs,
 
     /// Print the clover version
     #[arg(short = 'v', long, action = ArgAction::Version)]
@@ -64,11 +72,11 @@ pub async fn main() -> ExitCode {
         }
         Some(Subcommand::Serve(args)) => {
             let _guard = logging::init(ConsoleTarget::Stdout);
-            serve::execute(args, cli.port).await
+            serve::execute(args.merged(cli.serve), cli.port).await
         }
         None => {
             let _guard = logging::init(ConsoleTarget::Stdout);
-            serve::execute(serve::ServeArgs::default(), cli.port).await
+            serve::execute(cli.serve, cli.port).await
         }
     }
 }
@@ -98,5 +106,81 @@ fn handle_parse_error(error: clap::Error) -> ExitCode {
             let _ = error.print();
             ExitCode::from(0)
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::PathBuf;
+
+    use super::*;
+
+    fn parse(argv: &[&str]) -> Cli {
+        Cli::try_parse_from(argv).unwrap_or_else(|error| panic!("{error}"))
+    }
+
+    #[test]
+    fn serve_options_are_accepted_without_the_subcommand() {
+        let cli = parse(&["clover", "--readonly", "-p", "4321"]);
+        assert!(cli.command.is_none());
+        assert!(cli.serve.readonly);
+        assert_eq!(cli.port, Some(4321));
+    }
+
+    #[test]
+    fn serve_options_are_still_accepted_after_the_subcommand() {
+        let cli = parse(&[
+            "clover",
+            "serve",
+            "--readonly",
+            "--static-dir",
+            "web",
+            "-p",
+            "4321",
+        ]);
+        assert_eq!(cli.port, Some(4321));
+        match cli.command {
+            Some(Subcommand::Serve(args)) => {
+                assert!(args.readonly);
+                assert_eq!(args.static_dir, Some(PathBuf::from("web")));
+            }
+            other => panic!("expected serve, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn serve_options_before_the_subcommand_are_merged() {
+        let cli = parse(&[
+            "clover",
+            "--readonly",
+            "--static-dir",
+            "outer",
+            "serve",
+            "--static-dir",
+            "inner",
+        ]);
+        let Some(Subcommand::Serve(args)) = cli.command else {
+            panic!("expected serve");
+        };
+        let merged = args.merged(cli.serve);
+        assert!(merged.readonly);
+        assert_eq!(merged.static_dir, Some(PathBuf::from("inner")));
+    }
+
+    #[test]
+    fn run_options_stay_scoped_to_run() {
+        let cli = parse(&[
+            "clover", "run", "--root", ".", "--json", "--approve", "hello", "world",
+        ]);
+        match cli.command {
+            Some(Subcommand::Run(args)) => {
+                assert_eq!(args.root.as_deref(), Some("."));
+                assert!(args.json);
+                assert!(args.approve);
+                assert_eq!(args.prompt_text(), "hello world");
+            }
+            other => panic!("expected run, got {other:?}"),
+        }
+        assert!(Cli::try_parse_from(["clover", "run", "--readonly", "hi"]).is_err());
     }
 }

@@ -46,22 +46,24 @@ Installers are published on the project's GitHub Releases page. Download the pac
 
 ```bash
 clover serve                          # start the local server and web UI
+clover serve --readonly -p 4321       # read-only mode on another port
 clover run "summarise this repo"      # run one task with an installed agent, then exit
 clover run --agent codex "…"          # pick a specific agent
 ```
 
-Running `clover` with no arguments is the same as `clover serve`. Once the server is up, open `http://127.0.0.1:4200` in your browser. Agents are installed and managed from the web UI; `clover run` uses the agents that are already installed.
+Running `clover` with no arguments is the same as `clover serve`, and so is giving it serve options directly: `clover --readonly -p 4321` starts the same server. Run options are scoped to the `run` subcommand. Once the server is up, open `http://127.0.0.1:4200` in your browser. Agents are installed and managed from the web UI; `clover run` uses the agents that are already installed.
 
 ### CLI options
 
-| Option | Applies to | Description |
-|--------|------------|-------------|
-| `--agent <id>` | `run` | Run with this agent id (it must be installed) |
-| `--root <dir>` | `run` | Workspace directory (default: current directory) |
-| `--json` | `run` | Print raw session events as NDJSON |
-| `--approve` | `run` | Approve permission requests automatically (default: deny) |
-| `-p, --port N` | `serve` | Set the server port |
-| `--readonly` | `serve` | Serve in read-only mode (no file writes) |
+| Option | Command | Description |
+|--------|---------|-------------|
+| `--agent <id>` | `clover run` | Run with this agent id (it must be installed) |
+| `--root <dir>` | `clover run` | Workspace directory (default: current directory) |
+| `--json` | `clover run` | Print raw session events as NDJSON |
+| `--approve` | `clover run` | Approve permission requests automatically (default: deny) |
+| `-p, --port N` | `clover` / `clover serve` | Set the server port (default 4200, or `PORT`) |
+| `--readonly` | `clover` / `clover serve` | Serve in read-only mode (no file writes) |
+| `--static-dir <dir>` | `clover` / `clover serve` | Serve built web assets from this directory |
 
 ## Documentation
 

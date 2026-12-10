@@ -10,7 +10,14 @@ import { afterEach, beforeEach } from 'vitest';
  * `PORT` / `CLOVER_READONLY` 之类的变量漏到别的用例里。
  */
 
-const ENV_KEYS = ['HOME', 'USERPROFILE', 'PORT', 'CLOVER_READONLY', 'CLOVER_LOG_TO_FILE'] as const;
+const ENV_KEYS = [
+  'HOME',
+  'USERPROFILE',
+  'PORT',
+  'CLOVER_READONLY',
+  'CLOVER_STATIC_DIR',
+  'CLOVER_LOG_TO_FILE',
+] as const;
 
 let tempHome: string | undefined;
 const savedEnv = new Map<string, string | undefined>();
@@ -24,6 +31,7 @@ beforeEach(() => {
   process.env['USERPROFILE'] = tempHome;
   delete process.env['PORT'];
   delete process.env['CLOVER_READONLY'];
+  delete process.env['CLOVER_STATIC_DIR'];
   // 测试期间不写日志文件（免得在用户目录留下 ~/.clover/logs）。
   process.env['CLOVER_LOG_TO_FILE'] = 'false';
 });
