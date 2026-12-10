@@ -1,5 +1,11 @@
 # @julyware/common
 
+## 3.5.0
+
+### Minor Changes
+
+- 9011249: support acp authenticate
+
 ## 3.4.0
 
 ### Minor Changes

@@ -1,5 +1,16 @@
 # @julyware/community-widget
 
+## 3.5.0
+
+### Minor Changes
+
+- 9011249: support acp authenticate
+
+### Patch Changes
+
+- Updated dependencies [9011249]
+  - @julyware/common@3.5.0
+
 ## 3.4.0
 
 ### Minor Changes

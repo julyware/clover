@@ -1,5 +1,11 @@
 # @clover/mcp-restaurant
 
+## 1.5.0
+
+### Minor Changes
+
+- 9011249: support acp authenticate
+
 ## 1.4.0
 
 ### Minor Changes

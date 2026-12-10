@@ -1,6 +1,6 @@
 {
   "name": "@julyware/clover-ui",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "description": "Clover embeddable UI library (Clover component) built with Angular",
   "type": "module",
   "exports": {
