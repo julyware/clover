@@ -203,6 +203,8 @@
             "signIn": "Sign in",
             "signingIn": "Signing in...",
             "signInFailed": "Sign-in failed: {{detail}}",
+            "logout": "Logout",
+            "logoutUnsupported": "{{name}} cannot be signed out yet: this agent does not support ACP logout.",
             "loading": "Loading agents...",
             "noneAvailable": "No agents available",
             "status": {

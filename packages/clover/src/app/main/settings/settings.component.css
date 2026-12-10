@@ -623,6 +623,24 @@
   background: var(--vscode-hover-background);
 }
 
+/* Sign-in entry point. After a successful sign-in the same button reports the
+   state (check icon) and still opens the method picker, which is how an
+   account is switched. */
+.agent-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.agent-signin-btn.is-signed-in {
+  color: var(--vscode-descriptionForeground, #7a7a7a);
+}
+
+.agent-signin-btn.is-signed-in svg {
+  color: #3fb950;
+}
+
 /* The Uninstall (registry source) and Edit (disk source) button widths are unified
    by the shared .agent-install-slot / .agent-uninstall-btn / .agent-edit-btn rules above. */
 .agent-uninstall-btn {

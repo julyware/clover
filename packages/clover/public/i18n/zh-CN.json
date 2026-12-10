@@ -203,6 +203,8 @@
             "signIn": "登录",
             "signingIn": "登录中...",
             "signInFailed": "登录失败：{{detail}}",
+            "logout": "退出登录",
+            "logoutUnsupported": "{{name}} 暂不支持退出登录：该 Agent 未实现 ACP logout。",
             "loading": "正在加载 Agents...",
             "noneAvailable": "没有可用的 Agent",
             "status": {
