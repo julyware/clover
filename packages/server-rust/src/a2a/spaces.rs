@@ -236,7 +236,8 @@ impl CollabSpaceStore {
                 let created_session = self
                     .sessions
                     .create(&info.agent_id, cwd.clone(), json!([]))
-                    .await?;
+                    .await
+                    .map_err(|error| error.to_string())?;
                 let session_id = created_session
                     .get("sessionId")
                     .and_then(Value::as_str)

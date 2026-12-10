@@ -698,3 +698,75 @@ async fn list_load_resume_and_config_endpoints() {
 
     server.handle.shutdown().await;
 }
+fn mock_agent_config_signed_out() -> Value {
+    let mut config = mock_agent_config();
+    config["env"] = json!({ "MOCK_ACP_AUTH": "1" });
+    config
+}
+
+/// A signed-out agent must surface as a *retryable* precondition (428) that
+/// carries its sign-in methods, and the proxy must be able to complete the
+/// sign-in for the client.
+#[tokio::test]
+async fn signed_out_agent_reports_sign_in_methods() {
+    let home = TestHome::new();
+    home.write_acp_config(mock_agent_config_signed_out());
+    let server = spawn(&home).await;
+    let cwd = home.path().to_string_lossy().to_string();
+
+    // The record exists (SSE connect), but `session/load` is refused.
+    let (status, body) = server
+        .post(
+            "/api/acp/session/load",
+            json!({ "sessionId": "mock-session", "agentId": "mock", "cwd": cwd }),
+        )
+        .await;
+    assert_eq!(status, 428, "{body}");
+    assert_eq!(body["code"], "agent_auth_required");
+    assert_eq!(body["error"], "Authentication required");
+    assert_eq!(body["authMethods"][0]["id"], "mock-login");
+    assert_eq!(body["authMethods"][0]["name"], "Mock login");
+
+    // The status snapshot advertises them too (Settings -> Agents entry).
+    let (status, agents) = server.get("/api/acp/agents").await;
+    assert_eq!(status, 200, "{agents}");
+    assert_eq!(agents["agents"][0]["authMethods"][0]["id"], "mock-login");
+
+    // Signing in unblocks the very same request.
+    let (status, body) = server
+        .post(
+            "/api/acp/authenticate",
+            json!({ "agentId": "mock", "methodId": "mock-login" }),
+        )
+        .await;
+    assert_eq!(status, 200, "{body}");
+
+    let (status, body) = server
+        .post(
+            "/api/acp/session/load",
+            json!({ "sessionId": "mock-session", "agentId": "mock", "cwd": cwd }),
+        )
+        .await;
+    assert_eq!(status, 200, "{body}");
+    assert_eq!(body["success"], true);
+}
+
+#[tokio::test]
+async fn authenticate_rejects_unknown_agents_and_missing_methods() {
+    let home = TestHome::new();
+    home.write_acp_config(mock_agent_config());
+    let server = spawn(&home).await;
+
+    let (status, body) = server
+        .post(
+            "/api/acp/authenticate",
+            json!({ "agentId": "nope", "methodId": "mock-login" }),
+        )
+        .await;
+    assert_eq!(status, 404, "{body}");
+
+    let (status, body) = server
+        .post("/api/acp/authenticate", json!({ "agentId": "mock" }))
+        .await;
+    assert_eq!(status, 400, "{body}");
+}

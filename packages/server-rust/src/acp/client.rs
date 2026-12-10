@@ -17,17 +17,18 @@ use std::time::Duration;
 
 use agent_client_protocol::schema::ProtocolVersion;
 use agent_client_protocol::v1::schema::{
-    CancelNotification, ClientCapabilities, ContentBlock, DeleteSessionRequest,
-    FileSystemCapabilities, Implementation, InitializeRequest, InitializeResponse,
-    ListSessionsRequest, LoadSessionRequest, McpServer, NewSessionRequest, PromptRequest,
+    AuthMethod, AuthenticateRequest, CancelNotification, ClientCapabilities, ContentBlock,
+    DeleteSessionRequest, FileSystemCapabilities, Implementation, InitializeRequest,
+    InitializeResponse, ListSessionsRequest, LoadSessionRequest, McpServer, NewSessionRequest,
+    PromptRequest,
     ReadTextFileRequest, ReadTextFileResponse, RequestPermissionOutcome, RequestPermissionRequest,
     RequestPermissionResponse, ResumeSessionRequest, SessionConfigOptionValue, SessionId,
     SetSessionConfigOptionRequest, WriteTextFileRequest, WriteTextFileResponse,
 };
 use agent_client_protocol::v1::{ConnectionTo, Responder as V1Responder};
 use agent_client_protocol::{
-    Agent, ByteStreams, Client, Error as AcpError, JsonRpcNotification, JsonRpcRequest,
-    UntypedMessage,
+    Agent, ByteStreams, Client, Error as AcpError, ErrorCode, JsonRpcNotification,
+    JsonRpcRequest, UntypedMessage,
 };
 use indexmap::IndexMap;
 use serde_json::{json, Map, Value};
@@ -39,6 +40,10 @@ use crate::acp::types::AgentLaunchConfig;
 use crate::events::{EventSink, PERMISSION_TIMEOUT};
 
 const INITIALIZE_TIMEOUT: Duration = Duration::from_secs(30);
+/// Sign-in is interactive (browser / device code), so it gets a much larger
+/// budget than the handshake — but still bounded, otherwise a dismissed login
+/// would pin the request forever.
+const AUTHENTICATE_TIMEOUT: Duration = Duration::from_secs(300);
 const CLIENT_NAME: &str = "clover-agent-sse";
 const CLIENT_VERSION: &str = "1.0.0";
 
@@ -49,6 +54,16 @@ pub enum RpcError {
     Closed,
     #[error("{0}")]
     Agent(String),
+    /// The agent refuses to work until the user signs in (ACP `-32000`, or an
+    /// agent that only tags the failure with `data.category = "auth"`).
+    #[error("{message}")]
+    AuthRequired {
+        /// Agent label (`agent:<id>`), echoed to clients.
+        agent_id: String,
+        /// Sign-in methods the agent advertised during `initialize`.
+        auth_methods: Vec<Value>,
+        message: String,
+    },
     #[error("io error: {0}")]
     Io(String),
     #[error("request timed out")]
@@ -63,6 +78,21 @@ fn map_error(error: AcpError) -> RpcError {
     } else {
         RpcError::Agent(error.to_string())
     }
+}
+
+/// Whether the agent rejected the request because the user is signed out.
+///
+/// `-32000` is the protocol's reserved "auth required" code; agents that only
+/// tag the failure (CodeBuddy sends `data.category = "auth"`) are recognized
+/// through the data field.
+fn is_auth_required(error: &AcpError) -> bool {
+    error.code == ErrorCode::AUTH_REQUIRED
+        || error
+            .data
+            .as_ref()
+            .and_then(|data| data.get("category"))
+            .and_then(Value::as_str)
+            == Some("auth")
 }
 
 #[derive(Debug, Clone, Default)]
@@ -96,6 +126,8 @@ pub struct AcpClient {
     generation: AtomicU64,
     agent_info: RwLock<Option<Value>>,
     capabilities: RwLock<Option<Value>>,
+    /// Sign-in methods advertised by the agent's `initialize` response.
+    auth_methods: RwLock<Vec<Value>>,
     config_options: RwLock<Option<Vec<Value>>>,
     available_commands: RwLock<Vec<Value>>,
     pending_permissions: Arc<Mutex<HashMap<String, PendingPermission>>>,
@@ -132,6 +164,7 @@ impl AcpClient {
             generation: AtomicU64::new(0),
             agent_info: RwLock::new(None),
             capabilities: RwLock::new(None),
+            auth_methods: RwLock::new(Vec::new()),
             config_options: RwLock::new(None),
             available_commands: RwLock::new(Vec::new()),
             pending_permissions: Arc::new(Mutex::new(HashMap::new())),
@@ -163,6 +196,14 @@ impl AcpClient {
             .read()
             .ok()
             .and_then(|value| value.clone())
+    }
+
+    /// Sign-in methods advertised by the agent (empty when it needs none).
+    pub fn auth_methods(&self) -> Vec<Value> {
+        self.auth_methods
+            .read()
+            .map(|value| value.clone())
+            .unwrap_or_default()
     }
 
     pub fn config_options(&self) -> Option<Vec<Value>> {
@@ -197,7 +238,22 @@ impl AcpClient {
             .send_request(request)
             .block_task()
             .await
-            .map_err(map_error)
+            .map_err(|error| self.map_request_error(error))
+    }
+
+    /// Map an agent rejection onto the error the rest of the stack expects.
+    ///
+    /// An auth rejection is turned into [`RpcError::AuthRequired`] carrying
+    /// the advertised sign-in methods; everything else keeps the SDK message.
+    fn map_request_error(&self, error: AcpError) -> RpcError {
+        if is_auth_required(&error) {
+            return RpcError::AuthRequired {
+                agent_id: self.log_id.clone(),
+                auth_methods: self.auth_methods(),
+                message: error.message,
+            };
+        }
+        map_error(error)
     }
 
     async fn send_notification<N>(&self, notification: N) -> Result<(), RpcError>
@@ -507,6 +563,9 @@ impl AcpClient {
         if let Ok(mut capabilities) = self.capabilities.write() {
             *capabilities = None;
         }
+        if let Ok(mut methods) = self.auth_methods.write() {
+            methods.clear();
+        }
     }
 
     fn store_initialize(&self, response: &InitializeResponse) {
@@ -518,6 +577,42 @@ impl AcpClient {
         if let Ok(mut capabilities) = self.capabilities.write() {
             *capabilities = serde_json::to_value(&response.agent_capabilities).ok();
         }
+        if let Ok(mut methods) = self.auth_methods.write() {
+            *methods = normalize_auth_methods(&response.auth_methods);
+        }
+    }
+
+    /// Run the agent's ACP `authenticate` handshake (sign-in).
+    ///
+    /// Connection-level: the credential belongs to the agent process, so one
+    /// successful sign-in unblocks every session it hosts. The agent drives the
+    /// interactive part itself (browser / device code) and resolves once the
+    /// credential is stored.
+    pub async fn authenticate(&self, method_id: &str) -> Result<Value, RpcError> {
+        tracing::info!(
+            "[ACP Client] {}: authenticating (method: {method_id})",
+            self.log_id
+        );
+
+        let request = AuthenticateRequest::new(method_id.to_string());
+        let response = match tokio::time::timeout(AUTHENTICATE_TIMEOUT, self.send_request(request))
+            .await
+        {
+            Ok(result) => result?,
+            Err(_) => {
+                tracing::error!(
+                    "[ACP Client] {}: authenticate timed out (method: {method_id})",
+                    self.log_id
+                );
+                return Err(RpcError::Timeout);
+            }
+        };
+
+        tracing::info!(
+            "[ACP Client] {}: authenticated (method: {method_id})",
+            self.log_id
+        );
+        serde_json::to_value(response).map_err(serialize_error)
     }
 
     /// Full teardown.
@@ -864,6 +959,38 @@ impl AcpClient {
         );
         Value::Object(map)
     }
+}
+
+/// Reduce the advertised `authMethods` to the fields the UI needs.
+///
+/// Agents are inconsistent here (CodeBuddy omits `type`, some omit
+/// `description`), so everything but `id` is normalized instead of trusted.
+fn normalize_auth_methods(methods: &[AuthMethod]) -> Vec<Value> {
+    methods
+        .iter()
+        .filter_map(|method| {
+            let value = serde_json::to_value(method).ok()?;
+            let id = value.get("id").and_then(Value::as_str)?.to_string();
+            let name = value
+                .get("name")
+                .and_then(Value::as_str)
+                .filter(|name| !name.is_empty())
+                .unwrap_or(&id)
+                .to_string();
+
+            let mut entry = Map::new();
+            entry.insert("id".to_string(), Value::String(id));
+            entry.insert("name".to_string(), Value::String(name));
+            entry.insert(
+                "description".to_string(),
+                value.get("description").cloned().unwrap_or(Value::Null),
+            );
+            if let Some(kind) = value.get("type") {
+                entry.insert("type".to_string(), kind.clone());
+            }
+            Some(Value::Object(entry))
+        })
+        .collect()
 }
 
 fn parse_mcp_servers(value: Value) -> Result<Vec<McpServer>, RpcError> {
