@@ -12,6 +12,7 @@ use serde_json::Value;
 use tokio::sync::broadcast;
 
 use crate::acp::client::{AcpClient, ConnectParams};
+use crate::acp::error::AgentOpError;
 use crate::acp::probe::{invalidate_agent_command_cache, probe_agent_version, probe_package_version, probe_path_command};
 use crate::acp::types::{AgentConfig, AgentLaunchConfig, AgentRuntimeStatus, AgentStatusInfo};
 use crate::events::EventSink;
@@ -27,6 +28,8 @@ struct RuntimeInfo {
     last_checked: i64,
     agent_info: Option<Value>,
     capabilities: Option<Value>,
+    /// Cached sign-in methods (fixed for the lifetime of a connection).
+    auth_methods: Option<Vec<Value>>,
 }
 
 impl Default for RuntimeInfo {
@@ -40,6 +43,7 @@ impl Default for RuntimeInfo {
             last_checked: 0,
             agent_info: None,
             capabilities: None,
+            auth_methods: None,
         }
     }
 }
@@ -75,6 +79,7 @@ impl AgentHandle {
             status: info.status,
             agent_info: info.agent_info.clone(),
             capabilities: info.capabilities.clone(),
+            auth_methods: info.auth_methods.clone(),
             error: info.error.clone(),
             cli_path: info.cli_path.clone(),
             last_checked: info.last_checked,
@@ -112,6 +117,7 @@ impl AgentHandle {
                 info.error = None;
                 info.agent_info = client.agent_info();
                 info.capabilities = client.capabilities();
+                info.auth_methods = Some(client.auth_methods());
             } else if info.status == AgentRuntimeStatus::Connected {
                 info.status = if info.installed == Some(false) {
                     AgentRuntimeStatus::Unavailable
@@ -124,6 +130,7 @@ impl AgentHandle {
                     .or_else(|| Some("Agent process exited".to_string()));
                 info.agent_info = None;
                 info.capabilities = None;
+                info.auth_methods = None;
             }
             info.last_checked = now_ms();
         }
@@ -381,9 +388,10 @@ impl AgentRegistry {
             }
         });
 
-        *slot = Some(Arc::clone(&client));
-        drop(slot);
-
+        // The slot is filled only *after* `connect` resolves: the client object
+        // exists before its ACP handshake completes, so publishing it early
+        // would let a concurrent caller see a not-yet-initialized client and
+        // spawn a second process for the same agent.
         let needs_available = handle
             .info
             .read()
@@ -398,6 +406,7 @@ impl AgentRegistry {
         handle.set_status(AgentRuntimeStatus::Starting, None);
         match client.connect(ConnectParams::default()).await {
             Ok(()) => {
+                *slot = Some(Arc::clone(&client));
                 handle.set_status(AgentRuntimeStatus::Connected, None);
                 Ok(client)
             }
@@ -413,6 +422,38 @@ impl AgentRegistry {
                 Err(error.to_string())
             }
         }
+    }
+
+    /// Run the agent's ACP `authenticate` handshake.
+    ///
+    /// Connection-level: one sign-in unblocks every session hosted by the agent
+    /// process, so this goes through the shared warm connection instead of a
+    /// session. The snapshot is re-emitted because a sign-in can change what
+    /// the agent is able to do.
+    pub async fn authenticate(
+        self: &Arc<Self>,
+        agent_id: &str,
+        method_id: &str,
+    ) -> Result<Value, AgentOpError> {
+        let handle = self
+            .handle(agent_id)
+            .ok_or_else(|| AgentOpError::new(format!("Unknown agent: {agent_id}")))?;
+
+        let client = self
+            .connect_handle(&handle)
+            .await
+            .map_err(AgentOpError::new)?;
+
+        let result = client.authenticate(method_id).await?;
+
+        {
+            let mut info = handle.info.write().expect("agent info poisoned");
+            info.auth_methods = Some(client.auth_methods());
+            info.last_checked = now_ms();
+        }
+        handle.emit();
+
+        Ok(result)
     }
 
     /// Check Now: re-probe and try to reach `connected`.

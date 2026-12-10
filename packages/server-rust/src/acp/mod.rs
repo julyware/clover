@@ -8,6 +8,7 @@
 pub mod activity;
 mod auth;
 pub mod client;
+pub mod error;
 pub mod install;
 pub mod probe;
 pub mod process;
@@ -19,6 +20,7 @@ pub mod types;
 
 pub use activity::SessionActivityHub;
 pub use client::{AcpClient, ConnectParams};
+pub use error::{AGENT_AUTH_REQUIRED_CODE, AgentOpError, AuthRequiredInfo};
 pub use install::AgentInstaller;
 pub use registry::AgentRegistry;
 pub use sessions::{SessionManager, SessionStatus};

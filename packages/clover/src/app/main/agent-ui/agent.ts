@@ -8,6 +8,7 @@ import { formatRelativeTime } from "../../shared/acp/relative-time.util";
 import { AcpPanelComponent } from "../../shared/acp/acp-panel.component";
 import { AcpChatComponent } from "../../shared/acp/acp-chat.component";
 import { AcpChatInputComponent } from "../../shared/acp/acp-chat-input.component";
+import { AcpAuthPromptComponent } from "../../shared/acp/acp-auth-prompt.component";
 import { AcpPermissionDialogComponent } from "../../shared/acp/acp-permission-dialog.component";
 import { FilePickerDialogComponent } from "../../shared/file-picker-dialog/file-picker-dialog.component";
 import { RemoteServerDialogComponent } from "../../shared/remote-server/remote-server-dialog.component";
@@ -65,6 +66,7 @@ function readCollapsedProjects(): Set<string> {
     AcpPanelComponent,
     AcpChatComponent,
     AcpChatInputComponent,
+    AcpAuthPromptComponent,
     AcpPermissionDialogComponent,
     CollabPanelComponent,
     AstMenuComponent,
@@ -622,6 +624,8 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to load session:', error);
+      // A sign-in prompt is showing instead: the raw 428 text would outlive it.
+      if (this.acpService.authRequired()) return;
       this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToLoadSession'));
     }
   }
@@ -640,6 +644,8 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to resume session:', error);
+      // A sign-in prompt is showing instead: the raw 428 text would outlive it.
+      if (this.acpService.authRequired()) return;
       this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToResumeSession'));
     }
   }
@@ -898,6 +904,8 @@ export class AgentComponent {
       recordRecentOpenedSession(sessionId);
     } catch (error: any) {
       console.error('[Agent] Failed to load task session:', error);
+      // A sign-in prompt is showing instead: the raw 428 text would outlive it.
+      if (this.acpService.authRequired()) return;
       this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToLoadSession'));
     }
   }

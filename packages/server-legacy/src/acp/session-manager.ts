@@ -6,6 +6,7 @@ import type { EventSink } from '../events/event-sink.js';
 import type { AgentRegistry } from './agent-registry.js';
 import type { SseAcpClientConfig } from './sse-client.js';
 import type * as acp from '@agentclientprotocol/sdk';
+import { AgentAuthRequiredError } from './agent-auth.js';
 
 /**
  * 结束「处理中」状态的事件类型。
@@ -188,6 +189,23 @@ export class AcpSessionManager {
     });
   }
 
+  /**
+   * Extra fields for an `error` event when the failure was an auth rejection.
+   *
+   * The SSE `error` event is the only channel a prompt failure reaches the UI
+   * through, so it has to carry the sign-in methods to offer a login entry.
+   */
+  private authErrorPayload(error: unknown): Record<string, unknown> {
+    if (error instanceof AgentAuthRequiredError) {
+      return {
+        code: error.code,
+        agentId: error.agentId,
+        authMethods: error.authMethods,
+      };
+    }
+    return {};
+  }
+
   private async handleClientMessage(
     sessionId: string,
     msg: SessionMessage,
@@ -243,6 +261,7 @@ export class AcpSessionManager {
           requestId: msg.requestId,
           // 带 acpSessionId：前端据此判断是否属于当前会话（与 prompt_complete 同理）
           acpSessionId: failedSessionId,
+          ...this.authErrorPayload(error),
         },
         timestamp: Date.now(),
       });
@@ -376,7 +395,7 @@ export class AcpSessionManager {
       logger.error(`[ACP Session] promptAndWait error (session: ${sessionId}):`, error);
       await this.publishEvent(sessionId, {
         type: 'error',
-        payload: { message: (error as Error).message },
+        payload: { message: (error as Error).message, ...this.authErrorPayload(error) },
         timestamp: Date.now(),
       });
       throw error;

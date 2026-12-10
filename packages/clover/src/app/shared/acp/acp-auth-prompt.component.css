@@ -1,0 +1,114 @@
+/* Sign-in prompt: a bubble that sits directly above the chat input and shares
+   its column width. The host mirrors `app-acp-chat-input`'s own padding rules
+   (including the same container query), so both edges always line up. */
+:host {
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
+  width: 100%;
+  min-width: 0;
+}
+
+:host(.welcome-chat-input) {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+@container (min-width: 800px) {
+  :host(:not(.welcome-chat-input)) {
+    padding-left: 15%;
+    padding-right: 15%;
+  }
+
+  :host(.welcome-chat-input) {
+    padding-left: calc(15% + 16px);
+    padding-right: calc(15% + 16px);
+  }
+}
+
+/* Same side padding as `.acp-chat-input-container`, so the bubble's border
+   lines up with the input box's border instead of the column edge. */
+.auth-prompt-wrap {
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 0 12px 8px;
+}
+
+:host(.welcome-chat-input) .auth-prompt-wrap {
+  max-width: 840px;
+}
+
+.auth-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
+  border-radius: 8px;
+  background-color: var(--vscode-inputValidation-warningBackground, rgba(255, 204, 0, 0.12));
+  color: var(--vscode-foreground);
+  font-size: 12px;
+}
+
+.auth-prompt-text {
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.auth-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.auth-prompt-btn {
+  padding: 3px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  background-color: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.auth-prompt-btn:hover:not(:disabled) {
+  background-color: var(--vscode-button-hoverBackground);
+}
+
+.auth-prompt-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-prompt-hint,
+.auth-prompt-busy {
+  color: var(--vscode-descriptionForeground, rgba(128, 128, 128, 1));
+}
+
+.auth-prompt-dismiss {
+  margin-left: auto;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: var(--vscode-descriptionForeground, rgba(128, 128, 128, 1));
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.auth-prompt-dismiss:hover:not(:disabled) {
+  color: var(--vscode-foreground);
+}
+
+.auth-prompt-dismiss:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.auth-prompt-error {
+  color: var(--vscode-errorForeground, #f14c4c);
+  line-height: 1.45;
+  word-break: break-word;
+}

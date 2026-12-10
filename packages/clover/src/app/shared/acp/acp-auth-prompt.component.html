@@ -1,0 +1,40 @@
+@let translationRevision = translationRevisionSignal();
+@let auth = acpService.authRequired();
+
+@if (auth || error()) {
+  <div class="auth-prompt-wrap">
+    <div class="auth-prompt">
+      @if (auth) {
+        <div class="auth-prompt-text">
+          {{ 'workspace.agent.agentAuthRequired' | translate: { agent: agentName(auth.agentId) }: translationRevision }}
+        </div>
+      }
+
+      @if (error(); as message) {
+        <div class="auth-prompt-error">{{ message }}</div>
+      }
+
+      <div class="auth-prompt-actions">
+        @if (auth && auth.methods.length === 0) {
+          <span class="auth-prompt-hint">
+            {{ 'workspace.agent.agentAuthNoMethods' | translate: translationRevision }}
+          </span>
+        }
+        @for (method of auth?.methods ?? []; track method.id) {
+          <button class="auth-prompt-btn" type="button"
+            [disabled]="acpService.authenticating()"
+            (click)="signInAgent(method.id)">{{ method.name }}</button>
+        }
+        @if (acpService.authenticating()) {
+          <span class="auth-prompt-busy" role="status">
+            {{ 'workspace.agent.agentAuthSigningIn' | translate: translationRevision }}
+          </span>
+        }
+        <button class="auth-prompt-dismiss" type="button"
+          [disabled]="acpService.authenticating()"
+          [title]="'workspace.agent.agentAuthDismiss' | translate: translationRevision"
+          (click)="dismiss()">&times;</button>
+      </div>
+    </div>
+  </div>
+}

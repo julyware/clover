@@ -97,6 +97,14 @@ export class SettingsComponent {
   agentsError = signal<string | null>(null);
   /** Agent id currently running a Check Now, guards double-click. */
   checkingAgentId = signal<string | null>(null);
+  /** Agent id whose sign-in method menu is open (Settings → Agents). */
+  signInMenuAgentId = signal<string | null>(null);
+  /** Anchor rect of the sign-in trigger button, used to position its dropdown. */
+  signInMenuInitiator: DOMRect | undefined;
+  /** Agent id currently completing an ACP sign-in (the agent may open a browser). */
+  signingInAgentId = signal<string | null>(null);
+  /** Last sign-in failure, attributed to the agent row it belongs to. */
+  signInFailure = signal<{ agentId: string; message: string } | null>(null);
   /** Agent id currently installing, guards double-click. */
   installingAgentId = signal<string | null>(null);
   /** Latest installer output line, shown while an install is running. */
@@ -589,6 +597,70 @@ export class SettingsComponent {
       );
     } finally {
       this.checkingAgentId.set(null);
+    }
+  }
+
+  /** Open/close the sign-in method menu of one agent row. */
+  toggleSignInMenu(agentId: string, evt: Event): void {
+    if (this.signInMenuAgentId() === agentId) {
+      this.closeSignInMenu();
+      return;
+    }
+    this.signInMenuAgentId.set(agentId);
+    this.signInMenuInitiator = (evt.currentTarget as HTMLElement).getBoundingClientRect();
+  }
+
+  /** Keep the anchor id in sync when the menu closes itself (outside click, Esc, …). */
+  onSignInMenuOpenChange(agentId: string, open: boolean): void {
+    if (open) {
+      if (this.signInMenuAgentId() !== agentId) {
+        this.signInMenuAgentId.set(agentId);
+      }
+      return;
+    }
+    if (this.signInMenuAgentId() === agentId) {
+      this.closeSignInMenu();
+    }
+  }
+
+  private closeSignInMenu(): void {
+    this.signInMenuAgentId.set(null);
+    this.signInMenuInitiator = undefined;
+  }
+
+  /**
+   * Sign an agent in through the ACP `authenticate` handshake.
+   *
+   * The agent drives the interactive part itself (browser / device code), so the
+   * request may stay pending for a while; `signingInAgentId` disables the row's
+   * entry point meanwhile. Signing in is per agent process, so one success
+   * unblocks every session it hosts.
+   */
+  async signInAgent(agent: AgentStatusInfo, methodId: string): Promise<void> {
+    if (this.signingInAgentId()) return;
+    this.closeSignInMenu();
+    this.signingInAgentId.set(agent.id);
+    this.signInFailure.set(null);
+    this.agentsError.set(null);
+
+    try {
+      await this.acp.signInAgent(agent.id, methodId);
+      // The status snapshot may not have caught up yet (the registry re-emits it,
+      // but the row is rendered from the local list) — re-read to be certain.
+      await this.loadAgents();
+      this.notification.showNotification(
+        this.translations.translate('settings.notifications.agentSignedIn', { name: agent.name }),
+      );
+    } catch (error: any) {
+      console.error('[Settings] Agent sign-in failed:', error);
+      this.signInFailure.set({
+        agentId: agent.id,
+        message: this.translations.translate('settings.agents.signInFailed', {
+          detail: error?.message || this.translations.translate('workspace.agent.unknownError'),
+        }),
+      });
+    } finally {
+      this.signingInAgentId.set(null);
     }
   }
 

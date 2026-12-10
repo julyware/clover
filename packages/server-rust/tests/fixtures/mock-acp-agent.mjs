@@ -12,6 +12,14 @@ const SESSION_ID = 'mock-session';
 let nextRequestId = 9000;
 const pendingAgentRequests = new Map();
 
+// MOCK_ACP_AUTH=1 simulates a signed-out agent: every session operation is
+// rejected with ACP -32000 (data.category = "auth") until the CLI signs in.
+const AUTH_MODE = process.env.MOCK_ACP_AUTH === '1';
+let authenticated = !AUTH_MODE;
+const AUTH_METHODS = [
+  { id: 'mock-login', name: 'Mock login', description: 'Sign in to the mock agent' },
+];
+
 function send(message) {
   process.stdout.write(`${JSON.stringify(message)}\n`);
 }
@@ -25,6 +33,15 @@ function request(method, params) {
   return new Promise((resolve) => {
     pendingAgentRequests.set(id, resolve);
     send({ jsonrpc: '2.0', id, method, params });
+  });
+}
+
+/** Reject a request the way a signed-out agent does (ACP auth required). */
+function rejectAuthRequired(id) {
+  send({
+    jsonrpc: '2.0',
+    id,
+    error: { code: -32000, message: 'Authentication required', data: { category: 'auth' } },
   });
 }
 
@@ -71,11 +88,18 @@ rl.on('line', async (line) => {
             sessionCapabilities: { resume: {}, delete: {} },
             promptCapabilities: { image: false, audio: false },
           },
+          ...(AUTH_MODE ? { authMethods: AUTH_METHODS } : {}),
         },
       });
       return;
 
+    case 'authenticate':
+      authenticated = true;
+      send({ jsonrpc: '2.0', id, result: {} });
+      return;
+
     case 'session/new':
+      if (!authenticated) return rejectAuthRequired(id);
       send({ jsonrpc: '2.0', id, result: { sessionId: SESSION_ID, configOptions: [] } });
       notify('session/update', {
         sessionId: SESSION_ID,
@@ -88,6 +112,7 @@ rl.on('line', async (line) => {
 
     case 'session/load':
     case 'session/resume':
+      if (!authenticated) return rejectAuthRequired(id);
       send({ jsonrpc: '2.0', id, result: { sessionId: SESSION_ID, configOptions: [] } });
       return;
 
@@ -96,6 +121,7 @@ rl.on('line', async (line) => {
       return;
 
     case 'session/list':
+      if (!authenticated) return rejectAuthRequired(id);
       send({
         jsonrpc: '2.0',
         id,
@@ -122,6 +148,7 @@ rl.on('line', async (line) => {
       return;
 
     case 'session/prompt': {
+      if (!authenticated) return rejectAuthRequired(id);
       const sessionId = params?.sessionId ?? SESSION_ID;
       const text = textOf(params?.prompt);
 

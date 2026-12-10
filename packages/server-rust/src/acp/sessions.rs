@@ -13,12 +13,33 @@ use indexmap::IndexMap;
 use serde_json::{json, Value};
 
 use crate::acp::activity::SessionActivityHub;
-use crate::acp::client::AcpClient;
+use crate::acp::client::{AcpClient, RpcError};
+use crate::acp::error::{AGENT_AUTH_REQUIRED_CODE, AgentOpError};
 use crate::acp::registry::AgentRegistry;
 use crate::events::EventSink;
 
 /// Event types that end the "processing" state.
 const PROCESSING_END_EVENTS: [&str; 3] = ["prompt_complete", "error", "cancel_complete"];
+
+/// Payload of an `error` event published from a client failure.
+///
+/// Prompt failures only reach the UI through this event, so an auth
+/// rejection has to carry the agent's sign-in methods with it.
+fn error_event_payload(error: &RpcError) -> serde_json::Map<String, Value> {
+    let mut payload = serde_json::Map::new();
+    payload.insert("message".to_string(), Value::String(error.to_string()));
+    if let RpcError::AuthRequired {
+        agent_id,
+        auth_methods,
+        ..
+    } = error
+    {
+        payload.insert("code".to_string(), json!(AGENT_AUTH_REQUIRED_CODE));
+        payload.insert("agentId".to_string(), json!(agent_id));
+        payload.insert("authMethods".to_string(), json!(auth_methods));
+    }
+    payload
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SessionStatus {
@@ -229,10 +250,10 @@ impl SessionManager {
     }
 
     /// Whether the session is hosted on a live connection.
-    async fn ensure_connected(self: &Arc<Self>, record: &Arc<Mutex<SessionRecord>>) -> Result<Arc<AcpClient>, String> {
+    async fn ensure_connected(self: &Arc<Self>, record: &Arc<Mutex<SessionRecord>>) -> Result<Arc<AcpClient>, AgentOpError> {
         let (client, agent_id) = {
             let Ok(guard) = record.lock() else {
-                return Err("session record poisoned".to_string());
+                return Err("session record poisoned".into());
             };
             (Arc::clone(&guard.client), guard.agent_id.clone())
         };
@@ -258,7 +279,7 @@ impl SessionManager {
         agent_id: &str,
         cwd: String,
         mcp_servers: Value,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         self.registry
             .get_agent_config(agent_id)
             .ok_or_else(|| format!("Unknown agent: {agent_id}"))?;
@@ -266,8 +287,7 @@ impl SessionManager {
         let client = self.registry.ensure_connected(agent_id).await?;
         let result = client
             .create_session(&cwd, mcp_servers)
-            .await
-            .map_err(|error| error.to_string())?;
+            .await?;
 
         let session_id = result
             .get("sessionId")
@@ -297,7 +317,7 @@ impl SessionManager {
         self: &Arc<Self>,
         session_id: &str,
         agent_id: Option<&str>,
-    ) -> Result<Arc<Mutex<SessionRecord>>, String> {
+    ) -> Result<Arc<Mutex<SessionRecord>>, AgentOpError> {
         if let Some(record) = self.record(session_id) {
             return Ok(record);
         }
@@ -323,7 +343,7 @@ impl SessionManager {
         self: &Arc<Self>,
         session_id: &str,
         options: SessionOptions,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         let record = match self.record(session_id) {
             Some(record) => record,
             None => self
@@ -345,8 +365,7 @@ impl SessionManager {
 
             let result = client
                 .load_session(session_id, &cwd, options.mcp_servers.clone())
-                .await
-                .map_err(|error| error.to_string())?;
+                .await?;
 
             if let Ok(mut guard) = record.lock() {
                 guard.cwd = Some(cwd);
@@ -356,7 +375,7 @@ impl SessionManager {
 
             self.publish_replay_complete(session_id, "session_loaded")
                 .await;
-            Ok::<Value, String>(with_prompting(result, client.is_prompting(session_id)))
+            Ok::<Value, AgentOpError>(with_prompting(result, client.is_prompting(session_id)))
         }
         .await;
 
@@ -372,7 +391,7 @@ impl SessionManager {
         self: &Arc<Self>,
         session_id: &str,
         options: SessionOptions,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         let record = match self.record(session_id) {
             Some(record) => record,
             None => self
@@ -394,8 +413,7 @@ impl SessionManager {
 
             let result = client
                 .resume_session(session_id, &cwd, options.mcp_servers.clone())
-                .await
-                .map_err(|error| error.to_string())?;
+                .await?;
 
             if let Ok(mut guard) = record.lock() {
                 guard.cwd = Some(cwd);
@@ -405,7 +423,7 @@ impl SessionManager {
 
             self.publish_replay_complete(session_id, "session_resumed")
                 .await;
-            Ok::<Value, String>(with_prompting(result, client.is_prompting(session_id)))
+            Ok::<Value, AgentOpError>(with_prompting(result, client.is_prompting(session_id)))
         }
         .await;
 
@@ -422,18 +440,17 @@ impl SessionManager {
         self: &Arc<Self>,
         session_id: &str,
         agent_id: Option<&str>,
-    ) -> Result<(), String> {
+    ) -> Result<(), AgentOpError> {
         if let Some(record) = self.record(session_id) {
             let client = {
                 let Ok(guard) = record.lock() else {
-                    return Err("session record poisoned".to_string());
+                    return Err("session record poisoned".into());
                 };
                 Arc::clone(&guard.client)
             };
             client
                 .delete_session(session_id)
-                .await
-                .map_err(|error| error.to_string())?;
+                .await?;
             self.remove_session(session_id);
             return Ok(());
         }
@@ -446,7 +463,7 @@ impl SessionManager {
         client
             .delete_session(session_id)
             .await
-            .map_err(|error| error.to_string())
+            .map_err(AgentOpError::from)
     }
 
     pub async fn set_config(
@@ -455,21 +472,20 @@ impl SessionManager {
         config_id: &str,
         value_type: &str,
         value: Value,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         let record = self
             .record(session_id)
             .ok_or_else(|| format!("Session {session_id} not found"))?;
         let client = {
             let Ok(guard) = record.lock() else {
-                return Err("session record poisoned".to_string());
+                return Err("session record poisoned".into());
             };
             Arc::clone(&guard.client)
         };
 
         let result = client
             .set_config_option(session_id, config_id, value_type, value)
-            .await
-            .map_err(|error| error.to_string())?;
+            .await?;
 
         if let Ok(mut guard) = record.lock() {
             guard.last_activity = now_ms();
@@ -482,7 +498,7 @@ impl SessionManager {
         agent_id: &str,
         cwd: Option<&str>,
         cursor: Option<&str>,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         self.registry
             .get_agent_config(agent_id)
             .ok_or_else(|| format!("Unknown agent: {agent_id}"))?;
@@ -490,7 +506,7 @@ impl SessionManager {
         client
             .list_sessions(cwd, cursor)
             .await
-            .map_err(|error| error.to_string())
+            .map_err(AgentOpError::from)
     }
 
     /// `list-all-sessions`: list via an ad-hoc connection per launch config.
@@ -500,7 +516,7 @@ impl SessionManager {
         args: Option<Vec<String>>,
         env: Option<indexmap::IndexMap<String, String>>,
         cwd: &str,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         let client = self
             .registry
             .ensure_connected_by_command(command, args, env)
@@ -508,7 +524,7 @@ impl SessionManager {
         client
             .list_sessions(Some(cwd), None)
             .await
-            .map_err(|error| error.to_string())
+            .map_err(AgentOpError::from)
     }
 
     // ------------------------------------------------------------------
@@ -550,18 +566,11 @@ impl SessionManager {
                         .await;
                 }
                 Err(error) => {
+                    let mut payload = error_event_payload(&error);
+                    payload.insert("requestId".to_string(), json!(request_id));
+                    payload.insert("acpSessionId".to_string(), json!(session_id));
                     manager
-                        .publish_event(
-                            &session_id,
-                            EventSink::event(
-                                "error",
-                                json!({
-                                    "message": error.to_string(),
-                                    "requestId": request_id,
-                                    "acpSessionId": session_id,
-                                }),
-                            ),
-                        )
+                        .publish_event(&session_id, EventSink::event("error", Value::Object(payload)))
                         .await;
                 }
             }
@@ -626,7 +635,7 @@ impl SessionManager {
         session_id: &str,
         content: Value,
         on_event: Option<Arc<dyn Fn(Value) + Send + Sync>>,
-    ) -> Result<Value, String> {
+    ) -> Result<Value, AgentOpError> {
         let record = self
             .record(session_id)
             .ok_or_else(|| format!("Session {session_id} not found"))?;
@@ -660,7 +669,7 @@ impl SessionManager {
 
         let client = {
             let Ok(guard) = record.lock() else {
-                return Err("session record poisoned".to_string());
+                return Err("session record poisoned".into());
             };
             Arc::clone(&guard.client)
         };
@@ -681,17 +690,17 @@ impl SessionManager {
             Err(error) => {
                 self.publish_event(
                     session_id,
-                    EventSink::event("error", json!({ "message": error.to_string() })),
+                    EventSink::event("error", Value::Object(error_event_payload(&error))),
                 )
                 .await;
                 drain_listener(listener).await;
-                Err(error.to_string())
+                Err(error.into())
             }
         }
     }
 
     /// Ensure the connection is live and the session is bound on it.
-    pub async fn ensure_agent_session(self: &Arc<Self>, session_id: &str) -> Result<(), String> {
+    pub async fn ensure_agent_session(self: &Arc<Self>, session_id: &str) -> Result<(), AgentOpError> {
         let record = self
             .record(session_id)
             .ok_or_else(|| format!("Session {session_id} not found"))?;
@@ -717,8 +726,7 @@ impl SessionManager {
 
         client
             .resume_session(session_id, &cwd, json!([]))
-            .await
-            .map_err(|error| error.to_string())?;
+            .await?;
 
         if let Ok(mut guard) = record.lock() {
             guard.bound_generation = client.generation() as i64;

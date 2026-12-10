@@ -1,9 +1,18 @@
 import type * as acp from '@agentclientprotocol/sdk';
+import type { AgentAuthMethod } from '../acp/agent-auth.js';
 
 /** 统一的 ACP 错误响应，所有端点的错误返回均可兼容此结构。 */
 export interface AcpErrorResponse {
   error: string;
+  /**
+   * 机器可读错误码。当前使用 `agent_auth_required`：agent 处于未登录状态，
+   * 客户端应展示登录入口（`authMethods`）后重试，而不是当作普通失败。
+   */
   code?: string;
+  /** `code = agent_auth_required` 时：需要登录的 agent（前端据此展示名称）。 */
+  agentId?: string;
+  /** `code = agent_auth_required` 时：agent 公布的登录方式。 */
+  authMethods?: AgentAuthMethod[];
 }
 
 /** 成功响应基础 */
@@ -192,6 +201,18 @@ export interface ListAgentsResponse {
 /** POST /api/acp/agents/:id/check 响应体 */
 export interface CheckAgentResponse {
   agent: any;
+}
+
+/** POST /api/acp/authenticate 请求体（走 ACP 的 `authenticate` 握手）。 */
+export interface AuthenticateAgentRequest {
+  agentId: string;
+  /** 取 agent `authMethods[].id`；不能为空，登录方式由 agent 自己驱动。 */
+  methodId: string;
+}
+
+/** POST /api/acp/authenticate 响应体（透传 agent 的 `authenticate` 结果）。 */
+export interface AuthenticateAgentResponse extends AcpBaseSuccessResponse {
+  [key: string]: unknown;
 }
 
 /** POST /api/acp/agents/install 响应体 */

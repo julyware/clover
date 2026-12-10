@@ -1576,7 +1576,7 @@ impl BridgeRunner {
                 }
                 Ok((output_text, cancelled))
             }
-            Ok(Err(error)) => Err(PromptFailure::Failed(error)),
+            Ok(Err(error)) => Err(PromptFailure::Failed(error.to_string())),
             Err(_) => {
                 self.sessions.dispatch_cancel(&session_id);
                 Err(PromptFailure::Timeout)

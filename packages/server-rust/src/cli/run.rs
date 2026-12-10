@@ -165,7 +165,7 @@ async fn run_prompt(
             sessions.dispatch_cancel(&session_id);
             match tokio::time::timeout(INTERRUPT_GRACE, &mut prompt).await {
                 Ok(settled) => settled,
-                Err(_) => Err("interrupted".to_string()),
+                Err(_) => Err("interrupted".to_string().into()),
             }
         }
     };

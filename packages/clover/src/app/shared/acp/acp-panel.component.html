@@ -161,6 +161,11 @@
 		<app-acp-chat (themeApply)="themeApply.emit($event)" />
 	}
 
+	<!-- Agent signed out: the request that failed (load / resume / new) is
+	     replayed automatically once the sign-in completes. Sits in the same
+	     column as the composer so the bubble matches its width. -->
+	<app-acp-auth-prompt [class.welcome-chat-input]="showWelcomeScreen()" />
+
 	<!-- 输入框只保留一份实例：欢迎页与对话页共用，切换会话时不会被销毁重建。
 	     欢迎页下通过 welcome-chat-input 还原原来 840px 居中列宽。 -->
 	<app-acp-chat-input [class.welcome-chat-input]="showWelcomeScreen()" />

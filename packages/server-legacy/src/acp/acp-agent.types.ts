@@ -1,4 +1,5 @@
 import type { SseAcpClient } from './sse-client.js';
+import type { AgentAuthMethod } from './agent-auth.js';
 
 export type AgentSource = 'builtin' | 'registry' | 'disk';
 
@@ -50,6 +51,11 @@ export interface AgentStatusInfo extends AgentConfig {
   error?: string;
   /** 探测解析出的 agent CLI 路径（settings UI 据此展示完整运行命令）。 */
   cliPath?: string;
+  /**
+   * Agent 公布的登录方式（ACP `initialize` 的 `authMethods`，已裁剪为
+   * `{ id, name, description?, type? }`）。为空表示无需登录或尚未连接。
+   */
+  authMethods?: AgentAuthMethod[];
   /** Registry 内部：warm connection 与去重 promise，进程内使用、不序列化。 */
   connection?: SseAcpClient | null;
   inflight?: Promise<void> | null;

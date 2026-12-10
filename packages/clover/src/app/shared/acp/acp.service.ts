@@ -1,8 +1,11 @@
 import { Injectable, signal, computed, inject, effect, untracked } from '@angular/core';
 import { uuid } from '../uuid.util';
 import {
+  AcpHttpError,
   AcpSseService,
+  AGENT_AUTH_REQUIRED_CODE,
   ConnectionState as SseConnectionState,
+  type AgentAuthMethod,
 } from './acp-sse.service';
 import {
   SessionUpdate,
@@ -82,6 +85,14 @@ export interface AcpPlan {
     priority: 'high' | 'medium' | 'low';
     status: 'pending' | 'in_progress' | 'completed' | 'cancelled';
   }>;
+}
+
+/** A pending "this agent needs a sign-in" request surfaced to the UI. */
+export interface AgentAuthRequest {
+  /** Public agent id (the key used by the agent list / settings). */
+  agentId: string;
+  /** Sign-in methods advertised by the agent; empty when it advertises none. */
+  methods: AgentAuthMethod[];
 }
 
 export interface ProjectSessionInfo {
@@ -185,6 +196,25 @@ export class AcpService {
 
   /** True while restoring the last selected project/session from the server. */
   readonly isRestoringPreviousSession = signal(false);
+
+  /**
+   * Set when the last load/resume/create was refused because the agent is not
+   * signed in (server `code: 'agent_auth_required'`).
+   *
+   * Cleared as soon as the sign-in completes — the failed request is then
+   * replayed automatically, so the user does not have to re-open the session.
+   */
+  readonly authRequired = signal<AgentAuthRequest | null>(null);
+
+  /** True while an agent sign-in handshake is running (the agent may open a browser). */
+  readonly authenticating = signal(false);
+
+  /**
+   * The request to replay after a successful sign-in (set by
+   * {@link captureAgentAuth}). Never exposed: it is an implementation detail of
+   * "sign in, then continue what you were doing".
+   */
+  private authRetry: (() => Promise<void>) | null = null;
 
   /**
    * True until the boot-time selection has been resolved. The read-only viewer
@@ -677,7 +707,7 @@ export class AcpService {
       }));
     });
 
-    this.sseService.onError((message, source, acpSessionId) => {
+    this.sseService.onError((message, source, acpSessionId, details) => {
       if (source === 'server') {
         // 同 prompt_complete：先按事件自带的 session id 清处理中状态（后台会话
         // 失败也要熄灭），再决定是否影响当前视图。
@@ -689,6 +719,18 @@ export class AcpService {
         // 只结束处理状态并把错误作为消息插入对话流展示。
         this.processingStartTime.set(null);
         this.appendErrorMessage(message);
+        // 提示词被 agent 以「未登录」拒绝（登录态在会话中途失效）：把登录入口
+        // 顶到会话头部。没有可重放的动作，重新发送即可。
+        if (details?.code === AGENT_AUTH_REQUIRED_CODE) {
+          const fromServer = details.agentId?.startsWith('agent:')
+            ? details.agentId.slice('agent:'.length)
+            : details.agentId;
+          this.authRequired.set({
+            agentId: this.selectedAgent()?.id || fromServer || '',
+            methods: details.authMethods ?? [],
+          });
+          this.authRetry = null;
+        }
         return;
       }
       // 连接级错误（事件流断开）：维持既有行为，标记会话断开。
@@ -784,8 +826,19 @@ export class AcpService {
       this.sessionState.update(s => ({ ...s, mcpServers: mcpServers as string[] }));
     }
 
+    // A new request supersedes any pending sign-in prompt for another action.
+    this.clearAgentAuth();
+
     // Create the ACP session first (cwd is resolved and defaulted server-side)
-    const acpResult = await this.sseService.createAcpSession(agent.id, cwd, mcpServers);
+    let acpResult: any;
+    try {
+      acpResult = await this.sseService.createAcpSession(agent.id, cwd, mcpServers);
+    } catch (error) {
+      // A signed-out agent refuses `session/new` too: keep the request so the
+      // sign-in flow can retry it, instead of losing the user's message.
+      this.captureAgentAuth(error, agent.id, () => this.createSession(cwd, mcpServers).then(() => undefined));
+      throw error;
+    }
     const acpSessionId = acpResult?.sessionId;
     if (!acpSessionId) {
       throw new Error('Agent returned no session id');
@@ -1481,9 +1534,15 @@ export class AcpService {
     // Own the whole load window (agent switch + state reset + history replay) so
     // the sidebar spinner and the "one load at a time" guard cover all of it,
     // and a failure in any phase cannot leave the panel spinning forever.
+    this.clearAgentAuth();
     this.loadingSessionId.set(sessionId);
     try {
       await this.loadSessionInternal(sessionId, cwd, agentId, mcpServers);
+    } catch (error) {
+      // Signed-out agent: remember this exact request so a successful sign-in
+      // can replay it (and open the session the user actually wanted).
+      this.captureAgentAuth(error, agentId, () => this.loadSession(sessionId, cwd, agentId, mcpServers));
+      throw error;
     } finally {
       this.loadingText.set(null);
       this.loadingSessionId.set(null);
@@ -1578,9 +1637,18 @@ export class AcpService {
 
   async resumeSession(sessionId: string, cwd?: string, agentId?: string, replayFrom?: { type: string }, mcpServers?: string[]): Promise<void> {
     // Same ownership rule as loadSession: cover every phase, always clear.
+    this.clearAgentAuth();
     this.loadingSessionId.set(sessionId);
     try {
       await this.resumeSessionInternal(sessionId, cwd, agentId, mcpServers);
+    } catch (error) {
+      // Same replay rule as loadSession (see there).
+      this.captureAgentAuth(
+        error,
+        agentId,
+        () => this.resumeSession(sessionId, cwd, agentId, replayFrom, mcpServers),
+      );
+      throw error;
     } finally {
       this.loadingText.set(null);
       this.loadingSessionId.set(null);
@@ -1659,6 +1727,104 @@ export class AcpService {
     } finally {
       this.finishHistoryReplay();
     }
+  }
+
+  // ============================================================================
+  // Agent sign-in (ACP `authenticate`)
+  // ============================================================================
+
+  /**
+   * Record that the agent refused `error` until the user signs in.
+   *
+   * Only auth rejections are captured — the server reports them as
+   * `code: 'agent_auth_required'` together with the methods the agent
+   * advertised during `initialize`. Every other failure propagates untouched.
+   *
+   * @param retry the request to replay once the sign-in succeeds.
+   */
+  private captureAgentAuth(
+    error: unknown,
+    agentId: string | undefined,
+    retry: () => Promise<void>,
+  ): boolean {
+    if (!(error instanceof AcpHttpError) || error.code !== AGENT_AUTH_REQUIRED_CODE) {
+      return false;
+    }
+
+    // The server echoes its own label (`agent:<id>`); the caller's public id wins
+    // because the UI resolves names through the agent list.
+    const fromServer = error.agentId?.startsWith('agent:')
+      ? error.agentId.slice('agent:'.length)
+      : error.agentId;
+    this.authRequired.set({
+      agentId: agentId || this.selectedAgent()?.id || fromServer || '',
+      methods: error.authMethods,
+    });
+    this.authRetry = retry;
+    return true;
+  }
+
+  /** Drop a pending sign-in prompt (a newer request supersedes it). */
+  private clearAgentAuth(): void {
+    if (this.authRequired()) {
+      this.authRequired.set(null);
+    }
+    this.authRetry = null;
+  }
+
+  /**
+   * Complete the pending agent sign-in, then replay the request that failed.
+   *
+   * Blocks until the agent finishes the handshake (it may open a browser), hence
+   * the `authenticating` busy state. If the handshake fails, the prompt stays
+   * available so the user can try another method.
+   */
+  async authenticateAgent(methodId: string): Promise<void> {
+    const request = this.authRequired();
+    if (!request) {
+      throw new Error('No agent sign-in is pending');
+    }
+    if (!methodId) {
+      throw new Error('A sign-in method is required');
+    }
+
+    await this.signInAgent(request.agentId, methodId);
+    this.authRequired.set(null);
+
+    // Replay what the sign-in unblocked (open the session, retry the new one, …).
+    const retry = this.authRetry;
+    this.authRetry = null;
+    if (retry) {
+      await retry();
+    }
+  }
+
+  /**
+   * Sign an agent in directly (Settings → Agents entry point).
+   *
+   * Same handshake as {@link authenticateAgent}, but without a failed request to
+   * replay: the caller only needs the agent to become usable. Failures leave the
+   * agent untouched, so the entry point can simply be retried.
+   */
+  async signInAgent(agentId: string, methodId: string): Promise<void> {
+    if (!agentId) {
+      throw new Error('agentId is required');
+    }
+    if (!methodId) {
+      throw new Error('A sign-in method is required');
+    }
+
+    this.authenticating.set(true);
+    try {
+      await this.sseService.authenticateAgent(agentId, methodId);
+    } finally {
+      this.authenticating.set(false);
+    }
+  }
+
+  /** Dismiss the sign-in prompt without signing in (the failed request is dropped). */
+  dismissAgentAuth(): void {
+    this.clearAgentAuth();
   }
 
   /**

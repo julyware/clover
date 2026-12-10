@@ -2,6 +2,7 @@ import { logger } from '../helpers/logger.js';
 import { SseAcpClient } from './sse-client.js';
 import type { SseAcpClientConfig } from './sse-client.js';
 import type { AgentConfig, AgentStatusInfo } from './acp-agent.types.js';
+import type { AgentAuthMethod } from './agent-auth.js';
 import { invalidateAgentCommandCache, probeAgentVersion, probePackageVersion, probePathCommand } from './agent-probe.js';
 import type { EventSink } from '../events/event-sink.js';
 
@@ -212,6 +213,45 @@ export class AgentRegistry {
     };
   }
 
+  /**
+   * Sign-in methods the agent currently advertises (empty when it needs none,
+   * or when it has not been spawned yet).
+   */
+  getAuthMethods(agentId: string): AgentAuthMethod[] {
+    const state = this.statesById.get(agentId);
+    if (!state?.connection) return [];
+    try {
+      return state.connection.getAuthMethods();
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Run the agent's ACP `authenticate` handshake.
+   *
+   * Connection-level: one sign-in unblocks every session hosted by the agent
+   * process, so this goes through the shared warm connection instead of a
+   * session. The status snapshot is re-emitted because a sign-in can change
+   * what the agent is able to do.
+   */
+  async authenticate(agentId: string, methodId: string): Promise<any> {
+    const state = this.statesById.get(agentId);
+    if (!state) {
+      throw new Error(`Unknown agent: ${agentId}`);
+    }
+
+    const connection = await this.ensureConnected(state);
+    const result = await connection.handleAuthenticate(methodId);
+
+    state.status = connection.isConnected() ? 'connected' : state.status;
+    state.error = undefined;
+    state.lastChecked = Date.now();
+    this.emitStatus(state);
+
+    return result;
+  }
+
   /** Existing connection for a session config without creating one. */
   getExisting(config: SseAcpClientConfig): SseAcpClient | null {
     return this.stateForSession(config).connection ?? null;
@@ -227,7 +267,12 @@ export class AgentRegistry {
   }
 
   private ensureConnected(state: AgentStatusInfo): Promise<SseAcpClient> {
-    if (state.connection?.isConnected()) {
+    // A running attempt always wins over a ready connection: handing out
+    // `state.connection` here would skip the in-flight ACP `initialize`
+    // (the connection object exists before the handshake completes), and the
+    // caller would talk to a half-initialized agent — e.g. an auth rejection
+    // reported without the agent's `authMethods`.
+    if (!state.inflight && state.connection?.isConnected()) {
       return Promise.resolve(state.connection);
     }
 
@@ -422,6 +467,7 @@ export class AgentRegistry {
       error: state.error,
       cliPath: state.cliPath,
       lastChecked: state.lastChecked,
+      authMethods: state.connection?.getAuthMethods() ?? [],
     };
   }
 

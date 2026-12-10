@@ -15,6 +15,7 @@ use serde::Deserialize;
 use serde_json::{json, Map, Value};
 use tokio_stream::wrappers::ReceiverStream;
 
+use crate::acp::error::AgentOpError;
 use crate::acp::install::{parse_install_request, uninstall_agent};
 use crate::acp::probe::probe_path_command;
 use crate::acp::sessions::SessionOptions;
@@ -51,6 +52,7 @@ pub fn router() -> Router<AppState> {
         .route("/agents/events", get(agent_events))
         .route("/agents/install", post(install_agent))
         .route("/agents/install/{job_id}", get(get_install_job))
+        .route("/authenticate", post(authenticate_agent))
         .route("/agents/{id}/check", post(check_agent))
         .route("/agents/{id}/uninstall", delete(uninstall_agent_route))
         .route("/agents/{id}/update", post(update_agent))
@@ -385,7 +387,7 @@ async fn create_session(State(state): State<AppState>, Json(body): Json<Value>) 
             }
             Json(response).into_response()
         }
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -404,7 +406,7 @@ async fn list_sessions(State(state): State<AppState>, Json(body): Json<Value>) -
 
     match state.sessions.list(&agent_id, cwd, cursor).await {
         Ok(result) => merge_success(result, json!({ "success": true })),
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -424,7 +426,7 @@ async fn load_session(State(state): State<AppState>, Json(body): Json<Value>) ->
 
     match state.sessions.load(session_id, options).await {
         Ok(result) => merge_success(result, json!({ "success": true })),
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -444,7 +446,7 @@ async fn resume_session(State(state): State<AppState>, Json(body): Json<Value>) 
 
     match state.sessions.resume(session_id, options).await {
         Ok(result) => merge_success(result, json!({ "success": true })),
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -456,7 +458,7 @@ async fn delete_session(State(state): State<AppState>, Json(body): Json<Value>) 
 
     match state.sessions.delete(session_id, agent_id).await {
         Ok(()) => Json(json!({ "success": true, "message": "Session deleted" })).into_response(),
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -478,7 +480,7 @@ async fn set_config(State(state): State<AppState>, Json(body): Json<Value>) -> R
         .await
     {
         Ok(result) => merge_success(result, json!({ "success": true })),
-        Err(error) => server_error(&error),
+        Err(error) => agent_error(error),
     }
 }
 
@@ -542,7 +544,7 @@ async fn list_all_sessions(State(state): State<AppState>, Json(body): Json<Value
             }
             Err(error) => {
                 tracing::warn!("[ACP Routes] list sessions failed for {agent_id}: {error}");
-                failures.push(json!({ "agentId": agent_id, "error": error }));
+                failures.push(json!({ "agentId": agent_id, "error": error.to_string() }));
             }
         }
     }
@@ -650,6 +652,47 @@ fn merge_success(result: Value, mut base: Value) -> Response {
 
 async fn list_agents(State(state): State<AppState>) -> Json<Value> {
     Json(json!({ "agents": state.agents.get_status() }))
+}
+
+/// `POST /api/acp/authenticate`: run the agent's ACP `authenticate` handshake.
+///
+/// Connection-level: the credential belongs to the agent process, so one
+/// sign-in unblocks every session it hosts. The agent drives the interactive
+/// part itself (browser / device code); the request stays open until it
+/// resolves (bounded in the client).
+async fn authenticate_agent(State(state): State<AppState>, Json(body): Json<Value>) -> Response {
+    let agent_id = body
+        .get("agentId")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim()
+        .to_string();
+    let method_id = body
+        .get("methodId")
+        .and_then(Value::as_str)
+        .unwrap_or_default()
+        .trim()
+        .to_string();
+
+    if agent_id.is_empty() {
+        return bad_request("agentId is required");
+    }
+    if method_id.is_empty() {
+        return bad_request("methodId is required");
+    }
+
+    match state.agents.authenticate(&agent_id, &method_id).await {
+        Ok(result) => merge_success(result, json!({ "success": true })),
+        Err(error) => {
+            tracing::error!(
+                "[ACP Routes] authenticate failed (agent: {agent_id}, method: {method_id}): {error}"
+            );
+            if error.message().starts_with("Unknown agent") {
+                return not_found(error.message());
+            }
+            agent_error(error)
+        }
+    }
 }
 
 async fn check_agent(State(state): State<AppState>, Path(agent_id): Path<String>) -> Response {
@@ -1012,4 +1055,21 @@ fn server_error(message: &str) -> Response {
         Json(json!({ "error": message })),
     )
         .into_response()
+}
+
+/// Report a failed agent/session operation.
+///
+/// An auth rejection is not a server failure: the agent demands a sign-in the
+/// client must perform before retrying. It is reported as
+/// `428 Precondition Required` with a machine-readable `code` and the agent's
+/// advertised methods, so the UI can offer the sign-in entry point.
+fn agent_error(error: AgentOpError) -> Response {
+    if let Some(auth) = error.auth_required_info() {
+        let mut payload = auth.to_json();
+        if let Value::Object(map) = &mut payload {
+            map.insert("error".to_string(), json!(error.message()));
+        }
+        return (StatusCode::PRECONDITION_REQUIRED, Json(payload)).into_response();
+    }
+    server_error(error.message())
 }

@@ -356,6 +356,9 @@
           <!-- Chat input is always available; sending without a selected session
                creates a new session inside the selected project. -->
           <div class="cf-composer">
+            <!-- Agent signed out: same column as the composer, so the bubble
+                 matches the input's width. -->
+            <app-acp-auth-prompt />
             <app-acp-chat-input />
             <div class="cf-tools">
               <button class="cf-tool-btn" [title]="'workspace.agent.skills' | translate: translationRevision" (click)="skillsManagerToggle.emit()">
