@@ -106,8 +106,11 @@ export function setupServerMiddleware(
 
   app.use(createCORSMiddleware(corsPorts, corsOrigins, { allowAnyOrigin: corsAllowAnyOrigin }));
 
-  if (staticDir) {
-    app.use(express.static(staticDir, staticOptions));
+  // CLI 的 `--static-dir` 通过 `CLOVER_STATIC_DIR` 传进来，优先级高于调用方
+  // 配置的默认目录（`clover --static-dir dist` 因此能覆盖打包时的 dist）。
+  const resolvedStaticDir = process.env['CLOVER_STATIC_DIR'] || staticDir;
+  if (resolvedStaticDir) {
+    app.use(express.static(resolvedStaticDir, staticOptions));
   }
 
   setupLocalRoutes(app, { fileService, tokenManager });

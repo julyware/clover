@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { buildHelpText, CLI_COMMANDS, isCliCommand, processCliArgs, type CliOptions } from '../cli.js';
+import {
+  buildHelpText,
+  CLI_COMMANDS,
+  isCliCommand,
+  processCliArgs,
+  runCliCommand,
+  type CliOptions,
+} from '../cli.js';
 
 const options: CliOptions = {
   commandName: 'clover',
@@ -30,6 +37,10 @@ describe('processCliArgs', () => {
     }
   });
 
+  it('帮助文本列出顶层 --readonly', () => {
+    expect(buildHelpText(options)).toContain('--readonly');
+  });
+
   it('版本输出与 exit code', () => {
     const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
     const result = processCliArgs(['-v'], options);
@@ -58,6 +69,75 @@ describe('processCliArgs', () => {
 
   it('无参数时等价 serve（不退出）', () => {
     expect(processCliArgs([], options)).toEqual({ shouldExit: false });
+  });
+
+  it('顶层 --readonly 等价于 serve --readonly', () => {
+    const result = processCliArgs(['--readonly'], options);
+
+    expect(result).toEqual({ shouldExit: false });
+    expect(process.env['CLOVER_READONLY']).toBe('true');
+  });
+
+  it('顶层同时接受 -p 与 --readonly', () => {
+    const result = processCliArgs(['--readonly', '-p', '9000'], options);
+
+    expect(result).toEqual({ shouldExit: false });
+    expect(process.env['PORT']).toBe('9000');
+    expect(process.env['CLOVER_READONLY']).toBe('true');
+  });
+
+  it('顶层也支持 --port=value', () => {
+    expect(processCliArgs(['--port=8080'], options)).toEqual({ shouldExit: false });
+    expect(process.env['PORT']).toBe('8080');
+  });
+
+  it('顶层未知选项报错退出 1，不静默启动服务', () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+
+    for (const argv of [['--root', '.'], ['--json'], ['--approve'], ['--bogus']]) {
+      expect(processCliArgs(argv, options)).toEqual({ shouldExit: true, exitCode: 1 });
+    }
+    expect(error.mock.calls.map((call) => call.join(' ')).join('\n')).toContain('--root');
+    expect(process.env['PORT']).toBeUndefined();
+    error.mockRestore();
+  });
+
+  it('顶层 --static-dir 写到 CLOVER_STATIC_DIR', () => {
+    expect(processCliArgs(['--static-dir', 'web'], options)).toEqual({ shouldExit: false });
+    expect(process.env['CLOVER_STATIC_DIR']).toBe('web');
+  });
+
+  it('serve 选项可以写在子命令之前', () => {
+    expect(processCliArgs(['--readonly', 'serve'], options)).toEqual({
+      shouldExit: false,
+      command: { name: 'serve', args: ['--readonly'] },
+    });
+    expect(processCliArgs(['-p', '9000', 'serve'], options)).toEqual({
+      shouldExit: false,
+      command: { name: 'serve', args: ['-p', '9000'] },
+    });
+    expect(processCliArgs(['--static-dir', 'web', 'serve', '--readonly'], options)).toEqual({
+      shouldExit: false,
+      command: { name: 'serve', args: ['--static-dir', 'web', '--readonly'] },
+    });
+  });
+
+  it('serve 选项写在 run 之前时被忽略，run 参数保持不变', () => {
+    expect(processCliArgs(['--readonly', 'run', 'prompt'], options)).toEqual({
+      shouldExit: false,
+      command: { name: 'run', args: ['prompt'] },
+    });
+  });
+
+  it('前置选项与 -h 同时出现时仍然打印帮助', () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+
+    expect(processCliArgs(['--readonly', '-h'], options)).toEqual({ shouldExit: true, exitCode: 0 });
+    log.mockRestore();
+  });
+
+  it('帮助文本列出 --static-dir', () => {
+    expect(buildHelpText(options)).toContain('--static-dir');
   });
 
   it('切出 run 子命令并保留剩余参数', () => {
@@ -100,6 +180,16 @@ describe('processCliArgs', () => {
       expect(processCliArgs([gone], options)).toEqual({ shouldExit: true, exitCode: 1 });
     }
     error.mockRestore();
+  });
+});
+
+describe('runCliCommand', () => {
+  it('前置 serve 选项落到环境变量上', async () => {
+    const outcome = await runCliCommand({ name: 'serve', args: ['--readonly', '-p', '9000'] });
+
+    expect(outcome).toEqual({ action: 'continue' });
+    expect(process.env['PORT']).toBe('9000');
+    expect(process.env['CLOVER_READONLY']).toBe('true');
   });
 });
 

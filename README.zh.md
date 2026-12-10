@@ -46,22 +46,24 @@ npm i -g @julyware/clover-cli
 
 ```bash
 clover serve                          # 启动本地服务与 Web 界面
+clover serve --readonly -p 4321       # 只读模式 + 指定端口
 clover run "summarise this repo"      # 用已安装的 agent 跑一次任务后退出
 clover run --agent codex "…"          # 指定 agent
 ```
 
-不带参数直接运行 `clover` 等同于 `clover serve`。服务启动后在浏览器打开 `http://127.0.0.1:4200`。Agent 在 Web 界面中安装和管理；`clover run` 只使用已安装的 agent。
+不带参数直接运行 `clover` 等同于 `clover serve`，把 serve 的选项直接写在顶层也等价：`clover --readonly -p 4321` 启动的是同一个服务。run 的选项只在 `clover run` 下有效。服务启动后在浏览器打开 `http://127.0.0.1:4200`。Agent 在 Web 界面中安装和管理；`clover run` 只使用已安装的 agent。
 
 ### 命令行选项
 
-| 选项 | 适用 | 说明 |
+| 选项 | 命令 | 说明 |
 |------|------|------|
-| `--agent <id>` | `run` | 指定 agent id（必须已安装） |
-| `--root <dir>` | `run` | workspace 根目录（默认当前目录） |
-| `--json` | `run` | 以 NDJSON 输出原始会话事件 |
-| `--approve` | `run` | 自动同意权限请求（默认拒绝） |
-| `-p, --port N` | `serve` | 设置服务端口 |
-| `--readonly` | `serve` | 只读模式（不写文件） |
+| `--agent <id>` | `clover run` | 指定 agent id（必须已安装） |
+| `--root <dir>` | `clover run` | workspace 根目录（默认当前目录） |
+| `--json` | `clover run` | 以 NDJSON 输出原始会话事件 |
+| `--approve` | `clover run` | 自动同意权限请求（默认拒绝） |
+| `-p, --port N` | `clover` / `clover serve` | 设置服务端口（默认 4200，或读 `PORT`） |
+| `--readonly` | `clover` / `clover serve` | 只读模式（不写文件） |
+| `--static-dir <dir>` | `clover` / `clover serve` | 从指定目录提供构建好的前端资源 |
 
 ## 文档
 
