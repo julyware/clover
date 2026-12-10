@@ -2029,6 +2029,13 @@ export class AcpChatInputComponent {
         this.selectCommand(commands[this.selectedIndex()]);
         return;
       }
+      // Tab completes the highlighted command instead of moving focus to the
+      // next focusable element while the slash menu is open.
+      if (event.key === 'Tab' && !event.shiftKey) {
+        event.preventDefault();
+        this.selectCommand(commands[this.selectedIndex()]);
+        return;
+      }
       if (event.key === 'Escape') {
         event.preventDefault();
         this.inputValue.set('');
