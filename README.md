@@ -1,6 +1,6 @@
 # Clover
 
-A universal development solution combining a browser web app with a local proxy Agent, built on the ACP protocol.
+One ACP-based AI development solution with three front ends — a browser web app, a command-line client and a desktop app — all backed by the same local server.
 
 [简体中文](README.zh.md)
 
@@ -18,7 +18,7 @@ A universal development solution combining a browser web app with a local proxy 
 - **Agent-first chat** with visible tool calls, plus an editor, file tree and project sessions side by side.
 - **Multi-agent collaboration** with pipeline, parallel and voluntary-claim orchestration.
 - **AI-driven themes** generated and previewed live.
-- Works in the browser or as a desktop app, backed by a local server that keeps your code on your machine.
+- Runs in the browser, from the terminal or as a desktop app, all backed by the same local server that keeps your code on your machine.
 
 ## Install
 
