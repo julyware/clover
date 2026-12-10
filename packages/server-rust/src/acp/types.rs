@@ -70,6 +70,10 @@ pub struct AgentStatusInfo {
     /// Absent while disconnected; an empty list means "no sign-in needed".
     #[serde(skip_serializing_if = "Option::is_none")]
     pub auth_methods: Option<Vec<Value>>,
+    /// Last observed sign-in state (ACP has no query for it). `false` also
+    /// means "not observed yet"; the settings UI keeps its sign-in entry
+    /// visible in that case.
+    pub authenticated: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
     /// Resolved CLI path (shown in the settings UI).

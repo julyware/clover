@@ -203,6 +203,8 @@
             "signIn": "登入",
             "signingIn": "登入中...",
             "signInFailed": "登入失敗：{{detail}}",
+            "logout": "登出",
+            "logoutUnsupported": "{{name}} 暫不支援登出：該 Agent 未實作 ACP logout。",
             "loading": "正在載入 Agents...",
             "noneAvailable": "沒有可用的 Agent",
             "status": {

@@ -56,6 +56,14 @@ export interface AgentStatusInfo extends AgentConfig {
    * `{ id, name, description?, type? }`）。为空表示无需登录或尚未连接。
    */
   authMethods?: AgentAuthMethod[];
+  /**
+   * 最近一次观察到的登录态。ACP 没有「是否已登录」的查询接口，而且 agent
+   * 登录成功后仍会照旧公布 `authMethods`（CodeBuddy 即如此），所以这里记录
+   * 的是观察结果：`authenticate` 成功、或 agent 正常服务了需要登录的会话
+   * 操作 → true；被以「未登录」拒绝 → false。false 同时表示「尚未观察到」，
+   * 前端因此仍展示登录入口。
+   */
+  authenticated?: boolean;
   /** Registry 内部：warm connection 与去重 promise，进程内使用、不序列化。 */
   connection?: SseAcpClient | null;
   inflight?: Promise<void> | null;

@@ -468,6 +468,7 @@ export class AgentRegistry {
       cliPath: state.cliPath,
       lastChecked: state.lastChecked,
       authMethods: state.connection?.getAuthMethods() ?? [],
+      authenticated: state.connection?.isSignedIn ?? false,
     };
   }
 

@@ -95,6 +95,36 @@ fn is_auth_required(error: &AcpError) -> bool {
             == Some("auth")
 }
 
+/// Last observed sign-in state of an agent process.
+///
+/// ACP has no "am I signed in?" query, and agents keep advertising their
+/// `authMethods` after a successful sign-in (CodeBuddy does), so the state is
+/// observed instead of asked for: an auth rejection means signed out, while a
+/// successful `authenticate` — or a session operation the agent only serves
+/// with a credential — means signed in. `false` also covers "not observed
+/// yet", which keeps the sign-in entry point visible.
+///
+/// Shared with the registry (`Arc`) so the status snapshot can read it
+/// without going through the client's async connection lock.
+#[derive(Debug, Default)]
+pub struct SignInState {
+    signed_in: AtomicBool,
+}
+
+impl SignInState {
+    pub fn is_signed_in(&self) -> bool {
+        self.signed_in.load(Ordering::Relaxed)
+    }
+
+    pub fn mark_signed_in(&self) {
+        self.signed_in.store(true, Ordering::Relaxed);
+    }
+
+    pub fn mark_signed_out(&self) {
+        self.signed_in.store(false, Ordering::Relaxed);
+    }
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct ConnectParams {
     pub command: Option<String>,
@@ -128,6 +158,8 @@ pub struct AcpClient {
     capabilities: RwLock<Option<Value>>,
     /// Sign-in methods advertised by the agent's `initialize` response.
     auth_methods: RwLock<Vec<Value>>,
+    /// Observed sign-in state (see [`SignInState`]).
+    sign_in: Arc<SignInState>,
     config_options: RwLock<Option<Vec<Value>>>,
     available_commands: RwLock<Vec<Value>>,
     pending_permissions: Arc<Mutex<HashMap<String, PendingPermission>>>,
@@ -165,6 +197,7 @@ impl AcpClient {
             agent_info: RwLock::new(None),
             capabilities: RwLock::new(None),
             auth_methods: RwLock::new(Vec::new()),
+            sign_in: Arc::new(SignInState::default()),
             config_options: RwLock::new(None),
             available_commands: RwLock::new(Vec::new()),
             pending_permissions: Arc::new(Mutex::new(HashMap::new())),
@@ -196,6 +229,16 @@ impl AcpClient {
             .read()
             .ok()
             .and_then(|value| value.clone())
+    }
+
+    /// Shared sign-in state, so the registry can report it in the snapshot.
+    pub fn sign_in_state(&self) -> Arc<SignInState> {
+        Arc::clone(&self.sign_in)
+    }
+
+    /// Record that the agent served a request a signed-out user cannot make.
+    fn mark_signed_in(&self) {
+        self.sign_in.mark_signed_in();
     }
 
     /// Sign-in methods advertised by the agent (empty when it needs none).
@@ -247,6 +290,9 @@ impl AcpClient {
     /// the advertised sign-in methods; everything else keeps the SDK message.
     fn map_request_error(&self, error: AcpError) -> RpcError {
         if is_auth_required(&error) {
+            // The agent just told us the credential is gone (expired token,
+            // logout from its own CLI): stop claiming it is signed in.
+            self.sign_in.mark_signed_out();
             return RpcError::AuthRequired {
                 agent_id: self.log_id.clone(),
                 auth_methods: self.auth_methods(),
@@ -612,6 +658,7 @@ impl AcpClient {
             "[ACP Client] {}: authenticated (method: {method_id})",
             self.log_id
         );
+        self.mark_signed_in();
         serde_json::to_value(response).map_err(serialize_error)
     }
 
@@ -757,6 +804,8 @@ impl AcpClient {
 
         let request = NewSessionRequest::new(cwd).mcp_servers(parse_mcp_servers(mcp_servers)?);
         let response = self.send_request(request).await?;
+        // The agent rejects this with an auth error while signed out.
+        self.mark_signed_in();
 
         let mut map = to_object(response)?;
         // Expose the resolved cwd so the frontend can persist accurate records.
@@ -795,6 +844,7 @@ impl AcpClient {
             .mcp_servers(parse_mcp_servers(mcp_servers)?);
 
         let response = self.send_request(request).await?;
+        self.mark_signed_in();
         let value = serde_json::to_value(response).map_err(serialize_error)?;
         Ok(self.finish_session_response(session_id, value))
     }
@@ -817,6 +867,7 @@ impl AcpClient {
             .mcp_servers(parse_mcp_servers(mcp_servers)?);
 
         let response = self.send_request(request).await?;
+        self.mark_signed_in();
         let value = serde_json::to_value(response).map_err(serialize_error)?;
         Ok(self.finish_session_response(session_id, value))
     }
@@ -879,6 +930,12 @@ impl AcpClient {
 
         if let Ok(mut prompts) = self.in_flight_prompts.lock() {
             prompts.remove(session_id);
+        }
+
+        // A prompt the agent actually ran proves the credential is in place
+        // (it rejects with an auth error while signed out).
+        if result.is_ok() {
+            self.mark_signed_in();
         }
 
         result
@@ -1025,6 +1082,16 @@ fn new_permission_id() -> String {
 mod tests {
     use super::*;
     use agent_client_protocol::v1::schema::{PermissionOption, PermissionOptionKind};
+
+    #[test]
+    fn sign_in_state_follows_observations() {
+        let state = SignInState::default();
+        assert!(!state.is_signed_in());
+        state.mark_signed_in();
+        assert!(state.is_signed_in());
+        state.mark_signed_out();
+        assert!(!state.is_signed_in());
+    }
 
     #[test]
     fn permission_ids_are_unique() {

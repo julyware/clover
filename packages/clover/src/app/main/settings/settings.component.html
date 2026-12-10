@@ -215,32 +215,51 @@
                     <span class="agent-install-slot" aria-hidden="true"></span>
                   }
                   @if (agent.authMethods?.length) {
-                    <button
-                      class="btn btn-secondary agent-signin-btn"
-                      (click)="toggleSignInMenu(agent.id, $event)"
-                      [disabled]="signingInAgentId() === agent.id || checkingAgentId() === agent.id || installingAgentId() !== null || uninstallingAgentId() !== null"
-                    >
-                      {{ (signingInAgentId() === agent.id ? 'settings.agents.signingIn' : 'settings.agents.signIn') | translate: translationRevision }}
-                    </button>
-                    <!-- Sign-in method picker: the agent advertises the methods
-                         (e.g. CodeBuddy: WeChat / Google / iOA), it drives the
-                         interactive part after one is picked. -->
-                    <div
-                      ast-menu
-                      [isOpen]="signInMenuAgentId() === agent.id"
-                      (isOpenChange)="onSignInMenuOpenChange(agent.id, $event)"
-                      [menuInitiator]="signInMenuInitiator"
-                      class="agent-add-dropdown ast-right-menu"
-                    >
-                      @for (method of agent.authMethods; track method.id) {
-                        <div class="ast-menu-every-item agent-menu-item" (click)="signInAgent(agent, method.id)">
-                          <div class="agent-menu-title">{{ method.name }}</div>
-                          @if (method.description) {
-                            <div class="agent-menu-desc">{{ method.description }}</div>
-                          }
-                        </div>
-                      }
-                    </div>
+                    @if (agent.authenticated) {
+                      <!-- Signed in: the agent keeps advertising its methods,
+                           but showing the picker again would read as "not
+                           signed in yet". Signing out needs an ACP `logout`,
+                           which the server does not expose yet, so the click
+                           explains that instead of offering a dead menu. -->
+                      <button
+                        class="btn btn-secondary agent-signin-btn is-signed-in"
+                        (click)="signOutAgent(agent)"
+                        [title]="'settings.agents.logoutUnsupported' | translate: { name: agent.name }: translationRevision"
+                        [disabled]="signingInAgentId() === agent.id || checkingAgentId() === agent.id || installingAgentId() !== null || uninstallingAgentId() !== null"
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M20 6 9 17l-5-5" />
+                        </svg>
+                        {{ 'settings.agents.logout' | translate: translationRevision }}
+                      </button>
+                    } @else {
+                      <button
+                        class="btn btn-secondary agent-signin-btn"
+                        (click)="toggleSignInMenu(agent.id, $event)"
+                        [disabled]="signingInAgentId() === agent.id || checkingAgentId() === agent.id || installingAgentId() !== null || uninstallingAgentId() !== null"
+                      >
+                        {{ (signingInAgentId() === agent.id ? 'settings.agents.signingIn' : 'settings.agents.signIn') | translate: translationRevision }}
+                      </button>
+                      <!-- Sign-in method picker: the agent advertises the methods
+                           (e.g. CodeBuddy: WeChat / Google / iOA), it drives the
+                           interactive part after one is picked. -->
+                      <div
+                        ast-menu
+                        [isOpen]="signInMenuAgentId() === agent.id"
+                        (isOpenChange)="onSignInMenuOpenChange(agent.id, $event)"
+                        [menuInitiator]="signInMenuInitiator"
+                        class="agent-add-dropdown ast-right-menu"
+                      >
+                        @for (method of agent.authMethods; track method.id) {
+                          <div class="ast-menu-every-item agent-menu-item" (click)="signInAgent(agent, method.id)">
+                            <div class="agent-menu-title">{{ method.name }}</div>
+                            @if (method.description) {
+                              <div class="agent-menu-desc">{{ method.description }}</div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    }
                   }
                   <button
                     class="btn btn-secondary agent-check-btn"

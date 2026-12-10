@@ -11,7 +11,7 @@ use indexmap::IndexMap;
 use serde_json::Value;
 use tokio::sync::broadcast;
 
-use crate::acp::client::{AcpClient, ConnectParams};
+use crate::acp::client::{AcpClient, ConnectParams, SignInState};
 use crate::acp::error::AgentOpError;
 use crate::acp::probe::{invalidate_agent_command_cache, probe_agent_version, probe_package_version, probe_path_command};
 use crate::acp::types::{AgentConfig, AgentLaunchConfig, AgentRuntimeStatus, AgentStatusInfo};
@@ -30,6 +30,8 @@ struct RuntimeInfo {
     capabilities: Option<Value>,
     /// Cached sign-in methods (fixed for the lifetime of a connection).
     auth_methods: Option<Vec<Value>>,
+    /// Sign-in state shared with the client of the current connection.
+    sign_in: Option<Arc<SignInState>>,
 }
 
 impl Default for RuntimeInfo {
@@ -44,6 +46,7 @@ impl Default for RuntimeInfo {
             agent_info: None,
             capabilities: None,
             auth_methods: None,
+            sign_in: None,
         }
     }
 }
@@ -80,6 +83,10 @@ impl AgentHandle {
             agent_info: info.agent_info.clone(),
             capabilities: info.capabilities.clone(),
             auth_methods: info.auth_methods.clone(),
+            authenticated: info
+                .sign_in
+                .as_ref()
+                .is_some_and(|state| state.is_signed_in()),
             error: info.error.clone(),
             cli_path: info.cli_path.clone(),
             last_checked: info.last_checked,
@@ -370,6 +377,14 @@ impl AgentRegistry {
             return Ok(Arc::clone(client));
         }
 
+        // Credentials live on the agent's disk, not in its process, so a
+        // restarted process stays signed in: keep the last observation
+        // instead of asking the user to sign in again.
+        let previous_sign_in = slot
+            .as_ref()
+            .map(|client| client.sign_in_state())
+            .filter(|state| state.is_signed_in());
+
         let config = handle.config();
         let agent_id = config.id.clone();
         let client = AcpClient::new(
@@ -377,6 +392,12 @@ impl AgentRegistry {
             AgentLaunchConfig::from_config(&config),
             Arc::clone(&handle.sink),
         );
+        if previous_sign_in.is_some() {
+            client.sign_in_state().mark_signed_in();
+        }
+        if let Ok(mut info) = handle.info.write() {
+            info.sign_in = Some(client.sign_in_state());
+        }
 
         // Track transitions driven by the connection itself.
         let mut state_rx = client.subscribe_state();

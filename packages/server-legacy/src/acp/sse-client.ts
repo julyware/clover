@@ -63,6 +63,20 @@ export class SseAcpClient {
    * turn that error into a usable "sign in" entry point instead of a dead end.
    */
   private authMethods: acp.AuthMethod[] | null = null;
+  /**
+   * Last observed sign-in state of the agent process.
+   *
+   * ACP has no "am I signed in?" query, and agents keep advertising their
+   * `authMethods` after a successful sign-in (CodeBuddy does), so the state is
+   * observed instead of asked for: an auth rejection means signed out, while a
+   * successful `authenticate` — or a session operation the agent only serves
+   * with a credential — means signed in. The last observation wins, and it is
+   * kept across reconnects because the agent stores the credential itself.
+   *
+   * `false` also covers "not observed yet", which keeps the sign-in entry point
+   * visible until something proves it is no longer needed.
+   */
+  private signedIn = false;
   private agentInfo: unknown = null;
   private configOptionsCache: acp.SessionConfigOption[] | null = null;
   /**
@@ -299,6 +313,16 @@ export class SseAcpClient {
     return toAgentAuthMethods(this.authMethods);
   }
 
+  /** Last observed sign-in state; `false` also means "not observed yet". */
+  get isSignedIn(): boolean {
+    return this.signedIn;
+  }
+
+  /** Record that the agent served a request a signed-out user cannot make. */
+  private markSignedIn(): void {
+    this.signedIn = true;
+  }
+
   // ==========================================================================
   // Callbacks (multi-listener)
   // ==========================================================================
@@ -431,6 +455,9 @@ export class SseAcpClient {
    */
   private mapAgentError(error: unknown): Error {
     if (isAgentAuthRequired(error)) {
+      // The agent just told us the credential is gone (expired token, logout
+      // from its own CLI): stop claiming the agent is signed in.
+      this.signedIn = false;
       return new AgentAuthRequiredError(
         this.logId,
         this.authMethods,
@@ -466,6 +493,7 @@ export class SseAcpClient {
         'authenticate',
       );
       logger.log(`[SSE ACP Client] Authenticated (agent: ${this.logId}, method: ${methodId})`);
+      this.markSignedIn();
       return result ?? {};
     } catch (error) {
       logger.error(
@@ -500,6 +528,10 @@ export class SseAcpClient {
       });
 
       logger.log(`[SSE ACP Client] Prompt completed (session: ${sessionId}): ${result.stopReason}`);
+
+      // A prompt the agent actually ran proves the credential is in place
+      // (it rejects with an auth error while signed out).
+      this.markSignedIn();
 
       return { stopReason: result.stopReason, acpSessionId: sessionId };
     } catch (error) {
@@ -588,6 +620,7 @@ export class SseAcpClient {
     }
 
     logger.log(`[SSE ACP Client] Session created: ${sessionResponse.sessionId}`);
+    this.markSignedIn();
 
     return {
       ...sessionResponse,
@@ -645,6 +678,7 @@ export class SseAcpClient {
       });
 
       logger.log(`[SSE ACP Client] Session loaded: ${acpSessionId}`);
+      this.markSignedIn();
 
       return {
         ...this.mergeConfigOptions({ sessionId: acpSessionId, ...result }),
@@ -683,6 +717,7 @@ export class SseAcpClient {
       });
 
       logger.log(`[SSE ACP Client] Session resumed: ${acpSessionId}`);
+      this.markSignedIn();
 
       return {
         ...this.mergeConfigOptions({ sessionId: acpSessionId, ...result }),

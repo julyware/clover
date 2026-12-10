@@ -727,10 +727,12 @@ async fn signed_out_agent_reports_sign_in_methods() {
     assert_eq!(body["authMethods"][0]["id"], "mock-login");
     assert_eq!(body["authMethods"][0]["name"], "Mock login");
 
-    // The status snapshot advertises them too (Settings -> Agents entry).
+    // The status snapshot advertises them too (Settings -> Agents entry), and
+    // reports the agent as not signed in yet.
     let (status, agents) = server.get("/api/acp/agents").await;
     assert_eq!(status, 200, "{agents}");
     assert_eq!(agents["agents"][0]["authMethods"][0]["id"], "mock-login");
+    assert_eq!(agents["agents"][0]["authenticated"], false);
 
     // Signing in unblocks the very same request.
     let (status, body) = server
@@ -740,6 +742,12 @@ async fn signed_out_agent_reports_sign_in_methods() {
         )
         .await;
     assert_eq!(status, 200, "{body}");
+
+    // The snapshot now reports the agent as signed in, so the settings row
+    // stops presenting the sign-in entry as a pending action.
+    let (status, agents) = server.get("/api/acp/agents").await;
+    assert_eq!(status, 200, "{agents}");
+    assert_eq!(agents["agents"][0]["authenticated"], true);
 
     let (status, body) = server
         .post(

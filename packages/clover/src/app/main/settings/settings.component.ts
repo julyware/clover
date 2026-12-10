@@ -665,6 +665,20 @@ export class SettingsComponent {
   }
 
   /**
+   * Sign an agent out.
+   *
+   * ACP v1 has a `logout` request, but an agent only supports it when it
+   * advertises `agentCapabilities.auth.logout` (CodeBuddy does not), and the
+   * local server does not expose the method yet. Until that lands the entry
+   * explains the state instead of pretending to sign out.
+   */
+  signOutAgent(agent: AgentStatusInfo): void {
+    this.notification.showNotification(
+      this.translations.translate('settings.agents.logoutUnsupported', { name: agent.name }),
+    );
+  }
+
+  /**
    * Uninstall an agent (Settings → Uninstall): removes on-disk artifacts and
    * the ~/.clover/acp.json entry on the backend, then refreshes the list.
    */
