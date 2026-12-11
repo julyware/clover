@@ -78,6 +78,7 @@ export { RagResultComponent } from './rag-result.component';
 export { extractRagResult, extractGrepInfo, extractGlobInfo, extractShellCommand, extractShellOutput } from './tool-call-info.pipe';
 export type { RagExtractResult, RagToolKind, RagSearchHit, RagDocumentInfo, GrepInfo, GlobInfo } from './tool-call-info.pipe';
 export { A2uiJsonRendererComponent } from './a2ui-json-renderer.component';
+export { ExternalLinksDirective } from './external-links.directive';
 export { A2uiThemeBridgeService } from './a2ui-theme-bridge.service';
 export type { A2uiThemeFields } from './a2ui-theme-mapping';
 export { A2UI_THEME_CSS_MAP } from './a2ui-theme-mapping';

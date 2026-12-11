@@ -38,6 +38,7 @@ import { DockMode, LayoutService } from './main/layout.service';
 import { OverviewComponent } from './main/overview/overview.component';
 import { APP_BUILD_CHANNEL, APP_BUILD_COMMIT, APP_VERSION } from '../app-version';
 import { TranslatePipe } from './shared/i18n/translate.pipe';
+import { openExternalUrl } from './shared/utils/external-link.util';
 import { TranslationService } from './shared/i18n/translation.service';
 import { CLOVER_URLS } from './shared/clover-urls';
 import { describePlatform } from './shared/about-info';
@@ -1177,14 +1178,14 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         if (this.isDesktopShell()) {
           void this.beginDesktopSignIn();
         } else {
-          void this.openExternalUrl(CLOVER_URLS.signIn);
+          void openExternalUrl(CLOVER_URLS.signIn);
         }
         break;
       case 'sign-out':
         this.handleSignOut();
         break;
       case 'help':
-        void this.openExternalUrl(CLOVER_URLS.help);
+        void openExternalUrl(CLOVER_URLS.help);
         break;
       case 'share-feedback':
         this.openFeedbackPage();
@@ -1579,7 +1580,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   /** Open the documentation site outside the app. */
   protected openDocumentation(): void {
-    void this.openExternalUrl(CLOVER_URLS.help);
+    void openExternalUrl(CLOVER_URLS.help);
   }
 
   /**
@@ -1593,39 +1594,17 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   protected onOpenHome(event: MouseEvent): void {
     event.preventDefault();
     this.isMenuOpen = false;
-    void this.openExternalUrl(this.homeUrl());
+    void openExternalUrl(this.homeUrl());
   }
 
   /** Open the GitHub new-issue page so users can share feedback. */
   openFeedbackPage(): void {
-    void this.openExternalUrl(AppComponent.FEEDBACK_URL);
+    void openExternalUrl(AppComponent.FEEDBACK_URL);
   }
 
   /** 在浏览器中打开 GitHub Releases 页面以下载新版本。 */
   openReleasesPage(): void {
-    void this.openExternalUrl(AppComponent.RELEASES_PAGE_URL);
-  }
-
-  /**
-   * Open an external URL in the user's default browser.
-   *
-   * Inside the desktop shell the webview ignores the usual `target="_blank"`
-   * contract, so `window.open` would spawn another app window instead of
-   * handing the link to the system browser. The opener plugin does the handoff;
-   * a plain browser build keeps using `window.open`.
-   */
-  private async openExternalUrl(url: string): Promise<void> {
-    if (typeof window === 'undefined') return;
-    if (this.isDesktopShell()) {
-      try {
-        const { invoke } = await import('@tauri-apps/api/core');
-        await invoke('plugin:opener|open_url', { url });
-        return;
-      } catch (error) {
-        console.error('Failed to open the URL in the system browser:', error);
-      }
-    }
-    window.open(url, '_blank', 'noopener,noreferrer');
+    void openExternalUrl(AppComponent.RELEASES_PAGE_URL);
   }
 
   private async refreshAuthState(): Promise<void> {
@@ -1655,7 +1634,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   private async beginDesktopSignIn(): Promise<void> {
     try {
-      const user = await this.desktopAuth.beginSignIn(url => this.openExternalUrl(url));
+      const user = await this.desktopAuth.beginSignIn(url => openExternalUrl(url));
       this.coreService.userData = user;
       this.coreService.isAuthenticated.set(true);
       this.coreService.showNotification('Signed in to Clover', 'success');
