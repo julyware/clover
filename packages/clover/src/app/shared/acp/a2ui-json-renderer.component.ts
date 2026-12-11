@@ -13,6 +13,7 @@ import { NotificationService } from '../notification/notification.service';
 import { ThemePreviewSvgComponent, ThemePreviewVariant } from './theme-preview-svg.component';
 import { TranslatePipe } from '../i18n/translate.pipe';
 import { TranslationService } from '../i18n/translation.service';
+import { ExternalLinksDirective } from './external-links.directive';
 
 /** Ordered list of previews cycled through by the overlay navigation. */
 const PREVIEW_VARIANTS: ThemePreviewVariant[] = ['welcome', 'chat'];
@@ -20,7 +21,7 @@ const PREVIEW_VARIANTS: ThemePreviewVariant[] = ['welcome', 'chat'];
 @Component({
   selector: 'app-a2ui-json-renderer',
   standalone: true,
-  imports: [CommonModule, SurfaceComponent, FormatMessagePipe, ThemePreviewSvgComponent, TranslatePipe],
+  imports: [CommonModule, SurfaceComponent, FormatMessagePipe, ThemePreviewSvgComponent, TranslatePipe, ExternalLinksDirective],
   templateUrl: './a2ui-json-renderer.component.html',
   styleUrls: ['./a2ui-json-renderer.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush

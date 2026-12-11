@@ -104,7 +104,7 @@
                     }
                   }
                 } @else {
-                  <div class="message-text" [innerHTML]="message.content | formatMessage"></div>
+                  <div class="message-text" appExternalLinks [innerHTML]="message.content | formatMessage"></div>
                 }
                 @if (message.contentBlocks && message.contentBlocks.length > 0) {
                   @for (block of message.contentBlocks; track $index) {
@@ -406,7 +406,7 @@
   } @else if (message.role === 'thought') {
     <div class="acp-message thought">
       <div class="message-content">
-        <div class="message-text" [innerHTML]="message.content | formatMessage"></div>
+        <div class="message-text" appExternalLinks [innerHTML]="message.content | formatMessage"></div>
       </div>
     </div>
   }

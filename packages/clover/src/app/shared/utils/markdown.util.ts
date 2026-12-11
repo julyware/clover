@@ -143,6 +143,28 @@ const asyncMarked = new Marked({ breaks: true, gfm: true });
 asyncMarked.use({ extensions: [mathBlockExtension, mathInlineExtension] });
 
 /**
+ * Marks every link the markdown renderer emits as external.
+ *
+ * A plain `<a href>` navigates the whole webview to the target page, replacing
+ * the running app. `target="_blank"` prevents that in the browser build while
+ * the desktop shell ignores it — there `ExternalLinksDirective` intercepts the
+ * click and hands the URL to the system browser. `rel` keeps the opened page
+ * out of our `window.opener`.
+ *
+ * Raw HTML written by the model is escaped by `chatMarked`'s html renderer, so
+ * the only anchors here come from the markdown (and KaTeX `\href`) renderers.
+ */
+function markLinksExternal(html: string): string {
+  return html.replace(/<a\s+href="([^"]*)"([^>]*)>/g, (match, href: string, rest: string) => {
+    // marked no longer filters URL schemes, so `[x](javascript:...)` from the
+    // model would otherwise render as a live link. Keep the text, drop the href.
+    if (/^\s*(?:javascript|vbscript|data):/i.test(href)) return `<a${rest}>`;
+    if (/\starget=/i.test(rest)) return match;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer"${rest}>`;
+  });
+}
+
+/**
  * Render markdown to HTML (sync).
  *
  * The returned HTML contains KaTeX-generated markup (spans with inline styles
@@ -154,7 +176,7 @@ asyncMarked.use({ extensions: [mathBlockExtension, mathInlineExtension] });
 export function renderMarkdownSync(content: string): string {
   if (!content) return '';
   try {
-    return chatMarked.parse(content, { async: false }) as string;
+    return markLinksExternal(chatMarked.parse(content, { async: false }) as string);
   } catch (error) {
     console.error('Error parsing markdown:', error);
     return content;
@@ -167,7 +189,7 @@ export function renderMarkdownSync(content: string): string {
 export async function renderMarkdown(content: string): Promise<string> {
   if (!content) return '';
   try {
-    return (await asyncMarked.parse(escapeCustomTags(content), { async: true })) || '';
+    return markLinksExternal((await asyncMarked.parse(escapeCustomTags(content), { async: true })) || '');
   } catch (error) {
     console.error('Error parsing markdown:', error);
     return content;

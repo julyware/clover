@@ -1,4 +1,4 @@
-<div class="a2ui-json-renderer" #previewRoot>
+<div class="a2ui-json-renderer" #previewRoot appExternalLinks>
   @if (surfaces().length > 0) {
     <div class="a2ui-surfaces-container" #surfacesContainer>
       @for (surfaceId of surfaces(); track surfaceId) {
@@ -13,7 +13,7 @@
     </div>
   }
   @if (remainingContent()) {
-    <div class="message-text" [innerHTML]="remainingContent() | formatMessage"></div>
+    <div class="message-text" appExternalLinks [innerHTML]="remainingContent() | formatMessage"></div>
   }
 </div>
 
