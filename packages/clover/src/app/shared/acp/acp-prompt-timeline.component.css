@@ -1,28 +1,30 @@
 :host {
+  /* Bound the rail to the visible chat area so short windows never push
+     dots behind the header/input. The dot count is windowed in the
+     component to fit this height (see AcpPromptTimelineComponent). */
   position: absolute;
   z-index: 12;
-  top: 50%;
+  top: 8px;
+  bottom: 8px;
   left: 0;
   width: 26px;
-  max-height: min(60vh, 480px);
-  transform: translateY(-50%);
+  transform: none;
 }
 
 .acp-prompt-timeline {
   position: relative;
+  height: 100%;
 }
 
 .acp-prompt-timeline-dots {
+  position: relative;
   display: flex;
   flex-direction: column;
-  max-height: inherit;
-  overflow-y: auto;
+  align-items: stretch;
+  justify-content: center;
+  height: 100%;
+  overflow: hidden;
   background: transparent;
-  scrollbar-width: none;
-}
-
-.acp-prompt-timeline-dots::-webkit-scrollbar {
-  display: none;
 }
 
 .acp-prompt-timeline-dot-item {
