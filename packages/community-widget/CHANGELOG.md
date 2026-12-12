@@ -1,5 +1,16 @@
 # @julyware/community-widget
 
+## 3.6.0
+
+### Minor Changes
+
+- c72ca7e: update clover cli
+
+### Patch Changes
+
+- Updated dependencies [c72ca7e]
+  - @julyware/common@3.6.0
+
 ## 3.5.0
 
 ### Minor Changes

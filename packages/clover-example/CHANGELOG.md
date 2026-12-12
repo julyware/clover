@@ -1,5 +1,11 @@
 # @julyware/clover-example
 
+## 3.6.0
+
+### Minor Changes
+
+- c72ca7e: update clover cli
+
 ## 3.5.0
 
 ### Minor Changes

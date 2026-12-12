@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.0
+
+### Minor Changes
+
+- c72ca7e: update clover cli
+
 ## 1.5.0
 
 ### Minor Changes

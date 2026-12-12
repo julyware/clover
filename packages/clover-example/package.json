@@ -1,6 +1,6 @@
 {
   "name": "@julyware/clover-example",
-  "version": "3.5.0",
+  "version": "3.6.0",
   "private": true,
   "description": "Private Clover example application (Vite + React SSR with an embedded local server); not published",
   "type": "module",
