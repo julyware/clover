@@ -85,6 +85,23 @@ pub struct AgentDistribution {
     pub binary: Option<IndexMap<String, BinaryTarget>>,
 }
 
+impl AgentDistribution {
+    /// The distribution kind the installer would actually use, given the
+    /// `npx > uvx > binary` precedence of `run_registry_install`. Also used by
+    /// `clover registry` so the displayed type matches the install flow.
+    pub fn install_kind(&self) -> Option<&'static str> {
+        if self.npx.is_some() {
+            Some("npx")
+        } else if self.uvx.is_some() {
+            Some("uvx")
+        } else if self.binary.is_some() {
+            Some("binary")
+        } else {
+            None
+        }
+    }
+}
+
 // ==========================================================================
 // Install jobs
 // ==========================================================================
@@ -260,15 +277,29 @@ pub struct AgentInstaller {
     jobs: Mutex<IndexMap<String, JobHandle>>,
     /// agentId → in-flight jobId (one install per agent, like the TS server).
     running: Mutex<HashMap<String, String>>,
+    /// Register a successful install with the live registry (probes and starts
+    /// the agent). The server does; a short-lived CLI process must not.
+    register_after_install: bool,
 }
 
 impl AgentInstaller {
     pub fn new(state_dir: PathBuf, registry: Arc<AgentRegistry>) -> Arc<Self> {
+        Self::build(state_dir, registry, true)
+    }
+
+    /// Installer for `clover install`: the job still persists to `acp.json`,
+    /// but no ACP subprocess is launched before the CLI exits.
+    pub fn without_registration(state_dir: PathBuf, registry: Arc<AgentRegistry>) -> Arc<Self> {
+        Self::build(state_dir, registry, false)
+    }
+
+    fn build(state_dir: PathBuf, registry: Arc<AgentRegistry>, register_after_install: bool) -> Arc<Self> {
         Arc::new(Self {
             state_dir,
             registry,
             jobs: Mutex::new(IndexMap::new()),
             running: Mutex::new(HashMap::new()),
+            register_after_install,
         })
     }
 
@@ -420,6 +451,9 @@ impl AgentInstaller {
     /// Read the freshly persisted config and register it with the registry so
     /// the agent is usable without a server restart.
     async fn register_installed(&self, agent_id: &str) {
+        if !self.register_after_install {
+            return;
+        }
         let entry = read_acp_config(&self.state_dir)
             .agents
             .into_iter()
@@ -444,14 +478,24 @@ impl AgentInstaller {
         config: &AgentConfig,
         distribution: &AgentDistribution,
     ) -> Result<(), String> {
-        let launch = if let Some(npx) = &distribution.npx {
-            self.install_npx(job, npx).await?
-        } else if let Some(uvx) = &distribution.uvx {
-            self.install_uvx(job, uvx).await?
-        } else if let Some(binary) = &distribution.binary {
-            self.install_binary(job, &config.id, binary).await?
-        } else {
-            return Err("Distribution block has none of: npx, uvx, binary".to_string());
+        let launch = match distribution.install_kind() {
+            Some("npx") => {
+                self.install_npx(job, distribution.npx.as_ref().expect("npx checked"))
+                    .await?
+            }
+            Some("uvx") => {
+                self.install_uvx(job, distribution.uvx.as_ref().expect("uvx checked"))
+                    .await?
+            }
+            Some("binary") => {
+                self.install_binary(
+                    job,
+                    &config.id,
+                    distribution.binary.as_ref().expect("binary checked"),
+                )
+                .await?
+            }
+            _ => return Err("Distribution block has none of: npx, uvx, binary".to_string()),
         };
 
         // Success only: persist the derived launch config.
