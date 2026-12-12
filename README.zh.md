@@ -49,9 +49,13 @@ clover serve                          # 启动本地服务与 Web 界面
 clover serve --readonly -p 4321       # 只读模式 + 指定端口
 clover run "summarise this repo"      # 用已安装的 agent 跑一次任务后退出
 clover run --agent codex "…"          # 指定 agent
+clover registry                       # 列出可安装 agent（id / name / version）
+clover install codex-acp              # 安装（`i` 是 `install` 的别名）
+clover uninstall codex-acp            # 卸载
+clover agent list                     # 列出已安装的 agent
 ```
 
-不带参数直接运行 `clover` 等同于 `clover serve`，把 serve 的选项直接写在顶层也等价：`clover --readonly -p 4321` 启动的是同一个服务。run 的选项只在 `clover run` 下有效。服务启动后在浏览器打开 `http://127.0.0.1:4200`。Agent 在 Web 界面中安装和管理；`clover run` 只使用已安装的 agent。
+不带参数直接运行 `clover` 等同于 `clover serve`，把 serve 的选项直接写在顶层也等价：`clover --readonly -p 4321` 启动的是同一个服务。run 的选项只在 `clover run` 下有效。服务启动后在浏览器打开 `http://127.0.0.1:4200`。Agent 可以在 Web 界面或命令行中安装和管理；`clover run` 只使用已安装的 agent。
 
 ### 命令行选项
 
@@ -61,6 +65,10 @@ clover run --agent codex "…"          # 指定 agent
 | `--root <dir>` | `clover run` | workspace 根目录（默认当前目录） |
 | `--json` | `clover run` | 以 NDJSON 输出原始会话事件 |
 | `--approve` | `clover run` | 自动同意权限请求（默认拒绝） |
+| `--json` | `clover registry` | 以 JSON 数组输出注册中心清单 |
+| `--force` | `clover install` | 已安装时仍重装 |
+| `--long` | `clover agent list` | 额外显示 name / version / source / command |
+| `--json` | `clover agent list` | 以 JSON 数组输出已安装 agent |
 | `-p, --port N` | `clover` / `clover serve` | 设置服务端口（默认 4200，或读 `PORT`） |
 | `--readonly` | `clover` / `clover serve` | 只读模式（不写文件） |
 | `--static-dir <dir>` | `clover` / `clover serve` | 从指定目录提供构建好的前端资源 |

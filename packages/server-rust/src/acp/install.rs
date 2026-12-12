@@ -260,15 +260,29 @@ pub struct AgentInstaller {
     jobs: Mutex<IndexMap<String, JobHandle>>,
     /// agentId → in-flight jobId (one install per agent, like the TS server).
     running: Mutex<HashMap<String, String>>,
+    /// Register a successful install with the live registry (probes and starts
+    /// the agent). The server does; a short-lived CLI process must not.
+    register_after_install: bool,
 }
 
 impl AgentInstaller {
     pub fn new(state_dir: PathBuf, registry: Arc<AgentRegistry>) -> Arc<Self> {
+        Self::build(state_dir, registry, true)
+    }
+
+    /// Installer for `clover install`: the job still persists to `acp.json`,
+    /// but no ACP subprocess is launched before the CLI exits.
+    pub fn without_registration(state_dir: PathBuf, registry: Arc<AgentRegistry>) -> Arc<Self> {
+        Self::build(state_dir, registry, false)
+    }
+
+    fn build(state_dir: PathBuf, registry: Arc<AgentRegistry>, register_after_install: bool) -> Arc<Self> {
         Arc::new(Self {
             state_dir,
             registry,
             jobs: Mutex::new(IndexMap::new()),
             running: Mutex::new(HashMap::new()),
+            register_after_install,
         })
     }
 
@@ -420,6 +434,9 @@ impl AgentInstaller {
     /// Read the freshly persisted config and register it with the registry so
     /// the agent is usable without a server restart.
     async fn register_installed(&self, agent_id: &str) {
+        if !self.register_after_install {
+            return;
+        }
         let entry = read_acp_config(&self.state_dir)
             .agents
             .into_iter()

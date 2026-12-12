@@ -7,6 +7,10 @@
 //! clover [options]                # -h / -v / -p, plus --readonly / --static-dir
 //! clover run <prompt> [options]    # one task, no HTTP server
 //! clover serve [options]          # start the local server
+//! clover registry                 # list installable agents from the ACP registry
+//! clover install | i <agent id>   # install a registry agent
+//! clover uninstall <agent id>     # uninstall an installed agent
+//! clover agent list               # list installed agents
 //! ```
 //!
 //! The serve options are accepted in both positions: bare `clover --readonly`
@@ -15,6 +19,7 @@
 //!
 //! Exit codes: `0` success, `1` usage/ACP error, `130` interrupted.
 
+mod agents;
 mod run;
 mod serve;
 
@@ -56,6 +61,18 @@ enum Subcommand {
     Run(run::RunArgs),
     /// Start the local server (same as no arguments)
     Serve(serve::ServeArgs),
+    /// List agents available in the ACP registry
+    Registry(agents::RegistryArgs),
+    /// Install an agent from the ACP registry
+    #[command(visible_alias = "i")]
+    Install(agents::InstallArgs),
+    /// Uninstall an installed agent
+    Uninstall(agents::UninstallArgs),
+    /// Manage installed agents
+    Agent {
+        #[command(subcommand)]
+        command: agents::AgentCommand,
+    },
 }
 
 /// Parse `argv` and dispatch. Returns the process exit code.
@@ -73,6 +90,25 @@ pub async fn main() -> ExitCode {
         Some(Subcommand::Serve(args)) => {
             let _guard = logging::init(ConsoleTarget::Stdout);
             serve::execute(args.merged(cli.serve), cli.port).await
+        }
+        Some(Subcommand::Registry(args)) => {
+            let _guard = logging::init(ConsoleTarget::Stderr);
+            ExitCode::from(agents::registry(args).await)
+        }
+        Some(Subcommand::Install(args)) => {
+            let _guard = logging::init(ConsoleTarget::Stderr);
+            ExitCode::from(agents::install(args).await)
+        }
+        Some(Subcommand::Uninstall(args)) => {
+            let _guard = logging::init(ConsoleTarget::Stderr);
+            ExitCode::from(agents::uninstall(args).await)
+        }
+        Some(Subcommand::Agent { command }) => {
+            let _guard = logging::init(ConsoleTarget::Stderr);
+            let code = match command {
+                agents::AgentCommand::List(list) => agents::list(list),
+            };
+            ExitCode::from(code)
         }
         None => {
             let _guard = logging::init(ConsoleTarget::Stdout);
@@ -95,10 +131,10 @@ fn handle_parse_error(error: clap::Error) -> ExitCode {
                 .map(|v| v.to_string())
                 .unwrap_or_default();
             eprintln!("Unknown command: {value}");
-            eprintln!("Available commands: run, serve");
+            eprintln!("Available commands: run, serve, registry, install (i), uninstall, agent");
             ExitCode::from(1)
         }
-        ErrorKind::UnknownArgument => {
+        ErrorKind::UnknownArgument | ErrorKind::MissingRequiredArgument => {
             let _ = error.print();
             ExitCode::from(1)
         }
@@ -165,6 +201,38 @@ mod tests {
         let merged = args.merged(cli.serve);
         assert!(merged.readonly);
         assert_eq!(merged.static_dir, Some(PathBuf::from("inner")));
+    }
+
+    #[test]
+    fn agent_management_commands_parse() {
+        let cli = parse(&["clover", "registry", "--json"]);
+        match cli.command {
+            Some(Subcommand::Registry(args)) => assert!(args.json),
+            other => panic!("expected registry, got {other:?}"),
+        }
+
+        // `i` is the visible alias of `install`.
+        for argv in [vec!["clover", "install", "codex-acp"], vec!["clover", "i", "codex-acp"]] {
+            let cli = parse(&argv);
+            match cli.command {
+                Some(Subcommand::Install(args)) => assert_eq!(args.agent_id, "codex-acp"),
+                other => panic!("expected install, got {other:?}"),
+            }
+        }
+
+        let cli = parse(&["clover", "uninstall", "codex-acp"]);
+        match cli.command {
+            Some(Subcommand::Uninstall(args)) => assert_eq!(args.agent_id, "codex-acp"),
+            other => panic!("expected uninstall, got {other:?}"),
+        }
+
+        let cli = parse(&["clover", "agent", "list", "--long"]);
+        match cli.command {
+            Some(Subcommand::Agent { command }) => match command {
+                agents::AgentCommand::List(list) => assert!(list.long),
+            },
+            other => panic!("expected agent, got {other:?}"),
+        }
     }
 
     #[test]

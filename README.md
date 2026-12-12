@@ -49,9 +49,13 @@ clover serve                          # start the local server and web UI
 clover serve --readonly -p 4321       # read-only mode on another port
 clover run "summarise this repo"      # run one task with an installed agent, then exit
 clover run --agent codex "…"          # pick a specific agent
+clover registry                       # list installable agents (id / name / version)
+clover install codex-acp              # install one (`i` is an alias for `install`)
+clover uninstall codex-acp            # uninstall one
+clover agent list                     # list installed agents
 ```
 
-Running `clover` with no arguments is the same as `clover serve`, and so is giving it serve options directly: `clover --readonly -p 4321` starts the same server. Run options are scoped to the `run` subcommand. Once the server is up, open `http://127.0.0.1:4200` in your browser. Agents are installed and managed from the web UI; `clover run` uses the agents that are already installed.
+Running `clover` with no arguments is the same as `clover serve`, and so is giving it serve options directly: `clover --readonly -p 4321` starts the same server. Run options are scoped to the `run` subcommand. Once the server is up, open `http://127.0.0.1:4200` in your browser. Agents are installed and managed from the web UI or the CLI; `clover run` uses the agents that are already installed.
 
 ### CLI options
 
@@ -61,6 +65,10 @@ Running `clover` with no arguments is the same as `clover serve`, and so is givi
 | `--root <dir>` | `clover run` | Workspace directory (default: current directory) |
 | `--json` | `clover run` | Print raw session events as NDJSON |
 | `--approve` | `clover run` | Approve permission requests automatically (default: deny) |
+| `--json` | `clover registry` | Print the registry catalog as a JSON array |
+| `--force` | `clover install` | Reinstall an already installed agent |
+| `--long` | `clover agent list` | Show name, version, source and command |
+| `--json` | `clover agent list` | Print installed agents as a JSON array |
 | `-p, --port N` | `clover` / `clover serve` | Set the server port (default 4200, or `PORT`) |
 | `--readonly` | `clover` / `clover serve` | Serve in read-only mode (no file writes) |
 | `--static-dir <dir>` | `clover` / `clover serve` | Serve built web assets from this directory |

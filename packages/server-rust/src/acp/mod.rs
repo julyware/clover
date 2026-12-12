@@ -13,6 +13,7 @@ pub mod install;
 pub mod probe;
 pub mod process;
 pub mod registry;
+pub mod registry_catalog;
 pub mod sessions;
 pub mod sse;
 pub mod stores;
