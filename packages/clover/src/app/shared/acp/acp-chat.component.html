@@ -1,261 +1,261 @@
 @let translationRevision = translationRevisionSignal();
-  <cdk-virtual-scroll-viewport
-    #messagesContainer
-    class="acp-chat-messages custom-scroll"
-    (scroll)="onScroll()"
-    appCopyCodeButton>
-      <ng-container *cdkVirtualFor="let group of groupedMessages(); trackBy: trackByGroupIndex">
-        @if (group.type === 'intermediate') {
-          <div class="intermediate-section" [class.collapsed]="isIntermediateSectionCollapsed(group)">
-            @if (!group.isNew) {
-              <div class="intermediate-header" (click)="toggleIntermediateSection(group)">
-                <span class="intermediate-toggle" [style.transform]="isIntermediateSectionCollapsed(group) ? null : 'rotate(90deg)'"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
-                <span class="intermediate-label">{{ (isIntermediateSectionCollapsed(group) ? 'acp.chat.allStepsCollapsed' : 'acp.chat.allStepsExpanded') | translate: translationRevision }}</span>
-              </div>
+<cdk-virtual-scroll-viewport
+  #messagesContainer
+  class="acp-chat-messages custom-scroll"
+  (scroll)="onScroll()"
+  appCopyCodeButton>
+    <ng-container *cdkVirtualFor="let group of groupedMessages(); trackBy: trackByGroupIndex">
+      @if (group.type === 'intermediate') {
+        <div class="intermediate-section" [class.collapsed]="isIntermediateSectionCollapsed(group)">
+          @if (!group.isNew) {
+            <div class="intermediate-header" (click)="toggleIntermediateSection(group)">
+              <span class="intermediate-toggle" [style.transform]="isIntermediateSectionCollapsed(group) ? null : 'rotate(90deg)'"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
+              <span class="intermediate-label">{{ (isIntermediateSectionCollapsed(group) ? 'acp.chat.allStepsCollapsed' : 'acp.chat.allStepsExpanded') | translate: translationRevision }}</span>
+            </div>
+          }
+          @if (!isIntermediateSectionCollapsed(group)) {
+            @for (message of group.messages; track trackByMessageId($index, message)) {
+              <ng-container *ngTemplateOutlet="toolCallOrThought; context: { $implicit: message }"></ng-container>
             }
-            @if (!isIntermediateSectionCollapsed(group)) {
-              @for (message of group.messages; track trackByMessageId($index, message)) {
-                <ng-container *ngTemplateOutlet="toolCallOrThought; context: { $implicit: message }"></ng-container>
-              }
-            }
-          </div>
-        } @else if (group.type === 'interrupted') {
-          <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.interrupted' | translate: translationRevision">
-            <span class="interrupted-label">{{ 'acp.chat.interrupted' | translate: translationRevision }}</span>
-          </div>
-        } @else if (group.type === 'compact-complete') {
-          <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.compactComplete' | translate: translationRevision">
-            <span class="interrupted-label">{{ 'acp.chat.compactComplete' | translate: translationRevision }}</span>
-          </div>
-        } @else {
-          @for (message of group.messages; track trackByMessageId($index, message)) {
-            <div class="acp-message" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'" [class.error]="message.role === 'error'">
-              <div class="message-content">
-                @if (message.role === 'error') {
-                  <div class="error-bubble">
-                    <svg class="error-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="12" cy="12" r="10"/>
-                      <line x1="12" y1="8" x2="12" y2="12"/>
-                      <line x1="12" y1="16" x2="12.01" y2="16"/>
-                    </svg>
-                    <span class="error-text">{{ message.content }}</span>
-                  </div>
-                } @else if (message.role === 'assistant') {
-                  <app-a2ui-json-renderer [content]="message.content" (themeApply)="themeApply.emit($event)"></app-a2ui-json-renderer>
-                  @if (!acpService.isCurrentSessionProcessing()) {
-                    @if (changedFilesFor(message); as files) {
-                      <div class="files-changed">
-                        <div class="files-changed-header">
-                          <span class="files-changed-title">{{ (files.length === 1 ? 'acp.chat.fileChanged' : 'acp.chat.filesChanged') | translate: { count: files.length }: translationRevision }}</span>
-                          <span class="files-changed-stats">
-                            <span class="diff-additions">+{{ totalAdditions(files) }}</span>
-                            <span class="diff-deletions">-{{ totalDeletions(files) }}</span>
-                          </span>
-                        </div>
-                        <div class="files-changed-list">
-                          @for (file of files; track file.key) {
-                            <div class="file-row" [class.expanded]="isFileExpanded(message.id, file.key)">
-                              <div class="file-row-header" (click)="toggleFileChange(message.id, file.key)">
-                                <span class="file-row-path" [title]="file.path">{{ file.path }}</span>
-                                <span class="file-row-stats">
-                                  <span class="diff-additions">+{{ file.additions }}</span>
-                                  <span class="diff-deletions">-{{ file.deletions }}</span>
-                                </span>
-                                <span class="diff-toggle-icon" [class.collapsed]="isFileExpanded(message.id, file.key)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
-                              </div>
-                              @if (isFileExpanded(message.id, file.key)) {
-                                @if (file | fileDiffView; as view) {
-                                  <div class="tool-call-diff custom-scroll">
-                                    @for (row of view.rows; track $index) {
-                                      @switch (row.type) {
-                                        @case ('add') {
-                                          <div class="diff-line diff-line-add">
-                                            <span class="diff-line-num add">{{ row.lineNum }}</span>
-                                            <span class="diff-line-content">{{ row.content }}</span>
-                                          </div>
-                                        }
-                                        @case ('del') {
-                                          <div class="diff-line diff-line-del">
-                                            <span class="diff-line-num del">{{ row.oldLineNum }}</span>
-                                            <span class="diff-line-content">{{ row.content }}</span>
-                                          </div>
-                                        }
-                                        @case ('gap') {
-                                          <div class="diff-gap">⌄ {{ (row.count === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: row.count ?? 0 }: translationRevision }}</div>
-                                        }
-                                        @default {
-                                          <div class="diff-line">
-                                            <span class="diff-line-num">{{ row.lineNum }}</span>
-                                            <span class="diff-line-content">{{ row.content }}</span>
-                                          </div>
-                                        }
+          }
+        </div>
+      } @else if (group.type === 'interrupted') {
+        <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.interrupted' | translate: translationRevision">
+          <span class="interrupted-label">{{ 'acp.chat.interrupted' | translate: translationRevision }}</span>
+        </div>
+      } @else if (group.type === 'compact-complete') {
+        <div class="interrupted-divider" role="separator" [attr.aria-label]="'acp.chat.compactComplete' | translate: translationRevision">
+          <span class="interrupted-label">{{ 'acp.chat.compactComplete' | translate: translationRevision }}</span>
+        </div>
+      } @else {
+        @for (message of group.messages; track trackByMessageId($index, message)) {
+          <div class="acp-message" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'" [class.error]="message.role === 'error'">
+            <div class="message-content">
+              @if (message.role === 'error') {
+                <div class="error-bubble">
+                  <svg class="error-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <span class="error-text">{{ message.content }}</span>
+                </div>
+              } @else if (message.role === 'assistant') {
+                <app-a2ui-json-renderer [content]="message.content" (themeApply)="themeApply.emit($event)"></app-a2ui-json-renderer>
+                @if (!acpService.isCurrentSessionProcessing()) {
+                  @if (changedFilesFor(message); as files) {
+                    <div class="files-changed">
+                      <div class="files-changed-header">
+                        <span class="files-changed-title">{{ (files.length === 1 ? 'acp.chat.fileChanged' : 'acp.chat.filesChanged') | translate: { count: files.length }: translationRevision }}</span>
+                        <span class="files-changed-stats">
+                          <span class="diff-additions">+{{ totalAdditions(files) }}</span>
+                          <span class="diff-deletions">-{{ totalDeletions(files) }}</span>
+                        </span>
+                      </div>
+                      <div class="files-changed-list">
+                        @for (file of files; track file.key) {
+                          <div class="file-row" [class.expanded]="isFileExpanded(message.id, file.key)">
+                            <div class="file-row-header" (click)="toggleFileChange(message.id, file.key)">
+                              <span class="file-row-path" [title]="file.path">{{ file.path }}</span>
+                              <span class="file-row-stats">
+                                <span class="diff-additions">+{{ file.additions }}</span>
+                                <span class="diff-deletions">-{{ file.deletions }}</span>
+                              </span>
+                              <span class="diff-toggle-icon" [class.collapsed]="isFileExpanded(message.id, file.key)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
+                            </div>
+                            @if (isFileExpanded(message.id, file.key)) {
+                              @if (file | fileDiffView; as view) {
+                                <div class="tool-call-diff custom-scroll">
+                                  @for (row of view.rows; track $index) {
+                                    @switch (row.type) {
+                                      @case ('add') {
+                                        <div class="diff-line diff-line-add">
+                                          <span class="diff-line-num add">{{ row.lineNum }}</span>
+                                          <span class="diff-line-content">{{ row.content }}</span>
+                                        </div>
+                                      }
+                                      @case ('del') {
+                                        <div class="diff-line diff-line-del">
+                                          <span class="diff-line-num del">{{ row.oldLineNum }}</span>
+                                          <span class="diff-line-content">{{ row.content }}</span>
+                                        </div>
+                                      }
+                                      @case ('gap') {
+                                        <div class="diff-gap">⌄ {{ (row.count === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: row.count ?? 0 }: translationRevision }}</div>
+                                      }
+                                      @default {
+                                        <div class="diff-line">
+                                          <span class="diff-line-num">{{ row.lineNum }}</span>
+                                          <span class="diff-line-content">{{ row.content }}</span>
+                                        </div>
                                       }
                                     }
-                                    @if (view.tail) {
-                                      <div class="diff-gap">⌄ {{ (view.tail === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: view.tail }: translationRevision }}</div>
-                                    }
-                                  </div>
-                                }
+                                  }
+                                  @if (view.tail) {
+                                    <div class="diff-gap">⌄ {{ (view.tail === 1 ? 'acp.chat.unmodifiedLine' : 'acp.chat.unmodifiedLines') | translate: { count: view.tail }: translationRevision }}</div>
+                                  }
+                                </div>
                               }
-                            </div>
-                          }
-                        </div>
+                            }
+                          </div>
+                        }
+                      </div>
+                    </div>
+                  }
+                }
+              } @else {
+                <div class="message-text" appExternalLinks [innerHTML]="message.content | formatMessage"></div>
+              }
+              @if (message.contentBlocks && message.contentBlocks.length > 0) {
+                @for (block of message.contentBlocks; track $index) {
+                  @switch (block.type) {
+                    @case ('image') {
+                      <div class="content-block content-image">
+                        <button type="button" class="content-image-trigger" [title]="'acp.chat.clickToEnlarge' | translate: translationRevision" [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
+                          (click)="openImagePreview(blockDataUrl(block))">
+                          <img [src]="blockDataUrl(block)" [alt]="'acp.chat.image' | translate: translationRevision" />
+                        </button>
+                      </div>
+                    }
+                    @case ('audio') {
+                      <div class="content-block content-audio">
+                        <audio controls [src]="blockDataUrl(block)"></audio>
+                      </div>
+                    }
+                    @case ('resource') {
+                      <div class="content-block content-resource">
+                        <span class="resource-icon">📎</span>
+                        <span class="resource-name">{{ block | resourceName }}</span>
+                        @if (block.resource.text) {
+                          <pre class="resource-text">{{ resourcePreview(block) }}</pre>
+                        } @else if (block.resource.blob) {
+                          <a class="resource-download" [href]="resourceDownloadUrl(block)" [download]="block | resourceName">{{ 'acp.chat.download' | translate: translationRevision }}</a>
+                        }
+                      </div>
+                    }
+                    @case ('resource_link') {
+                      <div class="content-block content-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        <a [href]="block.uri" target="_blank" rel="noopener noreferrer">{{ block.name || block.uri }}</a>
                       </div>
                     }
                   }
-                } @else {
-                  <div class="message-text" appExternalLinks [innerHTML]="message.content | formatMessage"></div>
                 }
-                @if (message.contentBlocks && message.contentBlocks.length > 0) {
-                  @for (block of message.contentBlocks; track $index) {
-                    @switch (block.type) {
-                      @case ('image') {
-                        <div class="content-block content-image">
-                          <button type="button" class="content-image-trigger" [title]="'acp.chat.clickToEnlarge' | translate: translationRevision" [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
-                            (click)="openImagePreview(blockDataUrl(block))">
-                            <img [src]="blockDataUrl(block)" [alt]="'acp.chat.image' | translate: translationRevision" />
-                          </button>
-                        </div>
-                      }
-                      @case ('audio') {
-                        <div class="content-block content-audio">
-                          <audio controls [src]="blockDataUrl(block)"></audio>
-                        </div>
-                      }
-                      @case ('resource') {
-                        <div class="content-block content-resource">
-                          <span class="resource-icon">📎</span>
-                          <span class="resource-name">{{ block | resourceName }}</span>
-                          @if (block.resource.text) {
-                            <pre class="resource-text">{{ resourcePreview(block) }}</pre>
-                          } @else if (block.resource.blob) {
-                            <a class="resource-download" [href]="resourceDownloadUrl(block)" [download]="block | resourceName">{{ 'acp.chat.download' | translate: translationRevision }}</a>
-                          }
-                        </div>
-                      }
-                      @case ('resource_link') {
-                        <div class="content-block content-link">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-                          </svg>
-                          <a [href]="block.uri" target="_blank" rel="noopener noreferrer">{{ block.name || block.uri }}</a>
-                        </div>
-                      }
-                    }
-                  }
-                }
-              </div>
-            </div>
-          }
-        }
-      </ng-container>
-  </cdk-virtual-scroll-viewport>
-
-  @if (acpService.usage(); as usage) {
-    <div class="acp-chat-usage" role="status" [attr.aria-label]="'acp.chat.usage' | translate: translationRevision">
-      <span>{{ 'acp.chat.usage' | translate: translationRevision }}</span>
-      @if (usage.used !== undefined) {
-        <span>{{ formatUsageTokens(usage.used) }}</span>
-      }
-      @if (usage.size !== undefined) {
-        <span class="usage-capacity">/ {{ formatUsageTokens(usage.size) }}</span>
-      }
-      @if (usage.cost; as cost) {
-        <span class="usage-cost">{{ cost.amount | number: '1.2-6' }} {{ cost.currency }}</span>
-      }
-    </div>
-  }
-
-  <app-acp-prompt-timeline
-    [groups]="groupedMessages()"
-    [currentGroupIndex]="currentGroupIndex()"
-    (promptSelected)="jumpToPrompt($event)"
-  />
-
-  @if (acpService.messages().length === 0 || settling()) {
-    @if (acpService.isLoading() || settling() || acpService.messages().length > 0) {
-      <div class="acp-loading-screen" aria-live="polite">
-        <div class="loading-spinner"></div>
-        <p class="loading-text">{{ acpService.loadingMessage() }}</p>
-      </div>
-    } @else {
-      <div class="acp-chat-empty"></div>
-    }
-  }
-
-  @if (!isNearBottom() && acpService.messages().length > 0) {
-    <button class="scroll-to-bottom-btn" (click)="scrollToBottom()" [title]="'acp.chat.scrollToBottom' | translate: translationRevision">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <polyline points="19 12 12 19 5 12"></polyline>
-      </svg>
-    </button>
-  }
-
-  @if (!readOnly() && activeQuestionsMessages().length > 0; as hasQuestions) {
-    <div class="acp-question-pinned">
-      <app-acp-question
-        [questions]="getQuestions(activeQuestionsMessages()[0])"
-        [toolCallId]="activeQuestionsMessages()[0].toolCallId!"
-        [submitted]="false"
-        (onSubmit)="onQuestionSubmit(activeQuestionsMessages()[0].toolCallId!, $event)"
-        (onIgnore)="onQuestionIgnore(activeQuestionsMessages()[0].toolCallId!)"
-      />
-    </div>
-  }
-
-  @if (activeTodosMessages().length > 0; as hasTodos) {
-    <div class="acp-todos-pinned">
-      <div class="todos-card">
-        <div class="todos-header" (click)="toggleTodosCollapse()">
-          <span class="todos-progress">{{ 'acp.chat.tasksCompleted' | translate: { done: activeTodosMessages()[0] | completedCount, total: totalCount(activeTodosMessages()[0]) }: translationRevision }}</span>
-          <span class="todos-toggle-icon" [class.collapsed]="todosCollapsed">
-            <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.427 7.427l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 7H4.604a.25.25 0 00-.177.427z"/></svg>
-          </span>
-        </div>
-        @if (!todosCollapsed) {
-        <div class="todos-list">
-          @for (todo of getTodos(activeTodosMessages()[0]); track todo.content) {
-          <div class="todo-item" [class]="'todo-status-' + todo.status">
-            <span class="todo-checkbox">
-              @if (todo.status === 'completed') {
-              <svg viewBox="0 0 16 16" fill="currentColor">
-                <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z" />
-              </svg>
-              } @else if (todo.status === 'in_progress') {
-              <svg viewBox="0 0 16 16" fill="currentColor">
-                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" />
-                <circle cx="8" cy="8" r="3" />
-              </svg>
-              } @else {
-              <svg viewBox="0 0 16 16" fill="currentColor">
-                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" />
-              </svg>
               }
-            </span>
-            <span class="todo-text">{{ todo.content }}</span>
+            </div>
           </div>
-          }
+        }
+      }
+    </ng-container>
+</cdk-virtual-scroll-viewport>
+
+@if (acpService.usage(); as usage) {
+  <div class="acp-chat-usage" role="status" [attr.aria-label]="'acp.chat.usage' | translate: translationRevision">
+    <span>{{ 'acp.chat.usage' | translate: translationRevision }}</span>
+    @if (usage.used !== undefined) {
+      <span>{{ formatUsageTokens(usage.used) }}</span>
+    }
+    @if (usage.size !== undefined) {
+      <span class="usage-capacity">/ {{ formatUsageTokens(usage.size) }}</span>
+    }
+    @if (usage.cost; as cost) {
+      <span class="usage-cost">{{ cost.amount | number: '1.2-6' }} {{ cost.currency }}</span>
+    }
+  </div>
+}
+
+<app-acp-prompt-timeline
+  [groups]="groupedMessages()"
+  [currentGroupIndex]="currentGroupIndex()"
+  (promptSelected)="jumpToPrompt($event)"
+/>
+
+@if (acpService.messages().length === 0 || settling()) {
+  @if (acpService.isLoading() || settling() || acpService.messages().length > 0) {
+    <div class="acp-loading-screen" aria-live="polite">
+      <div class="loading-spinner"></div>
+      <p class="loading-text">{{ acpService.loadingMessage() }}</p>
+    </div>
+  } @else {
+    <div class="acp-chat-empty"></div>
+  }
+}
+
+@if (!isNearBottom() && acpService.messages().length > 0) {
+  <button class="scroll-to-bottom-btn" (click)="scrollToBottom()" [title]="'acp.chat.scrollToBottom' | translate: translationRevision">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <polyline points="19 12 12 19 5 12"></polyline>
+    </svg>
+  </button>
+}
+
+@if (!readOnly() && activeQuestionsMessages().length > 0; as hasQuestions) {
+  <div class="acp-question-pinned">
+    <app-acp-question
+      [questions]="getQuestions(activeQuestionsMessages()[0])"
+      [toolCallId]="activeQuestionsMessages()[0].toolCallId!"
+      [submitted]="false"
+      (onSubmit)="onQuestionSubmit(activeQuestionsMessages()[0].toolCallId!, $event)"
+      (onIgnore)="onQuestionIgnore(activeQuestionsMessages()[0].toolCallId!)"
+    />
+  </div>
+}
+
+@if (activeTodosMessages().length > 0; as hasTodos) {
+  <div class="acp-todos-pinned">
+    <div class="todos-card">
+      <div class="todos-header" (click)="toggleTodosCollapse()">
+        <span class="todos-progress">{{ 'acp.chat.tasksCompleted' | translate: { done: activeTodosMessages()[0] | completedCount, total: totalCount(activeTodosMessages()[0]) }: translationRevision }}</span>
+        <span class="todos-toggle-icon" [class.collapsed]="todosCollapsed">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.427 7.427l3.396 3.396a.25.25 0 00.354 0l3.396-3.396A.25.25 0 0011.396 7H4.604a.25.25 0 00-.177.427z"/></svg>
+        </span>
+      </div>
+      @if (!todosCollapsed) {
+      <div class="todos-list">
+        @for (todo of getTodos(activeTodosMessages()[0]); track todo.content) {
+        <div class="todo-item" [class]="'todo-status-' + todo.status">
+          <span class="todo-checkbox">
+            @if (todo.status === 'completed') {
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0z" />
+            </svg>
+            } @else if (todo.status === 'in_progress') {
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+              <circle cx="8" cy="8" r="3" />
+            </svg>
+            } @else {
+            <svg viewBox="0 0 16 16" fill="currentColor">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>
+            }
+          </span>
+          <span class="todo-text">{{ todo.content }}</span>
         </div>
         }
       </div>
+      }
     </div>
-  }
+  </div>
+}
 
-  @if (hasPlans) {
-    <div class="acp-plan-section">
-      <app-acp-plan />
-    </div>
-  }
+@if (hasPlans) {
+  <div class="acp-plan-section">
+    <app-acp-plan />
+  </div>
+}
 
-  @if (acpService.isCurrentSessionProcessing()) {
-    <div class="typing-indicator">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  }
+@if (acpService.isCurrentSessionProcessing()) {
+  <div class="typing-indicator">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+}
 <ng-template #toolCallOrThought let-message>
   @if (message.role === 'tool_call' || message.role === 'tool_call_update') {
     @if (acpService.isQuestionToolCall(message) && acpService.submittedQuestions().has(message.toolCallId!)) {
