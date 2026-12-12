@@ -1,0 +1,82 @@
+/* 宿主铺满视口但不吃事件：面板才能贴着光标弹出，又不会挡住底下内容。
+   高 z-index 保证在自绘标题栏、ast-menu（1000）、弹窗（1100）之上。 */
+:host {
+  position: fixed;
+  inset: 0;
+  display: block;
+  z-index: 2500;
+  pointer-events: none;
+}
+
+.ast-context-menu-panel {
+  position: absolute;
+  box-sizing: border-box;
+  min-width: 200px;
+  max-width: 320px;
+  padding: 4px;
+  background: var(--vscode-dropdown-background, #ffffff);
+  color: var(--vscode-dropdown-foreground, #1f1f1f);
+  border: 1px solid var(--vscode-dropdown-border, rgba(128, 128, 128, 0.35));
+  border-radius: var(--borderless-item-radius, 8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  font-size: var(--vscode-menu-font-size, 13px);
+  pointer-events: auto;
+  user-select: none;
+  animation: ast-context-menu-in 0.08s ease-out;
+}
+
+.ast-context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 10px;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.ast-context-menu-item:hover:not(:disabled) {
+  background: var(--vscode-hover-background, rgba(128, 128, 128, 0.18));
+}
+
+/* 无选区时禁用而不是隐藏：菜单结构保持稳定，也提示这里可以复制。 */
+.ast-context-menu-item:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ast-context-menu-item:focus-visible {
+  outline: 1px solid var(--vscode-focus-border, #007acc);
+  outline-offset: -1px;
+}
+
+.ast-context-menu-icon {
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+.ast-context-menu-label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes ast-context-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

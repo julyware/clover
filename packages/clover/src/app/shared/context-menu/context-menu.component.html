@@ -1,0 +1,19 @@
+@let state = service.state();
+@let revision = translationRevisionSignal();
+
+@if (state.open) {
+  <div #panel [class]="panelClass" role="menu" aria-orientation="vertical"
+       [style.left.px]="position().left" [style.top.px]="position().top"
+       (contextmenu)="onPanelContextMenu($event)">
+    <button type="button" class="ast-context-menu-item" role="menuitem"
+            [disabled]="!state.text"
+            (click)="onCopy()">
+      <svg class="ast-context-menu-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="9" y="9" width="12" height="12" rx="2" />
+        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
+      </svg>
+      <span class="ast-context-menu-label">{{ 'common.copy' | translate: revision }}</span>
+    </button>
+  </div>
+}

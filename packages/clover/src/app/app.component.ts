@@ -43,6 +43,8 @@ import { TranslationService } from './shared/i18n/translation.service';
 import { CLOVER_URLS } from './shared/clover-urls';
 import { describePlatform } from './shared/about-info';
 import { copyText } from './shared/clipboard.util';
+import { ContextMenuComponent } from './shared/context-menu/context-menu.component';
+import { ContextMenuService } from './shared/context-menu/context-menu.service';
 
 /** Dock 布局项标识，与模板中 #dockIcon 的 @case 分支一一对应 */
 type DockItemId = DockMode;
@@ -84,11 +86,13 @@ interface DockItem {
     imports: [UserCenterComponent, SettingsComponent, AstMenuComponent, AstSubmenuComponent, AstTabGroupComponent,
       AstTabComponent, ContentComponent, OverviewComponent, NotificationComponent, TerminalComponent, DatePipe, NgTemplateOutlet,
         AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, AstModalComponent,
-        TranslatePipe], // Add TerminalComponent to imports
+        TranslatePipe, ContextMenuComponent], // Add TerminalComponent to imports
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);
   private readonly desktopAuth = inject(DesktopAuthService);
+  /** 桌面外壳下接管全局右键菜单（屏蔽原生菜单 + 提供自定义菜单项）。 */
+  private readonly contextMenu = inject(ContextMenuService);
   protected themeService = inject(ThemeService);
   private themeLibrary = inject(ThemeLibraryService);
   protected notificationService = inject(NotificationService);
@@ -369,6 +373,12 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   ngOnInit(): void {
     let judeType = this.coreService instanceof CoreService;
     console.log("--++++++----")
+
+    // 桌面外壳（Tauri）下屏蔽 WebView 原生右键菜单，改用项目自己的全局菜单。
+    // 浏览器里服务内部会跳过，保留网页版原生的「复制链接 / 检查元素」等能力。
+    if (typeof window !== 'undefined') {
+      this.contextMenu.install();
+    }
 
     this.authRefreshOnFocus = () => {
       if (document.visibilityState === 'visible') {
