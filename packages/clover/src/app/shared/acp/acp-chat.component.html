@@ -3,6 +3,7 @@
   #messagesContainer
   class="acp-chat-messages custom-scroll"
   (scroll)="onScroll()"
+  (scrollend)="onScrollEnd()"
   appCopyCodeButton>
     <ng-container *cdkVirtualFor="let group of groupedMessages(); trackBy: trackByGroupIndex">
       @if (group.type === 'intermediate') {

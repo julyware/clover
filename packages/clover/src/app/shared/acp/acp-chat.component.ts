@@ -217,6 +217,13 @@ export class AcpChatComponent implements OnDestroy {
 
   readonly currentGroupIndex = signal(0);
 
+  // A programmatic jump (prompt timeline click) must keep the selected prompt
+  // highlighted until the user actually scrolls. Without this lock the smooth
+  // scroll animates the active index across neighbours, and a jump to a prompt
+  // near the bottom clamps short of its top, leaving an adjacent entry active.
+  private jumping = false;
+  private jumpTimer: ReturnType<typeof setTimeout> | null = null;
+
   constructor() {
     afterNextRender(() => {
       // A restored view that is already interactive (no replay in flight).
@@ -482,7 +489,11 @@ export class AcpChatComponent implements OnDestroy {
     const element = this.messagesContainer?.nativeElement;
     if (!element) return;
 
-    this.currentGroupIndex.set(this.scrollStrategy.getIndexAtOffset(element.scrollTop));
+    // During a programmatic jump the active prompt is the clicked one; ignore
+    // the animation's intermediate (and clamped) positions.
+    if (!this.jumping) {
+      this.currentGroupIndex.set(this.scrollStrategy.getIndexAtOffset(element.scrollTop));
+    }
     const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
     this.isNearBottom.set(distance < NEAR_BOTTOM_PX);
 
@@ -507,17 +518,22 @@ export class AcpChatComponent implements OnDestroy {
     this.lastUserScrollAt = Date.now();
     // A real gesture always wins over the "jump to bottom" animation.
     this.ignoreUserScrollUntil = 0;
+    // A real gesture also releases the prompt-jump lock so the active
+    // highlight follows the user's scroll from now on.
+    this.endJump();
   }
 
   @HostListener('pointerdown')
   onPointerGesture(): void {
     this.lastUserScrollAt = Date.now();
+    this.endJump();
   }
 
   @HostListener('keydown', ['$event'])
   onUserKeyScroll(event: KeyboardEvent): void {
     if (['PageUp', 'PageDown', 'ArrowUp', 'ArrowDown', 'Home', 'End', ' '].includes(event.key)) {
       this.lastUserScrollAt = Date.now();
+      this.endJump();
     }
   }
 
@@ -555,7 +571,34 @@ export class AcpChatComponent implements OnDestroy {
   jumpToPrompt(groupIndex: number): void {
     this.scrollStrategy.setPinned(false);
     this.currentGroupIndex.set(groupIndex);
+    this.jumping = true;
+    if (this.jumpTimer !== null) {
+      clearTimeout(this.jumpTimer);
+    }
+    // Fallback release in case `scrollend` never fires (e.g. already in place).
+    this.jumpTimer = setTimeout(() => this.endJump(), 900);
     this.scrollStrategy.scrollToIndex(groupIndex, 'smooth');
+  }
+
+  /** Called by the viewport's `scrollend`: the jump animation has settled. */
+  onScrollEnd(): void {
+    this.endJump();
+  }
+
+  private endJump(): void {
+    if (this.jumpTimer !== null) {
+      clearTimeout(this.jumpTimer);
+      this.jumpTimer = null;
+    }
+    if (!this.jumping) return;
+    this.jumping = false;
+    // Refresh the near-bottom state to the resting position without moving the
+    // active prompt off the one the user selected.
+    const element = this.messagesContainer?.nativeElement;
+    if (element) {
+      const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
+      this.isNearBottom.set(distance < NEAR_BOTTOM_PX);
+    }
   }
 
   private updateCurrentGroupIndex(): void {
