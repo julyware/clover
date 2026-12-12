@@ -64,9 +64,13 @@ export class ContextMenuComponent {
       if (!state.open) return;
 
       const rect = element.getBoundingClientRect();
+      // 用 offsetWidth/Height（布局尺寸）而不是 rect：面板入场有 scale 动画，
+      // rect 量到的是缩放中的尺寸，会让收边少算几个像素。
+      const width = element.offsetWidth || rect.width;
+      const height = element.offsetHeight || rect.height;
       const margin = 8;
-      const left = Math.min(Math.max(margin, state.x), Math.max(margin, window.innerWidth - rect.width - margin));
-      const top = Math.min(Math.max(margin, state.y), Math.max(margin, window.innerHeight - rect.height - margin));
+      const left = Math.min(Math.max(margin, state.x), Math.max(margin, window.innerWidth - width - margin));
+      const top = Math.min(Math.max(margin, state.y), Math.max(margin, window.innerHeight - height - margin));
       if (left !== state.x || top !== state.y) {
         this.service.reposition(left, top);
       }

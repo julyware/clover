@@ -108,6 +108,48 @@ describe('ContextMenuService', () => {
     elsewhere.remove();
   });
 
+  it('keeps Copy enabled when the selection spans several elements', () => {
+    // 从第一段拖到第二段：anchor 停在第一个元素里，右键却落在第二个元素上。
+    const first = document.createElement('p');
+    first.textContent = 'alpha';
+    const second = document.createElement('p');
+    second.textContent = 'beta';
+    document.body.append(first, second);
+
+    const range = document.createRange();
+    range.setStart(first.firstChild!, 0);
+    range.setEnd(second.firstChild!, 2);
+    const selection = document.getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    rightClick(second);
+
+    expect(service.state().text).toBe('alphabe');
+    first.remove();
+    second.remove();
+  });
+
+  it('keeps Copy disabled when the click misses the selection', () => {
+    const first = document.createElement('p');
+    first.textContent = 'alpha';
+    const second = document.createElement('p');
+    second.textContent = 'beta';
+    document.body.append(first, second);
+
+    const range = document.createRange();
+    range.selectNodeContents(first);
+    const selection = document.getSelection()!;
+    selection.removeAllRanges();
+    selection.addRange(range);
+
+    rightClick(second);
+
+    expect(service.state().text).toBe('');
+    first.remove();
+    second.remove();
+  });
+
   it('closes on an outside pointerdown and on Escape', () => {
     selectContents(host);
     rightClick(host);

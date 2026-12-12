@@ -105,7 +105,7 @@ export class ContextMenuService implements OnDestroy {
     event.preventDefault();
 
     const point = resolveMenuPoint(event);
-    this.openAt(point.x, point.y, readSelectedText(this.document, event.target));
+    this.openAt(point.x, point.y, readSelectedText(this.document, event.target, point));
   };
 
   private readonly onPointerDown = (event: Event): void => {
@@ -144,10 +144,14 @@ function resolveMenuPoint(event: MouseEvent): { x: number; y: number } {
  * 读右键位置上的选中文本。
  *
  * 输入框走 `selectionStart/End`（`window.getSelection()` 读不到 input 内部选区）；
- * 其余走 DOM 选区，并要求选区与右键目标有交集 —— 否则在别处还有旧选区时，
+ * 其余走 DOM 选区，并要求右键位置落在选区内 —— 否则在别处还有旧选区时，
  * 右键任意空白都会把那段旧内容复制走。
+ *
+ * 「落在选区内」用**坐标命中**判断，不能比较 anchor/focus 的祖先关系：选区跨元素时
+ * （从标题一路拖过几个按钮）anchor 停在第一个元素里，右键落在第二个元素上，祖先关系
+ * 两边都不成立，会被误判成「没选中」而把菜单项置灰。
  */
-function readSelectedText(doc: Document, target: EventTarget | null): string {
+function readSelectedText(doc: Document, target: EventTarget | null, point: { x: number; y: number }): string {
   if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
     const start = target.selectionStart ?? 0;
     const end = target.selectionEnd ?? 0;
@@ -159,8 +163,70 @@ function readSelectedText(doc: Document, target: EventTarget | null): string {
   const text = selection.toString();
   if (!text) return '';
 
-  if (!(target instanceof Node)) return text;
-  const related = (node: Node | null): boolean =>
-    !!node && (target.contains(node) || node.contains(target));
-  return related(selection.anchorNode) || related(selection.focusNode) ? text : '';
+  const inSelection = pointInsideSelection(doc, selection, point, target);
+  return inSelection ? text : '';
+}
+
+/**
+ * 右键坐标是否落在选区范围内。
+ *
+ * 首选 `caretRangeFromPoint` 做精确的边界比较：把光标位置收成一个零宽 Range，
+ * 再和选区比较边界点。取不到光标位置（老引擎 / 跨文档根抛错）时退回
+ * 「节点与选区是否相交」，粗一点但方向正确。
+ */
+function pointInsideSelection(
+  doc: Document,
+  selection: Selection,
+  point: { x: number; y: number },
+  target: EventTarget | null,
+): boolean {
+  const range = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+  if (!range) return false;
+
+  const caret = caretAt(doc, point.x, point.y);
+  if (caret) {
+    try {
+      const probe = doc.createRange();
+      probe.setStart(caret.node, caret.offset);
+      probe.collapse(true);
+      // END_TO_START：比较选区 start 与光标点 → 光标不能在选区之前
+      // START_TO_END：比较选区 end 与光标点 → 光标不能在选区之后
+      return (
+        range.compareBoundaryPoints(Range.END_TO_START, probe) <= 0 &&
+        range.compareBoundaryPoints(Range.START_TO_END, probe) >= 0
+      );
+    } catch {
+      // 落到下面的兜底判断。
+    }
+  }
+
+  if (!(target instanceof Node) || !doc.createRange) return false;
+  return nodeIntersectsRange(doc, range, target);
+}
+
+/**
+ * 节点是否与选区相交（部分选中也算）。
+ *
+ * 手写而不用 `selection.containsNode(node, true)`：jsdom 对 partialContainment 的
+ * 实现和规范不一致，用它会让单测与真实浏览器给出相反的结论。
+ */
+function nodeIntersectsRange(doc: Document, range: Range, node: Node): boolean {
+  const nodeRange = doc.createRange();
+  nodeRange.selectNode(node);
+  const startsBeforeNodeEnd = range.compareBoundaryPoints(Range.END_TO_START, nodeRange) < 0;
+  const endsAfterNodeStart = range.compareBoundaryPoints(Range.START_TO_END, nodeRange) > 0;
+  return startsBeforeNodeEnd && endsAfterNodeStart;
+}
+
+/** 取文档坐标处的光标位置，兼容 Chromium 的 caretRangeFromPoint 与标准的 caretPositionFromPoint。 */
+function caretAt(doc: Document, x: number, y: number): { node: Node; offset: number } | null {
+  const withRange = doc as Document & {
+    caretRangeFromPoint?: (x: number, y: number) => Range | null;
+    caretPositionFromPoint?: (x: number, y: number) => { offsetNode: Node; offset: number } | null;
+  };
+  const range = withRange.caretRangeFromPoint?.(x, y);
+  if (range) return { node: range.startContainer, offset: range.startOffset };
+  const position = withRange.caretPositionFromPoint?.(x, y);
+  if (position) return { node: position.offsetNode, offset: position.offset };
+  return null;
 }
