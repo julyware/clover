@@ -151,7 +151,7 @@
                 <div class="agent-row">
                   <div class="agent-meta">
                     <div class="agent-name-row">
-                      <span class="agent-name">{{ agent.name }}</span>
+                      <span class="agent-name">{{ agentDisplayName(agent) }}</span>
                       @if (agent.version) {
                         <span class="agent-version" [title]="'settings.agents.version' | translate: { version: agent.version }: translationRevision">v{{ agent.version }}</span>
                       }

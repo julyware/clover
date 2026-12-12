@@ -139,7 +139,7 @@
 				<line x1="3.95" y1="6.06" x2="8.54" y2="14"/>
 				<line x1="10.88" y1="21.94" x2="15.46" y2="14"/>
 			  </svg>
-			  <span>{{ acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision) }}</span>
+			  <span>{{ selectedAgentName() || ('acp.input.agent' | translate: translationRevision) }}</span>
 			</button>
 			@if (showAgentDropdown()) {
 			  <div class="agent-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="420">
@@ -147,7 +147,7 @@
 				  <button class="agent-option" (mousedown)="selectAgent(agent)"
 					(mouseenter)="agentSelectedIndex.set(i)"
 					[class.active]="i === agentSelectedIndex()">
-					<span class="agent-name">{{ agent.name }}</span>
+					<span class="agent-name">{{ agentDisplayName(agent) }}</span>
 					@if (agent.description) {
 					  <span class="agent-desc">{{ agent.description }}</span>
 					}
@@ -174,7 +174,7 @@
 			  <line x1="3.95" y1="6.06" x2="8.54" y2="14"/>
 			  <line x1="10.88" y1="21.94" x2="15.46" y2="14"/>
 			</svg>
-			<span>{{ acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision) }}</span>
+			<span>{{ selectedAgentName() || ('acp.input.agent' | translate: translationRevision) }}</span>
 		  </span>
 		}
 		@if (modeConfig()) {

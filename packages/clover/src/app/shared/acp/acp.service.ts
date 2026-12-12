@@ -52,6 +52,16 @@ function pickInitialAgent(list: AgentConfig[]): AgentConfig | null {
   return list[0] ?? null;
 }
 
+/**
+ * Display name for an agent: on Windows, npm / pnpm installs ship CLI
+ * wrapper scripts (`.cmd` / `.bat` for cmd, `.ps1` for PowerShell), and a
+ * probed shim may end up as the agent's name, e.g. `opencode.cmd`. Strip a
+ * trailing shim extension so rows show `opencode` instead.
+ */
+export function stripShimExtension(name: string): string {
+  return name.replace(/\.(cmd|bat|ps1)$/i, '');
+}
+
 export interface AcpMessage {
   id: string;
   role: 'user' | 'assistant' | 'thought' | 'tool_call' | 'tool_call_update' | 'error';

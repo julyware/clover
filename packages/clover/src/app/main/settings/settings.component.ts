@@ -4,7 +4,7 @@ import { SettingsService } from "./settings.service";
 import { LocalServerService, REMOTE_PROBE_TIMEOUT_MS } from "../../shared/local-server/local-server.service";
 import { CoreService } from "../../core.service";
 import { AcpSseService } from "../../shared/acp/acp-sse.service";
-import { AcpService } from "../../shared/acp/acp.service";
+import { AcpService, stripShimExtension } from "../../shared/acp/acp.service";
 import { ThemeLibraryService, SavedTheme } from "../../theme-library.service";
 import { BUILTIN_THEME_PRESETS } from "../../builtin-theme-presets";
 import { THEME_CHIP_CATEGORIES } from "../../shared/skill-manager/built-in/theme-chips-library";
@@ -717,6 +717,12 @@ export class SettingsComponent {
     const headLength = Math.ceil((maxLength - 1) * 0.45);
     const tailLength = maxLength - 1 - headLength;
     return `${path.slice(0, headLength)}…${path.slice(-tailLength)}`;
+  }
+
+  /** Agent name for display, with a trailing Windows shim extension
+   *  stripped (e.g. `opencode.cmd` -> `opencode`). */
+  agentDisplayName(agent: AgentStatusInfo): string {
+    return stripShimExtension(agent.name);
   }
 
   /** Full run command for the agent row: resolved CLI path + launch args,
