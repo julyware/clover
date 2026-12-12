@@ -1,7 +1,7 @@
 import { Component, inject, signal, computed, ViewChild, ElementRef, HostListener, viewChild, effect, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { AcpService } from './acp.service';
+import { AcpService, stripShimExtension } from './acp.service';
 import { uuid } from '../uuid.util';
 import { AcpSseService } from './acp-sse.service';
 import { AcpRegistryDialogComponent, type AcpRegistryAgent } from './acp-registry-dialog.component';
@@ -1343,6 +1343,18 @@ export class AcpChatInputComponent {
       const idx = this.acpService.installedAgents().findIndex(a => a.id === this.acpService.selectedAgent()?.id);
       this.agentSelectedIndex.set(idx >= 0 ? idx : 0);
     }
+  }
+
+  /** Agent name for the dropdown rows, with a trailing Windows shim
+   *  extension stripped (e.g. `opencode.cmd` -> `opencode`). */
+  agentDisplayName(agent: AgentConfig): string {
+    return stripShimExtension(agent.name);
+  }
+
+  /** Selected agent's display name; empty when none is selected. */
+  selectedAgentName(): string {
+    const agent = this.acpService.selectedAgent();
+    return agent ? stripShimExtension(agent.name) : '';
   }
 
   selectAgent(agent: AgentConfig): void {
