@@ -1,5 +1,11 @@
 # @julyware/clover-example
 
+## 3.6.1
+
+### Patch Changes
+
+- 497b1c6: support agents management bu cli
+
 ## 3.6.0
 
 ### Minor Changes

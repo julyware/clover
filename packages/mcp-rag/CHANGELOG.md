@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.1
+
+### Patch Changes
+
+- 497b1c6: support agents management bu cli
+
 ## 1.6.0
 
 ### Minor Changes

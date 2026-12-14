@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.1
+
+### Patch Changes
+
+- 497b1c6: support agents management bu cli
+- Updated dependencies [497b1c6]
+  - @julyware/common@3.6.1
+
 ## 3.6.0
 
 ### Minor Changes
