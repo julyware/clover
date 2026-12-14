@@ -9,6 +9,7 @@
 //! clover serve [options]          # start the local server
 //! clover registry                 # list installable agents from the ACP registry
 //! clover install | i <agent id>   # install a registry agent
+//! clover install --disk <path>    # add an existing executable from disk
 //! clover uninstall <agent id>     # uninstall an installed agent
 //! clover agents                   # list installed agents
 //! ```
@@ -63,7 +64,7 @@ enum Subcommand {
     Serve(serve::ServeArgs),
     /// List agents available in the ACP registry
     Registry(agents::RegistryArgs),
-    /// Install an agent from the ACP registry
+    /// Install a registry agent, or add an existing executable with --disk
     #[command(visible_alias = "i")]
     Install(agents::InstallArgs),
     /// Uninstall an installed agent
@@ -209,10 +210,39 @@ mod tests {
         for argv in [vec!["clover", "install", "codex-acp"], vec!["clover", "i", "codex-acp"]] {
             let cli = parse(&argv);
             match cli.command {
-                Some(Subcommand::Install(args)) => assert_eq!(args.agent_id, "codex-acp"),
+                Some(Subcommand::Install(args)) => {
+                    assert_eq!(args.agent_id.as_deref(), Some("codex-acp"));
+                    assert!(args.disk.is_none());
+                }
                 other => panic!("expected install, got {other:?}"),
             }
         }
+
+        let cli = parse(&["clover", "install", "--disk", "/bin/my-agent"]);
+        match cli.command {
+            Some(Subcommand::Install(args)) => {
+                assert_eq!(args.disk.as_deref(), Some("/bin/my-agent"));
+                assert!(args.agent_id.is_none());
+            }
+            other => panic!("expected install, got {other:?}"),
+        }
+
+        let cli = parse(&[
+            "clover", "i", "local", "-d", "/bin/my-agent", "--name", "Local",
+            "--args", "--acp \"--flag a\"", "--env", "A=1", "--env", "B=2",
+        ]);
+        match cli.command {
+            Some(Subcommand::Install(args)) => {
+                assert_eq!(args.agent_id.as_deref(), Some("local"));
+                assert_eq!(args.args.as_deref(), Some("--acp \"--flag a\""));
+                assert_eq!(args.env, vec!["A=1".to_string(), "B=2".to_string()]);
+            }
+            other => panic!("expected install, got {other:?}"),
+        }
+
+        // Disk-only options are scoped, and one of ID / --disk is required.
+        assert!(Cli::try_parse_from(["clover", "install", "codex-acp", "--name", "X"]).is_err());
+        assert!(Cli::try_parse_from(["clover", "install"]).is_err());
 
         let cli = parse(&["clover", "uninstall", "codex-acp"]);
         match cli.command {

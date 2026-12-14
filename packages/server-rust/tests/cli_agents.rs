@@ -349,6 +349,97 @@ async fn uninstall_reports_unknown_agents() {
 }
 
 #[tokio::test]
+async fn disk_add_then_list_then_uninstall_round_trip() {
+    let home = TestHome::new();
+    let executable = home.path.join("My Agent.exe");
+    std::fs::write(&executable, b"fake agent").expect("seed executable");
+    let path = executable.to_string_lossy().to_string();
+
+    // Point the catalog at an unreachable URL: --disk must stay fully offline.
+    let output = clover_with(
+        &home,
+        &[
+            "install", "--disk", &path, "--name", "Local Agent",
+            "--args", "--acp \"--flag a\"", "--env", "TOKEN=abc", "--env", "MODE=fast",
+            "--description", "mine",
+        ],
+        &[("CLOVER_REGISTRY_URL", "http://127.0.0.1:1/nope.json")],
+    )
+    .await;
+    assert_eq!(output.status.code(), Some(0), "{}", stderr_text(&output));
+    assert!(stdout_text(&output).contains("✓ installed my-agent"), "{}", stdout_text(&output));
+
+    let config = home.acp_config();
+    let agents = config["agents"].as_array().expect("agents");
+    assert_eq!(agents.len(), 1);
+    assert_eq!(agents[0]["id"], "my-agent");
+    assert_eq!(agents[0]["name"], "Local Agent");
+    assert_eq!(agents[0]["source"], "disk");
+    assert_eq!(agents[0]["command"].as_str(), Some(path.as_str()));
+    assert_eq!(agents[0]["args"], json!(["--acp", "--flag a"]));
+    assert_eq!(agents[0]["env"], json!({ "TOKEN": "abc", "MODE": "fast" }));
+    assert_eq!(agents[0]["description"], "mine");
+    assert_eq!(agents[0]["installed"], true);
+    assert!(agents[0]["installedAt"].as_str().is_some(), "{}", agents[0]);
+
+    let output = clover(&home, &["agents"]).await;
+    assert_eq!(stdout_text(&output), "my-agent\n");
+    let output = clover(&home, &["agents", "--long"]).await;
+    assert!(
+        stdout_text(&output).lines().any(|line| line.contains("disk") && line.contains("my-agent")),
+        "{}",
+        stdout_text(&output)
+    );
+
+    let output = clover(&home, &["uninstall", "my-agent"]).await;
+    assert_eq!(output.status.code(), Some(0), "{}", stderr_text(&output));
+    assert!(home.acp_config()["agents"].as_array().expect("agents").is_empty());
+    assert!(Path::new(&executable).exists(), "user executable must be untouched");
+    assert!(stderr_text(&output).contains("only the acp.json entry was removed"));
+}
+
+#[tokio::test]
+async fn disk_add_derives_unique_ids_and_requires_force_for_explicit_id() {
+    let home = TestHome::new();
+    let executable = home.path.join("agent");
+    std::fs::write(&executable, b"x").expect("seed executable");
+    let path = executable.to_string_lossy().to_string();
+
+    for expected in ["agent", "agent-2", "agent-3"] {
+        let output = clover(&home, &["install", "-d", &path]).await;
+        assert_eq!(output.status.code(), Some(0), "{}", stderr_text(&output));
+        assert!(
+            stdout_text(&output).contains(&format!("✓ installed {expected}")),
+            "{}",
+            stdout_text(&output)
+        );
+    }
+    assert_eq!(home.acp_config()["agents"].as_array().expect("agents").len(), 3);
+
+    let output = clover(&home, &["install", "agent", "--disk", &path]).await;
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr_text(&output).contains("already installed"), "{}", stderr_text(&output));
+
+    let output = clover(&home, &["i", "agent", "-d", &path, "--force"]).await;
+    assert_eq!(output.status.code(), Some(0), "{}", stderr_text(&output));
+    assert_eq!(home.acp_config()["agents"].as_array().expect("agents").len(), 3);
+}
+
+#[tokio::test]
+async fn disk_add_rejects_missing_executable_and_registry_only_flags() {
+    let home = TestHome::new();
+    let missing = home.path.join("missing.exe");
+    let output = clover(&home, &["install", "--disk", missing.to_str().unwrap()]).await;
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr_text(&output).contains("Executable not found"), "{}", stderr_text(&output));
+    assert_eq!(home.acp_config(), Value::Null);
+
+    let output = clover(&home, &["install", "codex-acp", "--name", "X"]).await;
+    assert_eq!(output.status.code(), Some(1));
+    assert!(stderr_text(&output).contains("--disk"), "{}", stderr_text(&output));
+}
+
+#[tokio::test]
 async fn disk_agents_are_uninstalled_without_deleting_user_files() {
     let mut home = TestHome::new();
     let executable = home.path.join("my-agent");

@@ -3,6 +3,7 @@
 //! ```text
 //! clover registry              # list the ACP registry (id / name / version / type)
 //! clover install | i <id>      # install a registry agent
+//! clover install --disk <path> [id] # add an existing executable from disk
 //! clover uninstall <id>        # uninstall an installed agent
 //! clover agents               # list installed agents (~/.clover/acp.json)
 //! ```
@@ -22,9 +23,12 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use clap::Args;
+use indexmap::IndexMap;
 use serde_json::{json, Value};
 
-use crate::acp::install::{install_dir, uninstall_agent, AgentInstaller, InstallStatus, StepStatus};
+use crate::acp::install::{
+    install_dir, uninstall_agent, AgentDistribution, AgentInstaller, InstallStatus, StepStatus,
+};
 use crate::acp::registry_catalog::{fetch_registry, RegistryAgent};
 use crate::acp::stores::read_acp_config;
 use crate::acp::types::AgentConfig;
@@ -46,9 +50,29 @@ pub struct RegistryArgs {
 
 #[derive(Debug, Args)]
 pub struct InstallArgs {
-    /// Agent id as printed by `clover registry`
-    #[arg(value_name = "ID")]
-    pub agent_id: String,
+    /// Agent id as printed by `clover registry`, or an explicit id for --disk
+    #[arg(value_name = "ID", required_unless_present = "disk")]
+    pub agent_id: Option<String>,
+
+    /// Add an existing executable from disk instead of installing from the registry
+    #[arg(short = 'd', long, value_name = "PATH")]
+    pub disk: Option<String>,
+
+    /// Display name for --disk (default: the executable's file name)
+    #[arg(long, value_name = "NAME", requires = "disk")]
+    pub name: Option<String>,
+
+    /// Arguments for --disk, shell-style quoted (e.g. --args '--acp "--flag a"')
+    #[arg(long, value_name = "ARGS", requires = "disk", allow_hyphen_values = true)]
+    pub args: Option<String>,
+
+    /// Environment variable for --disk; repeatable as KEY=VALUE
+    #[arg(long, value_name = "KEY=VALUE", requires = "disk")]
+    pub env: Vec<String>,
+
+    /// Description for --disk (default: "Agent added from disk")
+    #[arg(long, value_name = "TEXT", requires = "disk")]
+    pub description: Option<String>,
 
     /// Reinstall even when this id is already in `~/.clover/acp.json`
     #[arg(long)]
@@ -134,45 +158,87 @@ fn column_width(header: &str, lengths: impl Iterator<Item = usize>) -> usize {
 // install
 // ==========================================================================
 
-/// `clover install <id>` (alias `i`): the CLI equivalent of
-/// `Settings → Agents → Install` + the job polling in `onAgentInstalled`.
+/// `clover install <id>` (alias `i`) and `clover install --disk <path> [id]`:
+/// the CLI equivalents of `Settings → Agents → Install` and
+/// `Settings → Agents → Add from disk`, plus the job polling in `onAgentInstalled`.
 pub async fn install(args: InstallArgs) -> u8 {
     let state_dir = clover_dir();
-    let agent_id = args.agent_id.trim().to_string();
 
-    // Same id validation the installer applies to the managed directory.
+    // Same id validation the installer applies to its managed directory.
+    // Derived disk ids only contain ASCII alphanumerics and dashes, so check
+    // explicitly supplied ids before doing any network or disk work.
+    if let Some(id) = args.agent_id.as_deref().map(str::trim)
+        && install_dir(&state_dir, id).is_none()
+    {
+        eprintln!("✗ Invalid agent id: {id}");
+        return 1;
+    }
+
+    let installed = read_acp_config(&state_dir).agents;
+    let (config, distribution) = if let Some(path) = args.disk.as_deref() {
+        match build_disk_config(&args, path, &installed) {
+            Ok(config) => (config, None),
+            Err(error) => {
+                eprintln!("✗ {error}");
+                return 1;
+            }
+        }
+    } else {
+        match build_registry_config(&args, &installed).await {
+            Ok(result) => result,
+            Err(error) => {
+                eprintln!("✗ {error}");
+                return 1;
+            }
+        }
+    };
+
+    let agent_id = config.id.clone();
     if install_dir(&state_dir, &agent_id).is_none() {
         eprintln!("✗ Invalid agent id: {agent_id}");
         return 1;
     }
 
-    let installed = read_acp_config(&state_dir).agents;
+    // No live agent registry in a short-lived CLI process, and no post-install
+    // probe/connect: the CLI must not launch the agent it just installed.
+    let registry = AgentRegistry::new(vec![], Arc::new(EventSink::default()));
+    let installs = AgentInstaller::without_registration(state_dir, Arc::clone(&registry));
+    let Some(job) = installs.start(config, distribution).await else {
+        eprintln!("✗ No installable distribution for agent: {agent_id}");
+        return 1;
+    };
+
+    eprintln!("→ installing {agent_id}: {}", job.command);
+    let code = poll_job(&installs, &job.id, &agent_id).await;
+    registry.destroy().await;
+    let _ = std::io::stdout().flush();
+    code
+}
+
+/// Mirrors `onAgentInstall` in settings.component.ts: a full AgentConfig plus
+/// the registry distribution block. The installer derives `command`
+/// (npx / uvx / binary path) and persists it to acp.json on success.
+async fn build_registry_config(
+    args: &InstallArgs,
+    installed: &[AgentConfig],
+) -> Result<(AgentConfig, Option<AgentDistribution>), String> {
+    let agent_id = args.agent_id.as_deref().unwrap_or_default().trim().to_string();
     if !args.force && installed.iter().any(|agent| agent.id == agent_id) {
-        eprintln!(
-            "✗ Agent \"{agent_id}\" is already installed. Use --force to reinstall, or run `clover uninstall {agent_id}` first."
-        );
-        return 1;
+        return Err(format!(
+            "Agent \"{agent_id}\" is already installed. Use --force to reinstall, or run `clover uninstall {agent_id}` first."
+        ));
     }
 
-    let catalog = match fetch_registry().await {
-        Ok(catalog) => catalog,
-        Err(error) => {
-            eprintln!("✗ {error}");
-            return 1;
-        }
-    };
-    let Some(agent) = catalog.find(&agent_id).cloned() else {
-        eprintln!("✗ Unknown registry agent: {agent_id}. Run `clover registry` to see installable ids.");
-        return 1;
-    };
+    let catalog = fetch_registry().await?;
+    let agent = catalog.find(&agent_id).cloned().ok_or_else(|| {
+        format!("Unknown registry agent: {agent_id}. Run `clover registry` to see installable ids.")
+    })?;
     if agent.distribution.is_none() {
-        eprintln!("✗ Agent \"{agent_id}\" has no installable distribution in the registry.");
-        return 1;
+        return Err(format!(
+            "Agent \"{agent_id}\" has no installable distribution in the registry."
+        ));
     }
 
-    // Mirrors `onAgentInstall` in settings.component.ts: a full AgentConfig
-    // plus the registry distribution block. The installer derives `command`
-    // (npx / uvx / binary path) and persists it to acp.json on success.
     let config = AgentConfig {
         id: agent.id.clone(),
         name: agent.name.clone(),
@@ -183,21 +249,152 @@ pub async fn install(args: InstallArgs) -> u8 {
         installed: Some(false),
         ..Default::default()
     };
+    Ok((config, agent.distribution.clone()))
+}
 
-    // No live agent registry in a short-lived CLI process, and no post-install
-    // probe/connect: the CLI must not launch the agent it just installed.
-    let registry = AgentRegistry::new(vec![], Arc::new(EventSink::default()));
-    let installs = AgentInstaller::without_registration(state_dir, Arc::clone(&registry));
-    let Some(job) = installs.start(config, agent.distribution.clone()).await else {
-        eprintln!("✗ No installable distribution for agent: {agent_id}");
-        return 1;
+/// Mirrors `onDiskAgentConfirmed` + `AddAgentFromDiskDialogComponent.submit`:
+/// derive id/name from the path, then let the installer's disk branch verify
+/// the executable and persist the config synchronously.
+fn build_disk_config(
+    args: &InstallArgs,
+    path: &str,
+    installed: &[AgentConfig],
+) -> Result<AgentConfig, String> {
+    let command = path.trim().to_string();
+    if command.is_empty() {
+        return Err("--disk requires a path to an executable".to_string());
+    }
+
+    let id = match args
+        .agent_id
+        .as_deref()
+        .map(str::trim)
+        .filter(|id| !id.is_empty())
+    {
+        Some(explicit) => {
+            if !args.force && installed.iter().any(|agent| agent.id == explicit) {
+                return Err(format!(
+                    "Agent \"{explicit}\" is already installed. Use --force to replace it, or run `clover uninstall {explicit}` first."
+                ));
+            }
+            explicit.to_string()
+        }
+        None => {
+            // Like the dialog's `existingIds` check: suffix -2, -3, ...
+            let base = disk_agent_id(&command);
+            let mut candidate = base.clone();
+            let mut suffix = 2;
+            while installed.iter().any(|agent| agent.id == candidate) {
+                candidate = format!("{base}-{suffix}");
+                suffix += 1;
+            }
+            candidate
+        }
     };
 
-    eprintln!("→ installing {agent_id}: {}", job.command);
-    let code = poll_job(&installs, &job.id, &agent_id).await;
-    registry.destroy().await;
-    let _ = std::io::stdout().flush();
-    code
+    let name = args
+        .name
+        .as_deref()
+        .map(str::trim)
+        .filter(|name| !name.is_empty())
+        .map(str::to_string)
+        .unwrap_or_else(|| file_name(&command).to_string());
+    let description = args
+        .description
+        .as_deref()
+        .map(str::to_string)
+        .unwrap_or_else(|| "Agent added from disk".to_string());
+
+    Ok(AgentConfig {
+        id,
+        name,
+        command,
+        args: Some(parse_disk_args(args.args.as_deref().unwrap_or_default())),
+        env: Some(parse_disk_env(&args.env)),
+        description: Some(description),
+        source: Some("disk".to_string()),
+        installed: Some(false),
+        ..Default::default()
+    })
+}
+
+fn file_name(command: &str) -> &str {
+    command.rsplit(['/', '\\']).next().unwrap_or("agent")
+}
+
+/// Port of `sanitizeId` in add-agent-from-disk-dialog.component.ts.
+fn disk_agent_id(command: &str) -> String {
+    let name = file_name(command);
+    let stem = match name.rfind('.') {
+        Some(index) => &name[..index],
+        None => name,
+    };
+    let mut cleaned = String::new();
+    let mut previous_dash = true;
+    for ch in stem.chars() {
+        if ch.is_ascii_alphanumeric() {
+            cleaned.push(ch.to_ascii_lowercase());
+            previous_dash = false;
+        } else if !previous_dash {
+            cleaned.push('-');
+            previous_dash = true;
+        }
+    }
+    let id = cleaned.trim_matches('-');
+    if id.is_empty() {
+        "disk-agent".to_string()
+    } else {
+        id.to_string()
+    }
+}
+
+/// Port of `parseArguments`: split on whitespace, double quotes keep a chunk
+/// together and are stripped.
+fn parse_disk_args(input: &str) -> Vec<String> {
+    let mut args = Vec::new();
+    let mut current = String::new();
+    let mut in_quotes = false;
+    let mut started = false;
+    for ch in input.trim().chars() {
+        match ch {
+            '"' => {
+                in_quotes = !in_quotes;
+                started = true;
+            }
+            ch if ch.is_whitespace() && !in_quotes => {
+                if started {
+                    args.push(std::mem::take(&mut current));
+                    started = false;
+                }
+            }
+            ch => {
+                current.push(ch);
+                started = true;
+            }
+        }
+    }
+    if started {
+        args.push(current);
+    }
+    args
+}
+
+/// Port of `parseEnv`: `KEY=value` chunks split by commas or newlines; chunks
+/// without a non-empty key and `=` are ignored (same as the dialog).
+fn parse_disk_env(entries: &[String]) -> IndexMap<String, String> {
+    let mut env = IndexMap::new();
+    for entry in entries {
+        for chunk in entry.split([',', '\n', '\r']) {
+            let chunk = chunk.trim();
+            let Some(eq) = chunk.find('=') else { continue };
+            let key = chunk[..eq].trim();
+            if key.is_empty() {
+                continue;
+            }
+            env.insert(key.to_string(), chunk[eq + 1..].trim().to_string());
+        }
+    }
+    env
 }
 
 /// Poll the background install job to a terminal state, echoing new step
@@ -351,5 +548,91 @@ mod tests {
     fn column_widths_include_the_header() {
         assert_eq!(column_width("ID", ["a", "longer-id"].iter().map(|v| v.len())), 9);
         assert_eq!(column_width("NAME", std::iter::empty()), 4);
+    }
+
+    fn install_args(disk: Option<&str>, agent_id: Option<&str>) -> InstallArgs {
+        InstallArgs {
+            agent_id: agent_id.map(str::to_string),
+            disk: disk.map(str::to_string),
+            name: None,
+            args: None,
+            env: vec![],
+            description: None,
+            force: false,
+        }
+    }
+
+    #[test]
+    fn disk_id_matches_the_dialog_sanitizer() {
+        assert_eq!(disk_agent_id("C:\\tools\\My Agent.exe"), "my-agent");
+        assert_eq!(disk_agent_id("/usr/local/bin/codex_acp"), "codex-acp");
+        assert_eq!(disk_agent_id("agent"), "agent");
+        assert_eq!(disk_agent_id(".bashrc"), "disk-agent");
+    }
+
+    #[test]
+    fn disk_args_keep_quoted_chunks_together() {
+        assert_eq!(
+            parse_disk_args("--acp \"--flag a\" --verbose"),
+            vec!["--acp".to_string(), "--flag a".to_string(), "--verbose".to_string()]
+        );
+        assert!(parse_disk_args("  ").is_empty());
+    }
+
+    #[test]
+    fn disk_env_parses_repeated_entries_and_ignores_bad_chunks() {
+        let entries = vec![
+            "A=1, B=two=three".to_string(),
+            "bad".to_string(),
+            "C=3".to_string(),
+        ];
+        let env = parse_disk_env(&entries);
+        assert_eq!(env.len(), 3);
+        assert_eq!(env.get("A").map(String::as_str), Some("1"));
+        assert_eq!(env.get("B").map(String::as_str), Some("two=three"));
+        assert_eq!(env.get("C").map(String::as_str), Some("3"));
+    }
+
+    #[test]
+    fn disk_config_uses_the_dialog_defaults() {
+        let mut args = install_args(Some("C:\\tools\\My Agent.exe"), None);
+        args.args = Some("--acp \"--flag a\"".to_string());
+        args.env = vec!["TOKEN=abc".to_string()];
+        let config = build_disk_config(&args, args.disk.as_deref().unwrap(), &[]).unwrap();
+        assert_eq!(config.id, "my-agent");
+        assert_eq!(config.name, "My Agent.exe");
+        assert_eq!(config.command, "C:\\tools\\My Agent.exe");
+        assert_eq!(config.args_vec(), vec!["--acp".to_string(), "--flag a".to_string()]);
+        assert_eq!(config.env.as_ref().unwrap().get("TOKEN").map(String::as_str), Some("abc"));
+        assert_eq!(config.description.as_deref(), Some("Agent added from disk"));
+        assert_eq!(config.source.as_deref(), Some("disk"));
+        assert_eq!(config.installed, Some(false));
+        assert!(config.version.is_none());
+    }
+
+    #[test]
+    fn derived_disk_id_gets_a_unique_suffix() {
+        let installed = vec![
+            AgentConfig { id: "my-agent".into(), ..Default::default() },
+            AgentConfig { id: "my-agent-2".into(), ..Default::default() },
+        ];
+        let args = install_args(Some("/bin/My Agent.exe"), None);
+        let config = build_disk_config(&args, args.disk.as_deref().unwrap(), &installed).unwrap();
+        assert_eq!(config.id, "my-agent-3");
+    }
+
+    #[test]
+    fn explicit_disk_id_requires_force_when_taken() {
+        let installed = vec![AgentConfig { id: "local".into(), ..Default::default() }];
+        let mut args = install_args(Some("/bin/agent"), Some("local"));
+        let error = build_disk_config(&args, args.disk.as_deref().unwrap(), &installed).unwrap_err();
+        assert!(error.contains("already installed"), "{error}");
+        args.force = true;
+        assert_eq!(
+            build_disk_config(&args, args.disk.as_deref().unwrap(), &installed)
+                .unwrap()
+                .id,
+            "local"
+        );
     }
 }
