@@ -51,6 +51,7 @@ clover run "summarise this repo"      # run one task with an installed agent, th
 clover run --agent codex "…"          # pick a specific agent
 clover registry                       # list installable agents (id / name / version / type)
 clover install codex-acp              # install one (`i` is an alias for `install`)
+clover install --disk "/opt/my-agent" # add an existing executable from disk
 clover uninstall codex-acp            # uninstall one
 clover agents                         # list installed agents
 ```
@@ -66,7 +67,12 @@ Running `clover` with no arguments is the same as `clover serve`, and so is givi
 | `--json` | `clover run` | Print raw session events as NDJSON |
 | `--approve` | `clover run` | Approve permission requests automatically (default: deny) |
 | `--json` | `clover registry` | Print the registry catalog as a JSON array |
-| `--force` | `clover install` | Reinstall an already installed agent |
+| `-d, --disk <path>` | `clover install` | Add an existing executable from disk (no registry lookup) |
+| `--name <name>` | `clover install --disk` | Display name (default: file name) |
+| `--args "<args>"` | `clover install --disk` | Quoted argument string, shell-style |
+| `--env KEY=VALUE` | `clover install --disk` | Environment variable (repeatable) |
+| `--description <text>` | `clover install --disk` | Description (default: `Agent added from disk`) |
+| `--force` | `clover install` | Reinstall / replace an already installed agent |
 | `--long` | `clover agents` | Show name, version, source and command |
 | `--json` | `clover agents` | Print installed agents as a JSON array |
 | `-p, --port N` | `clover` / `clover serve` | Set the server port (default 4200, or `PORT`) |

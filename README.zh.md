@@ -51,6 +51,7 @@ clover run "summarise this repo"      # 用已安装的 agent 跑一次任务后
 clover run --agent codex "…"          # 指定 agent
 clover registry                       # 列出可安装 agent（id / name / version / type）
 clover install codex-acp              # 安装（`i` 是 `install` 的别名）
+clover install --disk "/opt/my-agent" # 从磁盘添加已有的可执行文件
 clover uninstall codex-acp            # 卸载
 clover agents                         # 列出已安装的 agent
 ```
@@ -66,7 +67,12 @@ clover agents                         # 列出已安装的 agent
 | `--json` | `clover run` | 以 NDJSON 输出原始会话事件 |
 | `--approve` | `clover run` | 自动同意权限请求（默认拒绝） |
 | `--json` | `clover registry` | 以 JSON 数组输出注册中心清单 |
-| `--force` | `clover install` | 已安装时仍重装 |
+| `-d, --disk <path>` | `clover install` | 从磁盘添加已有的可执行文件（不查询注册中心） |
+| `--name <name>` | `clover install --disk` | 显示名（默认取文件名） |
+| `--args "<args>"` | `clover install --disk` | 引号风格的参数串，按空白切分 |
+| `--env KEY=VALUE` | `clover install --disk` | 环境变量（可重复） |
+| `--description <text>` | `clover install --disk` | 描述（默认 `Agent added from disk`） |
+| `--force` | `clover install` | 已安装时仍重装 / 覆盖 |
 | `--long` | `clover agents` | 额外显示 name / version / source / command |
 | `--json` | `clover agents` | 以 JSON 数组输出已安装 agent |
 | `-p, --port N` | `clover` / `clover serve` | 设置服务端口（默认 4200，或读 `PORT`） |
