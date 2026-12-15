@@ -1,5 +1,6 @@
-import { Injectable, signal, inject } from '@angular/core';
+import { Injectable, signal, inject, effect } from '@angular/core';
 import { LocalServerService } from '../../shared/local-server/local-server.service';
+import { LayoutService } from '../layout.service';
 import { ThemeService } from '../../theme.service';
 import { ThemeLibraryService } from '../../theme-library.service';
 import { BUILTIN_THEME_PRESETS } from '../../builtin-theme-presets';
@@ -56,6 +57,8 @@ export class SettingsService {
   private themeLibrary = inject(ThemeLibraryService);
   private notificationService = inject(NotificationService);
   private translationService = inject(TranslationService);
+  /** Shared UI state: owns the persisted model pick and notification delay. */
+  private layoutService = inject(LayoutService);
 
   readonly categories: SettingsCategory[] = [
     { id: 'general', label: 'settings.categories.general', icon: '#icon-settings' },
@@ -75,9 +78,11 @@ export class SettingsService {
   uiFontSize = signal<number>(DEFAULT_UI_FONT_SIZE);
   uiLineHeight = signal<number>(DEFAULT_UI_LINE_HEIGHT);
 
-  notificationDuration = signal<number>(5);
+  /** Notification auto-close delay in seconds; persisted in the shared UI state. */
+  readonly notificationDuration = this.layoutService.notificationDuration;
 
-  selectedModel = signal<string>('deepseek-v4-flash');
+  /** Model picked in Settings; persisted in the shared UI state. */
+  readonly selectedModel = this.layoutService.selectedModel;
   readonly languageOptions = LOCALE_OPTIONS;
   readonly selectedLocale = this.translationService.locale;
 
@@ -114,20 +119,11 @@ export class SettingsService {
       }
     }
 
-    if (typeof localStorage !== 'undefined') {
-      const model = localStorage.getItem('clover_selected_model');
-      if (model) {
-        this.selectedModel.set(model);
-      }
-      const dur = localStorage.getItem('clover_notification_duration');
-      if (dur) {
-        const num = Number(dur);
-        if (!isNaN(num) && num >= 0) {
-          this.notificationDuration.set(num);
-          this.notificationService.autoCloseDuration = num * 1000;
-        }
-      }
-    }
+    // 通知自动关闭时长来自共享 UI 状态（首帧渲染后水合），
+    // 这里跟随它推给通知服务，避免在服务里存第二份。
+    effect(() => {
+      this.notificationService.autoCloseDuration = this.layoutService.notificationDuration() * 1000;
+    });
   }
 
   setActiveCategory(id: string) {
@@ -215,18 +211,12 @@ export class SettingsService {
   }
 
   setNotificationDuration(seconds: number) {
-    this.notificationDuration.set(seconds);
-    this.notificationService.autoCloseDuration = seconds * 1000;
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('clover_notification_duration', String(seconds));
-    }
+    // 落盘由 LayoutService 的统一 effect 完成，autoCloseDuration 由上面的 effect 跟随。
+    this.layoutService.setNotificationDuration(seconds);
   }
 
   setSelectedModel(model: string) {
-    this.selectedModel.set(model);
-    if (typeof localStorage !== 'undefined') {
-      localStorage.setItem('clover_selected_model', model);
-    }
+    this.layoutService.setSelectedModel(model);
   }
 
   setLocale(locale: string): Promise<void> {

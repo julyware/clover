@@ -35,22 +35,6 @@ const PROJECT_COLORS = [
   '#e91e63', '#3f51b5', '#009688', '#795548',
 ];
 
-const COLLAPSED_PROJECTS_KEY = 'clover_collapsed_projects';
-
-/** Read the persisted collapsed-project names, returning an empty set on SSR or corrupt data. */
-function readCollapsedProjects(): Set<string> {
-  if (typeof localStorage === 'undefined') return new Set();
-  try {
-    const raw = localStorage.getItem(COLLAPSED_PROJECTS_KEY);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return new Set();
-    return new Set(parsed.filter((n): n is string => typeof n === 'string'));
-  } catch {
-    return new Set();
-  }
-}
-
 @Component({
   selector: "div[ast-agent]",
   templateUrl: "./agent.html",
@@ -94,8 +78,6 @@ export class AgentComponent {
 
   searchQuery = signal('');
   selectedProject = computed(() => this.acpService.getSelectedProjectInfo(this.acpService.selectedProjectPath()));
-  /** Projects whose session list is collapsed (keyed by project name). */
-  collapsedProjects = signal<Set<string>>(readCollapsedProjects());
 
   // ============================================================================
   // Remote server connector
@@ -367,18 +349,6 @@ export class AgentComponent {
   }
 
   constructor() {
-    // Persist collapsed project state to localStorage whenever it changes (browser only).
-    if (isPlatformBrowser(this.platformId)) {
-      effect(() => {
-        const names = Array.from(this.collapsedProjects());
-        try {
-          localStorage.setItem(COLLAPSED_PROJECTS_KEY, JSON.stringify(names));
-        } catch {
-          // ignore quota/serialization failures
-        }
-      });
-    }
-
     effect(() => {
       const sessionId = this.restoringSidebarSessionId();
       if (!sessionId || this.activeSessionId() !== sessionId) return;
@@ -454,13 +424,8 @@ export class AgentComponent {
 
       if (cur.type === 'project') {
         if (p.selectedSessionId && this.layoutService.dockMode() === 'agent-first') {
-          this.layoutService.projectsSectionCollapsed.set(false);
-          this.collapsedProjects.update(collapsed => {
-            if (!collapsed.has(cur.path)) return collapsed;
-            const next = new Set(collapsed);
-            next.delete(cur.path);
-            return next;
-          });
+          this.layoutService.setProjectsSectionCollapsed(false);
+          this.layoutService.expandProject(cur.path);
         }
         await this.loadSessionsForProject(cur.path);
         if (p.selectedSessionId) {
@@ -469,7 +434,7 @@ export class AgentComponent {
         }
       } else if (cur.type === 'task') {
         if (this.layoutService.dockMode() === 'agent-first') {
-          this.layoutService.tasksSectionCollapsed.set(false);
+          this.layoutService.setTasksSectionCollapsed(false);
         }
         if (cur.sessions?.length > 0) {
           // task: 页面刷新时加载 session 消息
@@ -580,28 +545,15 @@ export class AgentComponent {
   }
 
   toggleProjectCollapse(path: string): void {
-    this.collapsedProjects.update(set => {
-      const next = new Set(set);
-      if (next.has(path)) {
-        next.delete(path);
-      } else {
-        next.add(path);
-      }
-      return next;
-    });
+    this.layoutService.toggleProjectCollapsed(path);
   }
 
   expandProject(path: string): void {
-    this.collapsedProjects.update(set => {
-      if (!set.has(path)) return set;
-      const next = new Set(set);
-      next.delete(path);
-      return next;
-    });
+    this.layoutService.expandProject(path);
   }
 
   isProjectCollapsed(path: string): boolean {
-    return this.collapsedProjects().has(path);
+    return this.layoutService.isProjectCollapsed(path);
   }
 
   private async loadSessionsForProject(cwd: string): Promise<void> {
