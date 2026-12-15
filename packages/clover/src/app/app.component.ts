@@ -433,8 +433,10 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
       // 从 localStorage 恢复文件图标
       this.loadSavedFileIcons();
-      // 从 dock 布局快照恢复面板状态与各 dockItem 参数集（无快照时保持默认值）
-      this.restoreDockLayouts();
+      // 从 dock 布局快照恢复各 dockItem 参数集（无快照时保持默认值）。
+      // 放到首帧渲染之后：LayoutService 也在 afterNextRender 里读 clover_ui_state，
+      // 这里必须晚于它，否则刚刚恢复的模式会被随后的状态水合覆盖回默认值。
+      afterNextRender(() => this.restoreDockLayouts(), { injector: this.injector });
     }
 
     // 判断是否存在原生窗口装饰（原生标题栏），决定是否显示自定义标题栏
@@ -850,7 +852,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     const skill = BUILT_IN_SKILLS.find(s => s.name === THEME_SKILL_NAME);
     if (skill) {
       if (!this.agentPanelOpen()) {
-        this.agentPanelOpen.set(true);
+        this.layoutService.setAgentPanelOpen(true);
         this.onAgentLayoutChanged();
       }
       const seed = randomThemePromptSeed(this.lastThemeSeedLabel);
@@ -879,7 +881,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
    */
   toggleAstContentPanel() {
     const next = !this.layoutService.astContentPanelOpen();
-    this.layoutService.astContentPanelOpen.set(next);
+    this.layoutService.setAstContentPanelOpen(next);
     // 必须重算 agent 面板宽度：ResizeObserver 只监听 host 宽度，开关中间面板不会触发它。
     // 内容面板关闭时 agent 面板占满整宽，若不重算，重新展开的中间面板会被顶出可视区（看起来"没展开"）
     this.refreshAgentPanelWidth();
@@ -892,10 +894,10 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
    */
   toggleAgentPanel() {
     const next = !this.layoutService.agentPanelOpen();
-    this.layoutService.agentPanelOpen.set(next);
+    this.layoutService.setAgentPanelOpen(next);
     // Content-first 下 overview 的入口在 Agent 面板右上角，Agent 收起则 overview 必须不可达
     if (!next) {
-      this.layoutService.overviewOpen.set(false);
+      this.layoutService.setOverviewOpen(false);
     }
     // 同 toggleAstContentPanel：host 宽度不变，ResizeObserver 不会因开关面板而触发
     this.refreshAgentPanelWidth();
@@ -926,12 +928,12 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   /** Agent 面板右上角 overview 图标：翻转 overview 面板 */
   onOverviewToggle(): void {
-    this.layoutService.overviewOpen.update(v => !v);
+    this.layoutService.toggleOverview();
     this.saveDockLayouts();
   }
 
   closeOverview(): void {
-    this.layoutService.overviewOpen.set(false);
+    this.layoutService.setOverviewOpen(false);
     this.saveDockLayouts();
   }
 
@@ -1023,19 +1025,19 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   private applyDockMode(id: DockMode): void {
     const p = this.dockItems.find(i => i.id === id)?.params;
     if (!p) return;
-    this.layoutService.dockMode.set(id);
+    this.layoutService.setDockMode(id);
     if (id === 'agent-first') {
       // agent-first 下 Agent 面板常驻（可收放的只有内容面板），必须丢弃从 content-first
       // 带过来的 agentPanelOpen=false，否则切过去时 Agent 面板整体不显示（宽度算出来也是 0）
-      this.layoutService.agentPanelOpen.set(true);
-      this.layoutService.astContentPanelOpen.set(p.expanded);
+      this.layoutService.setAgentPanelOpen(true);
+      this.layoutService.setAstContentPanelOpen(p.expanded);
     } else {
-      this.layoutService.agentPanelOpen.set(p.expanded);
+      this.layoutService.setAgentPanelOpen(p.expanded);
       // content-first 下内容面板常开：它的收放入口在 Agent 面板里，而那里只剩 overview 图标，
       // 若沿用 agent-first 的收起态会导致内容面板及其 toggle 一起消失、无法再打开
-      this.layoutService.astContentPanelOpen.set(true);
+      this.layoutService.setAstContentPanelOpen(true);
       if (!p.expanded) {
-        this.layoutService.overviewOpen.set(false);
+        this.layoutService.setOverviewOpen(false);
       }
     }
     this.previousLeftPct = p.previousLeftPct;
@@ -1404,11 +1406,15 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     item.params.previousLeftPct = this.previousLeftPct;
   }
 
-  /** 将 dock 模式、各自参数集与当前激活模式持久化到单一快照 key */
+  /**
+   * 将各 dock 模式的几何与展开态持久化到单一快照 key。
+   *
+   * 当前激活的模式不在这里保存：它属于 UI 状态（clover_ui_state 的 view.dockMode），
+   * 换 key 只留一处真源，避免两份数据在恢复时互相打架。
+   */
   private saveDockLayouts(): void {
     if (typeof localStorage === 'undefined') return;
     localStorage.setItem(this.ACP_DOCK_LAYOUTS_KEY, JSON.stringify({
-      activeMode: this.layoutService.dockMode(),
       // 只存纯数据：agentPanelWidthPx 是派生值（signal），换窗口尺寸必定重算，不入快照
       modes: this.dockItems.map(({ id, params }) => ({
         id,
@@ -1417,15 +1423,18 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     }));
   }
 
-  /** 从快照恢复每个 dock 模式的参数集，并用 activeMode 对应项还原全局面板状态 */
+  /**
+   * 从快照恢复每个 dock 模式的参数集，并用当前激活模式对应项还原全局面板状态。
+   *
+   * 激活模式以 UI 状态（clover_ui_state 的 view.dockMode）为唯一真源，快照只负责几何与展开态。
+   */
   private restoreDockLayouts(): void {
     if (typeof localStorage === 'undefined') return;
     const raw = localStorage.getItem(this.ACP_DOCK_LAYOUTS_KEY);
     if (!raw) return;
     try {
       const data = JSON.parse(raw);
-      const isLegacy = Array.isArray(data?.items);
-      const list: any[] = isLegacy ? data.items : (data?.modes ?? []);
+      const list: any[] = data?.modes ?? [];
 
       for (const item of this.dockItems) {
         const stored = list.find((s: any) => s?.id === item.id);
@@ -1439,37 +1448,13 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         }
         if (typeof p.expanded === 'boolean') {
           item.params.expanded = p.expanded;
-        } else if (isLegacy) {
-          // 旧结构没有 expanded，按各自的语义降级推导
-          item.params.expanded = item.id === 'agent-first'
-            ? !!p.astContentPanelOpen
-            : !!p.agentPanelOpen;
         }
       }
 
-      const activeId = isLegacy ? this.migrateLegacyActiveId(data?.activeId) : data?.activeMode;
-      const active = this.dockItems.find(i => i.id === activeId) ?? this.dockItems[0];
+      const active = this.dockItems.find(i => i.id === this.layoutService.dockMode()) ?? this.dockItems[0];
       this.applyDockMode(active.id);
-      if (isLegacy) {
-        // 迁移成功后立即覆盖为新格式，避免重复降级
-        this.saveDockLayouts();
-      }
     } catch {
       // 快照损坏则忽略，保持默认布局与初始参数集
-    }
-  }
-
-  /** 旧版 activeId（dock-left/dock-right/agent-max/content-max）映射到新的两种模式 */
-  private migrateLegacyActiveId(value: unknown): DockItemId | null {
-    switch (value) {
-      case 'dock-left':
-      case 'agent-max':
-        return 'agent-first';
-      case 'dock-right':
-      case 'content-max':
-        return 'content-first';
-      default:
-        return null;
     }
   }
 

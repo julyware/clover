@@ -25,10 +25,9 @@ import {
 } from './acp.model';
 import type { AgentConfig, AgentStatusInfo } from './acp-agent.types';
 import { LocalServerService } from '../local-server/local-server.service';
+import { LayoutService } from '../../main/layout.service';
 import { ACP_READ_ONLY } from './acp-readonly.token';
 import { recordRecentOpenedSession } from './recent-sessions.util';
-
-const AGENT_STORAGE_KEY = 'clover_selected_agent';
 
 /**
  * Fallback wait for the server's "history replay complete" marker
@@ -40,16 +39,12 @@ const AGENT_STORAGE_KEY = 'clover_selected_agent';
 const REPLAY_COMPLETE_TIMEOUT_MS = 10_000;
 
 /**
- * Picks the initial agent from the installed-agent list: the one stored in
- * localStorage when it still exists, otherwise the first installed agent.
+ * Picks the initial agent from the installed-agent list: the one remembered in
+ * the persisted UI state when it is still installed, otherwise the first one.
  */
-function pickInitialAgent(list: AgentConfig[]): AgentConfig | null {
-  if (typeof localStorage !== 'undefined') {
-    const id = localStorage.getItem(AGENT_STORAGE_KEY);
-    const saved = list.find(a => a.id === id);
-    if (saved) return saved;
-  }
-  return list[0] ?? null;
+function pickInitialAgent(list: AgentConfig[], savedId: string | null): AgentConfig | null {
+  const saved = savedId ? list.find(a => a.id === savedId) : undefined;
+  return saved ?? list[0] ?? null;
 }
 
 /**
@@ -149,6 +144,8 @@ export interface AcpSessionState {
 export class AcpService {
   private sseService = inject(AcpSseService);
   private localServerService = inject(LocalServerService);
+  /** Holds the persisted agent preference (see CloverUiState). */
+  private layoutService = inject(LayoutService);
 
   /**
    * Read-only viewer instance (see `ACP_READ_ONLY`): used by the collaboration
@@ -381,10 +378,11 @@ export class AcpService {
     this.sseService.watchSessionActivity((event) => this.handleSessionActivityEvent(event));
     effect(() => {
       const agent = this.selectedAgent();
-      if (typeof localStorage !== 'undefined' && !this.readOnly) {
-        // 只读查看实例不得改写用户的 agent 偏好
-        if (agent) localStorage.setItem(AGENT_STORAGE_KEY, agent.id);
-        else localStorage.removeItem(AGENT_STORAGE_KEY);
+      // 只读查看实例不得改写用户的 agent 偏好。
+      // 只在真正选中某个 agent 时落盘：启动阶段 selectedAgent 还是 null，而 agent
+      // 列表是异步加载的，此时写 null 会在「读取上一次选择」之前把偏好抹掉。
+      if (!this.readOnly && agent) {
+        this.layoutService.setSelectedAgentId(agent.id);
       }
       // 启动（effect 首次运行）与切换 agent 时，从服务端读取该 agentId
       // 持久化的 configOptions，恢复 mode/model 选择器。
@@ -483,7 +481,7 @@ export class AcpService {
     // installed on the new server. The selection itself is kept otherwise,
     // so the stored preference (localStorage) survives the switch.
     if (previousAgentId && !this.installedAgents().some(a => a.id === previousAgentId)) {
-      this.selectedAgent.set(pickInitialAgent(this.installedAgents()));
+      this.selectedAgent.set(pickInitialAgent(this.installedAgents(), this.layoutService.selectedAgentId()));
     }
 
     await Promise.all([
@@ -502,7 +500,7 @@ export class AcpService {
       // 更新的快照），整体 set 会把新状态冲回旧值。
       this.mergeAgentStatuses(agents as AgentStatusInfo[], false);
       if (!this.selectedAgent()) {
-        this.selectedAgent.set(pickInitialAgent(this.installedAgents()));
+        this.selectedAgent.set(pickInitialAgent(this.installedAgents(), this.layoutService.selectedAgentId()));
       }
     } catch {
       // Backend unreachable: keep whatever we already have (possibly empty).
@@ -547,7 +545,7 @@ export class AcpService {
     if (!this.installedAgents().some(a => a.id === agentId)) return;
     this.installedAgents.update(list => list.filter(a => a.id !== agentId));
     if (this.selectedAgent()?.id === agentId) {
-      this.selectedAgent.set(pickInitialAgent(this.installedAgents()));
+      this.selectedAgent.set(pickInitialAgent(this.installedAgents(), this.layoutService.selectedAgentId()));
     }
   }
 

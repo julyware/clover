@@ -515,7 +515,7 @@ showButtonPlaceholder = computed(() => {
       this.openFolderInContent('readwrite');
       return;
     }
-    this.layoutService.contentSidebarView.set('search');
+    this.layoutService.setContentSidebarView('search');
     this.sideOpen.set(true);
     this.sidePanelOpenedByHover = false;
     this.searchFocusToken.update(value => value + 1);
@@ -533,7 +533,7 @@ showButtonPlaceholder = computed(() => {
   }
 
   private showExplorerView(): void {
-    this.layoutService.contentSidebarView.set('explorer');
+    this.layoutService.setContentSidebarView('explorer');
   }
 
   /** Open a search hit and reveal its line in the editor. */
