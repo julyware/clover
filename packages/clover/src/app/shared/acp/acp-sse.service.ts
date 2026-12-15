@@ -3,6 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { LocalServerService } from '../local-server/local-server.service';
 import { uuid } from '../uuid.util';
 import { openSseRequest, readSseFrames } from './sse-transport';
+import { writeCachedSelection } from './selected-project-cache.util';
 import type { AgentConfig, AgentStatusInfo } from './acp-agent.types';
 import type { UsageInfo } from './acp.model';
 
@@ -1107,7 +1108,13 @@ export class AcpSseService {
       });
       if (!response.ok) return { selectedProject: null, selectedSessionId: null };
       const result = await response.json();
-      return { selectedProject: result.selectedProject || null, selectedSessionId: result.selectedSessionId || null };
+      const selection = {
+        selectedProject: result.selectedProject || null,
+        selectedSessionId: result.selectedSessionId || null,
+      };
+      // 服务端是权威：每次读到就把本地镜像校正一次（别的窗口可能改过文件）。
+      writeCachedSelection(this.localServerService.serverUrl, selection);
+      return selection;
     } catch {
       return { selectedProject: null, selectedSessionId: null };
     }
@@ -1118,5 +1125,10 @@ export class AcpSseService {
    */
   async saveSelectedProject(selectedProject: string | null, selectedSessionId?: string | null): Promise<void> {
     await this.postNoAuth('/api/projects/selected', { selectedProject, selectedSessionId });
+    // 写成功后镜像服务端刚写入的那份文件（端点整体覆盖，缺省即 null）。
+    writeCachedSelection(this.localServerService.serverUrl, {
+      selectedProject: selectedProject ?? null,
+      selectedSessionId: selectedSessionId ?? null,
+    });
   }
 }

@@ -124,9 +124,9 @@ export class AgentComponent {
     // Drop the previous server's in-flight load marker: the new server starts clean.
     this.acpService.loadingSessionId.set(null);
     this.panelError.set(null);
-    this.acpService.selectedProjectPath.set(null);
-    this.acpService.isNewSession.set(true);
-    // The new server's selection is unknown until hydrateSelection() returns.
+    // 新服务器有自己的选中项：先用它本地镜像的那一份渲染首帧，
+    // 免得又从「新会话」翻一次（hydrateSelection 随后用响应覆盖）。
+    this.acpService.restoreCachedSelection();
     this.acpService.beginBoot();
     this.selectionPending.set(true);
 
@@ -382,14 +382,23 @@ export class AgentComponent {
       void this.loadSessionsForProject(project.path);
     });
 
-    // 初始状态：默认激活 New Task，右侧显示 ACP panel（仅浏览器端渲染，避免 SSR 报错）
-    this.acpService.isNewSession.set(true);
+    // 初始的 isNewSession / selectedProjectPath 已由 AcpService 从本地镜像还原
+    // （见 selected-project-cache.util），这里不再强制切回 New Task。
     if (typeof window !== 'undefined') {
       this.acpService.listAll().then(() => {
         this.hydrateSelection();
       }).catch(err => {
         console.error('[Agent] Failed to list projects and tasks:', err);
         this.panelError.set(err?.message || 'Failed to list projects and tasks');
+        // 列表拉不到时也必须收尾：首屏揭幕在等 selectionResolved，面板在等
+        // finishBoot（isLoading 依赖它），漏掉就会永远停在「加载中」，
+        // 连上面这条错误都看不到。收尾动作与 hydrateSelection 的 finally 保持一致。
+        this.acpService.selectionResolved.set(true);
+        this.acpService.isRestoringPreviousSession.set(false);
+        this.selectionPending.set(false);
+        this.acpService.finishBoot();
+        // 什么都没还原出来：回到新会话形态，别让镜像预测的「有会话」挂住面板。
+        this.acpService.isNewSession.set(true);
       });
     }
   }
@@ -410,7 +419,12 @@ export class AgentComponent {
       // 会让欢迎页顶上来。提前放行首屏揭幕（AppComponent 的 .clover-booting），
       // 恢复会话再慢也不会白屏等待。
       this.acpService.selectionResolved.set(true);
-      if (p.selectedProject) this.acpService.selectedProjectPath.set(p.selectedProject);
+      // 服务端是权威：项目无条件覆盖镜像里的值（清空时也要真的清掉）。
+      this.acpService.selectedProjectPath.set(p.selectedProject ?? null);
+      // 有会话时立刻落定「非新会话」；没有会话时先保留镜像的预测，
+      // 由 finally 在确认没还原出任何会话之后再翻回新会话 ——
+      // 任务会话的 id 不在文件里，这里直接判 null 会先翻一次再翻回来。
+      if (p.selectedSessionId) this.acpService.isNewSession.set(false);
 
       if (!p.selectedSessionId) {
         this.acpService.isRestoringPreviousSession.set(false);
@@ -451,6 +465,11 @@ export class AgentComponent {
       // .clover-booting 在等这个信号）。放在 finally 是为了让请求失败的路径也能揭幕，
       // 不至于靠 800ms 兜底。
       this.acpService.selectionResolved.set(true);
+      // 走完还原流程仍然没有会话：镜像预测的「有会话」作废，回到新会话形态。
+      // （成功还原时会话 id 已经在 sessionState 里，这里不会改动。）
+      if (!this.acpService.sessionState().sessionId) {
+        this.acpService.isNewSession.set(true);
+      }
       // Whatever happened above, the selection is no longer unknown: let the
       // sidebar highlight resolve (even if it resolves to New Task). A session
       // load that is still in flight keeps `isLoading` true on its own.

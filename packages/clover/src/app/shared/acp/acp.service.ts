@@ -28,6 +28,7 @@ import { LocalServerService } from '../local-server/local-server.service';
 import { LayoutService } from '../../main/layout.service';
 import { ACP_READ_ONLY } from './acp-readonly.token';
 import { recordRecentOpenedSession } from './recent-sessions.util';
+import { readCachedSelection, writeCachedRestoredSession } from './selected-project-cache.util';
 
 /**
  * Fallback wait for the server's "history replay complete" marker
@@ -369,6 +370,30 @@ export class AcpService {
   readonly hasActiveQuestions = computed(() => this.activeQuestionsMessages().length > 0);
 
   constructor() {
+    // 首帧直接按上次的选中项渲染（见 selected-project-cache.util）：
+    // 否则面板先按「新会话」画出来，等 /api/projects/selected 返回后再翻一次。
+    this.restoreCachedSelection();
+
+    // 记录「下次启动会打开哪个会话」：任务会话只存在于任务记录里，
+    // 单看 selected-project.json 推不出来，只能在真正打开过之后记下来。
+    //
+    // 只在状态明确时写：启动过程中 isNewSession 与 sessionId 会短暂错位
+    //（预测「有会话」但还没 load 完），那一段既不算「已打开」也不算「已关闭」，
+    // 落到镜像里就会把下一次启动的预测抹掉。
+    effect(() => {
+      const sessionId = this.sessionState().sessionId;
+      const isNewSession = this.isNewSession();
+      const booting = this.bootPending() || this.isRestoringPreviousSession();
+      if (this.readOnly || booting) return;
+      const key = this.selectionCacheKey();
+      if (!key) return;
+      if (!isNewSession && sessionId) {
+        writeCachedRestoredSession(key, sessionId);
+      } else if (isNewSession && !sessionId) {
+        writeCachedRestoredSession(key, null);
+      }
+    });
+
     void this.loadInstalledAgents();
     // Agent 状态推送：页面打开即收到后端全量快照与后续每次状态迁移，
     // 状态不再依赖 loadInstalledAgents 与后端 warmupAll 的赛跑结果
@@ -1452,6 +1477,35 @@ export class AcpService {
     } catch (error) {
       console.error('[ACP] Failed to delete session from project:', error);
     }
+  }
+
+  /**
+   * Seeds the selection signals from the local mirror of
+   * `selected-project.json`, so the composer and the panel paint their final
+   * shape on the very first frame instead of flipping once the endpoint
+   * answers. Also used after switching servers, which has its own selection.
+   *
+   * The server stays authoritative: {@link hydrateSelection} overwrites these
+   * values as soon as the answer arrives.
+   */
+  restoreCachedSelection(): void {
+    if (this.readOnly) return;
+    const key = this.selectionCacheKey();
+    if (!key) return;
+    const cached = readCachedSelection(key);
+    this.selectedProjectPath.set(cached?.selectedProject ?? null);
+    this.isNewSession.set(!cached?.restoredSessionId);
+  }
+
+  /**
+   * Mirror key of the current server: the configured address, empty for the
+   * built-in local server. Deliberately not {@link LocalServerService.getBaseUrl} —
+   * the desktop shell reports that origin asynchronously, so it is not stable
+   * enough to key a store that is read before the first frame.
+   */
+  private selectionCacheKey(): string | null {
+    if (typeof window === 'undefined') return null;
+    return this.localServerService.serverUrl;
   }
 
   async getSelectedProject(): Promise<{ selectedProject: string | null; selectedSessionId: string | null }> {
