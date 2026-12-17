@@ -56,7 +56,7 @@ clover uninstall codex-acp            # 卸载
 clover agents                         # 列出已安装的 agent
 ```
 
-不带参数直接运行 `clover` 等同于 `clover serve`，把 serve 的选项直接写在顶层也等价：`clover --readonly -p 4321` 启动的是同一个服务。run 的选项只在 `clover run` 下有效。服务启动后在浏览器打开 `http://127.0.0.1:4200`。Agent 可以在 Web 界面或命令行中安装和管理；`clover run` 只使用已安装的 agent。
+不带参数直接运行 `clover` 等同于 `clover serve`，把 serve 的选项直接写在顶层也等价：`clover --readonly -p 4321` 启动的是同一个服务。run 的选项只在 `clover run` 下有效。服务启动后在浏览器打开 `http://127.0.0.1:23817`。Agent 可以在 Web 界面或命令行中安装和管理；`clover run` 只使用已安装的 agent。
 
 ### 命令行选项
 
@@ -75,7 +75,7 @@ clover agents                         # 列出已安装的 agent
 | `--force` | `clover install` | 已安装时仍重装 / 覆盖 |
 | `--long` | `clover agents` | 额外显示 name / version / source / command |
 | `--json` | `clover agents` | 以 JSON 数组输出已安装 agent |
-| `-p, --port N` | `clover` / `clover serve` | 设置服务端口（默认 4200，或读 `PORT`） |
+| `-p, --port N` | `clover` / `clover serve` | 设置服务端口（默认 23817，或读 `PORT`） |
 | `--readonly` | `clover` / `clover serve` | 只读模式（不写文件） |
 | `--static-dir <dir>` | `clover` / `clover serve` | 从指定目录提供构建好的前端资源 |
 

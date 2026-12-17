@@ -4,8 +4,6 @@
   "version": "../package.json",
   "identifier": "Clover",
   "build": {
-    "beforeDevCommand": "pnpm --filter @julyware/clover-ui run start",
-    "devUrl": "http://localhost:4200",
     "beforeBuildCommand": "pnpm --filter @julyware/clover-ui run build:web",
     "frontendDist": "../../clover/dist/clover/browser"
   },

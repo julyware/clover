@@ -40,7 +40,7 @@ use crate::logging::{self, ConsoleTarget};
     disable_help_subcommand = true
 )]
 struct Cli {
-    /// Set the server port (default 4200)
+    /// Set the server port (default 23817)
     #[arg(short = 'p', long, value_name = "N", global = true)]
     port: Option<u16>,
 

@@ -79,13 +79,13 @@ impl Default for Config {
     }
 }
 
-/// `PORT` env override, else 4200 (same default as the TypeScript server).
+/// `PORT` env override, else 23817.
 pub fn default_port() -> u16 {
     std::env::var("PORT")
         .ok()
         .and_then(|v| v.parse::<u16>().ok())
         .filter(|p| *p > 0)
-        .unwrap_or(4200)
+        .unwrap_or(23817)
 }
 
 /// A running server.
