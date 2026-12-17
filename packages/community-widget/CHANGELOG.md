@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.2
+
+### Patch Changes
+
+- 7cd6151: Refine the clover UI session-loading
+- Updated dependencies [7cd6151]
+  - @julyware/common@3.6.2
+
 ## 3.6.1
 
 ### Patch Changes

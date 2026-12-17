@@ -1,6 +1,6 @@
 {
   "name": "@julyware/common",
-  "version": "3.6.1",
+  "version": "3.6.2",
   "description": "A minimal, pure TypeScript library ready to be published as an npm package.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",

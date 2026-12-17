@@ -1,5 +1,11 @@
 # @julyware/clover-cli
 
+## 3.6.2
+
+### Patch Changes
+
+- 7cd6151: Refine the clover UI session-loading
+
 ## 3.6.1
 
 ### Patch Changes

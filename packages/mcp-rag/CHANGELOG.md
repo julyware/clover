@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.2
+
+### Patch Changes
+
+- 7cd6151: Refine the clover UI session-loading
+
 ## 1.6.1
 
 ### Patch Changes
