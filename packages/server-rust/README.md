@@ -37,7 +37,7 @@ clover agents                         # list installed agents
 
 Serve options are accepted both with and without the `serve` subcommand, since bare `clover` is `clover serve`. Run options are only valid after `run`; `clover --root …` is a usage error.
 
-After `clover serve`, open `http://127.0.0.1:4200` in your browser (or the port you chose). The web UI is embedded in the binary, so no separate frontend install and no Node.js runtime is needed.
+After `clover serve`, open `http://127.0.0.1:23817` in your browser (or the port you chose). The web UI is embedded in the binary, so no separate frontend install and no Node.js runtime is needed.
 
 Agents are installed and managed from the web UI or the CLI, and stored under `~/.clover/acp.json`. `clover run` uses the agents that are already installed; it does not install or modify them.
 
@@ -80,7 +80,7 @@ A `clover serve` process that is already running loaded its agent list at startu
 | `--force` | `clover install` | Reinstall / replace even when the id is already installed |
 | `--long` | `clover agents` | Show name, version, source and command in aligned columns |
 | `--json` | `clover agents` | Print installed agents as a JSON array |
-| `-p, --port N` | `clover` / `clover serve` | Set the server port (default 4200, or `PORT`) |
+| `-p, --port N` | `clover` / `clover serve` | Set the server port (default 23817, or `PORT`) |
 | `--readonly` | `clover` / `clover serve` | Serve in read-only mode (no file writes) |
 | `--static-dir <dir>` | `clover` / `clover serve` | Serve built web assets from this directory (default: `./dist/clover/browser`, else the embedded UI) |
 
@@ -88,7 +88,7 @@ A `clover serve` process that is already running loaded its agent list at startu
 
 | Variable | Purpose |
 |---|---|
-| `PORT` | Listen port (default 4200) |
+| `PORT` | Listen port (default 23817) |
 | `CLOVER_READONLY` | When `true`, `clover serve` refuses to write files (does not affect `install` / `uninstall`) |
 | `CLOVER_STATE_DIR` | State directory (default `~/.clover`) |
 | `CLOVER_REGISTRY_URL` | Registry catalog URL override (default: the public ACP registry) |

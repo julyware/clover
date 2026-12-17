@@ -32,7 +32,7 @@ impl ServeArgs {
     }
 }
 
-/// Resolve the effective port: `--port` > `PORT` env > 4200.
+/// Resolve the effective port: `--port` > `PORT` env > 23817.
 fn resolve_port(explicit: Option<u16>) -> u16 {
     explicit.unwrap_or_else(server::default_port)
 }
