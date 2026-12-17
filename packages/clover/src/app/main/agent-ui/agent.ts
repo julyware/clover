@@ -297,23 +297,36 @@ export class AgentComponent {
    */
   private readonly activeItemKey = computed<string | null>(() => {
     const sessionId = this.activeSessionId();
-    if (this.selectionPending() &&
-        (!sessionId || sessionId !== this.restoringSidebarSessionId())) return null;
+    const pending = this.selectionPending();
+    // 首屏加载期间真实会话 id 还没绑定（session/load 尚未返回）：
+    // 用启动镜像预测的会话 id（任务会话也能覆盖到）先把对应的行点亮，
+    // 真实 id 到位后一致就无缝衔接；预测过期、与真实 id 冲突时则保持暗色。
+    const expectedSessionId = pending
+      ? (this.restoringSidebarSessionId() ?? this.acpService.restoredSessionId())
+      : null;
+    if (pending) {
+      if (!sessionId && !expectedSessionId) return null;
+      if (sessionId && expectedSessionId && sessionId !== expectedSessionId) return null;
+    }
+    const highlightSessionId = sessionId ?? expectedSessionId;
 
     const selected = this.selectedProject();
 
-    if (selected?.type === 'task' && sessionId &&
-        selected.sessions?.some(s => s.sessionId === sessionId)) {
+    if (selected?.type === 'task' && highlightSessionId &&
+        selected.sessions?.some(s => s.sessionId === highlightSessionId)) {
       return `task:${selected.path}`;
     }
 
-    if (sessionId) {
+    if (highlightSessionId) {
       for (const project of this.projects()) {
-        if (this.sessionsOf(project).some(s => s.sessionId === sessionId)) {
-          return `session:${project.name}:${sessionId}`;
+        if (this.sessionsOf(project).some(s => s.sessionId === highlightSessionId)) {
+          return `session:${project.name}:${highlightSessionId}`;
         }
       }
     }
+
+    // 列表还没拉到 / 预测的会话行暂时不存在：保持暗色，别错亮成 New Task。
+    if (pending && highlightSessionId) return null;
 
     if (selected?.type === 'task') return `task:${selected.path}`;
     if (selected?.type === 'project') return `project:${selected.name}`;
@@ -414,6 +427,9 @@ export class AgentComponent {
     this.acpService.isRestoringPreviousSession.set(true);
     try {
       const p = await this.acpService.getSelectedProject();
+      // 本地 IndexedDB 的聊天尾部缓存与上面的选中项请求并行读取；揭幕前等它回来，
+      // 这样首帧揭幕时已经有缓存的会话尾部可用，不会先闪一次加载态。
+      await this.acpService.whenChatViewportCacheReady();
       // 持久化选择已尘埃落定，面板该显示欢迎页还是聊天面板此刻就定了：
       // 有会话 → 聊天面板（稳定，不会再翻）；无会话 → 紧跟其后的 finishBoot()
       // 会让欢迎页顶上来。提前放行首屏揭幕（AppComponent 的 .clover-booting），

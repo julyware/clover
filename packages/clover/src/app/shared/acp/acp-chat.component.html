@@ -5,7 +5,7 @@
   (scroll)="onScroll()"
   (scrollend)="onScrollEnd()"
   appCopyCodeButton>
-    <ng-container *cdkVirtualFor="let group of groupedMessages(); trackBy: trackByGroupIndex">
+    <ng-container *cdkVirtualFor="let group of displayedGroups(); trackBy: trackByGroupIndex">
       @if (group.type === 'intermediate') {
         <div class="intermediate-section" [class.collapsed]="isIntermediateSectionCollapsed(group)">
           @if (!group.isNew) {
@@ -169,12 +169,12 @@
 }
 
 <app-acp-prompt-timeline
-  [groups]="groupedMessages()"
+  [groups]="displayedGroups()"
   [currentGroupIndex]="currentGroupIndex()"
   (promptSelected)="jumpToPrompt($event)"
 />
 
-@if (acpService.messages().length === 0 || settling()) {
+@if (displayedGroups().length === 0 || settling()) {
   @if (acpService.isLoading() || settling() || acpService.messages().length > 0) {
     <div class="acp-loading-screen" aria-live="polite">
       <div class="loading-spinner"></div>
@@ -185,7 +185,7 @@
   }
 }
 
-@if (!isNearBottom() && acpService.messages().length > 0) {
+@if (!isNearBottom() && displayedGroups().length > 0) {
   <button class="scroll-to-bottom-btn" (click)="scrollToBottom()" [title]="'acp.chat.scrollToBottom' | translate: translationRevision">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="5" x2="12" y2="19"></line>

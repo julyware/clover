@@ -73,7 +73,7 @@
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                 </svg>
               </button>
-              @if (isSessionProcessing(task.sessions[0]?.sessionId)) {
+              @if (acpService.loadingSessionId() === (task.sessions[0]?.sessionId || '') || isSessionProcessing(task.sessions[0]?.sessionId)) {
                 <app-processing-indicator />
               }
             </div>
@@ -129,7 +129,7 @@
                 (contextmenu)="showSessionContextMenu($event, session)">
                 <div class="session-title-row">
                   <span class="session-title">{{ session.title || ('workspace.agent.untitledSession' | translate: translationRevision) }}</span>
-                  @if (isSessionProcessing(session.sessionId)) {
+                  @if (isSessionProcessing(session.sessionId) || acpService.loadingSessionId() === session.sessionId) {
                     <app-processing-indicator />
                   }
                 </div>
@@ -137,7 +137,6 @@
                   <span class="session-agent" [title]="getAgentName(session.agentId)">
                     {{ getAgentIcon(session.agentId) }}
                   </span>
-                  <span class="session-spinner" [class.visible]="acpService.loadingSessionId() === session.sessionId"></span>
                   <div class="session-actions">
                     <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="loadSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.loadSession' | translate: translationRevision">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">

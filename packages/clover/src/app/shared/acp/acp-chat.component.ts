@@ -36,6 +36,12 @@ const USER_SCROLL_WINDOW_MS = 250;
 /** Reveal the transcript even if the strategy never reports a stable pass. */
 const SETTLE_FALLBACK_MS = 400;
 
+/** 聊天尾部缓存的防抖时间：流式输出/尺寸变化时合并成一次写入。 */
+const VIEWPORT_CACHE_DEBOUNCE_MS = 400;
+
+/** 缓存底部切片时额外多带前面一个分组。 */
+const VIEWPORT_CACHE_EXTRA_GROUPS = 1;
+
 @Component({
   selector: 'app-acp-chat',
   standalone: true,
@@ -215,7 +221,35 @@ export class AcpChatComponent implements OnDestroy {
     return groups;
   });
 
+  /**
+   * 目标会话（启动预测 / 正在加载 / 当前已绑定）的单槽缓存尾部；会话对不上就不显示。
+   * 单槽只保留最近渲染的会话，切换会话后旧缓存自然不匹配，等新会话渲染完成覆盖写入。
+   */
+  private readonly cachedViewportGroups = computed<MessageGroup[] | null>(() => {
+    const cache = this.acpService.chatViewportCache();
+    if (!cache || cache.groups.length === 0) return null;
+    const targetSessionId = this.acpService.loadingSessionId()
+      ?? this.acpService.sessionState().sessionId
+      ?? this.acpService.restoredSessionId();
+    if (!targetSessionId || cache.sessionId !== targetSessionId) return null;
+    return cache.groups;
+  });
+
+  /** 模板实际渲染的分组：真实数据就绪用 live，否则后台加载期间用缓存的底部切片。 */
+  readonly displayedGroups = computed<MessageGroup[]>(() => {
+    const live = this.groupedMessages();
+    if (live.length > 0) return live;
+    return this.cachedViewportGroups() ?? [];
+  });
+
+  /** 当前屏幕上的分组是否来自缓存（真实数据还没到）。 */
+  readonly usingCachedViewport = computed(() =>
+    this.groupedMessages().length === 0 && this.cachedViewportGroups() !== null,
+  );
+
   readonly currentGroupIndex = signal(0);
+
+  private cacheWriteTimer: ReturnType<typeof setTimeout> | null = null;
 
   // A programmatic jump (prompt timeline click) must keep the selected prompt
   // highlighted until the user actually scrolls. Without this lock the smooth
@@ -226,8 +260,9 @@ export class AcpChatComponent implements OnDestroy {
 
   constructor() {
     afterNextRender(() => {
-      // A restored view that is already interactive (no replay in flight).
-      if (this.acpService.messages().length > 0 && !this.acpService.isReplayingHistory()) {
+      // A restored view that is already interactive (no replay in flight), or a
+      // first frame restored from the cached tail, starts parked on the bottom.
+      if (!this.acpService.isReplayingHistory() && this.displayedGroups().length > 0) {
         this.scrollStrategy.setPinned(true);
         this.scrollStrategy.scrollToBottomNow('auto');
         this.updateCurrentGroupIndex();
@@ -236,11 +271,23 @@ export class AcpChatComponent implements OnDestroy {
 
     // History replay ends: the whole transcript is published at once, so every
     // row is unmeasured. Stay behind the loading layer until the tail has been
-    // measured and the viewport is parked on the real bottom.
+    // measured and the viewport is parked on the real bottom — unless the
+    // cached tail was already on screen, in which case the live data swaps in
+    // silently (no loading layer, no first-paint flash).
     effect(() => {
       if (this.acpService.isReplayingHistory()) return;
-      if (untracked(() => this.acpService.messages().length) === 0) return;
-      this.settleAfterLoad();
+      const messageCount = untracked(() => this.acpService.messages().length);
+      if (messageCount === 0) {
+        // 真实数据加载完成却没有任何消息（会话被清空/不存在）：缓存的旧尾部不能一直挂着。
+        const sessionId = untracked(() => this.acpService.sessionState().sessionId);
+        if (sessionId) this.acpService.deleteChatViewportCacheForSession(sessionId);
+        return;
+      }
+      const cached = untracked(() => this.acpService.chatViewportCache());
+      const sessionId = untracked(() => this.acpService.sessionState().sessionId);
+      const fromCached = !!cached && !!sessionId
+        && cached.sessionId === sessionId && cached.groups.length > 0;
+      this.settleAfterLoad(fromCached);
     });
 
     // 加载/切换会话后，所有展开状态回到默认（收起）。
@@ -252,9 +299,23 @@ export class AcpChatComponent implements OnDestroy {
       this.expandedSections.set(new Set());
       this.expandedToolDetails.set(new Set());
       this.expandedShells.set(new Set());
-      // Rows of the previous conversation must not be reused as measurements.
-      this.scrollStrategy.reset();
+      // 正在展示的缓存尾部本来就属于这个会话：保留已测高度，启动阶段不再按估值重排。
+      if (!untracked(() => this.usingCachedViewport())) {
+        // Rows of the previous conversation must not be reused as measurements.
+        this.scrollStrategy.reset();
+      }
       this.scrollStrategy.setPinned(true);
+    });
+
+    // 当前会话实时渲染稳定后防抖写入单槽缓存；数据、容器/视口尺寸、已渲染范围
+    // 变化都会触发重算（strategy 的 renderVersion 覆盖测量/尺寸/贴底窗口变化）。
+    effect(() => {
+      const groups = this.groupedMessages();
+      const sessionId = this.acpService.sessionState().sessionId;
+      const replaying = this.acpService.isReplayingHistory();
+      this.scrollStrategy.renderVersion();
+      if (replaying || !sessionId || groups.length === 0) return;
+      this.scheduleViewportCacheWrite();
     });
 
     // 正在流式输出的这一轮保持展开；结束后这些 key 留在集合里，步骤不会突然收起。
@@ -288,6 +349,10 @@ export class AcpChatComponent implements OnDestroy {
     if (this.settleTimer !== null) {
       clearTimeout(this.settleTimer);
       this.settleTimer = null;
+    }
+    if (this.cacheWriteTimer !== null) {
+      clearTimeout(this.cacheWriteTimer);
+      this.cacheWriteTimer = null;
     }
     this.imageLightboxRef?.dispose();
     this.imageLightboxRef = null;
@@ -541,11 +606,54 @@ export class AcpChatComponent implements OnDestroy {
     return Date.now() - this.lastUserScrollAt < USER_SCROLL_WINDOW_MS;
   }
 
+  /** 防抖持久化当前会话的底部切片（单槽覆盖）。 */
+  private scheduleViewportCacheWrite(): void {
+    if (this.cacheWriteTimer !== null) {
+      clearTimeout(this.cacheWriteTimer);
+    }
+    this.cacheWriteTimer = setTimeout(() => {
+      this.cacheWriteTimer = null;
+      this.writeViewportCacheNow();
+    }, VIEWPORT_CACHE_DEBOUNCE_MS);
+  }
+
+  private writeViewportCacheNow(): void {
+    const groups = untracked(() => this.groupedMessages());
+    if (groups.length === 0) return;
+    const sessionId = untracked(() => this.acpService.sessionState().sessionId);
+    if (!sessionId || untracked(() => this.acpService.isReplayingHistory())) return;
+    const range = this.scrollStrategy.getBottomCacheRange(VIEWPORT_CACHE_EXTRA_GROUPS);
+    // 策略的高度表和分组数量还没同步时先跳过；下一次 renderVersion 变化会再排一次。
+    if (range.dataLength !== groups.length || range.end !== groups.length) return;
+    const start = Math.max(0, Math.min(range.start, groups.length - 1));
+    const slice = groups.slice(start);
+    if (slice.length === 0) return;
+    this.acpService.saveChatViewportCache({
+      sessionId,
+      startIndex: start,
+      totalGroups: groups.length,
+      groups: slice,
+      viewportHeight: this.messagesContainer?.nativeElement.clientHeight ?? 0,
+    });
+  }
+
   /**
    * Cold-start alignment after a history replay: park on the real bottom and
    * keep the transcript behind the loading layer until measurement converged.
+   * When the cached tail was already on screen, swap in the live rows silently
+   * (no loading overlay) so the background fetch never flashes.
    */
-  private settleAfterLoad(): void {
+  private settleAfterLoad(fromCached = false): void {
+    if (fromCached) {
+      // 行索引从缓存切片的相对索引变成完整列表索引，旧测量不能复用。
+      this.scrollStrategy.reset();
+      this.scrollStrategy.setPinned(true);
+      this.scrollStrategy.beginSettle(() => {
+        this.isNearBottom.set(true);
+        this.updateCurrentGroupIndex();
+      });
+      return;
+    }
     this.settling.set(true);
     if (this.settleTimer !== null) {
       clearTimeout(this.settleTimer);
