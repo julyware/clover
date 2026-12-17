@@ -29,6 +29,13 @@ import { LayoutService } from '../../main/layout.service';
 import { ACP_READ_ONLY } from './acp-readonly.token';
 import { recordRecentOpenedSession } from './recent-sessions.util';
 import { readCachedSelection, writeCachedRestoredSession } from './selected-project-cache.util';
+import {
+  CHAT_VIEWPORT_CACHE_VERSION,
+  deleteCachedChatViewport,
+  readCachedChatViewport,
+  writeCachedChatViewport,
+  type CachedChatViewport,
+} from './chat-viewport-cache.util';
 
 /**
  * Fallback wait for the server's "history replay complete" marker
@@ -242,6 +249,21 @@ export class AcpService {
    */
   readonly selectionResolved = signal<boolean>(this.readOnly);
 
+  /**
+   * 启动时由选中项镜像预测本次会打开的会话 id（真实 id 要等 session/load 才绑定）。
+   * 供聊天组件在首帧按它读取底部消息缓存，避免等选中流程走完才开始读。
+   */
+  readonly restoredSessionId = signal<string | null>(null);
+
+  /**
+   * 单槽聊天尾部缓存（见 chat-viewport-cache.util）：下次启动首帧直接渲染，
+   * 后台回放完成后原地替换。切换会话后由新会话渲染结果覆盖写入。
+   */
+  readonly chatViewportCache = signal<CachedChatViewport | null>(null);
+
+  /** 当前服务器的缓存预读 Promise；揭幕前等它完成，保证首帧已有缓存可用。 */
+  private chatViewportCacheReady: Promise<void> = Promise.resolve();
+
   /** True while the selected agent's subprocess is starting and ACP initialize is in flight. */
   readonly isAgentStarting = computed(() => {
     const agentId = this.selectedAgent()?.id;
@@ -386,7 +408,7 @@ export class AcpService {
       const booting = this.bootPending() || this.isRestoringPreviousSession();
       if (this.readOnly || booting) return;
       const key = this.selectionCacheKey();
-      if (!key) return;
+      if (key === null) return;
       if (!isNewSession && sessionId) {
         writeCachedRestoredSession(key, sessionId);
       } else if (isNewSession && !sessionId) {
@@ -1473,6 +1495,8 @@ export class AcpService {
   async deleteSessionFromProject(projectPath: string, sessionId: string): Promise<void> {
     try {
       await this.sseService.deleteSessionFromProject(projectPath, sessionId);
+      // 删除成功后清掉单槽缓存里属于这个会话的那份，别让已删会话的尾部再被恢复。
+      this.deleteChatViewportCacheForSession(sessionId);
       await this.listProjects();
     } catch (error) {
       console.error('[ACP] Failed to delete session from project:', error);
@@ -1491,10 +1515,69 @@ export class AcpService {
   restoreCachedSelection(): void {
     if (this.readOnly) return;
     const key = this.selectionCacheKey();
-    if (!key) return;
+    if (key === null) return;
     const cached = readCachedSelection(key);
     this.selectedProjectPath.set(cached?.selectedProject ?? null);
     this.isNewSession.set(!cached?.restoredSessionId);
+    this.restoredSessionId.set(cached?.restoredSessionId ?? null);
+    // 聊天尾部缓存与选中项同一个 serverKey：先清掉旧服务器的，再异步读取当前这一槽。
+    this.chatViewportCache.set(null);
+    this.chatViewportCacheReady = this.preloadChatViewportCache();
+  }
+
+  /** 等当前服务器的聊天尾部缓存预读完成（本地 IndexedDB，通常几毫秒）。 */
+  whenChatViewportCacheReady(): Promise<void> {
+    return this.chatViewportCacheReady;
+  }
+
+  private preloadChatViewportCache(): Promise<void> {
+    const key = this.selectionCacheKey();
+    if (key === null) {
+      this.chatViewportCache.set(null);
+      return Promise.resolve();
+    }
+    return readCachedChatViewport(key)
+      .then(record => {
+        // 预读期间又切了服务器：迟到的旧结果直接丢弃。
+        if (this.selectionCacheKey() !== key) return;
+        this.chatViewportCache.set(record);
+      })
+      .catch(() => {
+        // 缓存读不出来就当没有缓存，首屏仍走正常加载态。
+      });
+  }
+
+  /** 覆盖写入当前会话的聊天尾部缓存（单槽，只保留最近渲染的这一份）。 */
+  saveChatViewportCache(entry: {
+    sessionId: string;
+    startIndex: number;
+    totalGroups: number;
+    groups: CachedChatViewport['groups'];
+    viewportHeight: number;
+  }): void {
+    if (this.readOnly) return;
+    const key = this.selectionCacheKey();
+    if (key === null) return;
+    const record: CachedChatViewport = {
+      version: CHAT_VIEWPORT_CACHE_VERSION,
+      serverKey: key,
+      savedAt: Date.now(),
+      ...entry,
+    };
+    this.chatViewportCache.set(record);
+    void writeCachedChatViewport(record);
+  }
+
+  /** 会话删除成功后清理槽位；只有缓存正属于被删会话时才清。 */
+  deleteChatViewportCacheForSession(sessionId: string): void {
+    if (this.readOnly) return;
+    const key = this.selectionCacheKey();
+    if (key === null) return;
+    const cached = this.chatViewportCache();
+    if (cached && cached.serverKey === key && cached.sessionId === sessionId) {
+      this.chatViewportCache.set(null);
+    }
+    void deleteCachedChatViewport(key, sessionId);
   }
 
   /**
@@ -1899,6 +1982,8 @@ export class AcpService {
   async deleteSession(sessionId: string, agentId?: string): Promise<void> {
     const resolvedAgentId = agentId || this.findSessionRecord(sessionId)?.agentId;
     await this.sseService.deleteAcpSession(sessionId, resolvedAgentId);
+    // 删除成功后清掉单槽缓存里属于该会话的那份。
+    this.deleteChatViewportCacheForSession(sessionId);
     // 删掉的会话不会再有 prompt_complete，标记留着就永远转下去。
     this.markSessionProcessing(sessionId, false);
   }

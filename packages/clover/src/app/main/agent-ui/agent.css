@@ -204,7 +204,6 @@
 }
 
 .task-item.loading {
-  background: rgba(0, 120, 212, 0.12);
   cursor: default;
 }
 
@@ -656,30 +655,8 @@
 }
 
 /* ===== Session item loading state ===== */
-.session-spinner {
-  width: 14px;
-  height: 14px;
-  min-width: 14px;
-  border: 2px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.25));
-  border-top-color: var(--vscode-accent-color);
-  border-radius: 50%;
-  opacity: 0;
-  transform: scale(0.6);
-  transition: opacity 0.15s, transform 0.15s;
-}
-
-.session-spinner.visible {
-  opacity: 1;
-  transform: scale(1);
-  animation: session-spin 0.8s linear infinite;
-}
-
 .session-item.disabled {
   cursor: default;
-}
-
-.session-item.loading {
-  background: var(--vscode-accent-color);
 }
 
 .session-item.loading .session-title {

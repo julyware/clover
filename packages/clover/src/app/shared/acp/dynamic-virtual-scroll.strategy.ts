@@ -1,4 +1,4 @@
-import { Injectable, NgZone, inject } from '@angular/core';
+import { Injectable, NgZone, inject, signal } from '@angular/core';
 import { CdkVirtualScrollViewport, VIRTUAL_SCROLL_STRATEGY } from '@angular/cdk/scrolling';
 import type { Provider } from '@angular/core';
 
@@ -150,6 +150,16 @@ export class DynamicVirtualScrollStrategy {
 
   readonly scrolledIndexChange = new ScrolledIndexChange();
 
+  /**
+   * 几何信息（高度测量、偏移表、视口尺寸、数据长度、贴底渲染范围）的版本号。
+   * 聊天组件用它触发底部缓存切片的防抖重算；滚动中段不更新，避免每帧唤醒。
+   */
+  readonly renderVersion = signal(0);
+
+  private touchRender(): void {
+    this.renderVersion.update(version => version + 1);
+  }
+
   // ---------------------------------------------------------------------------
   // VirtualScrollStrategy
   // ---------------------------------------------------------------------------
@@ -288,6 +298,7 @@ export class DynamicVirtualScrollStrategy {
     }
     // Seed the current rows right away so the first `rebuild` has a table.
     this.syncLengths();
+    this.touchRender();
   }
 
   /**
@@ -305,6 +316,41 @@ export class DynamicVirtualScrollStrategy {
     this.rebuild();
     this.updateRenderedRange();
     this.scheduleMeasure();
+  }
+
+  /**
+   * Index range of the rows that cover the viewport when the transcript is at
+   * the bottom, plus `extraGroups` preceding rows.
+   *
+   * Includes the bottom viewport's rendered window (it renders up to
+   * `MAX_BUFFER_PX` above the visible area, plus hysteresis rows), because
+   * those rows are stamped out even though part of them lies outside the
+   * visible area and the restored slice must render the same elements.
+   *
+   * Does not depend on the current scroll offset: even when the user scrolled
+   * into the middle, the cached slice is always the bottom one.
+   */
+  getBottomCacheRange(extraGroups = 0): { start: number; end: number; dataLength: number } {
+    const dataLength = this.heights.length;
+    if (dataLength === 0) return { start: 0, end: 0, dataLength };
+
+    const viewport = this.viewport;
+    const viewportSize = viewport?.getViewportSize() ?? 0;
+    const maxScroll = Math.max(0, this.contentSize() - viewportSize);
+    const visibleStart = this.firstIndexAt(maxScroll);
+    const renderedBottomStart = this.firstIndexAt(Math.max(0, maxScroll - MAX_BUFFER_PX));
+    let start = Math.min(visibleStart, renderedBottomStart);
+
+    if (this.pinned) {
+      const rendered = viewport?.getRenderedRange();
+      if (rendered && rendered.end >= dataLength) {
+        // 滞后保留的更早行也实际渲染出来了，一并纳入。
+        start = Math.min(start, rendered.start);
+      }
+    }
+
+    start = Math.max(0, start - Math.max(0, extraGroups));
+    return { start, end: dataLength, dataLength };
   }
 
   /** Aligns the bottom edge immediately (`auto`) or with a smooth animation. */
@@ -422,6 +468,7 @@ export class DynamicVirtualScrollStrategy {
     // to the last item instead of translating the block to offset 0.
     const rangeStart = Math.min(this.range().start, Math.max(0, lengths - 1));
     this.applyContentOffset(this.offsets[rangeStart] ?? 0);
+    this.touchRender();
   }
 
   private contentSize(): number {
@@ -514,6 +561,8 @@ export class DynamicVirtualScrollStrategy {
       const range: Range = { start, end };
       if (range.start !== previous.start || range.end !== previous.end) {
         viewport.setRenderedRange(range);
+        // 贴底窗口的起止变化（测量/尺寸变化后）可能改变要缓存的边缘行。
+        this.touchRender();
       }
       this.applyContentOffset(this.offsets[range.start] ?? 0);
       this.scrolledIndexChange.next(this.firstIndexAt(scrollOffset));

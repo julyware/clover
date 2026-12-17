@@ -6,6 +6,7 @@ import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../shared/i18n/translation.service';
 import { CLOVER_EXTERNAL_BASE_URL } from '../../shared/clover-urls';
 import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
+import { clearCachedChatViewport } from '../../shared/acp/chat-viewport-cache.util';
 
 interface DashboardCategory {
   id: string;
@@ -62,6 +63,7 @@ export class UserCenterComponent {
   signOut() {
     localStorage.clear();
     sessionStorage.clear();
+    void clearCachedChatViewport();
     this.coreService.isAuthenticated.set(false);
     this.notificationService.showNotification(
       this.translations.translate('profile.notifications.signedOut'),
