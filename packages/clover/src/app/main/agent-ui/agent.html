@@ -64,7 +64,7 @@
             <div class="task-item"
               [attr.data-session-id]="task.sessions[0]?.sessionId || null"
               [class.active]="isTaskActive(task)"
-              [class.loading]="acpService.loadingSessionId() === (task.sessions[0]?.sessionId || '')"
+              [class.loading]="isSessionLoading(task.sessions[0]?.sessionId)"
               (click)="loadTaskSession(task.id!, task.sessions[0]?.sessionId || '')">
               <span class="task-title">{{ task.sessions[0]?.title || ('workspace.agent.untitled' | translate: translationRevision) }}</span>
               <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteTask($event, task.id!)" [title]="'workspace.agent.deleteTask' | translate: translationRevision">
@@ -73,7 +73,7 @@
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
                 </svg>
               </button>
-              @if (acpService.loadingSessionId() === (task.sessions[0]?.sessionId || '') || isSessionProcessing(task.sessions[0]?.sessionId)) {
+              @if (isSessionLoading(task.sessions[0]?.sessionId) || isSessionProcessing(task.sessions[0]?.sessionId)) {
                 <app-processing-indicator />
               }
             </div>
@@ -123,13 +123,13 @@
             @for (session of sessionsOf(project); track session.sessionId) {
               <div class="session-item" [class.active]="isSessionActive(project, session)"
                 [attr.data-session-id]="session.sessionId"
-                [class.loading]="acpService.loadingSessionId() === session.sessionId"
+                [class.loading]="isSessionLoading(session.sessionId)"
                 [class.disabled]="acpService.loadingSessionId() !== null"
                 (click)="loadSession(session.sessionId)"
                 (contextmenu)="showSessionContextMenu($event, session)">
                 <div class="session-title-row">
                   <span class="session-title">{{ session.title || ('workspace.agent.untitledSession' | translate: translationRevision) }}</span>
-                  @if (isSessionProcessing(session.sessionId) || acpService.loadingSessionId() === session.sessionId) {
+                  @if (isSessionProcessing(session.sessionId) || isSessionLoading(session.sessionId)) {
                     <app-processing-indicator />
                   }
                 </div>
