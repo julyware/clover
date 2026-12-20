@@ -361,6 +361,30 @@ export class AgentComponent {
     return !!sessionId && this.acpService.processingSessions().has(sessionId);
   }
 
+  /**
+   * Whether a sidebar row should show the loading spinner.
+   *
+   * A row spins while its own load/resume is in flight (loadingSessionId), and
+   * also for the whole boot window when it is the session being restored: the
+   * row is already highlighted from the predicted id (see activeItemKey) while
+   * the session list and the real loadSession are still on their way. Without
+   * this the highlight used to paint first and the spinner only appeared once
+   * the background load started. It stays on until that load really finishes.
+   */
+  protected isSessionLoading(sessionId?: string | null): boolean {
+    if (!sessionId) return false;
+    const loadingId = this.acpService.loadingSessionId();
+    if (loadingId === sessionId) return true;
+    // Another session is already loading (the user clicked another row before
+    // the restore finished): do not keep the predicted row spinning.
+    if (loadingId) return false;
+    if (!this.selectionPending() && !this.acpService.isRestoringPreviousSession()) return false;
+    // Once the real id is bound, the background load owns the spinner above.
+    if (this.acpService.sessionState().sessionId === sessionId) return false;
+    const predictedId = this.restoringSidebarSessionId() ?? this.acpService.restoredSessionId();
+    return predictedId === sessionId;
+  }
+
   constructor() {
     effect(() => {
       const sessionId = this.restoringSidebarSessionId();
