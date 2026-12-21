@@ -14,6 +14,7 @@ use crate::local::{FileService, PtyManager};
 use crate::mcp::McpRegistry;
 use crate::server::auth::TokenManager;
 use crate::skills::SkillRegistry;
+use crate::routes::auth::AuthState;
 
 /// Everything the route handlers need. Grows batch by batch.
 #[derive(Clone)]
@@ -36,6 +37,8 @@ pub struct AppState {
     pub events: Arc<EventSink>,
     /// `~/.clover` (or the configured state directory).
     pub state_dir: PathBuf,
+    /// Auth BFF state (pending device-flow logins + encrypted token).
+    pub auth: Arc<AuthState>,
 }
 
 impl std::fmt::Debug for AppState {

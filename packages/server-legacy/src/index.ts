@@ -21,6 +21,8 @@ export type {
 
 // API routes
 export { setupLocalRoutes } from './api/routes.js';
+export { setupAuthRoutes } from './api/auth-routes.js';
+export type { AuthServices } from './api/auth-routes.js';
 export type { LocalServices } from './api/routes.js';
 
 // ACP routes (SSE + Redis)
