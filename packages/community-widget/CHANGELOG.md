@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.3
+
+### Patch Changes
+
+- 93636b3: Refine the Login/Logout function
+- Updated dependencies [93636b3]
+  - @julyware/common@3.6.3
+
 ## 3.6.2
 
 ### Patch Changes

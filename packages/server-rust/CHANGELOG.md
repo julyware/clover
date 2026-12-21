@@ -1,5 +1,11 @@
 # @julyware/clover-cli
 
+## 3.6.3
+
+### Patch Changes
+
+- 93636b3: Refine the Login/Logout function
+
 ## 3.6.2
 
 ### Patch Changes
