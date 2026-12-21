@@ -1153,6 +1153,7 @@
             "upToDate": "คุณเป็นเวอร์ชันล่าสุดแล้ว",
             "available": "มีเวอร์ชัน {{version}} ให้ใช้งาน",
             "download": "ดาวน์โหลด",
+            "downloadFor": "ดาวน์โหลดสำหรับ {{platform}}",
             "checkFailed": "ตรวจสอบไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
         },
         "importProject": {

@@ -1164,6 +1164,7 @@
             "upToDate": "當前已是最新版本",
             "available": "發現新版本 {{version}}",
             "download": "前往下載",
+            "downloadFor": "下載 {{platform}} 版",
             "checkFailed": "檢查失敗，請稍後重試"
         },
         "importProject": {

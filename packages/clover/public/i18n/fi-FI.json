@@ -1153,6 +1153,7 @@
             "upToDate": "Sinulla on uusin versio",
             "available": "Versio {{version}} on saatavilla",
             "download": "Lataa",
+            "downloadFor": "Lataa {{platform}}",
             "checkFailed": "Tarkistus epäonnistui, yritä myöhemmin uudelleen"
         },
         "importProject": {

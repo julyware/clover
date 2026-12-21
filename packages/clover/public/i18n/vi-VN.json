@@ -1153,6 +1153,7 @@
             "upToDate": "Bạn đã dùng phiên bản mới nhất",
             "available": "Đã có phiên bản {{version}}",
             "download": "Tải xuống",
+            "downloadFor": "Tải xuống cho {{platform}}",
             "checkFailed": "Kiểm tra thất bại, vui lòng thử lại sau"
         },
         "importProject": {

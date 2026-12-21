@@ -1153,6 +1153,7 @@
             "upToDate": "आप अप टू डेट हैं",
             "available": "संस्करण {{version}} उपलब्ध है",
             "download": "डाउनलोड करें",
+            "downloadFor": "{{platform}} के लिए डाउनलोड करें",
             "checkFailed": "जांच विफल रही, कृपया बाद में पुनः प्रयास करें"
         },
         "importProject": {

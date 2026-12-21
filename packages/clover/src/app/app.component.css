@@ -893,6 +893,7 @@ ast-modal.about-modal .ast-modal-body.about-modal-body {
 /* meta / links / legal 与 .about-identity 文本块左对齐：logo 64px + 品牌区 gap 16px */
 .about-meta,
 .about-links,
+.about-update-result,
 .about-legal {
   margin-left: 80px;
 }

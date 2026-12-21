@@ -1153,6 +1153,7 @@
             "upToDate": "Vous êtes à jour",
             "available": "La version {{version}} est disponible",
             "download": "Télécharger",
+            "downloadFor": "Télécharger pour {{platform}}",
             "checkFailed": "Échec de la vérification. Veuillez réessayer plus tard."
         },
         "importProject": {

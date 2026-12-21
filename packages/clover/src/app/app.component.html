@@ -526,8 +526,13 @@
         @case ('available') {
           <p class="about-update-result about-update-available">
             {{ 'dialogs.about.available' | translate: { version: latestVersion() }: translationRevision }}
-            <button type="button" class="about-download-link" (click)="openReleasesPage()">
-              {{ 'dialogs.about.download' | translate: translationRevision }}
+            <button type="button" class="about-download-link" (click)="openDownload()"
+                    [title]="latestInstaller()?.name ?? ''">
+              @if (latestInstaller()) {
+                {{ 'dialogs.about.downloadFor' | translate: { platform: platformLabel }: translationRevision }}
+              } @else {
+                {{ 'dialogs.about.download' | translate: translationRevision }}
+              }
             </button>
           </p>
         }

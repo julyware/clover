@@ -1153,6 +1153,7 @@
             "upToDate": "أنت تستخدم أحدث إصدار",
             "available": "الإصدار {{version}} متاح",
             "download": "تنزيل",
+            "downloadFor": "تنزيل لنظام {{platform}}",
             "checkFailed": "فشل التحقق، يُرجى المحاولة لاحقًا"
         },
         "importProject": {
