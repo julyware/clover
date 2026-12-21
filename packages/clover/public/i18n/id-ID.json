@@ -1153,6 +1153,7 @@
             "upToDate": "Anda sudah menggunakan versi terbaru",
             "available": "Versi {{version}} tersedia",
             "download": "Unduh",
+            "downloadFor": "Unduh untuk {{platform}}",
             "checkFailed": "Pemeriksaan gagal, silakan coba lagi nanti"
         },
         "importProject": {

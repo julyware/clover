@@ -1153,6 +1153,7 @@
             "upToDate": "Je bent up-to-date",
             "available": "Versie {{version}} is beschikbaar",
             "download": "Downloaden",
+            "downloadFor": "Downloaden voor {{platform}}",
             "checkFailed": "Controle mislukt, probeer het later opnieuw"
         },
         "importProject": {

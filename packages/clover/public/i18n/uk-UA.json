@@ -1153,6 +1153,7 @@
             "upToDate": "У вас остання версія",
             "available": "Доступна версія {{version}}",
             "download": "Завантажити",
+            "downloadFor": "Завантажити для {{platform}}",
             "checkFailed": "Не вдалося перевірити. Спробуйте пізніше"
         },
         "importProject": {

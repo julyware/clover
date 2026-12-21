@@ -1153,6 +1153,7 @@
             "upToDate": "আপনার সংস্করণ হালনাগাদ আছে",
             "available": "সংস্করণ {{version}} উপলব্ধ",
             "download": "ডাউনলোড",
+            "downloadFor": "{{platform}}-এর জন্য ডাউনলোড করুন",
             "checkFailed": "যাচাই ব্যর্থ হয়েছে, অনুগ্রহ করে পরে আবার চেষ্টা করুন"
         },
         "importProject": {

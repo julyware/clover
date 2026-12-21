@@ -1153,6 +1153,7 @@
             "upToDate": "Du har den nyeste version",
             "available": "Version {{version}} er tilgængelig",
             "download": "Download",
+            "downloadFor": "Download til {{platform}}",
             "checkFailed": "Tjek mislykkedes. Prøv igen senere"
         },
         "importProject": {

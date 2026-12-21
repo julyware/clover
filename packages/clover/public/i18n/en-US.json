@@ -1166,6 +1166,7 @@
             "upToDate": "You are up to date",
             "available": "Version {{version}} is available",
             "download": "Download",
+            "downloadFor": "Download for {{platform}}",
             "checkFailed": "Check failed, please try again later",
             "build": "Build #{{commit}} ({{channel}})",
             "platform": "Platform:",

@@ -40,7 +40,7 @@ import { TranslatePipe } from './shared/i18n/translate.pipe';
 import { openExternalUrl } from './shared/utils/external-link.util';
 import { TranslationService } from './shared/i18n/translation.service';
 import { CLOVER_URLS } from './shared/clover-urls';
-import { describePlatform } from './shared/about-info';
+import { describePlatform, selectInstallerAsset, type ReleaseAsset } from './shared/about-info';
 import { copyText } from './shared/clipboard.util';
 import { ContextMenuComponent } from './shared/context-menu/context-menu.component';
 import { ContextMenuService } from './shared/context-menu/context-menu.service';
@@ -200,10 +200,10 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   protected readonly buildCommit = APP_BUILD_COMMIT;
   /** Release channel baked in at build time ("release", "nightly", ...). */
   protected readonly buildChannel = APP_BUILD_CHANNEL;
+  /** User agent of the current runtime; empty during SSR. */
+  private readonly userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
   /** OS + architecture of the machine the UI runs on, e.g. "Windows x86_64". */
-  protected readonly platformLabel = describePlatform(
-    typeof navigator === 'undefined' ? '' : navigator.userAgent,
-  );
+  protected readonly platformLabel = describePlatform(this.userAgent);
   /** Tauri version reported by the desktop shell; empty in a plain browser. */
   private readonly tauriVersion = signal<string>('');
   /** Runtime line of the About dialog: "Tauri 2.13.0" on desktop, "Web" in a browser. */
@@ -237,6 +237,8 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
   /** 最新版本号（已从 tag_name 中剥离前缀），仅在 available 时有值。 */
   latestVersion = signal<string>('');
+  /** 当前平台对应的安装包资源；未匹配到时为空，下载时回退到 Releases 页面。 */
+  latestInstaller = signal<ReleaseAsset | null>(null);
 
   /**
    * dock 布局项，模板按钮直接按 dockMode 渲染图标并触发 toggleDockMode()。
@@ -1575,6 +1577,12 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     void openExternalUrl(AppComponent.RELEASES_PAGE_URL);
   }
 
+  /** 打开当前平台对应的安装包下载；未匹配到资源时退回 Releases 页面。 */
+  openDownload(): void {
+    const asset = this.latestInstaller();
+    void openExternalUrl(asset ? asset.browser_download_url : AppComponent.RELEASES_PAGE_URL);
+  }
+
   private async refreshAuthState(): Promise<void> {
     if (typeof window === 'undefined') return;
 
@@ -1675,16 +1683,18 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     if (this.updateCheckState() === 'checking') return;
     this.updateCheckState.set('checking');
     this.latestVersion.set('');
+    this.latestInstaller.set(null);
     try {
       const response = await fetch(AppComponent.RELEASES_LATEST_URL, {
         headers: { Accept: 'application/vnd.github+json' }
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json() as { tag_name?: string };
+      const data = await response.json() as { tag_name?: string; assets?: ReleaseAsset[] };
       const latest = this.extractVersion(data.tag_name ?? '');
       if (!latest) throw new Error('invalid tag_name');
 
       this.latestVersion.set(latest);
+      this.latestInstaller.set(selectInstallerAsset(data.assets ?? [], this.userAgent) ?? null);
       this.updateCheckState.set(
         this.isNewerVersion(latest, this.version) ? 'available' : 'upToDate'
       );

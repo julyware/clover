@@ -1153,6 +1153,7 @@
             "upToDate": "הגרסה מעודכנת",
             "available": "גרסה {{version}} זמינה",
             "download": "הורד",
+            "downloadFor": "הורדה עבור {{platform}}",
             "checkFailed": "הבדיקה נכשלה, נסה שוב מאוחר יותר"
         },
         "importProject": {

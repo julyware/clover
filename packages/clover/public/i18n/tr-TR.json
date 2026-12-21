@@ -1153,6 +1153,7 @@
             "upToDate": "Güncelsiniz",
             "available": "{{version}} sürümü mevcut",
             "download": "İndir",
+            "downloadFor": "{{platform}} için indir",
             "checkFailed": "Kontrol başarısız oldu, lütfen daha sonra tekrar deneyin"
         },
         "importProject": {

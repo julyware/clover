@@ -1166,6 +1166,7 @@
             "upToDate": "当前已是最新版本",
             "available": "发现新版本 {{version}}",
             "download": "前往下载",
+            "downloadFor": "下载 {{platform}} 版",
             "checkFailed": "检查失败，请稍后重试",
             "build": "构建 #{{commit}}（{{channel}}）",
             "platform": "平台：",
