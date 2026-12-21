@@ -13,6 +13,7 @@
 //! | `a2a`       | `/a2a`, `/api/a2a` | P8 |
 
 pub mod acp;
+pub mod auth;
 pub mod a2a;
 pub mod local;
 pub mod mcp;

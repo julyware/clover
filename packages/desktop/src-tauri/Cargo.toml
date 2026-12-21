@@ -33,25 +33,6 @@ tauri-plugin-opener = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tracing = "0.1"
-uuid.workspace = true
-
-[target.'cfg(target_os = "windows")'.dependencies]
-keyring = { version = "3", features = ["windows-native"] }
-
-[target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
-keyring = { version = "3", features = ["apple-native"] }
-
-[target.'cfg(target_os = "linux")'.dependencies]
-keyring = { version = "3", features = ["linux-native-sync-persistent", "crypto-rust"] }
-
-[target.'cfg(target_os = "android")'.dependencies]
-keyring = "3"
-
-[target.'cfg(any(target_os = "windows", target_os = "macos"))'.dependencies]
-reqwest = { workspace = true, features = ["native-tls", "json"] }
-
-[target.'cfg(not(any(target_os = "windows", target_os = "macos")))'.dependencies]
-reqwest = { workspace = true, features = ["rustls-tls", "json"] }
 
 # The release profile lives in the workspace root: Cargo ignores profiles in
 # non-root workspace members.

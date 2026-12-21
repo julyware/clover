@@ -1,12 +1,4 @@
 {
-  "/api/auth/**": {
-    "target": "https://192.168.153.129:8080",
-    "secure": false
-  },
-  "/user/**": {
-    "target": "https://192.168.153.129:8980",
-    "secure": false
-  },
   "/terminals?**": {
     "target": "https://192.168.153.129",
     "secure": false

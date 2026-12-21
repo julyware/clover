@@ -236,6 +236,7 @@ pub async fn start_with_listener(
         a2a,
         events: event_sink,
         state_dir: state_dir.clone(),
+        auth: Arc::new(crate::routes::auth::AuthState::new(&state_dir)),
     };
 
     if config.warmup_agents {
@@ -300,6 +301,7 @@ fn build_router(state: AppState, cors: CorsPolicy, static_dir: Option<PathBuf>) 
     // MCP and Skills are mounted without the bearer middleware on purpose:
     // their UI code calls them without a token (same as the TS server).
     let public = crate::routes::local::public_router()
+        .merge(crate::routes::auth::router())
         .merge(crate::routes::a2a::public_router())
         .merge(crate::routes::projects::router())
         .nest("/api/mcp", crate::routes::mcp::router())

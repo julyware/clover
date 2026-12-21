@@ -3,7 +3,6 @@ import { AfterViewInit, Component, ElementRef, Injector, OnDestroy, OnInit, Writ
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Integer, Sequence, Utf8String } from 'asn1js';
 import { ConfigService, CoreService } from './core.service';
-import { DesktopAuthService } from './desktop-auth.service';
 import { AstTabComponent } from './shared/ast-tab/ast-tab.component';
 import { AstTabGroupComponent } from './shared/ast-tab/ast-tab-group/ast-tab-group.component';
 import { ContentComponent } from './main/content/content.component';
@@ -90,7 +89,6 @@ interface DockItem {
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);
-  private readonly desktopAuth = inject(DesktopAuthService);
   /** 桌面外壳下接管全局右键菜单（屏蔽原生菜单 + 提供自定义菜单项）。 */
   private readonly contextMenu = inject(ContextMenuService);
   protected themeService = inject(ThemeService);
@@ -1187,11 +1185,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         this.toggleDisplayViewId(6);
         break;
       case 'sign-in':
-        if (this.isDesktopShell()) {
-          void this.beginDesktopSignIn();
-        } else {
-          void openExternalUrl(CLOVER_URLS.signIn);
-        }
+        void this.beginSignIn();
         break;
       case 'sign-out':
         this.handleSignOut();
@@ -1244,39 +1238,18 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   async handleSignOut() {
     this.closeMenu();
-    if (this.isDesktopShell()) {
-      try {
-        await this.desktopAuth.signOut();
-      } catch (error) {
-        console.error('Desktop logout failed:', error);
-        this.coreService.showNotification(
-          error instanceof Error ? error.message : 'Desktop logout failed',
-          'warning',
-        );
-      } finally {
-        this.coreService.userData = undefined;
-        this.coreService.isAuthenticated.set(false);
-      }
-      return;
-    }
-
     sessionStorage.removeItem('redirect_after_login');
     try {
+      // Web 与 Desktop Shell 统一走本地 server 的 BFF logout（清除落盘 token）。
       await fetch(`${this.localServer.getBaseUrl()}/api/auth/logout`, {
         method: 'POST',
-        credentials: 'include' // 确保发送 Cookie
+        credentials: 'include',
       });
-
-      // 清除前端状态（如 Zustand / Redux / Context）
-      // clearAuthState();
-
-      // 跳转到登录页
-      // window.location.href = '/signin'; // 或使用 navigate('/signin')
+      this.coreService.userData = undefined;
       this.coreService.isAuthenticated.set(false);
     } catch (error) {
       console.error('Logout failed:', error);
-      // 即使失败也跳转（Cookie 已由后端清除）
-      window.location.href = '/signin';
+      this.coreService.userData = undefined;
       this.coreService.isAuthenticated.set(false);
     }
   }
@@ -1606,9 +1579,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     if (typeof window === 'undefined') return;
 
     try {
-      const user = this.isDesktopShell()
-        ? await this.desktopAuth.refreshProfile()
-        : await this.fetchWebProfile();
+      const user = await this.fetchWebProfile();
       this.coreService.userData = user ?? undefined;
       this.coreService.isAuthenticated.set(!!user);
     } catch (error) {
@@ -1619,7 +1590,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   }
 
   private async fetchWebProfile(): Promise<CoreService['userData']> {
-    const response = await fetch('/api/auth/profile', {
+    // 有本地 server 就走它的 /api/auth/profile（服务端代理，不受 SameSite 限制）；
+    // 纯静态部署则落到同源 Pages 反代。两种情况下都是相对同源请求。
+    const response = await fetch(`${this.localServer.getBaseUrl()}/api/auth/profile`, {
       credentials: 'include',
       cache: 'no-store',
     });
@@ -1627,18 +1600,70 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     return response.json();
   }
 
-  private async beginDesktopSignIn(): Promise<void> {
+  /** 统一的 Sign in 入口：Web 与 Desktop Shell 都把请求交给本地 server（如已连接）。 */
+  private async beginSignIn(): Promise<void> {
+    this.closeMenu();
+    const platform = this.isDesktopShell() ? 'Desktop Shell' : 'Web';
+    // Web 与 Desktop Shell 统一走本地 server 的 auth BFF：
+    // - Web 下 getBaseUrl() 是同源（ng serve 时即 localhost:4200）；
+    // - 桌面壳下 getBaseUrl() 是 Tauri 本地 server（server_info 报的地址）。
+    // 两者都由各自的 server 挂载 /api/auth/login/* 与 profile 代理。
+    // 仅当 BFF 不可用（纯静态部署）才降级为直接打开官网 URL。
+    const base = this.localServer.getBaseUrl();
+    // 优先走本地 server 的 auth BFF：Web 下 getBaseUrl() 是同源（ng serve 时
+    // 即 localhost:4200，auth 路由挂在其 middleware 上），无需在 Settings
+    // 里显式配置 serverUrl。仅当 BFF 不可用（纯静态部署）才降级为直接打开
+    // 官网 URL，登录后由 profile 探测刷新状态。
     try {
-      const user = await this.desktopAuth.beginSignIn(url => openExternalUrl(url));
-      this.coreService.userData = user;
-      this.coreService.isAuthenticated.set(true);
-      this.coreService.showNotification('Signed in to Clover', 'success');
+      const response = await fetch(`${base}/api/auth/login/start`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ platform, version: this.version }),
+      });
+      if (response.ok) {
+        const data = await response.json() as { state: string; url: string };
+        await openExternalUrl(data.url);
+        void this.pollLoginStatus(data.state);
+        return;
+      }
     } catch (error) {
-      console.error('Desktop sign-in failed:', error);
-      this.coreService.showNotification(
-        error instanceof Error ? error.message : 'Desktop sign-in failed',
-        'error',
-      );
+      console.error('Local server login start failed; falling back to direct URL:', error);
+    }
+
+    // 纯静态部署（无本地 server）：直接打开官网，登录后由 profile 探测刷新状态。
+    const state = crypto.randomUUID();
+    const url = new URL(CLOVER_URLS.signIn);
+    url.searchParams.set('platform', platform);
+    url.searchParams.set('state', state);
+    url.searchParams.set('version', this.version);
+    await openExternalUrl(url.href);
+  }
+
+  private async pollLoginStatus(state: string): Promise<void> {
+    const base = this.localServer.getBaseUrl();
+    const deadline = Date.now() + 5 * 60 * 1000;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => window.setTimeout(resolve, 2000));
+      try {
+        const response = await fetch(`${base}/api/auth/login/status?state=${encodeURIComponent(state)}`);
+        // 404 = 交易已被消费或不存在（BFF 在 approved 后会删除 pending），
+        // 继续轮询没有任何意义，直接停止。
+        if (response.status === 404) return;
+        if (!response.ok) continue;
+        const data = await response.json() as { status: string; user?: CoreService['userData'] };
+        if (data.status === 'approved' && data.user) {
+          this.coreService.userData = data.user;
+          this.coreService.isAuthenticated.set(true);
+          this.coreService.showNotification('Signed in to Clover', 'success');
+          return;
+        }
+        if (data.status === 'denied' || data.status === 'expired') {
+          this.coreService.showNotification('Desktop sign-in failed', 'warning');
+          return;
+        }
+      } catch {
+        // 网络抖动时继续轮询
+      }
     }
   }
 

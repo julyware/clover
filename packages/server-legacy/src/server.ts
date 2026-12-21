@@ -6,12 +6,14 @@ import { createServer as createHttpsServer } from 'node:https';
 import { createServer as createHttpServer } from 'node:http';
 import { networkInterfaces } from 'node:os';
 import { join } from 'node:path';
+import { homedir } from 'node:os';
 import { createCORSMiddleware } from './api/middleware.js';
 import { loadSslConfig } from './helpers/index.js';
 import { FileService } from './local/file-service.js';
 import { TokenManager } from './local/auth.js';
 import { PtyManager } from './local/pty-manager.js';
 import { setupLocalRoutes } from './api/routes.js';
+import { setupAuthRoutes } from './api/auth-routes.js';
 import { setupA2ARoute } from './api/a2a.js';
 import { setupWebSocket } from './ws/index.js';
 import { setupAcpRoutes } from './api/acp-routes.js';
@@ -114,6 +116,7 @@ export function setupServerMiddleware(
   }
 
   setupLocalRoutes(app, { fileService, tokenManager });
+  setupAuthRoutes(app, { stateDir: join(homedir(), '.clover') });
   setupA2ARoute(app);
 
   // Setup MCP Registry and routes
