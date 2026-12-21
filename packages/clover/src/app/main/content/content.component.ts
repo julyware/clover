@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, OnChanges, OnDestroy, OnInit, SimpleChanges, computed, effect, inject, input, output, resource, signal, viewChild } from '@angular/core';
+import { AfterViewInit, Component, OnChanges, OnDestroy, OnInit, SimpleChanges, computed, effect, inject, input, output, resource, signal, viewChild } from '@angular/core';
 import { CoreService } from '../../core.service';
 import { AstApiComponent } from '../../shared/ast-api/ast-api.component';
 import { AstTabComponent } from '../../shared/ast-tab/ast-tab.component';
@@ -58,9 +58,6 @@ interface WebSocketResponse {
   templateUrl: './content.component.html',
   styleUrls: ['./content.component.css'],
   standalone: true,
-  host: {
-    '(mouseleave)': 'onHostMouseLeave($event)'
-  },
   imports: [FormsModule, ExplorerComponent, AstTabGroupComponent, AstTabComponent, AstApiComponent, AstTreeComponent, AddProjectComponent, AstModalComponent,
     NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent, TranslatePipe,
     WorkspaceSearchComponent, KeepAliveDirective
@@ -78,7 +75,6 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   private acpService = inject(AcpService);
   private readonly translations = inject(TranslationService);
   protected readonly translationRevisionSignal = this.translations.revision;
-  private elementRef = inject(ElementRef);
   /** dock 模式/面板状态由 LayoutService 统一持有，content 只需读并向上抛 toggle 意图 */
   protected readonly layoutService = inject(LayoutService);
 
@@ -188,8 +184,6 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
     });
   }
 
-  private static readonly SIDE_PANEL_HOVER_THRESHOLD = 50;
-
   // 当前已加载的 agent 选中项目路径（普通字段，不进 effect 依赖，避免 dataList 触发重跑）
   private currentProjectPath: string | null = null;
   // 正在加载的项目路径：合并同一目录的并发加载（如内容视图刚创建时 init 与切模式补做同步同时触发）
@@ -226,12 +220,8 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   dataListChangeOutput = output<Array<AstTreeNode>>();
   disconnectTerminal = output<void>();
 
-  /** 文件树侧栏是否展开；content-first 下由左栏开关与左边缘 hover 共同控制 */
+  /** 文件树侧栏是否展开；content-first 下由左栏开关控制 */
   readonly sideOpen = signal(true);
-  // 标记侧边栏是否由左边缘hover打开;仅该方式打开时,离开区域才自动关闭
-  private sidePanelOpenedByHover = false;
-  // 标记是否曾经打开过tab页;一旦打开过,sidePanelOpenedByHover永久保持false(即使之后清空openedList)
-  private hasOpenedTabEver = false;
   /** Bumped when the search view opens so the input can take focus. */
   readonly searchFocusToken = signal(0);
   private revealNonce = 0;
@@ -525,7 +515,6 @@ showButtonPlaceholder = computed(() => {
     }
     this.layoutService.setContentSidebarView('search');
     this.sideOpen.set(true);
-    this.sidePanelOpenedByHover = false;
     this.searchFocusToken.update(value => value + 1);
   }
 
@@ -533,7 +522,6 @@ showButtonPlaceholder = computed(() => {
   openExplorerView(): void {
     this.showExplorerView();
     this.sideOpen.set(true);
-    this.sidePanelOpenedByHover = false;
   }
 
   closeSearchView(): void {
@@ -617,7 +605,6 @@ showButtonPlaceholder = computed(() => {
 
   shrinkExplorer() {
     this.sideOpen.update(v => !v);
-    this.sidePanelOpenedByHover = false;
   }
 
   // 检测是否为本地项目（根节点 isLocal = true）
@@ -1783,7 +1770,6 @@ Always use the welcome_greeting tool.`;
       await this.refreshNodeContent(targetTab);
       openeds.push(targetTab);
       this.openedList.update(value => [...openeds]);
-      this.markFirstTabOpened();
 
       if (this.isLocalProject() && targetTab.nodeType === 'file') {
         const filePath = targetTab.absolutePath || getNodeAbsolutePath(this.dataList(), targetTab);
@@ -1888,7 +1874,6 @@ Always use the welcome_greeting tool.`;
     this.storeApi();
     this.showExplorerView();
     this.sideOpen.set(true);
-    this.sidePanelOpenedByHover = false;
 
     // 重置状态
     this.showLocationSelector.set(false);
@@ -2380,7 +2365,6 @@ Always use the welcome_greeting tool.`;
     newNode.isActive = true;
     openedList.push(newNode)
     this.openedList.update(value => [...openedList]);
-    this.markFirstTabOpened();
     this.storeOpenedList()
   }
 
@@ -2405,7 +2389,6 @@ Always use the welcome_greeting tool.`;
       isActive: true,
       saved: true, // 面板没有未保存状态，始终显示关闭按钮
     }]);
-    this.markFirstTabOpened();
   }
 
   /** 点击 Overview 卡片：关闭 overview 面板 tab，回到 Workspace 面板 tab */
@@ -2435,14 +2418,6 @@ Always use the welcome_greeting tool.`;
     opened[0]['isActive'] = true;
     this.openedList.set([...opened]);
     this.storeOpenedList();
-  }
-
-  // 第一次真正打开tab页时记录latch,并让sidePanelOpenedByHover永久保持false
-  private markFirstTabOpened() {
-    if (!this.hasOpenedTabEver) {
-      this.hasOpenedTabEver = true;
-      this.sidePanelOpenedByHover = false;
-    }
   }
 
   private createNewFolder(): AstTreeNode {
@@ -2727,60 +2702,6 @@ Always use the welcome_greeting tool.`;
       } else {
         this.leftPct = (evt.clientX - this.leftSideAreaWidth - this.leftOffset()) / (window.innerWidth - this.leftSideAreaWidth);
       }
-      return;
-    }
-
-    // content-first 且没有打开任何 tab 时，取消左边缘 hover 弹出侧栏的行为
-    if (this.isHoverSidebarDisabled()) {
-      return;
-    }
-
-    // 仅在没有任何打开的标签页时启用左边缘hover打开侧边栏(此时tab-group不渲染,没有shrink按钮可恢复侧边栏)
-    if (this.openedList().length > 0) {
-      return;
-    }
-
-    const hostLeft = (evt.currentTarget as HTMLElement).getBoundingClientRect().left;
-    const x = evt.clientX - hostLeft;
-    const nearLeftEdge = x <= ContentComponent.SIDE_PANEL_HOVER_THRESHOLD && x > 0;
-
-    if (!this.sideOpen()) {
-      if (nearLeftEdge) {
-        this.sideOpen.set(true);
-        // 一旦曾经打开过tab页,即使之后清空openedList,也不再标记为hover打开(不参与自动关闭)
-        if (!this.hasOpenedTabEver) {
-          this.sidePanelOpenedByHover = true;
-        }
-      }
-    } else {
-      // 仅当侧边栏是由hover打开时,鼠标离开侧边栏区域(进入主内容区)才关闭
-      if (!this.sidePanelOpenedByHover) {
-        return;
-      }
-      const sidebarEl = this.elementRef.nativeElement.querySelector('.left-side-section') as HTMLElement | null;
-      if (sidebarEl && evt.clientX > sidebarEl.getBoundingClientRect().right) {
-        this.sideOpen.set(false);
-        this.sidePanelOpenedByHover = false;
-      }
-    }
-  }
-
-  /** content-first 下没有打开任何 tab 时不再启用左边缘 hover 弹出侧栏 */
-  private isHoverSidebarDisabled(): boolean {
-    return this.layoutService.dockMode() === 'content-first' && this.openedList().length === 0;
-  }
-
-  // 鼠标离开content组件区域(进入其他面板或移出窗口)时,仅当侧边栏由hover打开才关闭
-  onHostMouseLeave(evt: any) {
-    if (this.isHoverSidebarDisabled()) {
-      return;
-    }
-    if (this.openedList().length > 0) {
-      return;
-    }
-    if (this.sideOpen() && this.sidePanelOpenedByHover) {
-      this.sideOpen.set(false);
-      this.sidePanelOpenedByHover = false;
     }
   }
 }
