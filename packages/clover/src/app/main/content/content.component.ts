@@ -159,6 +159,13 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   private restoringFromOpfs = false;
 
   /**
+   * OPFS 首次恢复完成的信号。dock 切换等外部同步操作必须等待它，
+   * 否则同步加载的项目树可能被稍后完成的 OPFS 恢复结果（空树或旧项目）覆盖。
+   */
+  private restoreDoneResolve: () => void = () => {};
+  private readonly restoreDone = new Promise<void>(resolve => { this.restoreDoneResolve = resolve; });
+
+  /**
    * 恢复期间收到的清理请求：恢复结束后需要重放一次。
    *
    * 场景：内容面板被 *appKeepAlive 懒创建，用户在组件刚创建的瞬间切换 dock 模式，
@@ -417,6 +424,7 @@ showButtonPlaceholder = computed(() => {
         this.pendingClearAfterRestore = false;
         this.clearContentForDeletedProject();
       }
+      this.restoreDoneResolve();
     }
   }
 
@@ -1500,7 +1508,11 @@ Always use the welcome_greeting tool.`;
    * path 为空时保留内容区现状，不清空用户已有内容。
    */
   async syncContentToProject(path: string | null): Promise<void> {
-    if (!path || path === this.getContentRootPath()) return;
+    if (!path) return;
+    // 首次创建时 ngOnInit 的 OPFS 恢复可能仍在进行：等它结束后再按 Agent 选中项加载，
+    // 避免恢复结果在同步之后覆盖 dataList，导致内容区根目录与 Agent 选中项目不一致。
+    await this.restoreDone;
+    if (path === this.getContentRootPath()) return;
     await this.loadAgentProject(path);
   }
 

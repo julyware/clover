@@ -981,6 +981,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
    *   detach 之后 contentComp() 就取不到了。
    */
   private syncProjectsOnDockModeChange(current: DockMode, next: DockMode): void {
+    // agent-first → content-first：内容区跟随 Agent。Agent 是「源」，内容区是「从」。
     if (current === 'agent-first' && next === 'content-first') {
       afterNextRender(() => {
         if (this.layoutService.dockMode() !== 'content-first') return;
@@ -1001,6 +1002,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       return;
     }
 
+    // content-first → agent-first：Agent 跟随内容区。内容区是「源」，不能反向清内容。
     // 内容区没有文件夹根目录（doc 驱动 / 仅打开单文件 / 空态）时保持 Agent 现状
     const contentComp = this.contentComp();
     if (!contentComp) return;
