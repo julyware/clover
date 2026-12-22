@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.4
+
+### Patch Changes
+
+- fa208bd: Refine title area and check update strategy
+
 ## 1.6.3
 
 ### Patch Changes

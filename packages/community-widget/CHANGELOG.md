@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.4
+
+### Patch Changes
+
+- fa208bd: Refine title area and check update strategy
+- Updated dependencies [fa208bd]
+  - @julyware/common@3.6.4
+
 ## 3.6.3
 
 ### Patch Changes
