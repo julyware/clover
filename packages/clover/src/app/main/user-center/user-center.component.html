@@ -38,7 +38,7 @@
   <!-- 标题栏只压在右侧内容列上，左侧栏从窗口顶端铺满（与设置页、Content 面板一致）。 -->
   <div class="profile-main">
     @if (!hasNativeTitleBar()) {
-      <app-titlebar [showControls]="true"></app-titlebar>
+      <app-titlebar></app-titlebar>
     }
   <div class="profile-content">
     @if (selectedCategory() === 'profile') {

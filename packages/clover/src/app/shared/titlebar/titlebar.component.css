@@ -7,11 +7,11 @@
   display: block;
   flex-shrink: 0;
   /* content 组件的 .ast-content-main 内有绝对定位的 .ast-content-drag-overlay
-     （覆盖整个内容区、拦截点击）。标题栏需抬到它之上，否则回退到 content 右列
-     的窗口按钮会点不到。z-index:1 > overlay 的 auto；弹窗(z-index:100)与分栏
-     拖拽线(z-index:100)仍在其上。 */
+     （覆盖整个内容区、拦截点击）；侧栏 / 面板容器（.agent-container 等）也有
+     z-index:101 的层级。标题栏需抬到它们之上，否则窗口按钮点不到、下载按钮的
+     悬停提示也会被面板盖住。仍低于弹窗（z-index:1000 起）等浮层。 */
   position: relative;
-  z-index: 1;
+  z-index: 200;
 }
 
 .custom-titlebar {
@@ -19,7 +19,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 0 0 0 12px;
   box-sizing: border-box;
   background: var(--vscode-toolbar-background, var(--vscode-background));
@@ -28,18 +29,66 @@
   -webkit-app-region: drag;
 }
 
-.titlebar-title {
-  font-size: 13px;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 .window-controls {
   display: flex;
   align-items: center;
-  margin-left: auto;
+}
+
+.titlebar-download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  -webkit-app-region: no-drag;
+}
+
+.titlebar-download-btn:hover {
+  background: var(--vscode-hover-background, rgba(128, 128, 128, 0.2));
+}
+
+/* 悬停提示：默认隐藏，鼠标移入（或键盘聚焦）下载按钮时显示要下载的内容。 */
+.titlebar-download-tooltip {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 10;
+  padding: 4px 8px;
+  border: 1px solid var(--vscode-editorWidget-border, rgba(128, 128, 128, 0.35));
+  border-radius: 4px;
+  background: var(--vscode-editorWidget-background, #252526);
+  color: var(--vscode-editorWidget-foreground, #cccccc);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.12s ease;
+}
+
+.titlebar-download-btn:hover .titlebar-download-tooltip,
+.titlebar-download-btn:focus-visible .titlebar-download-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.titlebar-download-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .win-btn {

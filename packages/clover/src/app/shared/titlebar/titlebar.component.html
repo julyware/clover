@@ -1,18 +1,22 @@
 <div class="custom-titlebar" data-tauri-drag-region>
-  @if (!showControls) {
-    <div class="titlebar-title"></div>
+  @if (updateService.availableUpdate()) {
+    <button class="titlebar-download-btn" type="button" (click)="onDownload()"
+            [attr.aria-label]="downloadTooltip()">
+      <svg class="titlebar-download-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M8 2.5v7.5M5 7.5 8 10.5l3-3M3 12.5h10" />
+      </svg>
+      <span class="titlebar-download-tooltip" role="tooltip">{{ downloadTooltip() }}</span>
+    </button>
   }
-  @if (showControls) {
-    <div class="window-controls">
-      <button class="win-btn" id="btn-minimize" type="button" (click)="onMinimize()">−</button>
-      <button class="win-btn" id="btn-maximize" type="button" (click)="onToggleMaximize()">
-        <svg class="window-icon" viewBox="0 0 16 16" aria-hidden="true">
-          <path
-            [attr.d]="isMaximized() ? 'M5 2.5h8.5V11M10.5 5.5h-8v8h8z' : 'M3.5 3.5h9v9h-9z'"
-          />
-        </svg>
-      </button>
-      <button class="win-btn" id="btn-close" type="button" (click)="onClose()">×</button>
-    </div>
-  }
+  <div class="window-controls">
+    <button class="win-btn" id="btn-minimize" type="button" (click)="onMinimize()">−</button>
+    <button class="win-btn" id="btn-maximize" type="button" (click)="onToggleMaximize()">
+      <svg class="window-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path
+          [attr.d]="isMaximized() ? 'M5 2.5h8.5V11M10.5 5.5h-8v8h8z' : 'M3.5 3.5h9v9h-9z'"
+        />
+      </svg>
+    </button>
+    <button class="win-btn" id="btn-close" type="button" (click)="onClose()">×</button>
+  </div>
 </div>
