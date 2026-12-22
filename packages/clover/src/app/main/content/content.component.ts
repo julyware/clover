@@ -28,7 +28,6 @@ import { SettingsService } from '../settings/settings.service';
 import { AcpService, type ProjectInfo } from '../../shared/acp/acp.service';
 import { LayoutService } from '../layout.service';
 import { OverviewComponent } from '../overview/overview.component';
-import { TitlebarComponent } from '../../shared/titlebar/titlebar.component';
 import { TranslatePipe } from '../../shared/i18n/translate.pipe';
 import { TranslationService } from '../../shared/i18n/translation.service';
 import { KeepAliveDirective } from '../../shared/keep-alive.directive';
@@ -59,7 +58,7 @@ interface WebSocketResponse {
   styleUrls: ['./content.component.css'],
   standalone: true,
   imports: [FormsModule, ExplorerComponent, AstTabGroupComponent, AstTabComponent, AstApiComponent, AstTreeComponent, AddProjectComponent, AstModalComponent,
-    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TitlebarComponent, TranslatePipe,
+    NoteBookComponent, FilePickerDialogComponent, OverviewComponent, TranslatePipe,
     WorkspaceSearchComponent, KeepAliveDirective
   ]
 })

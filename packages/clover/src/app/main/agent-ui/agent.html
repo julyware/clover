@@ -2,9 +2,6 @@
 
 @if (layoutService.dockMode() === 'agent-first') {
   <div class="agent-sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
-    <!-- 无边框窗口顶部有 32px 自定义标题栏；侧栏留同高占位，和右侧面板内容对齐 -->
-    <div class="sidebar-titlebar-spacer"  data-tauri-drag-region></div>
-
     <!-- Session search -->
     <div class="sidebar-search">
       <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -169,25 +166,18 @@
   </div>
 
   <!-- Right: ACP panel (always occupies the right panel) -->
-  <div class="agent-main">
-    <!-- agent-first：Agent 在左侧，此段为标题栏的左段。正常情况下只显示标题；
-         当右侧的内容面板被收起时（它随面板 detach 消失），窗口按钮回退到此段显示。 -->
-    @if (!hasNativeTitleBar()) {
-      <app-titlebar [showControls]="!layoutService.astContentPanelOpen()"></app-titlebar>
+  @if (isBrowser()) {
+    @if (collabService.panelOpen()) {
+      <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />
+    } @else {
+      <app-acp-panel class="custom-scroll box-base-outflow"
+        (editorToggle)="editorToggle.emit()"
+        (overviewToggle)="overviewToggle.emit()"
+        (themeApply)="themeApply.emit($event)"
+        (recentSessionOpen)="openRecentSession($event)"
+      />
     }
-    @if (isBrowser()) {
-      @if (collabService.panelOpen()) {
-        <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />
-      } @else {
-        <app-acp-panel class="custom-scroll box-base-outflow"
-          (editorToggle)="editorToggle.emit()"
-          (overviewToggle)="overviewToggle.emit()"
-          (themeApply)="themeApply.emit($event)"
-          (recentSessionOpen)="openRecentSession($event)"
-        />
-      }
-    }
-  </div>
+  }
 
   <!-- Project ⋯ dropdown menu (kept outside .project-item so its clicks don't trigger row selection) -->
   @if (projectMenuOpen) {
@@ -264,10 +254,6 @@
        A selected session opens as an overlay on top of the list; the chat input
        and the Skills / MCP / RAG entries stay pinned below it at all times. -->
   <div class="agent-main-content-first">
-    <!-- content-first：Agent 在右侧，此段为标题栏的右段（窗口控制按钮） -->
-    @if (!hasNativeTitleBar()) {
-      <app-titlebar [showControls]="true"></app-titlebar>
-    }
     @if (isBrowser()) {
       @if (collabService.panelOpen()) {
         <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />

@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, afterNextRender, inject, signal, computed, effect, viewChild, output, PLATFORM_ID, input } from "@angular/core";
+import { Component, ElementRef, Injector, afterNextRender, inject, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AcpService } from "../../shared/acp/acp.service";import type { ProjectInfo } from "../../shared/acp/acp.service";
@@ -12,7 +12,6 @@ import { AcpAuthPromptComponent } from "../../shared/acp/acp-auth-prompt.compone
 import { AcpPermissionDialogComponent } from "../../shared/acp/acp-permission-dialog.component";
 import { FilePickerDialogComponent } from "../../shared/file-picker-dialog/file-picker-dialog.component";
 import { RemoteServerDialogComponent } from "../../shared/remote-server/remote-server-dialog.component";
-import { TitlebarComponent } from "../../shared/titlebar/titlebar.component";
 import { TranslatePipe } from "../../shared/i18n/translate.pipe";
 import { TranslationService } from "../../shared/i18n/translation.service";
 import { LocalServerService } from "../../shared/local-server/local-server.service";
@@ -56,12 +55,10 @@ const PROJECT_COLORS = [
     AstMenuComponent,
     RemoteServerDialogComponent,
     ProcessingIndicatorComponent,
-    TitlebarComponent,
     TranslatePipe,
   ],
 })
 export class AgentComponent {
-  readonly hasNativeTitleBar = input(true);
   private readonly translations = inject(TranslationService);
   protected readonly translationRevisionSignal = this.translations.revision;
   protected acpService = inject(AcpService);

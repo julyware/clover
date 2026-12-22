@@ -125,6 +125,24 @@
   isolation: isolate;
 }
 
+/* Main shell next to the left rail: stacks the global titlebar above the panels. */
+.ast-app-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 0;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ast-app-main > .ast-panel-container {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
 /* Settings / profile are rendered as an opaque layer on top of the always
    mounted app-body, so switching views never tears the body down. */
 .app-overlay-view {
@@ -219,24 +237,6 @@
   /* box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1); */
   /* border-left: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2)); */
   border-right: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
-}
-
-/* 无边框模式：消除两段标题栏接缝处的竖线。
-   把 1px 竖线改画进 border 区域（background-origin/clip: border-box，
-   透明 border 会透出背景），且从标题栏高度 32px 以下才开始，
-   于是标题栏那一截没有竖线、下方仍保留原分隔线。 */
-:host-context(.tauri-frameless) .card-base {
-  border-right-color: transparent;
-  background-image: linear-gradient(
-    to right,
-    transparent calc(100% - 1px),
-    var(--vscode-widget-border, rgba(128, 128, 128, 0.2)) calc(100% - 1px)
-  );
-  background-origin: border-box;
-  background-clip: border-box;
-  background-repeat: no-repeat;
-  background-size: 100% calc(100% - 32px);
-  background-position: right bottom;
 }
 
 .ast-middle-panel {
@@ -560,18 +560,12 @@ form {
 }
 
 .ast-split-handle-ew {
+  top: 0;
   height: 100%;
   width: 4px;
   position: absolute;
   z-index: 100;
   pointer-events: auto;
-}
-
-/* 无边框模式：竖向分栏拖拽条不要覆盖到顶部标题栏的那一截，
-   从标题栏高度 32px 以下才开始（悬停高亮线也随之只出现在下方）。 */
-:host-context(.tauri-frameless) .ast-split-handle-ew {
-  top: 32px;
-  height: calc(100% - 32px);
 }
 
 .ast-split-handle-ns {

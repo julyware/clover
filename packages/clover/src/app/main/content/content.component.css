@@ -404,8 +404,7 @@
     display: flex;
     flex-direction: column;
     background-color: var(--vscode-background);
-    border-right: 1px solid var(--vscode-border-color);
-    margin-right: 5px;
+    border-right: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
 }
 
 /* 分段控件固定行：与右侧 tab header 同高，openedList 空/非空均位于侧栏首行 */

@@ -263,7 +263,12 @@
         </div>
       </div>
     </div>
-    <div class="ast-panel-container" [class.dock-left]="dockMode() === 'agent-first'">
+
+    <div class="ast-app-main">
+      @if (!hasNativeTitleBar()) {
+        <app-titlebar [showControls]="true"></app-titlebar>
+      }
+      <div class="ast-panel-container" [class.dock-left]="dockMode() === 'agent-first'">
         <!-- 水平拖动条 -->
         @if(astContentPanelOpen() && agentPanelOpen()) {
           <div class="ast-split-overlay">
@@ -274,7 +279,7 @@
         }
 
         <!-- Docked Agent panel -->
-        <div *appKeepAlive="agentPanelOpen()" ast-agent [hasNativeTitleBar]="hasNativeTitleBar()" [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
+        <div *appKeepAlive="agentPanelOpen()" ast-agent [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
          [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
          (editorToggle)="toggleAstContentPanel()" 
          (close)="toggleAgentPanel()"
@@ -365,6 +370,7 @@
             </div><!-- /ast-middle-panel-body -->
           </div>
       </div>
+    </div>
 </div>
 
 @if(currentDisplayViewId == 5) {
