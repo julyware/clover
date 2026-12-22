@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject, signal, computed, effect, viewChild, output, PLATFORM_ID, input } from "@angular/core";
+import { Component, ElementRef, Injector, afterNextRender, inject, signal, computed, effect, viewChild, output, PLATFORM_ID, input } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AcpService } from "../../shared/acp/acp.service";import type { ProjectInfo } from "../../shared/acp/acp.service";
@@ -71,6 +71,7 @@ export class AgentComponent {
   protected localServerService = inject(LocalServerService);
   private readonly ragMetrics = inject(RagMetricsService);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly injector = inject(Injector);
   /** True only in the browser; used to skip rendering the ACP panel during SSR. */
   protected readonly isBrowser = computed(() => isPlatformBrowser(this.platformId));
   readonly filePicker = viewChild(FilePickerDialogComponent);
@@ -604,11 +605,61 @@ export class AgentComponent {
   }
 
   toggleProjectCollapse(path: string): void {
-    this.layoutService.toggleProjectCollapsed(path);
+    this.applyProjectCollapseChange(path, () => this.layoutService.toggleProjectCollapsed(path));
   }
 
   expandProject(path: string): void {
-    this.layoutService.expandProject(path);
+    this.applyProjectCollapseChange(path, () => this.layoutService.expandProject(path));
+  }
+
+  /**
+   * Runs a project fold/unfold mutation while keeping the toggled project row
+   * visually anchored in the sidebar.
+   *
+   * All sessions of every project live inline in the single `.sidebar-content`
+   * scroller. Folding a project with many sessions shrinks `scrollHeight`, so
+   * the browser clamps `scrollTop` and the row would jump down; unfolding then
+   * let scroll anchoring pull `scrollTop` back. With `overflow-anchor: none`
+   * on the scroller, this restores `scrollTop` from the row's content offset
+   * after render so the row stays put in both directions. When folding leaves
+   * too little content for the old offset, a matching bottom padding keeps the
+   * scroller tall enough to hold `scrollTop` without clamping.
+   */
+  private applyProjectCollapseChange(path: string, mutate: () => void): void {
+    const scroller = this.sidebarContent()?.nativeElement ?? null;
+    const row = scroller ? this.findProjectRow(scroller, path) : null;
+    const topBefore = row && scroller
+      ? row.getBoundingClientRect().top - scroller.getBoundingClientRect().top
+      : null;
+
+    mutate();
+
+    if (!row || !scroller || topBefore === null) return;
+    // Wait for the `@if` block to add/remove the session list and lay out.
+    afterNextRender(() => {
+      // Row offset in the scroller's content (impervious to scrollTop changes).
+      const rowOffset = row.getBoundingClientRect().top
+        - scroller.getBoundingClientRect().top
+        + scroller.scrollTop;
+      const wanted = Math.max(0, rowOffset - topBefore);
+
+      // Drop any previous spacer first so the natural max scroll is measured cleanly.
+      scroller.style.paddingBottom = '';
+      const naturalMax = scroller.scrollHeight - scroller.clientHeight;
+      // Collapsing can leave less content below than the viewport needs to keep
+      // the row at its old offset; pad the bottom just enough to keep `wanted`
+      // reachable instead of letting the browser clamp scrollTop and move the row.
+      if (wanted > naturalMax) {
+        scroller.style.paddingBottom = `${wanted - naturalMax}px`;
+      }
+      scroller.scrollTop = wanted;
+    }, { injector: this.injector });
+  }
+
+  /** Finds a project row by exact path (avoids CSS selector escaping for Windows paths). */
+  private findProjectRow(scroller: HTMLElement, path: string): HTMLElement | null {
+    const rows = scroller.querySelectorAll<HTMLElement>('.project-item[data-project-path]');
+    return Array.from(rows).find(row => row.dataset['projectPath'] === path) ?? null;
   }
 
   isProjectCollapsed(path: string): boolean {

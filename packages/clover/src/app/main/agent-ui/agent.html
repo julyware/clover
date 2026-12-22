@@ -103,6 +103,7 @@
         <div class="project-list custom-scroll">
         @for (project of projects(); track project.path) {
           <div class="project-item" [class.active]="isProjectActive(project)"
+            [attr.data-project-path]="project.path"
             (click)="selectProject(project.path)">
             <svg class="sidebar-chevron" [class.collapsed]="isProjectCollapsed(project.path)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="9 18 15 12 9 6"/>

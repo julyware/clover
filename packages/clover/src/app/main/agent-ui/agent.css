@@ -386,6 +386,9 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  /* 折叠/展开项目会大幅增删会话列表，交给显式的行位置补偿（见 AgentComponent.applyProjectCollapseChange），
+     不让浏览器 scroll anchoring 在展开时把 scrollTop 拉回旧值。 */
+  overflow-anchor: none;
 }
 
 /* ===== Main Content ===== */
