@@ -1,13 +1,16 @@
-import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import type { UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
+import { TranslationService } from '../i18n/translation.service';
+import { UpdateService } from '../update/update.service';
 
 /**
  * 自定义标题栏（无边框 Tauri 窗口）。
  *
- * 采用两段拼接：贴左侧面板主区顶部的一段只显示标题，贴右侧面板顶部的一段显示窗口控制按钮。
- * 两段同高同色，相邻接缝处视觉上连成一条横栏。是否显示由 body 上的 `.tauri-frameless`
- * 类通过 :host-context 控制：有原生标题栏时整段 display:none，不占布局高度。
+ * 贴在面板内容列顶部，右侧是窗口控制按钮（最小化 / 最大化 / 关闭）；检查更新
+ * 发现新版本时，在控制按钮左侧显示一个下载图标按钮，悬停提示要下载的安装包。
+ * 是否显示由 body 上的 `.tauri-frameless` 类通过 :host-context 控制：有原生标题栏时
+ * 整段 display:none，不占布局高度。
  */
 @Component({
   selector: 'app-titlebar',
@@ -16,17 +19,27 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
   standalone: true,
 })
 export class TitlebarComponent implements OnInit, OnDestroy {
-  /** 是否显示窗口控制按钮（仅“最右侧”那一段为 true）。 */
-  @Input() showControls = false;
+  protected readonly updateService = inject(UpdateService);
+  private readonly translations = inject(TranslationService);
+
+  /** 下载按钮悬停提示：平台/下载文案 + 具体安装包文件名。 */
+  protected readonly downloadTooltip = computed(() => {
+    this.translations.revision();
+    const installer = this.updateService.availableUpdate()?.installer ?? null;
+    const label = installer
+      ? this.translations.translate('dialogs.about.downloadFor', {
+          platform: this.updateService.platformLabel,
+        })
+      : this.translations.translate('dialogs.about.download');
+    return installer ? `${label} — ${installer.name}` : label;
+  });
 
   protected readonly isMaximized = signal(false);
   private unlistenResize: UnlistenFn | undefined;
   private destroyed = false;
 
   ngOnInit(): void {
-    if (this.showControls) {
-      void this.watchMaximizeState();
-    }
+    void this.watchMaximizeState();
   }
 
   ngOnDestroy(): void {
@@ -56,6 +69,10 @@ export class TitlebarComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error('Failed to read window maximize state:', error);
     }
+  }
+
+  protected onDownload(): void {
+    this.updateService.openDownload();
   }
 
   protected async onMinimize(): Promise<void> {

@@ -266,7 +266,7 @@
 
     <div class="ast-app-main">
       @if (!hasNativeTitleBar()) {
-        <app-titlebar [showControls]="true"></app-titlebar>
+        <app-titlebar></app-titlebar>
       }
       <div class="ast-panel-container" [class.dock-left]="dockMode() === 'agent-first'">
         <!-- 水平拖动条 -->
@@ -492,7 +492,7 @@
       <dl class="about-meta">
         <div class="about-meta-row">
           <dt>{{ 'dialogs.about.platform' | translate: translationRevision }}</dt>
-          <dd>{{ platformLabel }}</dd>
+          <dd>{{ updateService.platformLabel }}</dd>
         </div>
         <div class="about-meta-row">
           <dt>{{ 'dialogs.about.runtime' | translate: translationRevision }}</dt>
@@ -511,19 +511,19 @@
         <button type="button" class="about-link" (click)="openFeedbackPage()">
           {{ 'dialogs.about.reportIssue' | translate: translationRevision }}
         </button>
-        <button type="button" class="about-link" (click)="checkForUpdate()"
-                [disabled]="updateCheckState() === 'checking'">
-          @switch (updateCheckState()) {
+        <button type="button" class="about-link" (click)="updateService.check()"
+                [disabled]="updateService.checkState() === 'checking'">
+          @switch (updateService.checkState()) {
             @case ('checking') { {{ 'dialogs.about.checking' | translate: translationRevision }} }
             @default { {{ 'dialogs.about.checkUpdate' | translate: translationRevision }} }
           }
         </button>
-        <button type="button" class="about-link" (click)="openReleasesPage()">
+        <button type="button" class="about-link" (click)="updateService.openReleasesPage()">
           {{ 'dialogs.about.releaseNotes' | translate: translationRevision }}
         </button>
       </div>
 
-      @switch (updateCheckState()) {
+      @switch (updateService.checkState()) {
         @case ('upToDate') {
           <p class="about-update-result about-update-ok">
             {{ 'dialogs.about.upToDate' | translate: translationRevision }}
@@ -531,11 +531,11 @@
         }
         @case ('available') {
           <p class="about-update-result about-update-available">
-            {{ 'dialogs.about.available' | translate: { version: latestVersion() }: translationRevision }}
-            <button type="button" class="about-download-link" (click)="openDownload()"
-                    [title]="latestInstaller()?.name ?? ''">
-              @if (latestInstaller()) {
-                {{ 'dialogs.about.downloadFor' | translate: { platform: platformLabel }: translationRevision }}
+            {{ 'dialogs.about.available' | translate: { version: updateService.latestVersion() }: translationRevision }}
+            <button type="button" class="about-download-link" (click)="updateService.openDownload()"
+                    [title]="updateService.latestInstaller()?.name ?? ''">
+              @if (updateService.latestInstaller()) {
+                {{ 'dialogs.about.downloadFor' | translate: { platform: updateService.platformLabel }: translationRevision }}
               } @else {
                 {{ 'dialogs.about.download' | translate: translationRevision }}
               }

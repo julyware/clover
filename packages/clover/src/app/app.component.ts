@@ -41,10 +41,10 @@ import { TranslatePipe } from './shared/i18n/translate.pipe';
 import { openExternalUrl } from './shared/utils/external-link.util';
 import { TranslationService } from './shared/i18n/translation.service';
 import { CLOVER_URLS } from './shared/clover-urls';
-import { describePlatform, selectInstallerAsset, type ReleaseAsset } from './shared/about-info';
 import { copyText } from './shared/clipboard.util';
 import { ContextMenuComponent } from './shared/context-menu/context-menu.component';
 import { ContextMenuService } from './shared/context-menu/context-menu.service';
+import { UpdateService } from './shared/update/update.service';
 
 /** Dock 布局项标识，与模板中 #dockIcon 的 @case 分支一一对应 */
 type DockItemId = DockMode;
@@ -119,6 +119,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   private readonly localServer = inject(LocalServerService);
   private readonly translations = inject(TranslationService);
   protected readonly translationRevisionSignal = this.translations.revision;
+  protected readonly updateService = inject(UpdateService);
 
   private hostEl = inject(ElementRef<HTMLElement>);
   private resizeObserver?: ResizeObserver;
@@ -201,10 +202,6 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   protected readonly buildCommit = APP_BUILD_COMMIT;
   /** Release channel baked in at build time ("release", "nightly", ...). */
   protected readonly buildChannel = APP_BUILD_CHANNEL;
-  /** User agent of the current runtime; empty during SSR. */
-  private readonly userAgent = typeof navigator === 'undefined' ? '' : navigator.userAgent;
-  /** OS + architecture of the machine the UI runs on, e.g. "Windows x86_64". */
-  protected readonly platformLabel = describePlatform(this.userAgent);
   /** Tauri version reported by the desktop shell; empty in a plain browser. */
   private readonly tauriVersion = signal<string>('');
   /** Runtime line of the About dialog: "Tauri 2.13.0" on desktop, "Web" in a browser. */
@@ -221,11 +218,6 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   protected readonly aboutInfoCopied = signal<boolean>(false);
   private aboutCopyTimer?: number;
 
-  /** GitHub 仓库：About 与检查更新共用同一个数据源，避免版本号写死。 */
-  private static readonly RELEASES_LATEST_URL =
-    'https://api.github.com/repos/julyware/clover/releases/latest';
-  private static readonly RELEASES_PAGE_URL =
-    'https://github.com/julyware/clover/releases/latest';
   /** 反馈入口：GitHub 新建 issue 页面。 */
   private static readonly FEEDBACK_URL =
     'https://github.com/julyware/clover/issues/new';
@@ -233,13 +225,6 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   protected readonly homeUrl = computed(() =>
     this.coreService.isAuthenticated() ? CLOVER_URLS.profile : CLOVER_URLS.officialSite,
   );
-
-  /** 检查更新状态：idle / checking / upToDate / available / error。 */
-  updateCheckState = signal<'idle' | 'checking' | 'upToDate' | 'available' | 'error'>('idle');
-  /** 最新版本号（已从 tag_name 中剥离前缀），仅在 available 时有值。 */
-  latestVersion = signal<string>('');
-  /** 当前平台对应的安装包资源；未匹配到时为空，下载时回退到 Releases 页面。 */
-  latestInstaller = signal<ReleaseAsset | null>(null);
 
   /**
    * dock 布局项，模板按钮直接按 dockMode 渲染图标并触发 toggleDockMode()。
@@ -396,6 +381,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       }
     }
     void this.refreshAuthState();
+
+    // 标题栏自动检测新版本：发现新版本时直接显示下载图标。
+    this.updateService.checkInBackground();
 
     // in extension scene
     if (typeof chrome !== 'undefined' && chrome.storage) {
@@ -1509,10 +1497,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     this.showRagManager.set(false);
   }
 
-  /** 打开 About 对话框，每次打开都重置上一次的检查结果。 */
+  /** 打开 About 对话框；检查更新只在用户点击按钮时发起。 */
   openAbout(): void {
-    this.updateCheckState.set('idle');
-    this.latestVersion.set('');
+    this.updateService.resetCheck();
     void this.resolveTauriVersion();
     this.showAbout.set(true);
   }
@@ -1539,7 +1526,7 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     const lines = [
       `Clover ${this.version}`,
       `Build #${this.buildCommit || 'unknown'} (${this.buildChannel})`,
-      `Platform: ${this.platformLabel}`,
+      `Platform: ${this.updateService.platformLabel}`,
       `Runtime: ${this.runtimeLabel()}`,
       `Configuration: ${this.configPathLabel}`,
     ];
@@ -1583,17 +1570,6 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   /** Open the GitHub new-issue page so users can share feedback. */
   openFeedbackPage(): void {
     void openExternalUrl(AppComponent.FEEDBACK_URL);
-  }
-
-  /** 在浏览器中打开 GitHub Releases 页面以下载新版本。 */
-  openReleasesPage(): void {
-    void openExternalUrl(AppComponent.RELEASES_PAGE_URL);
-  }
-
-  /** 打开当前平台对应的安装包下载；未匹配到资源时退回 Releases 页面。 */
-  openDownload(): void {
-    const asset = this.latestInstaller();
-    void openExternalUrl(asset ? asset.browser_download_url : AppComponent.RELEASES_PAGE_URL);
   }
 
   private async refreshAuthState(): Promise<void> {
@@ -1688,50 +1664,4 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     }
   }
 
-  /**
-   * 检查新版本：请求 GitHub Releases latest，与当前 APP_VERSION 比较。
-   * 版本号写死在官网是历史问题，这里统一以 Releases API 为准。
-   */
-  async checkForUpdate(): Promise<void> {
-    if (this.updateCheckState() === 'checking') return;
-    this.updateCheckState.set('checking');
-    this.latestVersion.set('');
-    this.latestInstaller.set(null);
-    try {
-      const response = await fetch(AppComponent.RELEASES_LATEST_URL, {
-        headers: { Accept: 'application/vnd.github+json' }
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json() as { tag_name?: string; assets?: ReleaseAsset[] };
-      const latest = this.extractVersion(data.tag_name ?? '');
-      if (!latest) throw new Error('invalid tag_name');
-
-      this.latestVersion.set(latest);
-      this.latestInstaller.set(selectInstallerAsset(data.assets ?? [], this.userAgent) ?? null);
-      this.updateCheckState.set(
-        this.isNewerVersion(latest, this.version) ? 'available' : 'upToDate'
-      );
-    } catch (error) {
-      console.error('checkForUpdate failed:', error);
-      this.updateCheckState.set('error');
-    }
-  }
-
-  /** 从 tag（如 clover-desktop-v3.0.0）中提取 x.y.z 版本号。 */
-  private extractVersion(tag: string): string {
-    return tag.match(/\d+\.\d+\.\d+/)?.[0] ?? '';
-  }
-
-  /** 逐段比较版本号：latest 严格大于 current 时才返回 true。 */
-  private isNewerVersion(latest: string, current: string): boolean {
-    const a = latest.split('.').map(Number);
-    const b = this.extractVersion(current).split('.').map(Number);
-    for (let i = 0; i < 3; i++) {
-      const av = a[i] ?? 0;
-      const bv = b[i] ?? 0;
-      if (av > bv) return true;
-      if (av < bv) return false;
-    }
-    return false;
-  }
 }
