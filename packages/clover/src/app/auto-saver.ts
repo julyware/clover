@@ -4,12 +4,12 @@ import { queuedWrite } from "./core.service";
 export class AutoSaver {
 
   private intervalId: number | null = null;
-  private readonly filePath: string;
+  private readonly filePath: string | (() => string | null);
   private readonly getData: () => string;
   private readonly intervalMs: number;
 
   constructor(
-    filePath: string,
+    filePath: string | (() => string | null),
     getData: () => string,
     intervalMs: number = 5000
   ) {
@@ -44,8 +44,10 @@ export class AutoSaver {
 
   private save(): void {
     try {
+      const filePath = typeof this.filePath === 'function' ? this.filePath() : this.filePath;
+      if (!filePath) return; // 无有效项目路径时跳过持久化
       const data = this.getData();
-      queuedWrite(this.filePath, data)
+      queuedWrite(filePath, data)
         // .then(() => console.log(`[AutoSaver] Saved ${this.filePath}`))
         .catch(err => console.error(`[AutoSaver] Failed to save ${this.filePath}:`, err));
     } catch (err) {

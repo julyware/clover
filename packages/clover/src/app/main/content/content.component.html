@@ -285,7 +285,7 @@
           <app-workspace-search
             [dataList]="dataList()"
             [isLocal]="isLocalProject()"
-            [openedFiles]="openedList()"
+            [openedFiles]="getOpenedDataList()"
             [focusToken]="searchFocusToken()"
             (openResult)="openSearchResult($event)"
             (close)="closeSearchView()">
@@ -298,13 +298,13 @@
       @if (!hasNativeTitleBar()) {
         <app-titlebar [showControls]="!layoutService.agentPanelOpen()"></app-titlebar>
       }
-      @if (openedList().length>0) {
+      @if (getOpenedDataList().length > 0) {
         <div ast-tab-group [layoutChangeSignal]="sideOpen()" [addTabEnable]="true" [tabGroupResizeObservable]="true" [tabType]="{'type':'filled'}"
           (addNewTab)="onAddNewTab($event)" [isDropListDisable]="false" (dragDrop)="dragDrop($event)"
           [rightMoreButtons]="rightMoreBtns()"
           (rightMoreButtonsChange)="onGroupBtns($event)" class="box-base-outflow">
             <!-- Agent 面板 toggle 走 rightMoreButtons，恒在 tab 头部右上角 -->
-            @for (openedTab of openedList(); track openedTab.id) {
+            @for (openedTab of getOpenedDataList(); track openedTab.id) {
             <div ast-tab [id]="openedTab.id" [label]="((openedTab.symbol || '') + ' ' + openedTab.label)" [saved]="openedTab['saved']"
               [(isActivated)]="openedTab.isActive" role="tabpanel" aria-hidden="false" (onCloseTab)="onCloseTab($event)"
               (onClickTab)="onClickTab($event)">
