@@ -18,6 +18,7 @@ import { computeFileIcons } from './shared/ast-tree/ast-tree.component';
 import { addDynamicFileIconSymbol } from '../svg-sprite.const';
 import { LocalServerService } from './shared/local-server/local-server.service';
 import { NotificationComponent } from './shared/notification/notification.component';
+import { TitlebarComponent } from './shared/titlebar/titlebar.component';
 import { TerminalComponent } from './shared/terminal/terminal.component'; // Import the terminal component
 import { AcpService } from './shared/acp/acp.service';
 import { BUILT_IN_SKILLS } from './shared/skill-manager/built-in-skills';
@@ -85,7 +86,7 @@ interface DockItem {
     imports: [UserCenterComponent, SettingsComponent, AstMenuComponent, AstSubmenuComponent, AstTabGroupComponent,
       AstTabComponent, ContentComponent, OverviewComponent, NotificationComponent, TerminalComponent, DatePipe, NgTemplateOutlet,
         AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, AstModalComponent,
-        TranslatePipe, ContextMenuComponent], // Add TerminalComponent to imports
+        TranslatePipe, ContextMenuComponent, TitlebarComponent], // Add TerminalComponent to imports
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);

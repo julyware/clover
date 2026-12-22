@@ -17,23 +17,6 @@
   overflow: hidden;
 }
 
-/* 无边框模式：消除两段标题栏接缝处的竖线（agent-first 下 agent 在左侧，
-   其 border-right 即接缝）。把竖线改画进 border 区域且从标题栏高度 32px
-   以下才开始，使标题栏那一截无线、下方保留原分隔线。 */
-:host-context(.tauri-frameless) {
-  border-right-color: transparent;
-  background-image: linear-gradient(
-    to right,
-    transparent calc(100% - 1px),
-    var(--vscode-widget-border, rgba(128, 128, 128, 0.2)) calc(100% - 1px)
-  );
-  background-origin: border-box;
-  background-clip: border-box;
-  background-repeat: no-repeat;
-  background-size: 100% calc(100% - 32px);
-  background-position: right bottom;
-}
-
 /* ===== Sidebar ===== */
 .agent-sidebar {
   display: flex;
@@ -50,17 +33,6 @@
   min-width: 0;
   border-right: none;
   overflow: hidden;
-}
-
-/* 无边框窗口顶部有 32px 自定义标题栏；侧栏留同高占位，让搜索框与右侧面板内容对齐 */
-.sidebar-titlebar-spacer {
-  display: none;
-  height: 32px;
-  flex: 0 0 32px;
-}
-
-:host-context(.tauri-frameless) .sidebar-titlebar-spacer {
-  display: block;
 }
 
 .sidebar-header {
@@ -392,7 +364,6 @@
 }
 
 /* ===== Main Content ===== */
-.agent-main,
 .agent-main-content-first {
   display: flex;
   flex-direction: column;
@@ -645,7 +616,8 @@
 }
 
 /* ===== ACP Panel (fills the right panel) ===== */
-.agent-main app-acp-panel {
+:host > app-acp-panel,
+:host > app-collab-panel {
   flex: 1;
   min-height: 0;
   min-width: 0;
