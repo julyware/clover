@@ -10,7 +10,7 @@ import { AstMenuComponent } from './shared/ast-menu/ast-menu.component';
 import { AstSubmenuComponent } from './shared/ast-menu/ast-submenu.component';
 import { SettingsComponent } from './main/settings/settings.component';
 import { UserCenterComponent } from './main/user-center/user-center.component';
-import { file } from 'opfs-tools';
+import { file, dir } from 'opfs-tools';
 import { ThemeService } from './theme.service';
 import { ThemeLibraryService } from './theme-library.service';
 import { customFileIcons, customFileIconPaths } from './shared/ast-tree/ast-tree.component';
@@ -1280,7 +1280,17 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   async cleanUp() {
     await file('/dir/file.txt').remove();
-    await file('/dir/openedList.txt').remove();
+    // 按项目存储的 openedList 文件
+    try {
+      const children = await dir('/dir').children();
+      for (const child of children) {
+        if (child.kind === 'file' && child.name.startsWith('openedList_')) {
+          await file(`/dir/${child.name}`).remove();
+        }
+      }
+    } catch (err) {
+      console.warn('[cleanUp] Failed to clear openedList files:', err);
+    }
   }
 
   onHandleDataListChange(dataList: Array<any>): void {

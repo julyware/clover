@@ -230,7 +230,62 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   get autoRefreshEnabled() { return this.settingsService.autoRefreshEnabled; }
   refreshIntervalMs = 10; // 后续如果有必要，从2秒改为10秒，减少性能影响
 
-  openedList = signal<Array<any>>([]);
+  /** 按项目根目录分组保存已打开的 tabs；一个 contentRootPath 对应一个 openedDataList */
+  openedList = signal<Array<{ contentRootPath: string; openedDataList: any[] }>>([]);
+
+  private static readonly OPENED_LIST_PREFIX = 'openedList_';
+  /** 无目录树（doc 驱动）时只在内存中保存，不写入 OPFS */
+  private static readonly DOC_OPENED_LIST_KEY = '__doc__';
+
+  /** 指定项目在 openedList 中的 key；省略时取当前内容树根目录 */
+  private openedListKey(rootPath?: string | null): string {
+    const path = rootPath === undefined ? this.getContentRootPath() : rootPath;
+    return path ?? ContentComponent.DOC_OPENED_LIST_KEY;
+  }
+
+  /** 指定项目 openedList 的 OPFS 文件路径；无有效 rootPath 时返回 null（跳过持久化） */
+  private openedListFilePath(rootPath?: string | null): string | null {
+    const path = rootPath === undefined ? this.getContentRootPath() : rootPath;
+    if (!path) return null;
+    return `/dir/${ContentComponent.OPENED_LIST_PREFIX}${encodeURIComponent(path)}`;
+  }
+
+  /** 读取指定项目（默认当前项目）已打开的 tabs */
+  getOpenedDataList(rootPath?: string | null): any[] {
+    const key = this.openedListKey(rootPath);
+    return this.openedList().find(entry => entry.contentRootPath === key)?.openedDataList ?? [];
+  }
+
+  /** 新增或更新指定项目（默认当前项目）已打开的 tabs */
+  setOpenedDataList(list: any[], rootPath?: string | null): void {
+    const key = this.openedListKey(rootPath);
+    const exists = this.openedList().some(entry => entry.contentRootPath === key);
+    this.openedList.update(entries =>
+      exists
+        ? entries.map(entry => entry.contentRootPath === key ? { ...entry, openedDataList: list } : entry)
+        : [...entries, { contentRootPath: key, openedDataList: list }]
+    );
+  }
+
+  /** 删除指定项目（默认当前项目）的 OPFS openedList 文件 */
+  async deleteOpenedListFile(rootPath?: string | null): Promise<void> {
+    const path = this.openedListFilePath(rootPath);
+    if (path) await file(path).remove();
+  }
+
+  /** 将指定项目（默认当前项目）的 tabs 写入 OPFS */
+  async persistOpenedDataList(rootPath?: string | null): Promise<void> {
+    const path = this.openedListFilePath(rootPath);
+    if (!path) return;
+    // Search reveals are one-shot UI state, not part of the persisted tab list.
+    const tabs = this.getOpenedDataList(rootPath).map(tab => {
+      if (!tab?.reveal) return tab;
+      const rest = { ...tab };
+      delete rest.reveal;
+      return rest;
+    });
+    await write(path, JSON.stringify(tabs));
+  }
 
   /** New Tab 占位页的 tab id / nodeType，与其它面板 tab 一样按 `${nodeType}-panel` 命名 */
   private static readonly NEW_TAB_NODE_TYPE = 'newTab';
@@ -262,7 +317,7 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
    */
   readonly agentModeTabs = computed(() => {
     const panels = this.agentModeOpenedList();
-    const opened = this.openedList();
+    const opened = this.getOpenedDataList();
     return panels.length === 0 && opened.length === 0
       ? [this.newTabPlaceholder]
       : [...panels, ...opened];
@@ -270,7 +325,7 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
 
   /** 当前模式实际渲染的 tab 顺序（agent-first 含面板，content-first 只有文件/API） */
   private visibleTabs(): Array<any> {
-    return this.layoutService.dockMode() === 'agent-first' ? this.agentModeTabs() : this.openedList();
+    return this.layoutService.dockMode() === 'agent-first' ? this.agentModeTabs() : this.getOpenedDataList();
   }
 
   welcomeTip = signal<string>('');
@@ -446,7 +501,11 @@ showButtonPlaceholder = computed(() => {
     } else if ('dataList' in docObj || 'openedList' in docObj) { //DocModel
       // Restore folderHandles from IndexedDB for both dataList and openedList and set them only once
       const dataListWithHandles = await this.restoreHandles(docObj.dataList || []);
-      const openedListWithHandles = await this.restoreHandles(docObj.openedList || []);
+      const openedEntries = docObj.openedList || [];
+      const openedListWithHandles = await Promise.all(openedEntries.map(async (entry: any) => ({
+        contentRootPath: entry.contentRootPath,
+        openedDataList: await this.restoreHandles(entry.openedDataList || []),
+      })));
       this.dataList.set(dataListWithHandles);
       this.openedList.set(openedListWithHandles);
       this.dataListChangeOutput.emit(this.dataList());
@@ -543,10 +602,10 @@ showButtonPlaceholder = computed(() => {
 
     if (target.nodeId) {
       const node = findNodeById(this.dataList(), target.nodeId)
-        ?? findNodeById(this.openedList(), target.nodeId);
+        ?? findNodeById(this.getOpenedDataList(), target.nodeId);
       if (node) {
         node.reveal = reveal;
-        this.openedList.update(value => [...value]);
+        this.setOpenedDataList([...this.getOpenedDataList()]);
         await this.openTab(node);
         return;
       }
@@ -555,14 +614,14 @@ showButtonPlaceholder = computed(() => {
     if (!target.path) return;
 
     const path = target.path;
-    const existingTab = this.openedList().find(tab => {
+    const existingTab = this.getOpenedDataList().find(tab => {
       if (tab.nodeType !== 'file') return false;
       const tabPath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
       return tabPath === path;
     });
     if (existingTab) {
       existingTab.reveal = reveal;
-      this.openedList.update(value => [...value]);
+      this.setOpenedDataList([...this.getOpenedDataList()]);
       await this.openTab(existingTab);
       return;
     }
@@ -570,7 +629,7 @@ showButtonPlaceholder = computed(() => {
     const treeNode = this.findFileNodeByPath(this.dataList(), path);
     if (treeNode) {
       treeNode.reveal = reveal;
-      this.openedList.update(value => [...value]);
+      this.setOpenedDataList([...this.getOpenedDataList()]);
       await this.openTab(treeNode);
       return;
     }
@@ -650,7 +709,7 @@ showButtonPlaceholder = computed(() => {
   }
 
   private startWatchOpenedFiles() {
-    const openedTabs = this.openedList();
+    const openedTabs = this.getOpenedDataList();
     for (const tab of openedTabs) {
       if (tab.nodeType === 'file') {
         const filePath = tab.absolutePath || getNodeAbsolutePath(this.dataList(), tab);
@@ -813,8 +872,8 @@ showButtonPlaceholder = computed(() => {
     this.refreshIntervalId = setInterval(async () => {
       if (this.autoRefreshEnabled()) {
         // 只刷新 openedList 中的文件，因为这些是当前打开的文件
-        const updatedOpenedList = await this.updateFileContent(this.openedList());
-        this.openedList.set(updatedOpenedList);
+        const updatedOpenedList = await this.updateFileContent(this.getOpenedDataList());
+        this.setOpenedDataList(updatedOpenedList);
       }
     }, this.refreshIntervalMs); // 使用可配置的时间间隔
   }
@@ -984,8 +1043,8 @@ Always use the welcome_greeting tool.`;
     this.savers.push(dataSaver);
 
     const openListSaver = new AutoSaver(
-      '/dir/openedList.txt',
-      () => JSON.stringify(this.openedList()),
+      () => this.openedListFilePath(),
+      () => JSON.stringify(this.getOpenedDataList()),
       5000
     );
     openListSaver.start();
@@ -1245,7 +1304,7 @@ Always use the welcome_greeting tool.`;
 
   /** 是否存在未保存（saved === false）的 tab。 */
   hasUnsavedTabs(): boolean {
-    return this.openedList().some(tab => tab?.['saved'] === false);
+    return this.getOpenedDataList().some(tab => tab?.['saved'] === false);
   }
 
   /**
@@ -1558,7 +1617,7 @@ Always use the welcome_greeting tool.`;
     this.loadingProjectPath = path;
     const token = ++this.projectLoadToken;
     this.currentProjectPath = path;
-    this.openedList.set([]); // 切换项目时清空已打开的文件 tab
+    // 不清空 openedList：切换项目后按新的 contentRootPath 读取该项目自己的 tabs
     this.agentProjectLoading.set(true);
     try {
       const ok = await this.openFolderViaNodeApi(path, true);
@@ -1608,11 +1667,12 @@ Always use the welcome_greeting tool.`;
   // 清除由 agent 选中项目加载的编辑器内容
   private clearAgentProject(): void {
     if (this.dataList().length === 0) return;
+    const rootPath = this.getContentRootPath();
     this.currentProjectPath = null;
-    this.openedList.set([]);
+    this.setOpenedDataList([], rootPath);
     this.dataList.set([]);
     // 同步清除 OPFS 中残留的 dataList / openedList，避免下次启动恢复出已删除项目的数据
-    void this.clearOpfsEditorData();
+    void this.clearOpfsEditorData(rootPath);
   }
 
   /**
@@ -1632,19 +1692,20 @@ Always use the welcome_greeting tool.`;
       this.pendingClearAfterRestore = true;
       return;
     }
+    const rootPath = this.getContentRootPath();
     this.currentProjectPath = null;
-    this.openedList.set([]);
+    this.setOpenedDataList([], rootPath);
     this.dataList.set([]);
     this.showExplorerView();
-    void this.clearOpfsEditorData();
+    void this.clearOpfsEditorData(rootPath);
   }
 
   // 删除 OPFS 中持久化的 dataList 与 openedList
-  private async clearOpfsEditorData(): Promise<void> {
+  private async clearOpfsEditorData(rootPath?: string | null): Promise<void> {
     if (this.isLocked) return;
     try {
       await file('/dir/file.txt').remove();
-      await file('/dir/openedList.txt').remove();
+      await this.deleteOpenedListFile(rootPath);
     } catch (err) {
       console.warn('[Content] Failed to clear OPFS editor data:', err);
     }
@@ -1751,10 +1812,10 @@ Always use the welcome_greeting tool.`;
 
   public async openTab(targetTab: any) {
     let oldTab = false;
-    const openeds = this.openedList()
+    const openeds = this.getOpenedDataList()
     this.deactivateAllTabs();
 
-    const findNode = findNodeById(this.openedList(), targetTab.id, false);
+    const findNode = findNodeById(this.getOpenedDataList(), targetTab.id, false);
     const originNode = findNodeById(this.dataList(), targetTab.id);
     if (findNode) {
       findNode['isActive'] = true;
@@ -1769,7 +1830,7 @@ Always use the welcome_greeting tool.`;
 
       await this.refreshNodeContent(targetTab);
       openeds.push(targetTab);
-      this.openedList.update(value => [...openeds]);
+      this.setOpenedDataList([...openeds]);
 
       if (this.isLocalProject() && targetTab.nodeType === 'file') {
         const filePath = targetTab.absolutePath || getNodeAbsolutePath(this.dataList(), targetTab);
@@ -1973,25 +2034,11 @@ Always use the welcome_greeting tool.`;
     await write('/dir/file.txt', JSON.stringify(processedDataList));
   }
 
-  async storeOpenedList() {
+  async storeOpenedList(rootPath?: string | null) {
     if(this.isLocked) {
       return; // don't persist opened list in read-only mode since it may be shared across multiple users and we don't want one user's tab actions to affect others
     }
-    // Search reveals are one-shot UI state, not part of the persisted tab list.
-    const tabs = this.openedList().map(tab => {
-      if (!tab?.reveal) return tab;
-      const rest = { ...tab };
-      delete rest.reveal;
-      return rest;
-    });
-    // --------- Create / Write ---------
-    // await dir('/test-dir').create(); // create a directory
-    await write('/dir/openedList.txt', JSON.stringify(tabs));
-    // await write('/dir/api.txt', this.dataList); // empty file
-    // --------- Remove ---------
-    // await dir('/test-dir').remove();
-
-    // await file('/dir/file.txt').remove();
+    await this.persistOpenedDataList(rootPath);
   }
 
   saveApi(evt: any) {
@@ -2230,7 +2277,7 @@ Always use the welcome_greeting tool.`;
     // 面板 tab 固定排在文件/API tab 之前，只允许在文件/API 区间内重排：
     // 先把合并后的下标换算成 openedList 内的下标
     const panelCount = this.layoutService.dockMode() === 'agent-first' ? this.agentModeOpenedList().length : 0;
-    const openedCount = this.openedList().length;
+    const openedCount = this.getOpenedDataList().length;
     const previousIndex = event.previousIndex - panelCount;
     if (previousIndex < 0 || previousIndex >= openedCount) {
       return;
@@ -2239,23 +2286,25 @@ Always use the welcome_greeting tool.`;
     if (targetIndex === previousIndex) {
       return;
     }
-    moveItemInArray(this.openedList(), previousIndex, targetIndex);
+    const openedTabs = this.getOpenedDataList();
+    moveItemInArray(openedTabs, previousIndex, targetIndex);
+    this.setOpenedDataList([...openedTabs]);
     this.storeOpenedList()
   }
 
   onCloseTab(evt: any) {
-    const opened = this.openedList()
+    const opened = this.getOpenedDataList()
     const panels = this.agentModeOpenedList()
 
     if(evt.closeAction && evt.closeAction == 'close-all') {
-      this.openedList.set([]);
+      this.setOpenedDataList([]);
       this.agentModeOpenedList.set([]);
       this.storeOpenedList()
       return;
     }
 
     if(evt.closeAction && evt.closeAction == 'close-others') {
-      this.openedList.set(opened.filter(tab => tab.id == evt.id));
+      this.setOpenedDataList(opened.filter(tab => tab.id == evt.id));
       this.agentModeOpenedList.set(panels.filter(tab => tab.id == evt.id));
       this.storeOpenedList()
       return;
@@ -2299,7 +2348,7 @@ Always use the welcome_greeting tool.`;
       }
     }
 
-    this.openedList.set([...opened]);
+    this.setOpenedDataList([...opened]);
     this.agentModeOpenedList.set([...panels]);
     this.storeOpenedList()
   }
@@ -2317,11 +2366,11 @@ Always use the welcome_greeting tool.`;
       if (tab.content !== newContent) {
         tab.content = newContent;
         
-        const openeds = this.openedList();
+        const openeds = this.getOpenedDataList();
         const index = openeds.findIndex((t: any) => t.id === tab.id);
         if (index !== -1) {
           openeds[index] = { ...openeds[index], content: newContent };
-          this.openedList.update(value => [...value]);
+          this.setOpenedDataList([...this.getOpenedDataList()]);
         }
         
         this.notificationService.showNotification(
@@ -2337,7 +2386,7 @@ Always use the welcome_greeting tool.`;
 
   onClickTab(evt: any) {
     reset(this.dataList())
-    const datas = this.openedList()
+    const datas = this.getOpenedDataList()
     for (let index = 0; index < datas.length; index++) {
       if (datas[index].id == evt.id) {
         datas[index]["isActive"] = true
@@ -2359,12 +2408,12 @@ Always use the welcome_greeting tool.`;
 
   onAddNewTab(evt: any) {
     this.deactivateAllTabs();
-    const openedList = this.openedList()
+    const openedList = [...this.getOpenedDataList()]
     const newNode: any = this.createNewFile("", this.translations.translate('workspace.content.untitledFile'))
     newNode['saved'] = false
     newNode.isActive = true;
     openedList.push(newNode)
-    this.openedList.update(value => [...openedList]);
+    this.setOpenedDataList([...openedList]);
     this.storeOpenedList()
   }
 
@@ -2399,7 +2448,7 @@ Always use the welcome_greeting tool.`;
 
   /** 清除所有 tab 的激活态（文件/API tab + agent 模式面板 tab） */
   private deactivateAllTabs(): void {
-    reset(this.openedList());
+    reset(this.getOpenedDataList());
     this.agentModeOpenedList().forEach(tab => tab['isActive'] = false);
   }
 
@@ -2410,13 +2459,13 @@ Always use the welcome_greeting tool.`;
    * 由 AppComponent.toggleDockMode() 在切到 content-first 后调用。
    */
   activateFirstTabIfNoneActive(): void {
-    const opened = this.openedList();
+    const opened = this.getOpenedDataList();
     if (opened.length === 0 || opened.some(tab => tab['isActive'])) {
       return;
     }
     this.deactivateAllTabs();
     opened[0]['isActive'] = true;
-    this.openedList.set([...opened]);
+    this.setOpenedDataList([...opened]);
     this.storeOpenedList();
   }
 
@@ -2566,7 +2615,7 @@ Always use the welcome_greeting tool.`;
         symbolColor: "green",
         isActive: true,
       }
-      const datas = this.openedList()
+      const datas = this.getOpenedDataList()
       datas.forEach(ele => ele.isActive = false);
       datas.push(markedTextInfo)
       this.addMarkFile = false;
@@ -2633,7 +2682,7 @@ Always use the welcome_greeting tool.`;
    * 只有存在未保存的 tab 时确认；返回 false 表示用户取消了关闭。
    */
   async closeFolder(): Promise<boolean> {
-    if (this.dataList().length === 0 && this.openedList().length === 0) {
+    if (this.dataList().length === 0 && this.getOpenedDataList().length === 0) {
       return true;
     }
     if (!this.confirmDiscardUnsavedChanges()) {
@@ -2644,11 +2693,12 @@ Always use the welcome_greeting tool.`;
     this.disconnectTerminal.emit();
     this.nodeDef = null;
     this.isLocalProject.set(false);
+    const rootPath = this.getContentRootPath();
     this.currentProjectPath = null;
+    this.setOpenedDataList([], rootPath);
     this.dataList.set([]);
-    this.openedList.set([]);
     await this.storeApi();
-    await this.storeOpenedList();
+    await this.deleteOpenedListFile(rootPath);
     this.dataListChangeOutput.emit(this.dataList());
     // 与 Agent 侧对齐：内容区已关闭项目，切回 agent-first 时不应再自动加载它
     try {

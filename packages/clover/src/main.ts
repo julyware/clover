@@ -1,6 +1,6 @@
 import { enableProdMode } from "@angular/core";
 import { environment } from "./environments/environment";
-import { file, write } from 'opfs-tools';
+import { file, write, dir } from 'opfs-tools';
 import { startAngularApp } from "./main.common";
 import { DocModel } from "./app/shared/model";
 
@@ -10,6 +10,8 @@ if (environment.production) {
 }
 
 
+const OPENED_LIST_PREFIX = 'openedList_';
+
 const initData = async () => {
   let dataAny: DocModel = {};
   const readDataListText = await file('/dir/file.txt').text();
@@ -17,10 +19,26 @@ const initData = async () => {
     dataAny.dataList = JSON.parse(readDataListText);
   }
 
-  const openedListText = await file('/dir/openedList.txt').text();
-  if (openedListText) {
-    dataAny.openedList = JSON.parse(openedListText);
+  // 每个项目一个 openedList 文件，按前缀枚举并还原为 { contentRootPath, openedDataList }
+  const openedEntries: Array<{ contentRootPath: string; openedDataList: any[] }> = [];
+  try {
+    const children = await dir('/dir').children();
+    for (const child of children) {
+      if (child.kind !== 'file' || !child.name.startsWith(OPENED_LIST_PREFIX)) continue;
+      const encoded = child.name.slice(OPENED_LIST_PREFIX.length);
+      let contentRootPath: string;
+      try {
+        contentRootPath = decodeURIComponent(encoded);
+      } catch {
+        continue;
+      }
+      const text = await file(`/dir/${child.name}`).text();
+      if (text) openedEntries.push({ contentRootPath, openedDataList: JSON.parse(text) });
+    }
+  } catch (err) {
+    console.warn('[initData] Failed to restore openedList files:', err);
   }
+  dataAny.openedList = openedEntries;
   return dataAny;
 }
 
