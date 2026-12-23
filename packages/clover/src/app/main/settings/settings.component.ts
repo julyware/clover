@@ -97,10 +97,15 @@ export class SettingsComponent {
   agentsError = signal<string | null>(null);
   /** Agent id currently running a Check Now, guards double-click. */
   checkingAgentId = signal<string | null>(null);
-  /** Agent id whose sign-in method menu is open (Settings → Agents). */
-  signInMenuAgentId = signal<string | null>(null);
-  /** Anchor rect of the sign-in trigger button, used to position its dropdown. */
-  signInMenuInitiator: DOMRect | undefined;
+  /** Agent id whose "more actions" overflow menu is open (Settings → Agents). */
+  moreMenuAgentId = signal<string | null>(null);
+  /** Anchor rect of the row's ⋯ trigger, used to position the overflow menu. */
+  moreMenuInitiator: DOMRect | undefined;
+  /** Agent the open overflow menu belongs to; one floating menu serves all rows. */
+  protected readonly moreMenuAgent = computed(() => {
+    const id = this.moreMenuAgentId();
+    return id ? this.acp.installedAgents().find(a => a.id === id) : undefined;
+  });
   /** Agent id currently completing an ACP sign-in (the agent may open a browser). */
   signingInAgentId = signal<string | null>(null);
   /** Last sign-in failure, attributed to the agent row it belongs to. */
@@ -600,32 +605,34 @@ export class SettingsComponent {
     }
   }
 
-  /** Open/close the sign-in method menu of one agent row. */
-  toggleSignInMenu(agentId: string, evt: Event): void {
-    if (this.signInMenuAgentId() === agentId) {
-      this.closeSignInMenu();
+  /** Open/close the overflow menu of one agent row. */
+  toggleMoreMenu(agentId: string, evt: Event): void {
+    if (this.moreMenuAgentId() === agentId) {
+      this.closeMoreMenu();
       return;
     }
-    this.signInMenuAgentId.set(agentId);
-    this.signInMenuInitiator = (evt.currentTarget as HTMLElement).getBoundingClientRect();
+    this.moreMenuAgentId.set(agentId);
+    this.moreMenuInitiator = (evt.currentTarget as HTMLElement).getBoundingClientRect();
   }
 
   /** Keep the anchor id in sync when the menu closes itself (outside click, Esc, …). */
-  onSignInMenuOpenChange(agentId: string, open: boolean): void {
-    if (open) {
-      if (this.signInMenuAgentId() !== agentId) {
-        this.signInMenuAgentId.set(agentId);
-      }
-      return;
-    }
-    if (this.signInMenuAgentId() === agentId) {
-      this.closeSignInMenu();
+  onMoreMenuOpenChange(open: boolean): void {
+    if (!open && this.moreMenuAgentId() !== null) {
+      this.closeMoreMenu();
     }
   }
 
-  private closeSignInMenu(): void {
-    this.signInMenuAgentId.set(null);
-    this.signInMenuInitiator = undefined;
+  /** A running install/uninstall/check/sign-in disables the overflow actions. */
+  protected agentActionsDisabled(): boolean {
+    return this.installingAgentId() !== null
+      || this.uninstallingAgentId() !== null
+      || this.checkingAgentId() !== null
+      || this.signingInAgentId() !== null;
+  }
+
+  protected closeMoreMenu(): void {
+    this.moreMenuAgentId.set(null);
+    this.moreMenuInitiator = undefined;
   }
 
   /**
@@ -638,7 +645,7 @@ export class SettingsComponent {
    */
   async signInAgent(agent: AgentStatusInfo, methodId: string): Promise<void> {
     if (this.signingInAgentId()) return;
-    this.closeSignInMenu();
+    this.closeMoreMenu();
     this.signingInAgentId.set(agent.id);
     this.signInFailure.set(null);
     this.agentsError.set(null);
