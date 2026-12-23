@@ -25,7 +25,6 @@
   min-width: 240px;
   border-right: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
   background-color: var(--vscode-background);
-  transition: width 0.2s, min-width 0.2s;
 }
 
 .agent-sidebar.collapsed {
