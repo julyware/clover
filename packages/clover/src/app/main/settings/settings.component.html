@@ -2,12 +2,10 @@
 
 <div class="settings-container">
   <div class="settings-sidebar">
-    <div class="settings-back-btn" (click)="onGoBack()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
+    <button type="button" class="settings-back-btn" [title]="'settings.common.back' | translate: translationRevision" (click)="onGoBack()">
+      <svg width="16" height="16"><use href="#icon-ui-chevron-left"></use></svg>
       <span>{{ 'settings.common.back' | translate: translationRevision }}</span>
-    </div>
+    </button>
     @for (cat of categories; track cat.id) {
       <div
         class="settings-category-item"
@@ -206,10 +204,8 @@
                     [attr.aria-expanded]="moreMenuAgentId() === agent.id"
                     aria-haspopup="menu"
                   >
-                    <svg class="agent-more-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <circle cx="5" cy="12" r="1.6" />
-                      <circle cx="12" cy="12" r="1.6" />
-                      <circle cx="19" cy="12" r="1.6" />
+                    <svg class="agent-more-icon" aria-hidden="true">
+                      <use href="#icon-ui-more"></use>
                     </svg>
                   </button>
                 </div>
@@ -231,22 +227,14 @@
                       <div class="ast-menu-every-item agent-more-item"
                         (click)="closeMoreMenu(); signOutAgent(agent)"
                         [title]="'settings.agents.logoutUnsupported' | translate: { name: agent.name }: translationRevision">
-                        <svg class="agent-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                          <polyline points="16 17 21 12 16 7" />
-                          <line x1="21" y1="12" x2="9" y2="12" />
-                        </svg>
+                        <svg class="agent-more-icon" aria-hidden="true"><use href="#icon-ui-sign-out"></use></svg>
                         <span>{{ 'settings.agents.logout' | translate: translationRevision }}</span>
                       </div>
                     } @else {
                       @for (method of agent.authMethods; track method.id) {
                         <div class="ast-menu-every-item agent-more-item" [class.is-disabled]="agentActionsDisabled()"
                           (click)="closeMoreMenu(); signInAgent(agent, method.id)" [title]="method.description || ''">
-                          <svg class="agent-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-                            <polyline points="10 17 15 12 10 7" />
-                            <line x1="15" y1="12" x2="3" y2="12" />
-                          </svg>
+                          <svg class="agent-more-icon" aria-hidden="true"><use href="#icon-ui-sign-in"></use></svg>
                           <span>{{ 'settings.agents.signInWith' | translate: { method: method.name }: translationRevision }}</span>
                         </div>
                       }
@@ -270,10 +258,7 @@
                     <div class="ast-menu-every-item agent-more-item agent-more-danger" [class.is-disabled]="agentActionsDisabled()"
                       (click)="closeMoreMenu(); uninstallAgent(agent)"
                       [title]="'settings.agents.removeConfiguration' | translate: translationRevision">
-                      <svg class="agent-more-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <polyline points="3 6 5 6 21 6" />
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                      </svg>
+                      <svg class="agent-more-icon" aria-hidden="true"><use href="#icon-ui-trash"></use></svg>
                       <span>{{ (uninstallingAgentId() === agent.id ? 'settings.agents.uninstalling' : 'settings.agents.uninstall') | translate: translationRevision }}</span>
                     </div>
                   }

@@ -14,10 +14,7 @@ import { TranslationService } from '../i18n/translation.service';
     <div class="acp-plan-container" [class.collapsed]="collapsedPlans.has(plan.planId)">
       <div class="plan-header" (click)="toggleCollapse(plan.planId)">
         <div class="plan-header-left">
-          <svg class="plan-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 11l3 3L22 4" />
-            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-          </svg>
+          <svg class="plan-icon"><use href="#icon-ui-task-done"></use></svg>
           <span class="plan-title">{{ 'acp.plan.title' | translate: translationRevision }}</span>
           <span class="plan-progress-text">{{ getCompletedCount(plan) }}/{{ plan.entries.length }}</span>
         </div>
@@ -25,7 +22,7 @@ import { TranslationService } from '../i18n/translation.service';
           <div class="plan-progress-bar">
             <div class="plan-progress-fill" [style.width.%]="getProgressPercent(plan)"></div>
           </div>
-          <svg class="collapse-icon" [class.rotated]="collapsedPlans.has(plan.planId)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="collapse-icon" [class.rotated]="collapsedPlans.has(plan.planId)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="6 9 12 15 18 9" />
           </svg>
         </div>
@@ -37,25 +34,25 @@ import { TranslationService } from '../i18n/translation.service';
           <div class="entry-status">
             @switch (entry.status) {
               @case ('completed') {
-              <svg class="status-icon completed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="status-icon completed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                 <polyline points="22 4 12 14.01 9 11.01" />
               </svg>
               }
               @case ('in_progress') {
-              <svg class="status-icon in-progress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="status-icon in-progress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 12a9 9 0 1 1-6.219-8.56" />
               </svg>
               }
               @case ('cancelled') {
-              <svg class="status-icon cancelled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="status-icon cancelled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
                 <line x1="15" y1="9" x2="9" y2="15" />
                 <line x1="9" y1="9" x2="15" y2="15" />
               </svg>
               }
               @default {
-              <svg class="status-icon pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <svg class="status-icon pending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10" />
               </svg>
               }

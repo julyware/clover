@@ -372,6 +372,24 @@ img, svg {
 
 
 
+.btn-svg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn-svg:focus-visible {
+  outline: 2px solid var(--vscode-focus-border, var(--vscode-foreground));
+  outline-offset: -2px;
+}
+
 .btn-svg:hover {
   background-color: var(--vscode-hover-background);
   color: var(--vscode-foreground);

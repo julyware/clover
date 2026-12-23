@@ -4,7 +4,7 @@
   <div class="agent-sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
     <!-- Session search -->
     <div class="sidebar-search">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"/>
         <line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
@@ -16,7 +16,7 @@
     <div class="sidebar-nav">
       <div class="nav-item" [class.active]="isNewTaskActive()"
         (click)="createNewTask()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/>
           <path d="M12 8v8m-4-4h8"/>
         </svg>
@@ -27,7 +27,7 @@
       <div class="nav-item" [class.active]="remoteServerDialogVisible()"
         (click)="openRemoteServerDialog()"
         [title]="remoteServerTitle()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="3" width="20" height="7" rx="2"/>
           <rect x="2" y="14" width="20" height="7" rx="2"/>
           <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
@@ -44,12 +44,9 @@
       <!-- Tasks Header -->
       <div class="nav-item"
         (click)="layoutService.toggleTasksSection()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 11l3 3L22 4" />
-          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-        </svg>
+        <svg><use href="#icon-ui-task-done"></use></svg>
         <span class="nav-item-label">{{ 'workspace.agent.tasks' | translate: { count: filteredTasks().length }: translationRevision }}</span>
-        <svg class="sidebar-chevron" [class.collapsed]="layoutService.tasksSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="sidebar-chevron" [class.collapsed]="layoutService.tasksSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="9 18 15 12 9 6"/>
         </svg>
       </div>
@@ -65,10 +62,7 @@
               (click)="loadTaskSession(task.id!, task.sessions[0]?.sessionId || '')">
               <span class="task-title">{{ task.sessions[0]?.title || ('workspace.agent.untitled' | translate: translationRevision) }}</span>
               <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteTask($event, task.id!)" [title]="'workspace.agent.deleteTask' | translate: translationRevision">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <polyline points="3 6 5 6 21 6"/>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                </svg>
+                <svg><use href="#icon-ui-trash"></use></svg>
               </button>
               @if (isSessionLoading(task.sessions[0]?.sessionId) || isSessionProcessing(task.sessions[0]?.sessionId)) {
                 <app-processing-indicator />
@@ -80,16 +74,14 @@
 
       <div class="sidebar-header" (click)="layoutService.toggleProjectsSection()">
         <div class="sidebar-header-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="sidebar-header-icon">
-            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-          </svg>
+          <svg class="sidebar-header-icon"><use href="#icon-ui-folder"></use></svg>
           <span class="sidebar-title">{{ 'workspace.agent.projects' | translate: translationRevision }}</span>
-          <svg class="sidebar-chevron" [class.collapsed]="layoutService.projectsSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg class="sidebar-chevron" [class.collapsed]="layoutService.projectsSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
         <button class="icon-btn" [title]="'workspace.agent.addProject' | translate: translationRevision" (click)="openFolderPicker(); $event.stopPropagation()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 5v14m-7-7h14"/>
           </svg>
         </button>
@@ -102,7 +94,7 @@
           <div class="project-item" [class.active]="isProjectActive(project)"
             [attr.data-project-path]="project.path"
             (click)="selectProject(project.path)">
-            <svg class="sidebar-chevron" [class.collapsed]="isProjectCollapsed(project.path)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg class="sidebar-chevron" [class.collapsed]="isProjectCollapsed(project.path)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"/>
             </svg>
             <span class="project-icon" [style.background]="project.color">{{ getInitial(project.name) }}</span>
@@ -111,7 +103,7 @@
               (click)="showProjectMenu($event, project)"
               (contextmenu)="showProjectContextMenu($event, project)">
               <svg aria-hidden="true">
-                <use href="#icon-hori-more"></use>
+                <use href="#icon-ui-more"></use>
               </svg>
             </button>
           </div>
@@ -137,21 +129,18 @@
                   </span>
                   <div class="session-actions">
                     <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="loadSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.loadSession' | translate: translationRevision">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
                         <polyline points="13 2 13 9 20 9"/>
                       </svg>
                     </button>
                     <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="resumeSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.resumeSession' | translate: translationRevision">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="5 3 19 12 5 21 5 3"/>
                       </svg>
                     </button>
                     <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteSession($event, session.sessionId, session.agentId)" [title]="'workspace.agent.deleteSession' | translate: translationRevision">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="3 6 5 6 21 6"/>
-                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                      </svg>
+                      <svg><use href="#icon-ui-trash"></use></svg>
                     </button>
                   </div>
                 </div>
@@ -186,19 +175,17 @@
     class="more-btn-dropdown-content ast-right-menu project-context-menu">
     <div class="ast-menu-every-item" (click)="onProjectMenuAction('toggle-collapse', $event)">
       @if (contextProject && isProjectCollapsed(contextProject.path)) {
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polyline points="6 9 12 15 18 9"/>
-        </svg>
+        <svg width="16" height="16"><use href="#icon-ui-chevron-down"></use></svg>
         <span>{{ 'workspace.agent.expandProject' | translate: translationRevision }}</span>
       } @else {
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="18 15 12 9 6 15"/>
         </svg>
         <span>{{ 'workspace.agent.collapseProject' | translate: translationRevision }}</span>
       }
     </div>
     <div class="ast-menu-every-item" (click)="onProjectMenuAction('collab', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="12" cy="5" r="2.5" />
         <circle cx="5" cy="19" r="2.5" />
         <circle cx="19" cy="19" r="2.5" />
@@ -207,10 +194,7 @@
       <span>{{ 'workspace.agent.multiAgentCollaboration' | translate: translationRevision }}</span>
     </div>
     <div class="ast-menu-every-item" (click)="onProjectMenuAction('delete', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="3 6 5 6 21 6"/>
-        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-      </svg>
+      <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
       <span>{{ 'workspace.agent.deleteProject' | translate: translationRevision }}</span>
     </div>
   </div>
@@ -222,7 +206,7 @@
     class="more-btn-dropdown-content ast-right-menu session-context-menu">
     <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
       (click)="onSessionMenuAction('load', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
         <polyline points="13 2 13 9 20 9"/>
       </svg>
@@ -230,17 +214,14 @@
     </div>
     <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
       (click)="onSessionMenuAction('resume', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="5 3 19 12 5 21 5 3"/>
       </svg>
       <span>{{ 'workspace.agent.resumeSession' | translate: translationRevision }}</span>
     </div>
     <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
       (click)="onSessionMenuAction('delete', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="3 6 5 6 21 6"/>
-        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-      </svg>
+      <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
       <span>{{ 'workspace.agent.deleteSession' | translate: translationRevision }}</span>
     </div>
   </div>
@@ -302,7 +283,7 @@
 
               @if (contentFirstSessions().length === 0) {
                 <div class="cf-empty">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1-2-2h14a2 2 0 0 1 2 2z"/>
                   </svg>
                   <span>{{ 'workspace.agent.noSessions' | translate: translationRevision }}</span>
@@ -327,7 +308,7 @@
                   <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
                     (click)="overviewToggle.emit()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
                     <svg class="icon" width="20" height="20">
-                      <use href="#icon-overview"></use>
+                      <use href="#icon-ui-grid"></use>
                     </svg>
                   </button>
                 </div>
@@ -348,10 +329,7 @@
             <app-acp-chat-input />
             <div class="cf-tools">
               <button class="cf-tool-btn" [title]="'workspace.agent.skills' | translate: translationRevision" (click)="skillsManagerToggle.emit()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16.8 7C16.8 4.28 14.72 3 12 3C9.28 3 7.2 4.28 7.2 6.84C7.2 8.92 8.64 10.04 12 11C15.36 11.96 16.8 13.08 16.8 15.16C16.8 17.72 14.72 19 12 19C9.28 19 7.2 17.72 7.2 15"/>
-                </svg>
+                <svg width="20" height="20"><use href="#icon-ui-skills"></use></svg>
               </button>
               <button class="cf-tool-btn" [title]="'workspace.agent.mcpServers' | translate: translationRevision" (click)="mcpManagerToggle.emit()">
                 <svg width="20" height="20">
@@ -362,19 +340,12 @@
                 [class.indexing]="ragService.isIndexing()"
                 [attr.aria-busy]="ragService.isIndexing() ? 'true' : null"
                 (click)="ragManagerToggle.emit()">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                  <circle cx="10" cy="7" r="1"></circle>
-                  <circle cx="14" cy="11" r="1"></circle>
+                <svg class="icon" width="20" height="20">
+                  <use href="#icon-rail-book"></use>
                 </svg>
                 @if (ragService.isIndexing()) {
                   <span class="cf-rag-badge" [title]="'app.sidebar.indexingDocuments' | translate: translationRevision" role="status" [attr.aria-label]="'app.sidebar.indexingDocuments' | translate: translationRevision">
-                    <svg class="cf-rag-vortex" viewBox="0 0 24 24" width="11" height="11"
-                      fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                      <path d="M12 3 a9 9 0 1 0 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 0 3 3"/>
-                    </svg>
+                    <svg class="cf-rag-vortex" width="11" height="11"><use href="#icon-ui-vortex"></use></svg>
                   </span>
                 }
               </button>

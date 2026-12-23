@@ -2,7 +2,7 @@
 <div class="acp-header">
 	<div class="acp-title">
 		@if(hasSession() || acpService.sessionState().title) {
-			<svg class="acp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg class="acp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 				<circle cx="12" cy="12" r="10" />
 				<path d="M12 16v-4m0-4h.01" />
 			</svg>
@@ -21,7 +21,7 @@
 				<button class="editor-toggle-btn" [class.active]="layoutService.astContentPanelOpen()"
 					(click)="editorToggle.emit()" title="{{ 'acp.welcome.toggleEditor' | translate: translationRevision }}">
 					<svg class="icon" width="20" height="20">
-						<use href="#icon-shrink-close"></use>
+						<use href="#icon-ui-collapse"></use>
 					</svg>
 				</button>
 			}
@@ -29,7 +29,7 @@
 			<button class="editor-toggle-btn" [class.active]="layoutService.overviewOpen()"
 				(click)="overviewToggle.emit()" title="{{ 'acp.welcome.overview' | translate: translationRevision }}">
 				<svg class="icon" width="20" height="20">
-					<use href="#icon-overview"></use>
+					<use href="#icon-ui-grid"></use>
 				</svg>
 			</button>
 		}
@@ -45,7 +45,7 @@
 					@for (tab of welcomeTabs; track tab.id) {
 						<button class="welcome-tab" [class.active]="tab.id === activeWelcomeTabId()"
 							(click)="selectWelcomeTab(tab.id)">
-							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 								@switch (tab.icon) {
 									@case ('check-circle') {
 										<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
@@ -70,7 +70,7 @@
 				<div class="welcome-quick-actions">
 					@for (action of activeWelcomeActions(); track action.id) {
 						<button class="quick-action-tag" (click)="applyWelcomeAction(action)">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 								@switch (action.icon) {
 									@case ('file-text') {
 										<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
@@ -181,7 +181,7 @@
 				@for (item of recentSessions(); track item.sessionId) {
 					<button type="button" class="recent-item" [title]="item.title"
 						(click)="recentSessionOpen.emit(item)">
-						<svg class="recent-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+						<svg class="recent-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 							@if (item.kind === 'task') {
 								<polyline points="9 11 12 14 22 4"/>
 								<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>

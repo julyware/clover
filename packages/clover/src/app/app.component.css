@@ -153,13 +153,14 @@
 }
 
 .ast-left-side-area {
+  --rail-accent: var(--vscode-primary-background, var(--vscode-foreground));
   align-items: center;
   align-self: stretch;
   background: transparent;
   border-right: none;
   display: inline-flex;
   flex-direction: column;
-  gap: 78px;
+  gap: 8px;
   justify-content: flex-start;
   padding-bottom: 10px;
   padding-top: 10px;
@@ -168,20 +169,22 @@
 }
 
 .ast-up-btnlist {
-  align-items: flex-start;
+  align-items: center;
   display: flex;
   flex-direction: column;
   flex: 1 1 0;
-  gap: 33px;
+  gap: 6px;
   justify-content: flex-start
 }
 
 .ast-down-btnlist {
-  align-items: flex-start;
+  align-items: center;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  justify-content: flex-start
+  gap: 6px;
+  justify-content: flex-start;
+  padding-top: 8px;
+  border-top: 1px solid var(--vscode-border-color);
 }
 
 /* ACP Dock 按钮：单击在 agent-first / content-first 之间切换 */
@@ -199,8 +202,11 @@
 }
 
 .acp-icon-button {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+  position: relative;
   border: none;
   border-radius: var(--vscode-radius-sm);
   background: transparent;
@@ -211,8 +217,45 @@
   justify-content: center;
 }
 
+.ast-left-side-area .acp-icon-button > svg {
+  width: 20px;
+  height: 20px;
+}
+
 .acp-icon-button:hover {
   background: var(--vscode-hover-background);
+}
+
+.acp-icon-button:focus-visible {
+  outline: 2px solid var(--vscode-focus-border, var(--vscode-foreground));
+  outline-offset: -2px;
+}
+
+/* 统一状态与颜色层级：默认次级前景色，hover/active 才到满前景色；
+   选中态一律用左侧 2px 指示条 + 淡背景，不再由单个图标自定义线宽/透明度。 */
+.ast-left-side-area .acp-icon-button {
+  color: var(--vscode-descriptionForeground, var(--vscode-foreground));
+}
+
+.ast-left-side-area .acp-icon-button:hover,
+.ast-left-side-area .acp-icon-button:focus-visible,
+.ast-left-side-area .acp-icon-button.active {
+  color: var(--vscode-foreground);
+}
+
+.ast-left-side-area .acp-icon-button.active {
+  background: var(--vscode-item-active-background, var(--vscode-hover-background));
+}
+
+.ast-left-side-area .acp-icon-button.active::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--rail-accent);
 }
 
 .ast-panel-container {
@@ -383,22 +426,6 @@
   color: var(--vscode-foreground);
   font-size: 0.75rem;
   margin-left: 0.5rem;
-}
-
-/* 侧边栏按钮样式 */
-.ProjectFolderBtn:hover,
-.ExplorerBtn:hover,
-.SearchBtn:hover,
-.CommunityManage:hover,
-.CleanUp:hover {
-  background-color: var(--vscode-hover-background);
-  color: var(--vscode-foreground);
-}
-
-.ExplorerBtn.active,
-.SearchBtn.active {
-  color: var(--vscode-primary-background);
-  background-color: var(--vscode-item-active-background);
 }
 
 .close-btn {
@@ -611,6 +638,18 @@ form {
   cursor: pointer;
   align-items: center;
   display: flex;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+
+.ast-notification-cnr:focus-visible,
+.saving-indicator:focus-visible,
+.forking-indicator:focus-visible {
+  outline: 2px solid var(--vscode-focus-border, var(--vscode-foreground));
+  outline-offset: -2px;
 }
 
 .ast-notification-cnr:hover {
@@ -628,6 +667,10 @@ form {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
   color: var(--vscode-foreground);
   font-size: 0.9rem;
   margin-right: 1rem;
@@ -665,7 +708,7 @@ form {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: var(--vscode-badge-background, var(--vscode-button-background));
+  background: var(--rail-accent, var(--vscode-primary-background));
   color: var(--vscode-badge-foreground, #ffffff);
   box-shadow: 0 0 0 1.5px var(--vscode-background);
   pointer-events: none;

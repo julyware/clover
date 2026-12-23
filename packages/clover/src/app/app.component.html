@@ -6,99 +6,105 @@
       <div #upBtnlist data-layer="up-btnlist" class="UpBtnlist ast-up-btnlist">
         <!-- 侧边栏开关：折叠紧邻左栏的那块面板。agent-first 下是会话侧边栏，
              content-first 下是 Content 面板里的文件树侧栏。 -->
-        <button class="acp-icon-button rail-sidebar-toggle" (click)="toggleLeftSidebar()"
-          [title]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision">
-          <svg class="icon" width="24" height="24">
-            <!-- 展开：面板实体在，内部色块填充；收起：只留外框，内部不填充 -->
-            <use [attr.href]="leftSidebarCollapsed() ? '#icon-shrink-close' : '#icon-shrink-open'"></use>
+        <button type="button" class="acp-icon-button rail-sidebar-toggle" (click)="toggleLeftSidebar()"
+          [title]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
+          [attr.aria-label]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
+          [attr.aria-expanded]="!leftSidebarCollapsed()">
+          <svg class="icon" width="20" height="20">
+            <!-- 展开/收起：箭头方向对应面板的展开方向 -->
+            <use [attr.href]="leftSidebarCollapsed() ? '#icon-rail-panel-open' : '#icon-rail-panel-close'"></use>
           </svg>
         </button>
         @if(dockMode() === 'agent-first') {
-          <div data-svg-wrapper="" data-layer="skills-btn" class="btn-svg SkillsBtn" [title]="'app.menu.skills' | translate: translationRevision" (click)="toggleSkillsManager()">
-            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16.8 7C16.8 4.28 14.72 3 12 3C9.28 3 7.2 4.28 7.2 6.84C7.2 8.92 8.64 10.04 12 11C15.36 11.96 16.8 13.08 16.8 15.16C16.8 17.72 14.72 19 12 19C9.28 19 7.2 17.72 7.2 15"/>
-            </svg>
-          </div>
-          <div data-svg-wrapper="" data-layer="mcp-btn" class="btn-svg McpServersBtn" [title]="'app.menu.mcpServers' | translate: translationRevision" (click)="toggleMcpManager()">
-            <svg class="icon" width="24" height="24">
+          <button type="button" data-svg-wrapper="" data-layer="skills-btn" class="acp-icon-button SkillsBtn" [class.active]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.skills' | translate: translationRevision" [attr.aria-pressed]="showSkillsManager()"
+            (click)="toggleSkillsManager()">
+            <!-- 沿用修改前的 S 形 Skills 标识 -->
+            <svg class="icon" width="20" height="20"><use href="#icon-ui-skills"></use></svg>
+          </button>
+          <button type="button" data-svg-wrapper="" data-layer="mcp-btn" class="acp-icon-button McpServersBtn" [class.active]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.mcpServers' | translate: translationRevision" [attr.aria-pressed]="showMcpManager()"
+            (click)="toggleMcpManager()">
+            <svg class="icon" width="20" height="20">
               <use href="#icon-mcp"></use>
             </svg>
-          </div>
-          <div data-svg-wrapper="" data-layer="rag-btn" class="btn-svg RagKnowledgeBtn" [title]="ragButtonTitle()"
+          </button>
+          <button type="button" data-svg-wrapper="" data-layer="rag-btn" class="acp-icon-button RagKnowledgeBtn" [class.active]="showRagManager()" [title]="ragButtonTitle()"
             [class.indexing]="ragService.isIndexing()"
             [attr.aria-busy]="ragService.isIndexing() ? 'true' : null"
+            [attr.aria-label]="ragButtonTitle()" [attr.aria-pressed]="showRagManager()"
             (click)="toggleRagManager()">
-            <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-              <circle cx="10" cy="7" r="1"></circle>
-              <circle cx="14" cy="11" r="1"></circle>
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-book"></use>
             </svg>
             @if (ragService.isIndexing()) {
               <!-- Indexing documents: a small spinning vortex overlaid on the book icon -->
               <span class="rag-indexing-badge" [title]="'app.sidebar.indexingDocuments' | translate: translationRevision"
                     role="status" [attr.aria-label]="'app.sidebar.indexingDocuments' | translate: translationRevision">
-                <svg class="rag-indexing-vortex" viewBox="0 0 24 24" width="13" height="13"
-                     fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-                  <path d="M12 3 a9 9 0 1 0 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 0 3 3"/>
-                </svg>
+                <svg class="rag-indexing-vortex" width="13" height="13"><use href="#icon-ui-vortex"></use></svg>
               </span>
             }
-          </div>
+          </button>
         }
         @if(dockMode() === 'content-first') {
-          <div data-svg-wrapper="" data-layer="explorer-btn" class="btn-svg ExplorerBtn" [class.active]="layoutService.contentSidebarView() === 'explorer'"
-          [title]="'app.menu.explorer' | translate: translationRevision" (click)="openContentExplorer()">
-            <svg class="icon" width="26" height="24">
-              <use href="#icon-folder"></use>
+          <button type="button" data-svg-wrapper="" data-layer="explorer-btn" class="acp-icon-button ExplorerBtn" [class.active]="layoutService.contentSidebarView() === 'explorer'"
+          [title]="'app.menu.explorer' | translate: translationRevision"
+          [attr.aria-label]="'app.menu.explorer' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'explorer'"
+          (click)="openContentExplorer()">
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-folder"></use>
             </svg>
-          </div>
-          <div data-svg-wrapper="" data-layer="search-btn" class="btn-svg SearchBtn" [class.active]="layoutService.contentSidebarView() === 'search'"
-          [title]="'app.menu.search' | translate: translationRevision" (click)="openContentSearch()">
-            <svg class="icon" width="26" height="25">
-              <use href="#icon-search"></use>
+          </button>
+          <button type="button" data-svg-wrapper="" data-layer="search-btn" class="acp-icon-button SearchBtn" [class.active]="layoutService.contentSidebarView() === 'search'"
+          [title]="'app.menu.search' | translate: translationRevision"
+          [attr.aria-label]="'app.menu.search' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'search'"
+          (click)="openContentSearch()">
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-search"></use>
             </svg>
-          </div>
-          <div data-svg-wrapper="" data-layer="community-manage" class="btn-svg CommunityManage" [title]="'app.menu.community' | translate: translationRevision" (click)="toggleDisplayViewId(4)">
-            <svg class="icon" width="25" height="25">
-              <use href="#icon-community-manage-btn"></use>
+          </button>
+          <button type="button" data-svg-wrapper="" data-layer="community-manage" class="acp-icon-button CommunityManage" [class.active]="currentDisplayViewId === 4" [title]="'app.menu.community' | translate: translationRevision"
+          [attr.aria-label]="'app.menu.community' | translate: translationRevision"
+          (click)="toggleDisplayViewId(4)">
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-community"></use>
             </svg>
-          </div>
+          </button>
         }
         <!-- <div data-svg-wrapper="" data-layer="plugins-btn" class="btn-svg PluginsBtn" title="Plugins" (click)="toggleDisplayViewId(3)">
           <svg class="icon" width="25" height="25">
-            <use href="#icon-plugin-btn"></use>
+            <use href="#icon-ui-plugin"></use>
           </svg>
         </div> -->
       </div>
       <div class="ast-down-btnlist">
         <!-- Dock 图标：单一来源，按当前 dockMode 渲染，点击在两种布局间切换。
-             图形语义化：Agent = 对话气泡，Content = 文档；左右位置对应该模式的实际排布，
-             靠前（primary）的一侧描边更粗、不透明，另一侧弱化。不再用"矩形分栏"表达布局 -->
+             图形语义化：Agent = 对话气泡，Content = 文档；左右位置对应该模式的实际排布。
+             统一线宽与不透明度，选中态一律由 .active 指示条表达，本图标只承担布局语义 -->
         <ng-template #dockIcon let-id>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <!-- 图形本身只占 y≈4..16，整体下移 1.5 做视觉居中 -->
             <g transform="translate(0,1.5)">
             @switch (id) {
               @case ('agent-first') {
-                <!-- Agent 左（高亮） + Content 右（弱化） -->
-                <g stroke-width="2.1">
+                <!-- Agent 左 + Content 右 -->
+                <g>
                   <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
                   <path d="M3.9 12.5v2.8l3-2.8"/>
                 </g>
-                <g transform="translate(11,0)" stroke-width="1.6" opacity="0.5">
+                <g transform="translate(11,0)">
                   <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
                   <path d="M8 4v3h3"/>
                 </g>
               }
               @case ('content-first') {
-                <!-- Content 左（高亮） + Agent 右（弱化） -->
-                <g stroke-width="2.1">
+                <!-- Content 左 + Agent 右 -->
+                <g>
                   <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
                   <path d="M8 4v3h3"/>
                 </g>
-                <g transform="translate(11,0)" stroke-width="1.6" opacity="0.5">
+                <g transform="translate(11,0)">
                   <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
                   <path d="M3.9 12.5v2.8l3-2.8"/>
                 </g>
@@ -107,15 +113,28 @@
             </g>
           </svg>
         </ng-template>
-        <button class="acp-icon-button" (click)="toggleDockMode()"
-          [title]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision">
+        <button type="button" class="acp-icon-button" (click)="toggleDockMode()"
+          [title]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision"
+          [attr.aria-label]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision">
           <ng-container [ngTemplateOutlet]="dockIcon" [ngTemplateOutletContext]="{ $implicit: dockMode() }"></ng-container>
         </button>
-        <div #menuBtn data-svg-wrapper="" data-layer="project-folder-btn"  class="btn-svg" (click)="toggleMenu($event)">
-          <svg width="24" height="24">
-            <use href="#icon-menu"></use>
+        <button #menuBtn type="button" data-svg-wrapper="" data-layer="project-folder-btn" class="acp-icon-button" [class.active]="isMenuOpen" (click)="toggleMenu($event)"
+          [title]="'content.more' | translate: translationRevision"
+          [attr.aria-label]="'content.more' | translate: translationRevision"
+          aria-haspopup="menu" [attr.aria-expanded]="isMenuOpen">
+          <svg class="icon" width="20" height="20">
+            <use href="#icon-rail-more"></use>
           </svg>
-        </div>
+        </button>
+        <!-- 设置直达：与下拉菜单里的 Settings 项走同一个 onMenuAction，菜单入口仍保留 -->
+        <button type="button" data-layer="settings-btn" class="acp-icon-button RailSettingsBtn" [class.active]="currentDisplayViewId === 5"
+          [title]="'app.menu.settings' | translate: translationRevision"
+          [attr.aria-label]="'app.menu.settings' | translate: translationRevision" [attr.aria-pressed]="currentDisplayViewId === 5"
+          (click)="onMenuAction('settings')">
+          <svg class="icon" width="20" height="20">
+            <use href="#icon-rail-settings"></use>
+          </svg>
+        </button>
         <div ast-menu [(isOpen)]="isMenuOpen" [menuInitiator]="menuAnchor" [verticalOffset]="menuBtn.offsetHeight - 10"
           (mouseentermenu)="onMenuMouseEnter()" (mouseleavemenu)="onMenuMouseLeave()"
           class="app-menu-dropdown ast-right-menu">
@@ -125,36 +144,34 @@
             (mouseenter)="fileSubmenu.onParentHover()"
             (mouseleave)="fileSubmenu.onParentLeave()">
             <div>
-              <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
               <span>{{ 'app.menu.file' | translate: translationRevision }}</span>
             </div>
             <span class="submenu-arrow">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
             </span>
             <div #fileSubmenu ast-submenu [parentItem]="fileMenuItem" class="submenu-container ast-right-menu"
             (mouseenter)="fileSubmenu.onMouseEnter()" (mouseleave)="fileSubmenu.onMouseLeave()">
             <div class="app-menu-item" (click)="onMenuAction('new-file')">
-              <svg class="icon" width="16" height="16"><use href="#icon-add-file"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-file-plus"></use></svg>
               <span>{{ 'app.menu.newFile' | translate: translationRevision }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('open-file')">
-              <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
               <span>{{ 'app.menu.openFile' | translate: translationRevision }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('open-folder')">
-              <svg class="icon" width="16" height="16"><use href="#icon-folder"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
               <span>{{ 'app.menu.openFolder' | translate: translationRevision }}</span>
             </div>
             <!-- Import API is temporarily disabled: keep the item commented until its flow is implemented.
             <div class="app-menu-item" (click)="onMenuAction('import-api')">
-              <svg class="icon" width="16" height="16"><use href="#icon-import-btn"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-import"></use></svg>
               <span>{{ 'app.menu.importApi' | translate: translationRevision }}</span>
             </div>
             -->
             <div class="app-menu-item" (click)="onMenuAction('close-folder')">
-              <svg class="icon" width="16" height="16"><use href="#icon-close-icon"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-close"></use></svg>
               <span>{{ 'app.menu.closeFolder' | translate: translationRevision }}</span>
             </div>
             </div>
@@ -165,18 +182,16 @@
             (mouseenter)="viewSubmenu.onParentHover()"
             (mouseleave)="viewSubmenu.onParentLeave()">
             <div>
-              <svg class="icon" width="16" height="16"><use href="#icon-search"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
               <span>{{ 'app.menu.view' | translate: translationRevision }}</span>
             </div>
             <span class="submenu-arrow">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
+              <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
             </span>
             <div #viewSubmenu ast-submenu [parentItem]="viewMenuItem" class="submenu-container ast-right-menu"
             (mouseenter)="viewSubmenu.onMouseEnter()" (mouseleave)="viewSubmenu.onMouseLeave()">
             <div class="app-menu-item" (click)="onMenuAction('search')">
-              <svg class="icon" width="16" height="16"><use href="#icon-search"></use></svg>
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
               <span>{{ 'app.menu.search' | translate: translationRevision }}</span>
             </div>
             <div class="app-menu-item" (click)="onMenuAction('terminal')">
@@ -193,13 +208,13 @@
 
           <!-- Settings -->
           <div class="app-menu-item" (click)="onMenuAction('settings')">
-            <svg class="icon" width="16" height="16"><use href="#icon-settings"></use></svg>
+            <svg class="icon" width="16" height="16"><use href="#icon-ui-settings"></use></svg>
             <span>{{ 'app.menu.settings' | translate: translationRevision }}</span>
           </div>
           <!-- Home -->
           <div class="app-menu-item" (click)="onOpenHome($event)">
             <svg class="icon" width="16" height="16">
-            <use href="#icon-home"></use>
+            <use href="#icon-ui-home"></use>
             </svg>
             <a [href]="homeUrl()" target="_blank" rel="noopener noreferrer">{{ 'app.menu.home' | translate: translationRevision }}</a>
           </div>
@@ -208,27 +223,17 @@
           <!-- Auth + Profile -->
           @if(!coreService.isAuthenticated()) {
             <div class="app-menu-item" (click)="onMenuAction('sign-in')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
-              <polyline points="10 17 15 12 10 7"></polyline>
-              <line x1="15" y1="12" x2="3" y2="12"></line>
-            </svg>
+            <svg width="16" height="16"><use href="#icon-ui-sign-in"></use></svg>
             <span>{{ 'app.menu.signIn' | translate: translationRevision }}</span>
             </div>
           } @else {
             <div class="app-menu-item" (click)="onMenuAction('profile')">
-            <svg class="icon" width="16" height="16"><use href="#icon-user-btn"></use></svg>
+            <svg class="icon" width="16" height="16"><use href="#icon-ui-user"></use></svg>
             <span>{{ 'app.menu.profile' | translate: translationRevision }}</span>
             </div>
             <div class="app-menu-separator"></div>
             <div class="app-menu-item" (click)="onMenuAction('sign-out')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-              <polyline points="16 17 21 12 16 7"></polyline>
-              <line x1="21" y1="12" x2="9" y2="12"></line>
-            </svg>
+            <svg width="16" height="16"><use href="#icon-ui-sign-out"></use></svg>
             <span>{{ 'app.menu.signOut' | translate: translationRevision }}</span>
             </div>
           }
@@ -326,13 +331,13 @@
                 </div>
               }
               <div data-layer="overview-longstrip" class="OverviewLongstrip ast-overview-longstrip">
-                <div data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" [title]="'app.menu.terminal' | translate: translationRevision" (click)="toggleTerminal()">
+                <button type="button" data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" [title]="'app.menu.terminal' | translate: translationRevision" [attr.aria-label]="'app.menu.terminal' | translate: translationRevision" [attr.aria-pressed]="terminalPanelShow" (click)="toggleTerminal()">
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="4 17 10 11 4 5"></polyline>
                     <line x1="12" y1="19" x2="20" y2="19"></line>
                   </svg>
-                </div>
+                </button>
                 <div data-layer="just-fill-cnr" class="JustFillCnr ast-justfill-place"></div>
                 @if (coreService.uploadTasks() && coreService.uploadTasks().length > 0) {
                   <div class="upload-progress-container" (click)="showUploadProgressDetails()">
@@ -344,28 +349,28 @@
                   </div>
                 }
                 @if (coreService.saving()) {
-                  <div class="saving-indicator btn-svg" (click)="toggleIndicatorDetailPanel(2)">
-                    <svg t="1777112002782" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6599" width="24" height="24"><path d="M511.882596 287.998081h-0.361244a31.998984 31.998984 0 0 1-31.659415-31.977309v-0.361244c0-0.104761 0.115598-11.722364 0.115598-63.658399V96.000564a31.998984 31.998984 0 1 1 64.001581 0V192.001129c0 52.586273-0.111986 63.88237-0.119211 64.337537a32.002596 32.002596 0 0 1-31.977309 31.659415zM511.998194 959.99842a31.998984 31.998984 0 0 1-31.998984-31.998984v-96.379871c0-51.610915-0.111986-63.174332-0.115598-63.286318s0-0.242033 0-0.361243a31.998984 31.998984 0 0 1 63.997968-0.314283c0 0.455167 0.11921 11.711527 0.11921 64.034093v96.307622a31.998984 31.998984 0 0 1-32.002596 31.998984zM330.899406 363.021212a31.897836 31.897836 0 0 1-22.866739-9.612699c-0.075861-0.075861-8.207461-8.370021-44.931515-45.094076L195.198137 240.429485a31.998984 31.998984 0 0 1 45.256635-45.253022L308.336112 263.057803c37.182834 37.182834 45.090463 45.253022 45.41197 45.578141A31.998984 31.998984 0 0 1 330.899406 363.021212zM806.137421 838.11473a31.901448 31.901448 0 0 1-22.628318-9.374279L715.624151 760.859111c-36.724054-36.724054-45.018214-44.859267-45.097687-44.93874a31.998984 31.998984 0 0 1 44.77618-45.729864c0.32512 0.317895 8.395308 8.229136 45.578142 45.411969l67.88134 67.88134a31.998984 31.998984 0 0 1-22.624705 54.630914zM224.000113 838.11473a31.901448 31.901448 0 0 0 22.628317-9.374279l67.88134-67.88134c36.724054-36.724054 45.021826-44.859267 45.097688-44.93874a31.998984 31.998984 0 0 0-44.776181-45.729864c-0.32512 0.317895-8.395308 8.229136-45.578142 45.411969l-67.88134 67.884953a31.998984 31.998984 0 0 0 22.628318 54.627301zM255.948523 544.058589h-0.361244c-0.104761 0-11.722364-0.115598-63.658399-0.115598H95.942765a31.998984 31.998984 0 1 1 0-64.00158h95.996952c52.586273 0 63.88237 0.111986 64.337538 0.11921a31.998984 31.998984 0 0 1 31.659414 31.97731v0.361244a32.002596 32.002596 0 0 1-31.988146 31.659414zM767.939492 544.058589h-96.619431c-52.586273 0-63.88237-0.111986-64.337538-0.11921a31.998984 31.998984 0 0 1-31.659414-31.97731v-0.361244a32.002596 32.002596 0 0 1 31.988146-31.659414h0.361244c0.104761 0 11.722364 0.115598 63.658399 0.115598h96.282566a31.998984 31.998984 0 1 1 0 64.00158z" fill="#666666"></path></svg>
+                  <button type="button" class="saving-indicator btn-svg" [title]="'app.status.saving' | translate: translationRevision" [attr.aria-label]="'app.status.saving' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(2)">
+                    <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
                     <span>{{ 'app.status.saving' | translate: translationRevision }}</span>
-                  </div>
+                  </button>
                 }
                 @if (coreService.forking()) {
-                  <div class="forking-indicator btn-svg" (click)="toggleIndicatorDetailPanel(3)">
-                    <svg t="1777112002782" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="6599" width="24" height="24"><path d="M511.882596 287.998081h-0.361244a31.998984 31.998984 0 0 1-31.659415-31.977309v-0.361244c0-0.104761 0.115598-11.722364 0.115598-63.658399V96.000564a31.998984 31.998984 0 1 1 64.001581 0V192.001129c0 52.586273-0.111986 63.88237-0.119211 64.337537a32.002596 32.002596 0 0 1-31.977309 31.659415zM511.998194 959.99842a31.998984 31.998984 0 0 1-31.998984-31.998984v-96.379871c0-51.610915-0.111986-63.174332-0.115598-63.286318s0-0.242033 0-0.361243a31.998984 31.998984 0 0 1 63.997968-0.314283c0 0.455167 0.11921 11.711527 0.11921 64.034093v96.307622a31.998984 31.998984 0 0 1-32.002596 31.998984zM330.899406 363.021212a31.897836 31.897836 0 0 1-22.866739-9.612699c-0.075861-0.075861-8.207461-8.370021-44.931515-45.094076L195.198137 240.429485a31.998984 31.998984 0 0 1 45.256635-45.253022L308.336112 263.057803c37.182834 37.182834 45.090463 45.253022 45.41197 45.578141A31.998984 31.998984 0 0 1 330.899406 363.021212zM806.137421 838.11473a31.901448 31.901448 0 0 1-22.628318-9.374279L715.624151 760.859111c-36.724054-36.724054-45.018214-44.859267-45.097687-44.93874a31.998984 31.998984 0 0 1 44.77618-45.729864c0.32512 0.317895 8.395308 8.229136 45.578142 45.411969l67.88134 67.88134a31.998984 31.998984 0 0 1-22.624705 54.630914zM224.000113 838.11473a31.901448 31.901448 0 0 0 22.628317-9.374279l67.88134-67.88134c36.724054-36.724054 45.021826-44.859267 45.097688-44.93874a31.998984 31.998984 0 0 0-44.776181-45.729864c-0.32512 0.317895-8.395308 8.229136-45.578142 45.411969l-67.88134 67.884953a31.998984 31.998984 0 0 0 22.628318 54.627301zM255.948523 544.058589h-0.361244c-0.104761 0-11.722364-0.115598-63.658399-0.115598H95.942765a31.998984 31.998984 0 1 1 0-64.00158h95.996952c52.586273 0 63.88237 0.111986 64.337538 0.11921a31.998984 31.998984 0 0 1 31.659414 31.97731v0.361244a32.002596 32.002596 0 0 1-31.988146 31.659414zM767.939492 544.058589h-96.619431c-52.586273 0-63.88237-0.111986-64.337538-0.11921a31.998984 31.998984 0 0 1-31.659414-31.97731v-0.361244a32.002596 32.002596 0 0 1 31.988146-31.659414h0.361244c0.104761 0 11.722364 0.115598 63.658399 0.115598h96.282566a31.998984 31.998984 0 1 1 0 64.00158z" fill="#666666"></path></svg>
+                  <button type="button" class="forking-indicator btn-svg" [title]="'app.status.forking' | translate: translationRevision" [attr.aria-label]="'app.status.forking' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(3)">
+                    <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
                     <span>{{ 'app.status.forking' | translate: translationRevision }}</span>
-                  </div>
+                  </button>
                 }
                 <div data-layer="status-cnr" class="StatusCnr ast-methodtype">
                   <div data-layer="Status" class="Status ast-projectname">{{ 'app.status.label' | translate: translationRevision }}</div>
                 </div>
-                <div data-layer="notification-cnr" class="NotificationCnr ast-notification-cnr" (click)="toggleIndicatorDetailPanel(1)">
+                <button type="button" data-layer="notification-cnr" class="NotificationCnr ast-notification-cnr" [title]="'app.notifications.title' | translate: translationRevision" [attr.aria-label]="'app.notifications.title' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(1)">
                   <div data-svg-wrapper="" data-layer="notification" class="Notification">
                     <svg class="icon" width="20" height="21">
-                      <use href="#icon-notification"></use>
+                      <use href="#icon-ui-bell"></use>
                     </svg>
                   </div>
                   <div data-layer="0" class="ast-projectname">{{ notificationService.notificationCount() }}</div>
-                </div>
+                </button>
               </div>
             </div><!-- /ast-middle-panel-body -->
           </div>
@@ -560,11 +565,7 @@
   <div class="ast-describe-btns about-footer">
     <button type="button" class="about-copy-btn" (click)="copyAboutInfo()"
             [title]="(aboutInfoCopied() ? 'dialogs.about.copied' : 'dialogs.about.copyInfo') | translate: translationRevision">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="9" y="9" width="12" height="12" rx="2" />
-        <path d="M5 15V5a2 2 0 0 1 2-2h10" />
-      </svg>
+      <svg width="16" height="16"><use href="#icon-ui-copy"></use></svg>
     </button>
     @if (aboutInfoCopied()) {
       <span class="about-copied-toast">{{ 'dialogs.about.copied' | translate: translationRevision }}</span>

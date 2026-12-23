@@ -59,18 +59,12 @@
                                   (change)="inputValueChange(paraVal, valIndex)" (keydown)="setEditStatus($event, true)"
                                   (focus)="multiInputfocusFn($event,parameter,valIndex)" (blur)="multiInputblurFn($event,parameter,valIndex)"
                                   autocomplete="off" required>
-                                <svg class="btn-svg deleteItemBtn"  width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" 
-                                (click)="deleteParaValue(parameter, valIndex)">
-                                  <path d="M3.75 8.25V9.75H14.25V8.25H3.75Z" fill="#787777" />
-                                </svg>
+                                <svg class="btn-svg deleteItemBtn" width="18" height="18" (click)="deleteParaValue(parameter, valIndex)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-minus"></use></svg>
                               </div>
                             }
                           </div>
                         } @else {
-                          <svg  class="btn-svg addParaBtn" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"
-                            (click)="addParaValue(parameter)">
-                            <path d="M8.25 8.25V3.75H9.75V8.25H14.25V9.75H9.75V14.25H8.25V9.75H3.75V8.25H8.25Z" fill="#787777" />
-                          </svg>
+                          <svg class="btn-svg addParaBtn" width="18" height="18" (click)="addParaValue(parameter)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-plus"></use></svg>
                         }
                       </div>
                       <pre class="parameter-note"><strong>- {{parameter.in}}</strong><strong><br>- description: </strong>{{parameter.description}} <strong><br>- example: </strong>{{parameter.example}}</pre>
@@ -88,10 +82,7 @@
                   <input type="text" id="name" name="name"  class="input-area" [(ngModel)]="parameter.value"
                   (focus)="customParamValueFocus($event, apiInfo.customQueryparameters, paraIndex)" (blur)="customParamValueBlur($event, apiInfo.customQueryparameters, paraIndex)"
                     (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.value' | translate: translationRevision" required>
-                  <svg class="btn-svg deleteItemBtn"  width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" 
-                    (click)="deleteCustomParams(apiInfo.customQueryparameters, paraIndex)">
-                    <path d="M3.75 8.25V9.75H14.25V8.25H3.75Z" fill="#787777" />
-                  </svg>
+                  <svg class="btn-svg deleteItemBtn" width="18" height="18" (click)="deleteCustomParams(apiInfo.customQueryparameters, paraIndex)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-minus"></use></svg>
                 </div>
               }
             </div>
@@ -145,10 +136,7 @@
                   <input type="text" id="name" name="name"  class="input-area" [(ngModel)]="parameter.value"
                   (focus)="customParamValueFocus($event, apiInfo.customHeaderparameters, paraIndex)" (blur)="customParamValueBlur($event, apiInfo.customHeaderparameters, paraIndex)"
                     (keydown)="setEditStatus($event, true)" autocomplete="off" [placeholder]="'app.apiEditor.value' | translate: translationRevision" required>
-                  <svg class="btn-svg deleteItemBtn" width="18" height="18" viewBox="0 0 18 18" fill="none"
-                    xmlns="http://www.w3.org/2000/svg" (click)="deleteCustomParams(apiInfo.customHeaderparameters, paraIndex)">
-                    <path d="M3.75 8.25V9.75H14.25V8.25H3.75Z" fill="#787777" />
-                  </svg>
+                  <svg class="btn-svg deleteItemBtn" width="18" height="18" (click)="deleteCustomParams(apiInfo.customHeaderparameters, paraIndex)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-minus"></use></svg>
                 </div>
               }
             </div>
