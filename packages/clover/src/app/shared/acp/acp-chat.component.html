@@ -32,6 +32,22 @@
         @for (message of group.messages; track trackByMessageId($index, message)) {
           <div class="acp-message" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'" [class.error]="message.role === 'error'">
             <div class="message-content">
+              <!-- All image blocks share one horizontal thumbnail row; the text
+                   message stays on its own line below it. -->
+              @if (message.contentBlocks && message.contentBlocks.length > 0) {
+                <div class="message-images">
+                  @for (block of message.contentBlocks; track $index) {
+                    @switch (block.type) {
+                      @case ('image') {
+                        <button type="button" class="content-image-trigger" [title]="'acp.chat.clickToEnlarge' | translate: translationRevision" [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
+                          (click)="openImagePreview(blockDataUrl(block))">
+                          <img [src]="blockDataUrl(block)" [alt]="'acp.chat.image' | translate: translationRevision" />
+                        </button>
+                      }
+                    }
+                  }
+                </div>
+              }
               @if (message.role === 'error') {
                 <div class="error-bubble">
                   <svg class="error-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -110,14 +126,6 @@
               @if (message.contentBlocks && message.contentBlocks.length > 0) {
                 @for (block of message.contentBlocks; track $index) {
                   @switch (block.type) {
-                    @case ('image') {
-                      <div class="content-block content-image">
-                        <button type="button" class="content-image-trigger" [title]="'acp.chat.clickToEnlarge' | translate: translationRevision" [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
-                          (click)="openImagePreview(blockDataUrl(block))">
-                          <img [src]="blockDataUrl(block)" [alt]="'acp.chat.image' | translate: translationRevision" />
-                        </button>
-                      </div>
-                    }
                     @case ('audio') {
                       <div class="content-block content-audio">
                         <audio controls [src]="blockDataUrl(block)"></audio>
