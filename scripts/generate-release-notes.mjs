@@ -137,8 +137,7 @@ function renderBullet(commit) {
 }
 
 function renderHighlight(commit) {
-  const title = titleCase(commit.description);
-  return `- **${title || formatDescription(commit.description)}**: ${formatDescription(commit.description)}`;
+  return `- **${titleCase(commit.description) || formatDescription(commit.description)}**`;
 }
 
 function sectionForRendering(commit) {
