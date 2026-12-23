@@ -163,7 +163,6 @@
   justify-content: flex-start;
   padding-bottom: 10px;
   padding-top: 10px;
-  border-right: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
   width: var(--left-side-area-width, 42px);
   color: var(--vscode-foreground);
 }

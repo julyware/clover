@@ -440,7 +440,11 @@
 }
 
 .agent-row {
-  display: flex;
+  /* Fixed column layout: meta | status | primary action | overflow menu.
+     Every row renders the same four slots, so conditional menu items can
+     never shift the columns. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px 96px 32px;
   align-items: center;
   gap: 12px;
   padding: 10px 12px;
@@ -450,7 +454,6 @@
 }
 
 .agent-meta {
-  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -539,21 +542,6 @@
   cursor: not-allowed;
 }
 
-/* One fixed action column for every row: the Uninstall button, the edit icon and
-   the empty placeholder all occupy the same width, so the status badge starts at
-   the same x no matter which variant a row renders (or none at all). */
-.agent-install-slot,
-.agent-uninstall-btn,
-.agent-edit-btn {
-  flex: 0 0 96px;
-  width: 96px;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .agent-status-badge {
   display: inline-flex;
   align-items: center;
@@ -567,7 +555,8 @@
   /* Fixed width + box-sizing keeps the status column left-aligned across rows
      regardless of the label length ("Connected" vs "Unavailable" etc.). */
   box-sizing: border-box;
-  flex: 0 0 110px;
+  width: 110px;
+  justify-self: start;
 }
 
 .agent-status-dot {
@@ -612,8 +601,14 @@
 }
 
 .agent-check-btn {
-  flex-shrink: 0;
-  min-width: 88px;
+  width: 96px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding-left: 8px;
+  padding-right: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   background: var(--vscode-background);
   border: 1px solid var(--vscode-border-color);
   color: var(--vscode-foreground);
@@ -623,34 +618,9 @@
   background: var(--vscode-hover-background);
 }
 
-/* Sign-in entry point. After a successful sign-in the same button reports the
-   state (check icon) and still opens the method picker, which is how an
-   account is switched. */
-.agent-signin-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.agent-signin-btn.is-signed-in {
-  color: var(--vscode-descriptionForeground, #7a7a7a);
-}
-
-.agent-signin-btn.is-signed-in svg {
-  color: #3fb950;
-}
-
-/* The Uninstall (registry source) and Edit (disk source) button widths are unified
-   by the shared .agent-install-slot / .agent-uninstall-btn / .agent-edit-btn rules above. */
-.agent-uninstall-btn {
-  /* Wider inner text than "Uninstall" (e.g. "Uninstalling") must not widen the
-     column, so keep the side padding small and let the label ellipsize. */
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
-.agent-edit-btn {
+/* 4th column trigger: a single "more" button shared by every row. */
+.agent-more-btn {
+  width: 32px;
   height: 28px;
   padding: 0;
   display: inline-flex;
@@ -661,8 +631,54 @@
   color: var(--vscode-foreground);
 }
 
-.agent-edit-btn:hover:not(:disabled) {
+.agent-more-btn:hover:not(:disabled) {
   background: var(--vscode-hover-background);
+}
+
+.agent-more-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* Overflow menu (projected content of div[ast-menu]): single-line items so the
+   menu height stays predictable regardless of how many actions a row has. */
+.agent-more-dropdown .agent-more-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 36px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--vscode-dropdown-foreground);
+  white-space: nowrap;
+}
+
+.agent-more-dropdown .agent-more-item > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-more-dropdown .agent-more-item:hover {
+  background: var(--vscode-hover-background);
+}
+
+.agent-more-dropdown .agent-more-item.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.agent-more-dropdown .agent-more-item.agent-more-danger {
+  color: #f44747;
+}
+
+.agent-more-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--vscode-border-color);
 }
 
 .agents-hint {
