@@ -44,6 +44,7 @@ test('renders highlights, sections, improvements, and bug fixes while omitting i
 
   assert.match(output, /^### Highlights/m);
   assert.match(output, /\*\*Add Project Workspace Search\*\*/);
+  assert.doesNotMatch(output, /\*\*Add Project Workspace Search\*\*: /);
   assert.match(output, /^### Assistant$/m);
   assert.match(output, /^### Desktop$/m);
   assert.match(output, /^### Core$/m);
