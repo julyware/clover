@@ -25,7 +25,7 @@ padding-left: 6px;
       [class.selected-imported-type]="importType=='1'" (click)="importTypeChangeFn('1')">
       <div data-svg-wrapper="" data-layer="remote-icon" class="RemoteIcon">
         <svg class="icon" width="24" height="26">
-          <use href="#icon-remote-server"></use>
+          <use href="#icon-ui-server"></use>
         </svg>
       </div>
       <div data-layer="From Remote Server" class="FromRemoteServer ast-from-remote-server">{{ 'dialogs.importProject.fromApiDefinition' | translate: translationRevision }}
@@ -35,7 +35,7 @@ padding-left: 6px;
       (click)="importTypeChangeFn('3')">
       <div data-svg-wrapper="" data-layer="local-icon" class="LocalIcon">
         <svg class="icon" width="24" height="24">
-          <use href="#icon-local-res"></use>
+          <use href="#icon-ui-hard-drive"></use>
         </svg>
       </div>
       <div data-layer="From Local" class="FromLocal ast-from-remote-server">{{ 'dialogs.importProject.fromLocal' | translate: translationRevision }}</div>

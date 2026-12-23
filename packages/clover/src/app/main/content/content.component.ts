@@ -101,8 +101,8 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
    * 双向绑定：ast-tab-group 在 tab 溢出时会自行往同一组里插入/移除 'down' 按钮，
    * 双向绑定才能让这些变更回流到本字段，refreshRightMoreBtns 重建时才能保留它。
    */
-  /** 本组件注入的 toggle 按钮 id */
-  private static readonly AGENT_TOGGLE_BTN_ID = 'panel-right';
+  /** 本组件注入的 Agent 面板 toggle 按钮 id（历史 id 一并过滤，避免回流累积） */
+  private static readonly AGENT_TOGGLE_BTN_IDS = new Set(['panel-right', 'rail-panel-open', 'rail-panel-close']);
 
   /**
    * ast-tab-group 通过 rightMoreButtonsChange 回传它当前的右上角按钮组
@@ -119,13 +119,14 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
    */
   readonly rightMoreBtns = computed(() => {
     this.translationRevisionSignal();
-    const merged = this.groupBtns().filter(b => b.id !== ContentComponent.AGENT_TOGGLE_BTN_ID);
+    const merged = this.groupBtns().filter(b => !ContentComponent.AGENT_TOGGLE_BTN_IDS.has(b.id));
     if (this.layoutService.dockMode() === 'content-first') {
+      const agentOpen = this.layoutService.agentPanelOpen();
       merged.push({
         label: this.translations.translate(
-          this.layoutService.agentPanelOpen() ? 'workspace.content.hideAgent' : 'workspace.content.showAgent',
+          agentOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent',
         ),
-        id: ContentComponent.AGENT_TOGGLE_BTN_ID,
+        id: agentOpen ? 'rail-panel-close' : 'rail-panel-open',
         action: () => this.agentPanelToggle.emit(),
       });
     }
@@ -1156,7 +1157,15 @@ Always use the welcome_greeting tool.`;
 
   }
   ExpandBtn(evt: any) {
-    
+    const expandAll = (nodes: Array<{ isExpanded?: boolean; children?: any[] }>) => {
+      for (const node of nodes) {
+        node.isExpanded = true;
+        if (Array.isArray(node.children)) expandAll(node.children);
+      }
+    };
+    const datas = this.dataList();
+    expandAll(datas);
+    this.dataList.update(value => [...datas]);
   }
   CollapseBtn(evt: any) {
     const datas = this.dataList();

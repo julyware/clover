@@ -9,8 +9,5 @@
   <input type="text" name="ccdd" class="ccdd" [(ngModel)]="selectedOption['displayName']" [style.color]="selectedOption['color']" [style.width]="width()" [readonly]="readonly()" (keyup)="keyUpSearch($event)"
     (paste)="pasteSearch($event)" (cut)="cutSearch($event)" [placeholder]="'app.common.selectValue' | translate: translationRevision"
     (click)="clickSelectInput($event)" (blur)="whenBlur($event)" autocomplete="off" />
-  <svg xmlns="http://www.w3.org/2000/svg" width="1rem" height="1rem" viewBox="0 0 24 24" fill="none"
-    stroke="currentColor" stroke-width="2" class="feather-chevron-down">
-    <polyline points="6 9 12 15 18 9" />
-  </svg>
+  <svg class="feather-chevron-down" width="1rem" height="1rem"><use href="#icon-ui-chevron-down"></use></svg>
 </span>

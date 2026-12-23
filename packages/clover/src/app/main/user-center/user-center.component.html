@@ -2,12 +2,10 @@
 
 <div class="profile-container">
   <div class="profile-sidebar">
-    <div class="profile-back-btn" (click)="onGoBack()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
+    <button type="button" class="profile-back-btn" [title]="'profile.back' | translate: translationRevision" (click)="onGoBack()">
+      <svg width="16" height="16"><use href="#icon-ui-chevron-left"></use></svg>
       <span>{{ 'profile.back' | translate: translationRevision }}</span>
-    </div>
+    </button>
     <div class="profile-header">
       @if (coreService.userData; as user) {
         <img

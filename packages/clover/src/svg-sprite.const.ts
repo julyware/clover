@@ -71,7 +71,7 @@ export const SVG_SPRITE_CONTENT = `
     </symbol>
 
    <symbol id="icon-community-manage-btn" viewBox="0 0 25 25">
-        <g clip-path="url(#clip0_464_566)">
+        <g clip-path="url(#icon-community-manage-btn-clip0_464_566)">
         <path d="M24.8423 12.2701C24.8423 10.1171 24.2543 8.01507 23.1523 6.16107C23.5773 5.64306 23.8423 4.99007 23.8423 4.27007C23.8423 2.61607 22.4963 1.27007 20.8423 1.27007C20.1213 1.27007 19.4683 1.53607 18.9513 1.96107C15.2373 -0.235935 10.4483 -0.234935 6.73426 1.96107C6.21626 1.53607 5.56326 1.27007 4.84326 1.27007C3.18926 1.27007 1.84326 2.61607 1.84326 4.27007C1.84326 4.99007 2.10926 5.64306 2.53326 6.16107C1.43026 8.01607 0.843262 10.1181 0.843262 12.2701C0.843262 14.4221 1.43126 16.5241 2.53326 18.3791C2.10826 18.8971 1.84326 19.5501 1.84326 20.2701C1.84326 21.9241 3.18926 23.2701 4.84326 23.2701C5.56326 23.2701 6.21626 23.0051 6.73426 22.5801C8.58926 23.6821 10.6903 24.2701 12.8433 24.2701C14.9963 24.2701 17.0983 23.6821 18.9523 22.5801C19.4703 23.0051 20.1233 23.2701 20.8433 23.2701C22.4973 23.2701 23.8433 21.9241 23.8433 20.2701C23.8433 19.5501 23.5773 18.8971 23.1533 18.3791C24.2553 16.5251 24.8423 14.4231 24.8423 12.2701ZM22.8423 4.27007C22.8423 5.37307 21.9453 6.27007 20.8423 6.27007C19.7393 6.27007 18.8423 5.37307 18.8423 4.27007C18.8423 3.16707 19.7393 2.27007 20.8423 2.27007C21.9453 2.27007 22.8423 3.16707 22.8423 4.27007ZM4.84226 2.27007C5.94526 2.27007 6.84226 3.16707 6.84226 4.27007C6.84226 5.37307 5.94526 6.27007 4.84226 6.27007C3.73926 6.27007 2.84226 5.37307 2.84226 4.27007C2.84226 3.16707 3.73926 2.27007 4.84226 2.27007ZM2.84226 20.2701C2.84226 19.1671 3.73926 18.2701 4.84226 18.2701C5.94526 18.2701 6.84226 19.1671 6.84226 20.2701C6.84226 21.3731 5.94526 22.2701 4.84226 22.2701C3.73926 22.2701 2.84226 21.3731 2.84226 20.2701ZM7.41126 21.7951C7.67826 21.3461 7.84226 20.8291 7.84226 20.2701C7.84226 18.6161 6.49626 17.2701 4.84226 17.2701C4.28226 17.2701 3.76426 17.4341 3.31526 17.7021C2.36526 16.0401 1.84226 14.1801 1.84226 12.2701C1.84226 10.3601 2.36526 8.49907 3.31526 6.83807C3.76426 7.10607 4.28226 7.27007 4.84226 7.27007C6.49626 7.27007 7.84226 5.92407 7.84226 4.27007C7.84226 3.71107 7.67826 3.19407 7.41126 2.74507C10.7393 0.853065 14.9443 0.853065 18.2733 2.74507C18.0063 3.19407 17.8423 3.71107 17.8423 4.27007C17.8423 5.92407 19.1883 7.27007 20.8423 7.27007C21.4023 7.27007 21.9203 7.10607 22.3693 6.83807C23.3193 8.49907 23.8423 10.3591 23.8423 12.2701C23.8423 14.1811 23.3193 16.0411 22.3693 17.7021C21.9203 17.4341 21.4023 17.2701 20.8423 17.2701C19.1883 17.2701 17.8423 18.6161 17.8423 20.2701C17.8423 20.8291 18.0063 21.3471 18.2733 21.7951C14.9453 23.6871 10.7393 23.6871 7.41126 21.7951ZM20.8423 22.2701C19.7393 22.2701 18.8423 21.3731 18.8423 20.2701C18.8423 19.1671 19.7393 18.2701 20.8423 18.2701C21.9453 18.2701 22.8423 19.1671 22.8423 20.2701C22.8423 21.3731 21.9453 22.2701 20.8423 22.2701ZM12.8423 5.27007C8.98226 5.27007 5.84226 8.41107 5.84226 12.2701C5.84226 16.1291 8.98226 19.2701 12.8423 19.2701C16.7023 19.2701 19.8423 16.1291 19.8423 12.2701C19.8423 8.41107 16.7013 5.27007 12.8423 5.27007ZM18.8173 11.7701H15.6833C15.6283 9.73606 15.2403 7.74807 14.5343 6.51707C16.8663 7.20407 18.6103 9.27106 18.8173 11.7701ZM12.8423 18.2701C12.1243 18.2701 11.1073 16.1351 11.0103 12.7701H14.6733C14.5773 16.1351 13.5603 18.2701 12.8423 18.2701ZM11.0103 11.7701C11.1063 8.40507 12.1233 6.27007 12.8423 6.27007C13.5613 6.27007 14.5773 8.40507 14.6733 11.7701H11.0103ZM11.1493 6.51707C10.4433 7.74807 10.0553 9.73606 10.0003 11.7701H6.86726C7.07526 9.27106 8.81726 7.20407 11.1493 6.51707ZM6.86726 12.7701H10.0003C10.0553 14.8041 10.4433 16.7921 11.1493 18.0231C8.81726 17.3361 7.07426 15.2691 6.86726 12.7701ZM14.5343 18.0231C15.2403 16.7921 15.6283 14.8041 15.6833 12.7701H18.8173C18.6093 15.2691 16.8663 17.3361 14.5343 18.0231Z" fill="currentColor"></path>
         </g>
    </symbol>
@@ -378,6 +378,199 @@ export const SVG_SPRITE_CONTENT = `
    </symbol>
    <symbol id="icon-advanced" viewBox="0 0 24 24">
       <path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z" fill="currentColor"/>
+   </symbol>
+   <!-- ===================== Rail Icons ===================== -->
+   <!-- 左栏专用：统一 24 网格、2px 圆角描边。 -->
+   <symbol id="icon-rail-panel-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M9 3v18"/>
+      <path d="m14 9 3 3-3 3"/>
+   </symbol>
+   <symbol id="icon-rail-panel-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/>
+      <path d="M9 3v18"/>
+      <path d="m16 15-3-3 3-3"/>
+   </symbol>
+   <symbol id="icon-rail-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 7v14"/>
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>
+   </symbol>
+   <symbol id="icon-rail-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+   </symbol>
+   <symbol id="icon-rail-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.3-4.3"/>
+   </symbol>
+   <symbol id="icon-rail-community" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+   </symbol>
+   <symbol id="icon-rail-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+      <circle cx="12" cy="12" r="3"/>
+   </symbol>
+   <symbol id="icon-rail-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="12" r="1"/>
+      <circle cx="12" cy="12" r="1"/>
+      <circle cx="19" cy="12" r="1"/>
+   </symbol>
+   <!-- ===================== UI Icons (outline) ===================== -->
+   <!-- 通用 UI 描边图标：24 网格、2px 圆角描边，供各组件 <use> 复用；旧填充 symbol 保留给主题预览 -->
+   <symbol id="icon-ui-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>
+   </symbol>
+   <symbol id="icon-ui-folder-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6M9 13h6"/>
+   </symbol>
+   <symbol id="icon-ui-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+   </symbol>
+   <symbol id="icon-ui-file-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6M12 12v6"/>
+   </symbol>
+   <symbol id="icon-ui-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14M5 12h14"/>
+   </symbol>
+   <symbol id="icon-ui-add-obj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 8v8M8 12h8"/>
+   </symbol>
+   <symbol id="icon-ui-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18M6 6l12 12"/>
+   </symbol>
+   <symbol id="icon-ui-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+   </symbol>
+   <symbol id="icon-ui-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+   </symbol>
+   <symbol id="icon-ui-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>
+   </symbol>
+   <symbol id="icon-ui-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>
+   </symbol>
+   <symbol id="icon-ui-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+   </symbol>
+   <symbol id="icon-ui-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/>
+   </symbol>
+   <symbol id="icon-ui-hard-drive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+   </symbol>
+   <symbol id="icon-ui-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>
+   </symbol>
+   <symbol id="icon-ui-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+   </symbol>
+   <symbol id="icon-ui-fork" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M6 8.5v2a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-2M12 14.5v1"/>
+   </symbol>
+   <symbol id="icon-ui-location" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+   </symbol>
+   <symbol id="icon-ui-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M16 15l-3-3 3-3"/>
+   </symbol>
+   <symbol id="icon-ui-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9"/>
+   </symbol>
+   <symbol id="icon-ui-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+   </symbol>
+   <symbol id="icon-ui-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+   </symbol>
+   <symbol id="icon-ui-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+   </symbol>
+   <symbol id="icon-ui-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+   </symbol>
+   <symbol id="icon-ui-import" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+   </symbol>
+   <symbol id="icon-ui-plugin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22v-5"/><path d="M9 8V3a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/>
+   </symbol>
+   <symbol id="icon-ui-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/>
+   </symbol>
+   <symbol id="icon-ui-rename" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+   </symbol>
+   <symbol id="icon-ui-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+   </symbol>
+   <symbol id="icon-ui-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+   </symbol>
+   <symbol id="icon-ui-close-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 9 6 6M15 9l-6 6"/>
+   </symbol>
+   <symbol id="icon-ui-close-others" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>
+   </symbol>
+   <symbol id="icon-ui-appearance" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="13.5" cy="6.5" r=".5"/>
+      <circle cx="17.5" cy="10.5" r=".5"/>
+      <circle cx="8.5" cy="7.5" r=".5"/>
+      <circle cx="6.5" cy="12.5" r=".5"/>
+      <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+   </symbol>
+   <symbol id="icon-ui-advanced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/>
+      <path d="M1 14h6M9 8h6M17 16h6"/>
+   </symbol>
+   <symbol id="icon-ui-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+   </symbol>
+   <symbol id="icon-ui-vortex" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+      <path d="M12 3 a9 9 0 1 0 9 9 a6 6 0 1 1 -6 -6 a3 3 0 1 0 3 3"/>
+   </symbol>
+   <symbol id="icon-ui-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+   </symbol>
+   <symbol id="icon-ui-folder-recent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+   </symbol>
+   <symbol id="icon-ui-sign-in" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+      <polyline points="10 17 15 12 10 7"/>
+      <line x1="15" y1="12" x2="3" y2="12"/>
+   </symbol>
+   <symbol id="icon-ui-sign-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <polyline points="16 17 21 12 16 7"/>
+      <line x1="21" y1="12" x2="9" y2="12"/>
+   </symbol>
+   <symbol id="icon-ui-paperclip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+   </symbol>
+   <symbol id="icon-ui-check-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"/>
+   </symbol>
+   <symbol id="icon-ui-skills" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16.8 7C16.8 4.28 14.72 3 12 3C9.28 3 7.2 4.28 7.2 6.84C7.2 8.92 8.64 10.04 12 11C15.36 11.96 16.8 13.08 16.8 15.16C16.8 17.72 14.72 19 12 19C9.28 19 7.2 17.72 7.2 15"/>
+   </symbol>
+   <symbol id="icon-ui-task-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 11l3 3L22 4"/>
+      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+   </symbol>
+   <symbol id="icon-ui-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14"/>
+   </symbol>
+   <symbol id="icon-ui-collapse-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 4l6 6 6-6"/>
+      <path d="M6 20l6-6 6 6"/>
+   </symbol>
+   <symbol id="icon-ui-expand-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 10l6-6 6 6"/>
+      <path d="M6 14l6 6 6-6"/>
    </symbol>
 </svg>
 `.trim();

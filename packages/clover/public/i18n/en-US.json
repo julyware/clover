@@ -393,6 +393,7 @@
             },
             "fork": "Fork",
             "collapseAll": "Collapse All",
+            "expandAll": "Expand All",
             "shareOnCommunity": "Share on Community",
             "confirmShare": "Are you sure you want to share on Community?",
             "share": "Share",

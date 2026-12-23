@@ -61,9 +61,9 @@ export class SettingsService {
   private layoutService = inject(LayoutService);
 
   readonly categories: SettingsCategory[] = [
-    { id: 'general', label: 'settings.categories.general', icon: '#icon-settings' },
-    { id: 'appearance', label: 'settings.categories.appearance', icon: '#icon-appearance' },
-    { id: 'advanced', label: 'settings.categories.advanced', icon: '#icon-advanced' },
+    { id: 'general', label: 'settings.categories.general', icon: '#icon-ui-settings' },
+    { id: 'appearance', label: 'settings.categories.appearance', icon: '#icon-ui-appearance' },
+    { id: 'advanced', label: 'settings.categories.advanced', icon: '#icon-ui-advanced' },
   ];
 
   activeCategoryId = signal<string>('general');

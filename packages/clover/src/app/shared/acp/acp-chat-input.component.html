@@ -5,14 +5,14 @@
 	@if (errorMessage(); as error) {
 	  <div class="chat-common-error-box">
 		<div class="chat-error-banner">
-		  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+		  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			<circle cx="12" cy="12" r="10"/>
 			<line x1="12" y1="8" x2="12" y2="12"/>
 			<line x1="12" y1="16" x2="12.01" y2="16"/>
 		  </svg>
 		  <span class="chat-error-text">{{ error.kind === 'translation' ? (error.key | translate: error.params: translationRevision) : error.message }}</span>
 		  <button class="chat-error-close" [title]="'acp.input.dismiss' | translate: translationRevision" (click)="errorMessage.set(null)">
-			<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			  <line x1="18" y1="6" x2="6" y2="18"/>
 			  <line x1="6" y1="6" x2="18" y2="18"/>
 			</svg>
@@ -22,7 +22,7 @@
 	}
 	@if (showAgentDisconnectedWarning()) {
 	  <div class="chat-agent-reconnect-banner">
-		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
 		  <polyline points="21 3 21 9 15 9"/>
 		</svg>
@@ -70,14 +70,12 @@
 			  <img class="attach-thumb" [src]="att.preview" alt="">
 			} @else {
 			  <span class="attach-icon">
-				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-				  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-				</svg>
+				<svg><use href="#icon-ui-paperclip"></use></svg>
 			  </span>
 			}
 			<span class="attach-name" [title]="att.name">{{ att.name }}</span>
 			<button class="attach-remove" [title]="'acp.input.remove' | translate: translationRevision" (click)="removeAttachment(att.id)">
-			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 				<line x1="18" y1="6" x2="6" y2="18"/>
 				<line x1="6" y1="6" x2="18" y2="18"/>
 			  </svg>
@@ -96,7 +94,7 @@
 			</svg>
 			<span>{{ 'acp.input.themeGenerator' | translate: translationRevision }}</span>
 			<button type="button" class="theme-scenario-clear" [title]="'acp.input.exitThemeGenerator' | translate: translationRevision" (click)="clearThemeScenario()">
-			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+			  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 				<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
 			  </svg>
 			</button>
@@ -119,12 +117,10 @@
 	<div class="acp-chat-toolbar">
 	  <div class="acp-chat-toolbar-left">
 		<button class="toolbar-icon-btn" [title]="'acp.input.attach' | translate: translationRevision" (click)="openFilePicker()">
-		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			<path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
-		  </svg>
+		  <svg width="18" height="18"><use href="#icon-ui-paperclip"></use></svg>
 		</button>
 		<button class="toolbar-icon-btn" [title]="'acp.input.addLink' | translate: translationRevision" (click)="openLinkInput()">
-		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+		  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
 			<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
 		  </svg>
@@ -132,7 +128,7 @@
 		@if (acpService.isNewSession()) {
 		  <div class="agent-selector">
 			<button class="toolbar-tag-btn" (click)="toggleAgentDropdown($event)" [title]="acpService.selectedAgent()?.name || ('acp.input.agent' | translate: translationRevision)">
-			  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 				<circle cx="12" cy="12" r="10"/>
 				<circle cx="12" cy="12" r="4"/>
 				<line x1="21.17" y1="8" x2="12" y2="8"/>
@@ -167,7 +163,7 @@
 		  </div>
 		} @else {
 		  <span class="agent-label" [title]="'acp.input.agent' | translate: translationRevision">
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			  <circle cx="12" cy="12" r="10"/>
 			  <circle cx="12" cy="12" r="4"/>
 			  <line x1="21.17" y1="8" x2="12" y2="8"/>
@@ -181,9 +177,7 @@
 		<div class="mode-selector">
 		  <button class="toolbar-tag-btn" (click)="toggleModeDropdown($event)" [title]="modeConfig()!.name">
 			<span>{{ currentModeLabel() }}</span>
-			<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			  <polyline points="6 9 12 15 18 9"/>
-			</svg>
+			<svg width="10" height="10"><use href="#icon-ui-chevron-down"></use></svg>
 		  </button>
 		  @if (showModeDropdown()) {
 			<div class="mode-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="360">
@@ -207,9 +201,7 @@
 		<div class="model-selector">
 		  <button class="toolbar-tag-btn" (click)="toggleModelDropdown($event)" [title]="modelConfig()!.name">
 			<span>{{ currentModelLabel() }}</span>
-			<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			  <polyline points="6 9 12 15 18 9"/>
-			</svg>
+			<svg width="10" height="10"><use href="#icon-ui-chevron-down"></use></svg>
 		  </button>
 		  @if (showModelDropdown()) {
 			<div class="model-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="400">
@@ -232,13 +224,11 @@
 		@if (acpService.isNewSession()) {
 		<div class="mcp-selector">
 		  <button class="toolbar-tag-btn" (click)="toggleMcpDropdown($event)" [title]="'acp.input.mcpServers' | translate: translationRevision">
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
 			</svg>
 			<span>{{ mcpServerLabel() }}</span>
-			<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			  <polyline points="6 9 12 15 18 9"/>
-			</svg>
+			<svg width="10" height="10"><use href="#icon-ui-chevron-down"></use></svg>
 		  </button>
 		  @if (showMcpDropdown()) {
 			<div class="mcp-dropdown custom-scroll" appDropdownPlacement [placementMaxHeight]="300">
@@ -272,7 +262,7 @@
 			  <rect x="6" y="6" width="12" height="12" rx="2"/>
 			</svg>
 		  } @else {
-			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 			  <line x1="12" y1="19" x2="12" y2="5"></line>
 			  <polyline points="5 12 12 5 19 12"></polyline>
 			</svg>
@@ -284,9 +274,7 @@
   @if(acpService.isNewSession() && layoutService.dockMode() === 'agent-first') {
 	<div class="project-selector">
 		<button class="toolbar-tag-btn" (click)="toggleProjectDropdown($event)" [title]="'acp.input.project' | translate: translationRevision">
-		<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-			<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
-		</svg>
+		<svg width="14" height="14"><use href="#icon-ui-folder"></use></svg>
 		<span>{{ currentProjectName() || ('acp.input.selectProject' | translate: translationRevision) }}</span>
 		</button>
 		@if (showProjectDropdown()) {
@@ -298,7 +286,7 @@
 				<span class="project-name">{{ project.name }}</span>
 				<span class="project-path">{{ project.path }}</span>
 				@if (project.path === acpService.selectedProjectPath()) {
-				<svg class="project-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+				<svg class="project-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 					<polyline points="20 6 9 17 4 12"/>
 				</svg>
 				}
@@ -306,16 +294,14 @@
 			}
 			<div class="project-divider"></div>
 			<button class="project-action" (mousedown)="openFolderPicker(); $event.stopPropagation()">
-			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 				<path d="M12 5v14m-7-7h14"/>
 			</svg>
 			<span>{{ 'acp.input.openLocalFolder' | translate: translationRevision }}</span>
 			</button>
 			@if (acpService.selectedProjectPath()) {
 			<button class="project-action" (mousedown)="clearProject(); $event.stopPropagation()">
-				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-				<path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-				</svg>
+				<svg width="14" height="14"><use href="#icon-ui-trash"></use></svg>
 				<span>{{ 'acp.input.clearWorkspace' | translate: translationRevision }}</span>
 			</button>
 			}

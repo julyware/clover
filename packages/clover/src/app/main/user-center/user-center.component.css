@@ -29,8 +29,18 @@
   font-size: var(--vscode-font-size);
   color: var(--vscode-foreground);
   transition: background 0.15s;
+  border: none;
   border-bottom: 1px solid var(--vscode-border-color);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
   margin-bottom: 4px;
+}
+
+.profile-back-btn:focus-visible {
+  outline: 2px solid var(--vscode-focus-border, var(--vscode-foreground));
+  outline-offset: -2px;
 }
 
 .profile-back-btn:hover {

@@ -393,6 +393,7 @@
             },
             "fork": "派生",
             "collapseAll": "全部折叠",
+            "expandAll": "全部展开",
             "shareOnCommunity": "分享到社区",
             "confirmShare": "确定要分享到社区吗？",
             "share": "分享",
