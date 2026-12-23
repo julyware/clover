@@ -1513,6 +1513,8 @@ export class AcpService {
    * values as soon as the answer arrives.
    */
   restoreCachedSelection(): void {
+    // 切服务器后旧基线作废，等 hydrateSelection 的 getSelectedProject() 重建。
+    this.persistedSelection = null;
     if (this.readOnly) return;
     const key = this.selectionCacheKey();
     if (key === null) return;
@@ -1591,17 +1593,37 @@ export class AcpService {
     return this.localServerService.serverUrl;
   }
 
+  /**
+   * 启动时从服务端读到的选中项。刷新流程先读这份基线，后续保存据此判断
+   * project / sessionId 是否真的变了，没变就不回写 selected-project.json。
+   */
+  private persistedSelection: { selectedProject: string | null; selectedSessionId: string | null } | null = null;
+
   async getSelectedProject(): Promise<{ selectedProject: string | null; selectedSessionId: string | null }> {
-    return this.sseService.getSelectedProject();
+    const selection = await this.sseService.getSelectedProject();
+    this.persistedSelection = selection;
+    return selection;
   }
 
   async saveSelectedProject(selectedProject: string | null): Promise<void> {
     this.selectedProjectPath.set(selectedProject);
-    await this.sseService.saveSelectedProject(selectedProject);
+    // 端点整体覆盖文件，不传 sessionId 即表示清空。
+    await this.persistSelectionIfChanged(selectedProject, null);
   }
 
   async saveSelectedSessionId(sessionId: string | null): Promise<void> {
-    await this.sseService.saveSelectedProject(this.selectedProjectPath(), sessionId);
+    await this.persistSelectionIfChanged(this.selectedProjectPath(), sessionId);
+  }
+
+  /** 与启动读取（或上一次成功写入）的基线比对，值未变化时跳过请求。 */
+  private async persistSelectionIfChanged(
+    selectedProject: string | null,
+    selectedSessionId: string | null,
+  ): Promise<void> {
+    const known = this.persistedSelection;
+    if (known && known.selectedProject === selectedProject && known.selectedSessionId === selectedSessionId) return;
+    await this.sseService.saveSelectedProject(selectedProject, selectedSessionId);
+    this.persistedSelection = { selectedProject, selectedSessionId };
   }
 
   // ============================================================================
