@@ -148,7 +148,6 @@ export class AstTabGroupComponent implements OnInit, OnChanges, AfterViewInit, A
   ngOnInit() {
   }
 
-  showAllOpenedBtnAdded = false; // 标记是否已经添加了“show all opened”按钮，避免重复添加
   ngAfterViewInit(): void {
     if (!this.tabGroupResizeObservable() || typeof ResizeObserver === 'undefined') {
       return;
@@ -181,9 +180,10 @@ export class AstTabGroupComponent implements OnInit, OnChanges, AfterViewInit, A
       this.scrollToRightEnable = false;
       ulElement.scrollTo({ left: 0, behavior: 'instant' });
 
-      if (this.showAllOpenedBtnAdded) {
+      // 以 rightMoreButtons 的实际内容为准，而不依赖组件实例上的标志位：
+      // dockMode 切换会重建 ast-tab-group，但父组件持有的按钮数组会跨切换保留
+      if (this.rightMoreButtons().some(btn => btn.id === 'showMoreOpenedListId')) {
         this.rightMoreButtons.update(v => v.filter(btn => btn.id !== 'showMoreOpenedListId'));
-        this.showAllOpenedBtnAdded = false;
       }
       return;
     }
@@ -211,12 +211,8 @@ export class AstTabGroupComponent implements OnInit, OnChanges, AfterViewInit, A
     this.scrollToLeftEnable = this.leftScroll > 0;
     this.scrollToRightEnable = this.leftScroll < maxScrollLeft;
 
-    if (!this.showAllOpenedBtnAdded) {
-      // 如果右上角按钮中没有 id 为 'showMoreOpenedListId' 的按钮，则添加
-      if(!this.rightMoreButtons().some(btn => btn.id === 'showMoreOpenedListId')) {
-        this.rightMoreButtons.update(v => [{ label: 'show all opened', id: 'showMoreOpenedListId' }, ...v]);
-        this.showAllOpenedBtnAdded = true;
-      }
+    if (!this.rightMoreButtons().some(btn => btn.id === 'showMoreOpenedListId')) {
+      this.rightMoreButtons.update(v => [{ label: 'show all opened', id: 'showMoreOpenedListId' }, ...v]);
     }
   }
   
