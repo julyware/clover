@@ -374,6 +374,21 @@
               </div>
             </div><!-- /ast-middle-panel-body -->
           </div>
+        @let rightPanelOpen = dockMode() === 'content-first' ? agentPanelOpen() : astContentPanelOpen();
+        <!-- 右上角唯一的面板开关：content-first 收放 Agent 面板，agent-first 收放内容面板；
+             agent-first 的 New Task 场景不显示（与原 acp-panel editor-toggle 行为一致） -->
+        @if (!(dockMode() === 'agent-first' && acpService.isNewSession())) {
+          <button type="button" class="ast-right-panel-toggle"
+            (click)="dockMode() === 'content-first' ? toggleAgentPanel() : toggleAstContentPanel()"
+            [style.top]="hasNativeTitleBar() ? '0' : '32px'"
+            [title]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : 'acp.welcome.toggleEditor') | translate: translationRevision"
+            [attr.aria-label]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : 'acp.welcome.toggleEditor') | translate: translationRevision"
+            [attr.aria-pressed]="rightPanelOpen">
+            <svg class="icon" width="20" height="20">
+              <use [attr.href]="rightPanelOpen ? '#icon-rail-panel-close' : '#icon-rail-panel-open'"></use>
+            </svg>
+          </button>
+        }
       </div>
     </div>
 </div>

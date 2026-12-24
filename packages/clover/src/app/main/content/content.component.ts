@@ -96,44 +96,15 @@ export class ContentComponent extends AstDraggableComponent implements OnInit, O
   readonly agentPanelToggle = output<void>();
 
   /**
-   * tab 头部右上角按钮组。有 tab 时 Agent 面板 toggle 经此进入 ast-tab-group，
-   * 与左侧的 tabHeaderSegment 槽位分居 tab header 两端；无 tab 时改由 .ast-actions-bar 承载。
-   * 双向绑定：ast-tab-group 在 tab 溢出时会自行往同一组里插入/移除 'down' 按钮，
-   * 双向绑定才能让这些变更回流到本字段，refreshRightMoreBtns 重建时才能保留它。
-   */
-  /** 本组件注入的 Agent 面板 toggle 按钮 id（历史 id 一并过滤，避免回流累积） */
-  private static readonly AGENT_TOGGLE_BTN_IDS = new Set(['panel-right', 'rail-panel-open', 'rail-panel-close']);
-
-  /**
-   * ast-tab-group 通过 rightMoreButtonsChange 回传它当前的右上角按钮组
+   * ast-tab-group 通过 rightMoreButtonsChange 回传的右上角按钮组
    * （含它自己在 tab 溢出时插入的 "show all opened"）。只做记录，不在此处改写。
+   * content-first 下唯一的 Agent 面板开关由 app.component 绝对定位承载。
    */
   private readonly groupBtns = signal<Array<{ label: string; id: string; action?: Function }>>([]);
 
-  /**
-   * 实际渲染的右上角按钮组 = tab-group 自己的按钮 + 本组件的 Agent 面板 toggle。
-   * 纯派生：每次都先剔除所有自身 id 的旧实例再按需补一个，因此天然幂等，
-   * 不会因 dock 模式 / Agent 面板显隐反复切换而累积出重复的 toggle。
-   * 不用 [(rightMoreButtons)] 双向绑定写普通字段：model() 的写回会覆盖本组件的赋值，
-   * 双向来回会让数组不断增长。
-   */
-  readonly rightMoreBtns = computed(() => {
-    this.translationRevisionSignal();
-    const merged = this.groupBtns().filter(b => !ContentComponent.AGENT_TOGGLE_BTN_IDS.has(b.id));
-    if (this.layoutService.dockMode() === 'content-first') {
-      const agentOpen = this.layoutService.agentPanelOpen();
-      merged.push({
-        label: this.translations.translate(
-          agentOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent',
-        ),
-        id: agentOpen ? 'rail-panel-close' : 'rail-panel-open',
-        action: () => this.agentPanelToggle.emit(),
-      });
-    }
-    return merged;
-  });
+  readonly rightMoreBtns = computed(() => this.groupBtns());
 
-  /** 接收 ast-tab-group 回传的按钮组（供上面的 computed 合并去重） */
+  /** 接收 ast-tab-group 回传的按钮组 */
   onGroupBtns(btns: Array<{ label: string; id: string; action?: Function }>): void {
     this.groupBtns.set(btns ?? []);
   }

@@ -724,7 +724,8 @@
   justify-content: space-between;
   gap: 8px;
   flex-shrink: 0;
-  padding: 8px 10px 8px 12px;
+  height: 2rem;
+  padding: 0 10px 0 12px;
   border-bottom: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
 }
 

@@ -378,17 +378,6 @@
     overflow: auto;
 }
 
-/* 无 tab 时的右上角操作槽位：绝对定位到 ast-content-tabs-wrapper 的右上角，
-   高度与 tab header 一致（2rem），让 Agent 面板 toggle 与有 tab 时处于同一视觉位置 */
-.ast-content-corner-action {
-    position: absolute;
-    z-index: 10;
-    top: 0;
-    right: 8px;
-    height: 2rem;
-    display: flex;
-    align-items: center;
-}
 .ast-content-tabs-shrink-btn {
     position: absolute;
     z-index: 100;
@@ -748,35 +737,6 @@ textarea:focus {
   opacity: 0.8;
 }
 
-
-/* Content 右上角 Agent 面板 toggle：仅 content-first 渲染。
-   尺寸/对齐与 tab header 的 MoreBtn 保持一致（20x20），
-   active 表示 Agent 面板当前已关闭，点击可拉起 */
-.ast-content-agent-toggle {
-  appearance: none;
-  -webkit-appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  margin: 0 0 0 auto;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--vscode-foreground);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.ast-content-agent-toggle:hover {
-  background: var(--vscode-hover-background);
-}
-
-.ast-content-agent-toggle.active {
-  color: var(--vscode-textLink-foreground, #3794ff);
-}
 
 /* 视图分段控件：无边框纯文本并排，激活项以实色体现，非激活项弱化（无边框/无底色）。
    两项字重恒定一致：切换激活时字形宽度不变，避免文本/相邻项发生位移。
