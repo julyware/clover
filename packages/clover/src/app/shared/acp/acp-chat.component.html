@@ -343,11 +343,11 @@
                 <span class="tool-call-status-dot"></span>
                 <span class="tool-call-status-label">{{ getToolStatusLabel(message.toolStatus) }}</span>
               </span>
-              <span class="tool-call-title-text">{{ message.toolKind === 'execute' ? ('acp.chat.shell' | translate: translationRevision) : message.toolTitle }}</span>
-              @if (message.toolKind && message.toolKind !== 'execute') {
-                <span class="tool-call-kind-badge">{{ message.toolKind }}</span>
+              <span class="tool-call-title-text">{{ getToolTitle(message) }}</span>
+              @if (getToolKindBadge(message); as kindBadge) {
+                <span class="tool-call-kind-badge">{{ kindBadge }}</span>
               }
-              @if (message.toolKind === 'execute') {
+              @if (isExecuteMessage(message)) {
                 <span class="diff-toggle-icon" [class.collapsed]="isShellExpanded(message)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
               }
               @if (message.toolKind === 'edit' && message.toolStatus === 'completed' && (message | editDiff); as editDiff) {
@@ -361,13 +361,61 @@
                 <span class="diff-toggle-icon" [class.collapsed]="isExpanded(message)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
               }
             </div>
-            @if (message.toolKind === 'execute' && isShellExpanded(message)) {
-              <div class="shell-panel">
-                <pre class="shell-command"><code>{{ message | shellCommand }}</code></pre>
-                @if (message | shellOutput; as output) {
-                  <pre class="shell-output"><code>{{ output }}</code></pre>
-                }
-              </div>
+            @if (message | executeInfo; as execute) {
+              @if (isShellExpanded(message)) {
+                <div class="execute-panel">
+                  <div class="execute-section">
+                    <div class="execute-section-header">{{ 'acp.chat.toolInput' | translate: translationRevision }}</div>
+                    <pre class="execute-input"><code>{{ execute.input }}</code></pre>
+                  </div>
+                  @if (execute.hasResult) {
+                    @if (execute.outputBlocks.length > 0) {
+                      <div class="execute-section">
+                        <div class="execute-section-header">{{ 'acp.chat.toolOutput' | translate: translationRevision }}</div>
+                        <div class="execute-output">
+                          @for (block of execute.outputBlocks; track $index) {
+                            @switch (block.type) {
+                              @case ('text') {
+                                <pre class="execute-output-text"><code>{{ block.text }}</code></pre>
+                              }
+                              @case ('image') {
+                                @if (block.dataUrl) {
+                                  <button type="button" class="execute-output-image-trigger"
+                                    [title]="'acp.chat.clickToEnlarge' | translate: translationRevision"
+                                    [attr.aria-label]="'acp.chat.enlargeImage' | translate: translationRevision"
+                                    (click)="openImagePreview(block.dataUrl)">
+                                    <img [src]="block.dataUrl" [alt]="block.name || ('acp.chat.image' | translate: translationRevision)" />
+                                  </button>
+                                }
+                              }
+                              @case ('resource') {
+                                <div class="execute-output-resource">
+                                  <span class="execute-output-resource-name" [title]="block.uri">{{ block.name }}</span>
+                                  @if (block.resourceText) {
+                                    <pre class="execute-output-text"><code>{{ block.resourceText }}</code></pre>
+                                  }
+                                </div>
+                              }
+                              @case ('resource_link') {
+                                <a class="execute-output-link" [href]="block.uri" target="_blank" rel="noopener noreferrer">{{ block.name || block.uri }}</a>
+                              }
+                              @default {
+                                <pre class="execute-output-text"><code>{{ block.text }}</code></pre>
+                              }
+                            }
+                          }
+                        </div>
+                      </div>
+                    }
+                    @if (execute.rawOutput) {
+                      <div class="execute-section">
+                        <div class="execute-section-header">{{ 'acp.chat.toolRawOutput' | translate: translationRevision }}</div>
+                        <pre class="execute-raw-output custom-scroll"><code>{{ formatJson(execute.rawOutput) }}</code></pre>
+                      </div>
+                    }
+                  }
+                </div>
+              }
             }
             @if (isExpanded(message)) {
               @if (message.toolKind === 'edit' && message.toolStatus === 'completed' && (message | editDiff); as editDiff) {
