@@ -361,39 +361,33 @@
                 <span class="diff-toggle-icon" [class.collapsed]="isExpanded(message)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg></span>
               }
             </div>
-            @if (message.toolKind === 'execute') {
-              @if (isShellExpanded(message)) {
-                <div class="shell-panel">
-                  <pre class="shell-command"><code>{{ message | shellCommand }}</code></pre>
-                  @if (message | shellOutput; as output) {
-                    <pre class="shell-output"><code>{{ output }}</code></pre>
-                  }
-                </div>
-              }
+            @if (message.toolKind === 'execute' && isShellExpanded(message)) {
+              <div class="shell-panel">
+                <pre class="shell-command"><code>{{ message | shellCommand }}</code></pre>
+                @if (message | shellOutput; as output) {
+                  <pre class="shell-output"><code>{{ output }}</code></pre>
+                }
+              </div>
             }
-            @if (message.toolKind === 'edit' && message.toolStatus === 'completed' && (message | editDiff); as editDiff) {
-              @if (isExpanded(message)) {
+            @if (isExpanded(message)) {
+              @if (message.toolKind === 'edit' && message.toolStatus === 'completed' && (message | editDiff); as editDiff) {
                 <div class="tool-call-diff custom-scroll">
                   @if (editFilePath(message); as filePath) {
                     <div class="diff-file-header" [title]="filePath">{{ filePath }}</div>
                   }
                   @for (diffLine of editDiff.diff | parseDiff; track $index) {
                     <div class="diff-line" [class.diff-line-add]="diffLine.type === 'add'" [class.diff-line-del]="diffLine.type === 'del'">
-                      @if (diffLine.type === 'add') {
-                        <span class="diff-line-num add">+</span>
-                      } @else if (diffLine.type === 'del') {
-                        <span class="diff-line-num del">-</span>
-                      } @else {
-                        <span class="diff-line-num context">{{ diffLine.lineNum }}</span>
-                      }
+                      <span class="diff-line-num"
+                        [class.add]="diffLine.type === 'add'"
+                        [class.del]="diffLine.type === 'del'"
+                        [class.context]="diffLine.type !== 'add' && diffLine.type !== 'del'">
+                        {{ diffLine.type === 'add' ? '+' : diffLine.type === 'del' ? '-' : diffLine.lineNum }}</span>
                       <span class="diff-line-content">{{ diffLine.content }}</span>
                     </div>
                   }
                 </div>
               }
-            }
-            @if (message.toolKind === 'read' && message.toolStatus === 'completed' && (message | readInfo); as readInfo) {
-              @if (isExpanded(message)) {
+              @if (message.toolKind === 'read' && message.toolStatus === 'completed' && (message | readInfo); as readInfo) {
                 <div class="tool-call-read-info">
                   <span class="read-explored">{{ 'acp.chat.exploredWithRead' | translate: translationRevision }}</span>
                   <span class="read-params">
