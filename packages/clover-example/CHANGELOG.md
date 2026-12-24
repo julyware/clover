@@ -1,5 +1,11 @@
 # @julyware/clover-example
 
+## 3.6.5
+
+### Patch Changes
+
+- dea93c8: Change the UI icon style and refine message flow UI
+
 ## 3.6.4
 
 ### Patch Changes

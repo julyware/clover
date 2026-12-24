@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.5
+
+### Patch Changes
+
+- dea93c8: Change the UI icon style and refine message flow UI
+
 ## 1.6.4
 
 ### Patch Changes
