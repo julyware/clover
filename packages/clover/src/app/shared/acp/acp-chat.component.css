@@ -689,7 +689,8 @@
 /* Copy buttons are injected into every `pre` by `appCopyCodeButton`; the ones
    inside the shell panel need the same out-of-flow placement as chat code
    blocks, otherwise they render inside the text flow. */
-:host ::ng-deep .shell-panel pre .copy-code-btn {
+:host ::ng-deep .shell-panel pre .copy-code-btn,
+:host ::ng-deep .execute-panel pre .copy-code-btn {
   position: absolute;
   top: 6px;
   right: 6px;
@@ -708,15 +709,18 @@
   transition: opacity 0.2s;
 }
 
-:host ::ng-deep .shell-panel pre:hover .copy-code-btn {
+:host ::ng-deep .shell-panel pre:hover .copy-code-btn,
+:host ::ng-deep .execute-panel pre:hover .copy-code-btn {
   opacity: 1;
 }
 
-:host ::ng-deep .shell-panel pre .copy-code-btn:hover {
+:host ::ng-deep .shell-panel pre .copy-code-btn:hover,
+:host ::ng-deep .execute-panel pre .copy-code-btn:hover {
   background-color: var(--vscode-hover-background);
 }
 
-:host ::ng-deep .shell-panel pre .copy-code-btn svg {
+:host ::ng-deep .shell-panel pre .copy-code-btn svg,
+:host ::ng-deep .execute-panel pre .copy-code-btn svg {
   width: 14px;
   height: 14px;
 }
@@ -729,6 +733,125 @@
   background-color: color-mix(in srgb, var(--vscode-foreground, #1f1f1f) 4%, var(--vscode-background, #ffffff));
   max-height: 360px;
   overflow-y: auto;
+}
+
+/* Execute tool calls: input / output / raw output sections */
+.execute-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--vscode-border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--vscode-background);
+}
+
+.execute-section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.execute-section + .execute-section {
+  border-top: 1px solid var(--vscode-border-color);
+}
+
+.execute-section-header {
+  padding: 5px 12px;
+  font-size: var(--vscode-small-font-size);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--vscode-foreground);
+  opacity: 0.65;
+  background-color: color-mix(in srgb, var(--vscode-foreground, #1f1f1f) 3%, var(--vscode-background, #ffffff));
+  border-bottom: 1px solid var(--vscode-border-color);
+}
+
+.execute-input,
+.execute-output-text,
+.execute-raw-output {
+  position: relative;
+  margin: 0;
+  padding: 10px 12px;
+  font-family: var(--vscode-font-mono);
+  font-size: var(--vscode-code-font-size);
+  line-height: 1.5;
+  color: var(--vscode-foreground);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.execute-input {
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.execute-output {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 12px;
+  max-height: 360px;
+  overflow-y: auto;
+  background-color: color-mix(in srgb, var(--vscode-foreground, #1f1f1f) 4%, var(--vscode-background, #ffffff));
+}
+
+.execute-output .execute-output-text {
+  padding: 0;
+  background: transparent;
+}
+
+.execute-output-image-trigger {
+  flex: 0 0 auto;
+  display: block;
+  align-self: flex-start;
+  width: 160px;
+  height: 90px;
+  padding: 0;
+  border: 1px solid var(--vscode-border-color);
+  border-radius: 8px;
+  background: var(--vscode-background);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.execute-output-image-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.execute-output-image-trigger:focus-visible {
+  outline: 2px solid var(--vscode-accent-color);
+  outline-offset: 2px;
+}
+
+.execute-output-resource {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.execute-output-resource-name {
+  font-size: var(--vscode-small-font-size);
+  color: var(--vscode-foreground);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.execute-output-link {
+  font-size: var(--vscode-small-font-size);
+  color: var(--vscode-textLink-foreground, var(--vscode-accent-color));
+  word-break: break-all;
+}
+
+.execute-raw-output {
+  max-height: 260px;
+  overflow-y: auto;
+  background-color: color-mix(in srgb, var(--vscode-foreground, #1f1f1f) 4%, var(--vscode-background, #ffffff));
 }
 
 /* Read tool call info */

@@ -6,7 +6,7 @@ import { AcpService, AcpMessage } from './acp.service';
 import { AcpPromptTimelineComponent } from './acp-prompt-timeline.component';
 import { AcpPlanComponent } from './acp-plan.component';
 import { AcpQuestionComponent, QuestionItem } from './acp-question.component';
-import { EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, buildChangedFiles, extractRagResult, resolveEditFilePath, type ChangedFile, type GrepInfo, type GlobInfo } from './tool-call-info.pipe';
+import { EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ExecuteInfoPipe, isExecuteToolCall, buildChangedFiles, extractRagResult, resolveEditFilePath, type ChangedFile, type GrepInfo, type GlobInfo } from './tool-call-info.pipe';
 import { RagResultComponent } from './rag-result.component';
 import { CopyCodeButtonDirective } from './copy-code-button.directive';
 import { ExternalLinksDirective } from './external-links.directive';
@@ -45,7 +45,7 @@ const VIEWPORT_CACHE_EXTRA_GROUPS = 1;
 @Component({
   selector: 'app-acp-chat',
   standalone: true,
-  imports: [CommonModule, ScrollingModule, AcpPromptTimelineComponent, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ShellCommandPipe, ShellOutputPipe, RagResultComponent, CopyCodeButtonDirective, ExternalLinksDirective, A2uiJsonRendererComponent, TranslatePipe],
+  imports: [CommonModule, ScrollingModule, AcpPromptTimelineComponent, AcpPlanComponent, AcpQuestionComponent, EditDiffPipe, ReadInfoPipe, ParseDiffPipe, FormatMessagePipe, ResourceNamePipe, CompletedCountPipe, FileDiffViewPipe, RagResultPipe, GrepInfoPipe, GlobInfoPipe, ExecuteInfoPipe, RagResultComponent, CopyCodeButtonDirective, ExternalLinksDirective, A2uiJsonRendererComponent, TranslatePipe],
   providers: [DYNAMIC_VIRTUAL_SCROLL_STRATEGY_PROVIDER],
   templateUrl: './acp-chat.component.html',
   styleUrls: ['./acp-chat.component.css']
@@ -432,8 +432,12 @@ export class AcpChatComponent implements OnDestroy {
     return this.expandedToolDetails().has(this.detailKey(message));
   }
 
+  isExecuteMessage(message: AcpMessage): boolean {
+    return isExecuteToolCall(message);
+  }
+
   toggleExpand(message: AcpMessage): void {
-    if (message.toolKind === 'execute') {
+    if (isExecuteToolCall(message)) {
       this.toggleExpandedEntry(this.expandedShells, this.shellKey(message));
       return;
     }
@@ -762,6 +766,29 @@ export class AcpChatComponent implements OnDestroy {
   resourceDownloadUrl(block: EmbeddedResource): string {
     const mime = block.resource.mimeType ?? 'application/octet-stream';
     return `data:${mime};base64,${block.resource.blob ?? ''}`;
+  }
+
+  /** Display title of a tool call: `execute` calls are labelled by their input kind. */
+  getToolTitle(message: AcpMessage): string {
+    this.translationRevisionSignal();
+    if (isExecuteToolCall(message)) {
+      const rawInput = message.toolRawInput as any;
+      const isCode = typeof rawInput?.code === 'string' && rawInput.code.trim().length > 0;
+      return this.translations.translate(isCode ? 'acp.chat.execute' : 'acp.chat.shell');
+    }
+    return message.toolTitle || '';
+  }
+
+  /** Type badge for a tool call; hides the meaningless `other` kind. */
+  getToolKindBadge(message: AcpMessage): string | null {
+    this.translationRevisionSignal();
+    if (isExecuteToolCall(message)) {
+      const rawInput = message.toolRawInput as any;
+      const isCode = typeof rawInput?.code === 'string' && rawInput.code.trim().length > 0;
+      return isCode ? this.translations.translate('acp.chat.toolKindCode') : null;
+    }
+    if (!message.toolKind || message.toolKind === 'other') return null;
+    return message.toolKind;
   }
 
   getToolStatusLabel(status?: string): string {

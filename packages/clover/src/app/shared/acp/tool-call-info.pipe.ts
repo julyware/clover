@@ -695,6 +695,138 @@ export class ShellOutputPipe implements PipeTransform {
   }
 }
 
+/** Input shape of an `execute`-kind tool call. */
+export type ExecuteInputKind = 'code' | 'shell';
+
+/** One normalized output block of an `execute` tool call. */
+export interface ExecuteOutputBlock {
+  type: 'text' | 'image' | 'resource' | 'resource_link' | 'other';
+  text?: string;
+  mimeType?: string;
+  dataUrl?: string;
+  name?: string;
+  uri?: string;
+  resourceText?: string;
+}
+
+/** Normalized view of an `execute` tool call (shell command or Code Mode script). */
+export interface ExecuteInfo {
+  kind: ExecuteInputKind;
+  input: string;
+  outputBlocks: ExecuteOutputBlock[];
+  rawOutput?: unknown;
+  /** True once the result update arrived (content, raw output or a terminal status). */
+  hasResult: boolean;
+}
+
+/**
+ * Recognizes an `execute` tool call.
+ *
+ * Agents may report the execute tool under a generic `other` kind with only a
+ * `title`/`name` of `execute`, so the kind alone is not reliable. The shape of
+ * the input (a `code` field) is the Code Mode signature.
+ */
+export function isExecuteToolCall(message: AcpMessage): boolean {
+  if (message.role !== 'tool_call' && message.role !== 'tool_call_update') return false;
+  if (message.toolKind === 'execute') return true;
+  const title = (message.toolTitle || '').trim().toLowerCase();
+  if (title === 'execute' || title === 'shell') return true;
+  const rawInput = message.toolRawInput as any;
+  if ((!message.toolKind || message.toolKind === 'other') &&
+      typeof rawInput?.code === 'string' && rawInput.code.trim().length > 0) {
+    return true;
+  }
+  return false;
+}
+
+function stringifyOutput(value: unknown): string {
+  if (typeof value === 'string') return value;
+  try {
+    return JSON.stringify(value, null, 2);
+  } catch {
+    return String(value);
+  }
+}
+
+function normalizeExecuteContentBlock(block: any): ExecuteOutputBlock | null {
+  if (!block) return null;
+  // ACP tool call content blocks wrap a ContentBlock in `{ type: 'content', content } `;
+  // be tolerant of agents that send the inner block directly.
+  const inner = block.type === 'content' && block.content ? block.content : block;
+  switch (inner?.type) {
+    case 'text':
+      if (typeof inner.text !== 'string') return null;
+      return { type: 'text', text: inner.text };
+    case 'image':
+      if (typeof inner.data !== 'string') return null;
+      return {
+        type: 'image',
+        mimeType: inner.mimeType || 'image/png',
+        dataUrl: `data:${inner.mimeType || 'image/png'};base64,${inner.data}`,
+        name: inner.name,
+      };
+    case 'audio':
+      return { type: 'other', text: `[audio: ${inner.mimeType || 'audio'}]` };
+    case 'resource': {
+      const resource = inner.resource ?? {};
+      const uri = typeof resource.uri === 'string' ? resource.uri : '';
+      const name = uri.split(/[\\/]/).pop() || uri || 'resource';
+      return {
+        type: 'resource',
+        name,
+        uri,
+        resourceText: typeof resource.text === 'string' ? resource.text : undefined,
+      };
+    }
+    case 'resource_link':
+      return {
+        type: 'resource_link',
+        name: inner.name,
+        uri: inner.uri,
+        mimeType: inner.mimeType,
+      };
+    default:
+      return { type: 'other', text: stringifyOutput(inner) };
+  }
+}
+
+/** Recognizes an `execute` tool call and extracts its input/output for display. */
+export function extractExecuteInfo(message: AcpMessage): ExecuteInfo | null {
+  if (!isExecuteToolCall(message)) return null;
+  const rawInput = message.toolRawInput as any;
+  const code = typeof rawInput?.code === 'string' ? rawInput.code : '';
+  const command = typeof rawInput?.command === 'string' && rawInput.command
+    ? rawInput.command
+    : typeof rawInput?.cmd === 'string' ? rawInput.cmd : '';
+  const kind: ExecuteInputKind = code.trim().length > 0 ? 'code' : 'shell';
+  let input = code || command;
+  if (!input && rawInput !== undefined && rawInput !== null) {
+    input = stringifyOutput(rawInput);
+  }
+  if (!input) input = message.toolTitle || '';
+
+  const outputBlocks: ExecuteOutputBlock[] = [];
+  for (const block of message.toolContent ?? []) {
+    const normalized = normalizeExecuteContentBlock(block as any);
+    if (normalized) outputBlocks.push(normalized);
+  }
+
+  const rawOutput = message.toolRawOutput ?? undefined;
+  const hasResult = outputBlocks.length > 0 ||
+    rawOutput !== undefined ||
+    message.toolStatus === 'completed' ||
+    message.toolStatus === 'failed';
+
+  return { kind, input, outputBlocks, rawOutput, hasResult };
+}
+
+@Pipe({ name: 'executeInfo', standalone: true, pure: true })
+export class ExecuteInfoPipe implements PipeTransform {
+  transform(message: AcpMessage): ExecuteInfo | null {
+    return extractExecuteInfo(message);
+  }
+}
+
 /** Textual result of a tool call, harvested from its content blocks / raw output. */
 function toolResultText(message: AcpMessage): string {
   const parts: string[] = [];
