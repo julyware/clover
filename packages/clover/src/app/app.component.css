@@ -273,6 +273,50 @@
   flex-direction: row;
 }
 
+/* 右上角唯一的面板开关：脱离文档流浮于视口右上角（自定义标题栏下下移 32px），
+   与 tab header / .cf-header / .acp-header 同高（2rem） */
+.ast-right-panel-toggle {
+  position: fixed;
+  z-index: 201;
+  top: 32px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+
+.ast-right-panel-toggle:hover {
+  opacity: 1;
+  background: var(--vscode-hover-background);
+}
+
+/* Collab 面板自带右上角关闭按钮，此时隐藏该开关避免重叠 */
+.ast-panel-container:has(app-collab-panel) .ast-right-panel-toggle {
+  display: none;
+}
+
+/* content-first 空态落地页不显示该开关（与 isContentLanding() 同源） */
+.ast-panel-container:has(.ast-content-main-landing) .ast-right-panel-toggle {
+  display: none;
+}
+
+/* 内容面板贴合视口右侧时（agent-first，或 content-first 且 Agent 面板收起），
+   tab header 右端为固定开关预留空间，避免 tab 溢出占满宽度时与 .ast-right-panel-toggle 重叠 */
+:host ::ng-deep .ast-panel-container.dock-left div[ast-tab-group].box-base-outflow > div[data-layer="tab-header"],
+:host ::ng-deep .ast-panel-container:not(:has(ast-agent)) div[ast-tab-group].box-base-outflow > div[data-layer="tab-header"] {
+    padding-right: 42px;
+}
+
 .card-base {
   background-color: var(--vscode-background);
   border-radius: 0;
