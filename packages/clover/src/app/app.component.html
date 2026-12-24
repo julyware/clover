@@ -278,7 +278,7 @@
         @if(astContentPanelOpen() && agentPanelOpen()) {
           <div class="ast-split-overlay">
             <div class="split-line-ew ast-split-handle-ew"
-              [style.left]="dockMode() === 'content-first' ? 'calc(100% - ' + agentPanelWidthPx() + 'px - 4px)' : agentPanelWidthPx() + 'px'"
+              [style.left]="dockMode() === 'content-first' ? 'calc(100% - ' + agentPanelWidthPx() + 'px - 2px)' : 'calc(' + agentPanelWidthPx() + 'px - 2px)'"
               (mousedown)="dragStart($event, 'ew')"></div>
           </div>
         }
@@ -301,12 +301,11 @@
               <!-- 垂直拖动条 -->
               <div class="ast-split-overlay" [style.display]="terminalPanelShow ? 'block' : 'none'">
                 <div class="split-line-ns ast-split-handle-ns"
-                  [style.top]="topPct * 100 + '%'" (mousedown)="dragStart($event, 'ns')"></div>
+                  [style.top]="'calc(' + topPct * 100 + '% - 2px)'" (mousedown)="dragStart($event, 'ns')"></div>
               </div>
 
               <!-- workspace：overview 在 agent-first 下由 content 组件内的分段控件切换，在 content-first 下挂在 agent 面板上 -->
-              <div ast-content [hasNativeTitleBar]="hasNativeTitleBar()" [leftOffset]="(dockMode() === 'content-first' || !agentPanelOpen()) ? 0 : agentPanelWidthPx()"
-                [class.agent-first]="dockMode() === 'agent-first'"
+              <div ast-content [hasNativeTitleBar]="hasNativeTitleBar()" [class.agent-first]="dockMode() === 'agent-first'"
                 (dataListChangeOutput)="onHandleDataListChange($event)" (indicatorDetail)="toggleIndicatorDetailPanel($event)"
                 (agentPanelToggle)="toggleAgentPanel()"
                 (openTerminal)="openTerminalAtHome()"

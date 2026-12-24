@@ -15,6 +15,10 @@
     min-height: 0;
 }
 
+.split-line {
+    cursor: ew-resize;
+}
+
 .split-line:hover {
     background-color: var(--vscode-hover-background);
     cursor: ew-resize;
@@ -34,6 +38,16 @@
     width: 4px;
     position: absolute;
     z-index: 100;
+}
+
+/* 视觉分割线保持 4px，透明伪元素把 hover / 拖动命中区向左右各扩 8px */
+.ast-content-split-handle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -8px;
+    right: -8px;
 }
 
 .ast-content-new-file-popup {

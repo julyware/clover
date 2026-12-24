@@ -2721,15 +2721,15 @@ Always use the welcome_greeting tool.`;
   }
 
 
-  leftOffset = input(0) // leftOffset is used to calculate the left percentage for resizing the side panel
-
   override whenMouseMove(evt: any) {
     if (this.active) {
       evt.preventDefault();
       if (this._dragDirection === 'vertical') {
         super.whenMouseMove(evt);
       } else {
-        this.leftPct = (evt.clientX - this.leftSideAreaWidth - this.leftOffset()) / (window.innerWidth - this.leftSideAreaWidth);
+        // 以按下时的 leftPct 为基准做增量，避免扩大分割线命中区后按下瞬间跳变
+        const xOffset = evt.clientX - this.initialX;
+        this.leftPct = Math.min(1, Math.max(0, this.initialLeftPct + xOffset / (window.innerWidth - this.leftSideAreaWidth)));
       }
     }
   }

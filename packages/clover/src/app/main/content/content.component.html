@@ -160,7 +160,7 @@
     @if (sideOpen()) {
       <div class="ast-content-drag-overlay">
         <div class="split-line ast-content-split-handle"
-        [style.left]="sideOpen() ? 'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ')' : '0'"
+        [style.left]="sideOpen() ? 'calc((100vw - var(--left-side-area-width, 42px)) * ' + leftPct + ' - 2px)' : '0'"
         (mousedown)="dragStart($event, 'ew')"></div>
       </div>
     }

@@ -35,6 +35,10 @@
     word-wrap: break-word
 }
 
+.split-line {
+    cursor: ns-resize;
+}
+
 .split-line:hover {
     cursor: ns-resize;
     background-color: var(--vscode-hover-background);
@@ -411,6 +415,16 @@ table tr:hover {
     width: 100%;
     position: absolute;
     z-index: 100;
+}
+
+/* 视觉分割线保持 4px，透明伪元素把 hover / 拖动命中区向上下各扩 8px */
+.ast-api-split-handle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -8px;
+    bottom: -8px;
 }
 
 .ast-api-request-section {
