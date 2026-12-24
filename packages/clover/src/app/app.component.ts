@@ -1021,7 +1021,9 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
       // agent-first 下 Agent 面板常驻（可收放的只有内容面板），必须丢弃从 content-first
       // 带过来的 agentPanelOpen=false，否则切过去时 Agent 面板整体不显示（宽度算出来也是 0）
       this.layoutService.setAgentPanelOpen(true);
-      this.layoutService.setAstContentPanelOpen(p.expanded);
+      // 返回 session list / New Task（无激活会话）时强制收起内容面板：
+      // 此时右上角 toggle 隐藏，若沿用 p.expanded=true 会留下一个无法关闭的内容面板
+      this.layoutService.setAstContentPanelOpen(this.acpService.isNewSession() ? false : p.expanded);
     } else {
       this.layoutService.setAgentPanelOpen(p.expanded);
       // content-first 下内容面板常开：它的收放入口在 Agent 面板里，而那里只剩 overview 图标，

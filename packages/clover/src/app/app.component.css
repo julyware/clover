@@ -313,7 +313,7 @@
 /* 内容面板贴合视口右侧时（agent-first，或 content-first 且 Agent 面板收起），
    tab header 右端为固定开关预留空间，避免 tab 溢出占满宽度时与 .ast-right-panel-toggle 重叠 */
 :host ::ng-deep .ast-panel-container.dock-left div[ast-tab-group].box-base-outflow > div[data-layer="tab-header"],
-:host ::ng-deep .ast-panel-container:not(:has(ast-agent)) div[ast-tab-group].box-base-outflow > div[data-layer="tab-header"] {
+:host ::ng-deep .ast-panel-container:not(:has(div[ast-agent])) div[ast-tab-group].box-base-outflow > div[data-layer="tab-header"] {
     padding-right: 42px;
 }
 
