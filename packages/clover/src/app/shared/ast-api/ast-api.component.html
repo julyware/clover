@@ -23,7 +23,7 @@
 
     <!-- 垂直拖动条 -->
     <div class="ast-api-drag-container">
-      <div class="split-line ast-api-split-handle" [style.top]="topPct * 100 + '%'"
+      <div class="split-line ast-api-split-handle" [style.top]="'calc(' + topPct * 100 + '% - 2px)'"
         (mousedown)="dragStart($event, 'ns')"></div>
     </div>
 

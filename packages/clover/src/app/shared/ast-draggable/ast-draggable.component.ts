@@ -55,6 +55,9 @@ export class AstDraggableComponent {
   containerHeight: number = 0;
   /** 拖动开始时的 topPct，作为增量计算的基准 */
   initialTopPct: number = 0;
+  /** 拖动开始时的 leftPct 与鼠标 X，作为水平增量计算的基准（避免扩大命中区后按下瞬间跳变） */
+  initialLeftPct: number = 0;
+  initialX: number = 0;
   protected leftSideAreaWidth: number = 42;// 42px是左侧区域的宽度，拖动时需要减去这个宽度来计算leftPct
 
   protected _dragDirection: 'horizontal' | 'vertical' = 'horizontal';
@@ -74,6 +77,9 @@ export class AstDraggableComponent {
       this.containerHeight = container ? container.clientHeight : 0;
       this.initialTopPct = this.topPct;
       this.initialY = evt.clientY;
+    } else {
+      this.initialLeftPct = this.leftPct;
+      this.initialX = evt.clientX;
     }
   }
 
@@ -96,7 +102,8 @@ export class AstDraggableComponent {
         const yOffset = evt.clientY - this.initialY;
         this.topPct = Math.min(1, Math.max(0, this.initialTopPct + yOffset / this.containerHeight));
       } else {
-        this.leftPct = (evt.clientX - this.leftSideAreaWidth) / (window.innerWidth - this.leftSideAreaWidth);
+        const xOffset = evt.clientX - this.initialX;
+        this.leftPct = Math.min(1, Math.max(0, this.initialLeftPct + xOffset / (window.innerWidth - this.leftSideAreaWidth)));
       }
     }
   }

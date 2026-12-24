@@ -1444,22 +1444,14 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
         super.whenMouseMove(evt);
         this.keepTerminalInstance.topPct = this.topPct;
       } else {
-        // agent panel position calculation
-        this.leftPct = this.getHorizontalPct(evt);
+        // agent panel position calculation：以按下时的 leftPct 为基准做增量，
+        // 两种 dock 模式下 leftPct 对 clientX 的导数同为 +1/usable，扩大命中区后按下也不会跳变
+        const usable = this.hostEl.nativeElement.clientWidth - this.leftSideAreaWidth - 15;
+        this.leftPct = Math.min(1, Math.max(0, this.initialLeftPct + (evt.clientX - this.initialX) / usable));
         this.syncDockLayoutParams();
         this.refreshAgentPanelWidth();
       }
     }
-  }
-
-  private getHorizontalPct(evt: MouseEvent): number {
-    const baseWidth = this.hostEl.nativeElement.clientWidth;
-    const usable = baseWidth - this.leftSideAreaWidth - 15;
-    if (this.dockMode() === 'agent-first') {
-      // Agent 在左，分隔条就压在 Agent 面板右边缘，leftPct 直接是它的占比（与 refreshAgentPanelWidth 同向）
-      return (evt.clientX - this.leftSideAreaWidth) / usable;
-    }
-    return 1 - (baseWidth - evt.clientX - 4) / usable;
   }
 
   /**

@@ -608,6 +608,14 @@ form {
 
 
 
+.split-line-ew {
+  cursor: ew-resize;
+}
+
+.split-line-ns {
+  cursor: ns-resize;
+}
+
 .split-line-ew:hover {
   cursor: ew-resize;
   background-color: var(--vscode-hover-background);
@@ -644,6 +652,25 @@ form {
   position: absolute;
   z-index: 100;
   pointer-events: auto;
+}
+
+/* 视觉分割线保持 4px，用透明伪元素把 hover / 拖动的命中区向两侧各扩 8px */
+.ast-split-handle-ew::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -8px;
+  right: -8px;
+}
+
+.ast-split-handle-ns::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -8px;
+  bottom: -8px;
 }
 
 .ast-terminal-tab-container {
