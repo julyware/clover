@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.7
+
+### Patch Changes
+
+- 762bcd2: Reuse child agent process
+- Updated dependencies [762bcd2]
+  - @julyware/common@3.6.7
+
 ## 3.6.6
 
 ### Patch Changes

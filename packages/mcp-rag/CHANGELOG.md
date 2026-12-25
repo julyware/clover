@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.7
+
+### Patch Changes
+
+- 762bcd2: Reuse child agent process
+
 ## 1.6.6
 
 ### Patch Changes
