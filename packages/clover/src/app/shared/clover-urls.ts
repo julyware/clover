@@ -11,4 +11,5 @@ export const CLOVER_URLS = {
   help: `${CLOVER_SITE_BASE_URL}/docs/getting-started`,
   profile: `${CLOVER_SITE_BASE_URL}/profile`,
   officialSite: `${CLOVER_SITE_BASE_URL}/`,
+  donate: `${CLOVER_SITE_BASE_URL}/donate`,
 } as const;

@@ -540,6 +540,9 @@
         <button type="button" class="about-link" (click)="updateService.openReleasesPage()">
           {{ 'dialogs.about.releaseNotes' | translate: translationRevision }}
         </button>
+        <button type="button" class="about-link" (click)="openDonationPage()">
+          {{ 'dialogs.about.donate' | translate: translationRevision }}
+        </button>
       </div>
 
       @switch (updateService.checkState()) {
