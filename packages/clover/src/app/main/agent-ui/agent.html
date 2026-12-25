@@ -241,16 +241,37 @@
       } @else {
         <div class="cf-panel box-base-outflow">
           <div class="cf-header">
-            <div class="cf-header-title">
-              @if (selectedProject(); as project) {
-                <span class="cf-project-icon" [style.background]="project.type === 'project' ? getProjectColor(project) : null">
-                  {{ getInitial(project.name) }}
+            @if (contentFirstSessionOpen() || acpService.isRestoringPreviousSession()) {
+              <div class="cf-session-overlay-header">
+                <button class="cf-back-btn" (click)="closeContentFirstSession()" [title]="'workspace.agent.backToSessions' | translate: translationRevision">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"/>
+                    <polyline points="12 19 5 12 12 5"/>
+                  </svg>
+                </button>
+                <span class="cf-session-overlay-title">
+                  {{ contentFirstActiveSession()?.title || acpService.sessionState().title || 'Session' }}
                 </span>
-                <span class="cf-header-name">{{ project.name }}</span>
-              } @else {
-                <span class="cf-header-name">{{ 'workspace.agent.sessions' | translate: translationRevision }}</span>
-              }
-            </div>
+                <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
+                  (click)="overviewToggle.emit()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
+                  <svg class="icon" width="20" height="20">
+                    <use href="#icon-ui-grid"></use>
+                  </svg>
+                </button>
+              </div>
+            } @else {
+              <div class="cf-header-title">
+                @if (selectedProject(); as project) {
+                  <span class="cf-project-icon" [style.background]="project.type === 'project' ? getProjectColor(project) : null">
+                    {{ getInitial(project.name) }}
+                  </span>
+                  <span class="cf-header-name">{{ project.name }}</span>
+                } @else {
+                  <span class="cf-header-name">{{ 'workspace.agent.sessions' | translate: translationRevision }}</span>
+                }
+              </div>
+            }
           </div>
 
           <div class="cf-body">
@@ -286,24 +307,6 @@
             <!-- Selected session content, overlaid on the session list -->
             @if (contentFirstSessionOpen() || acpService.isRestoringPreviousSession()) {
               <div class="cf-session-overlay">
-                <div class="cf-session-overlay-header">
-                  <button class="cf-back-btn" (click)="closeContentFirstSession()" [title]="'workspace.agent.backToSessions' | translate: translationRevision">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="19" y1="12" x2="5" y2="12"/>
-                      <polyline points="12 19 5 12 12 5"/>
-                    </svg>
-                  </button>
-                  <span class="cf-session-overlay-title">
-                    {{ contentFirstActiveSession()?.title || acpService.sessionState().title || 'Session' }}
-                  </span>
-                  <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
-                    (click)="overviewToggle.emit()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
-                    <svg class="icon" width="20" height="20">
-                      <use href="#icon-ui-grid"></use>
-                    </svg>
-                  </button>
-                </div>
                 @if (panelError(); as error) {
                   <div class="cf-session-error">{{ error }}</div>
                 }
