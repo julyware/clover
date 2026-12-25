@@ -4,6 +4,7 @@
 //! ACP connection per installed agent; `get_status()` feeds Settings → Agents
 //! and the status SSE stream, `check_now()` is the "Check Now" button.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, RwLock};
 use std::time::Duration;
 
@@ -59,6 +60,12 @@ struct AgentHandle {
     check_lock: tokio::sync::Mutex<()>,
     status_tx: broadcast::Sender<AgentStatusInfo>,
     sink: Arc<EventSink>,
+    /// Normalized `command|args|env` key shared by registered and ad-hoc handles.
+    launch_key: String,
+    /// Only registered agents appear in `get_status` and the global status stream.
+    registered: bool,
+    /// Set on uninstall so an in-flight connect cannot resurrect the process.
+    retired: AtomicBool,
 }
 
 impl AgentHandle {
@@ -94,7 +101,9 @@ impl AgentHandle {
     }
 
     fn emit(&self) {
-        let _ = self.status_tx.send(self.snapshot());
+        if self.registered {
+            let _ = self.status_tx.send(self.snapshot());
+        }
     }
 
     fn set_status(&self, status: AgentRuntimeStatus, error: Option<String>) {
@@ -145,11 +154,64 @@ impl AgentHandle {
     }
 }
 
+#[derive(Default)]
+struct RegistryInner {
+    /// Registered agents by their public id.
+    by_id: IndexMap<String, Arc<AgentHandle>>,
+    /// All handles (registered + ad-hoc) by normalized launch config.
+    /// Multiple handles can share a key (e.g. two registered agents with the
+    /// same command/args/env); the first live registered one is preferred for
+    /// reuse so registration never overwrites an existing index entry.
+    by_key: IndexMap<String, Vec<Arc<AgentHandle>>>,
+}
+
+impl RegistryInner {
+    /// Index a newly created handle, retiring any ad-hoc handle with the same
+    /// launch config. Returns the retired ad-hoc handles for teardown outside
+    /// the lock.
+    fn insert_handle(&mut self, handle: Arc<AgentHandle>) -> Vec<Arc<AgentHandle>> {
+        let mut displaced = Vec::new();
+        let entry = self.by_key.entry(handle.launch_key.clone()).or_default();
+        entry.retain(|existing| {
+            if !existing.registered && !Arc::ptr_eq(existing, &handle) {
+                existing.retired.store(true, Ordering::SeqCst);
+                displaced.push(Arc::clone(existing));
+                false
+            } else {
+                true
+            }
+        });
+        entry.push(handle);
+        displaced
+    }
+
+    /// Pick the handle to reuse for a launch key: prefer a live registered
+    /// agent, then any live handle.
+    fn best_for_key(&self, key: &str) -> Option<Arc<AgentHandle>> {
+        let handles = self.by_key.get(key)?;
+        handles
+            .iter()
+            .find(|handle| handle.registered && !handle.retired.load(Ordering::SeqCst))
+            .or_else(|| {
+                handles
+                    .iter()
+                    .find(|handle| !handle.retired.load(Ordering::SeqCst))
+            })
+            .cloned()
+    }
+
+    fn remove_handle(&mut self, handle: &Arc<AgentHandle>) {
+        if let Some(handles) = self.by_key.get_mut(&handle.launch_key) {
+            handles.retain(|entry| !Arc::ptr_eq(entry, handle));
+            if handles.is_empty() {
+                self.by_key.shift_remove(&handle.launch_key);
+            }
+        }
+    }
+}
+
 pub struct AgentRegistry {
-    handles: RwLock<IndexMap<String, Arc<AgentHandle>>>,
-    /// Ad-hoc launch configs (session/list for unregistered agents); never
-    /// listed by `get_status`.
-    adhoc: RwLock<IndexMap<String, Arc<AgentHandle>>>,
+    inner: RwLock<RegistryInner>,
     status_tx: broadcast::Sender<AgentStatusInfo>,
     removed_tx: broadcast::Sender<String>,
     sink: Arc<EventSink>,
@@ -161,24 +223,24 @@ impl AgentRegistry {
         let (removed_tx, _) = broadcast::channel(CHANNEL_CAPACITY);
 
         let registry = Arc::new(Self {
-            handles: RwLock::new(IndexMap::new()),
-            adhoc: RwLock::new(IndexMap::new()),
+            inner: RwLock::new(RegistryInner::default()),
             status_tx: status_tx.clone(),
             removed_tx,
             sink,
         });
 
         for config in agents {
-            let handle = registry.build_handle(config);
-            if let Ok(mut handles) = registry.handles.write() {
-                handles.insert(handle.config().id.clone(), handle);
-            }
+            let handle = registry.build_handle(config.clone(), true);
+            let mut inner = registry.inner.write().expect("registry poisoned");
+            inner.by_id.insert(config.id.clone(), Arc::clone(&handle));
+            inner.insert_handle(handle);
         }
 
         registry
     }
 
-    fn build_handle(&self, config: AgentConfig) -> Arc<AgentHandle> {
+    fn build_handle(&self, config: AgentConfig, registered: bool) -> Arc<AgentHandle> {
+        let launch_key = launch_key(&config.command, config.args.as_deref(), config.env.as_ref());
         Arc::new(AgentHandle {
             config: RwLock::new(config),
             info: RwLock::new(RuntimeInfo::default()),
@@ -188,20 +250,23 @@ impl AgentRegistry {
             // (SSE), not a per-agent channel.
             status_tx: self.status_tx.clone(),
             sink: Arc::clone(&self.sink),
+            launch_key,
+            registered,
+            retired: AtomicBool::new(false),
         })
     }
 
     fn handle(&self, agent_id: &str) -> Option<Arc<AgentHandle>> {
-        self.handles
+        self.inner
             .read()
             .ok()
-            .and_then(|handles| handles.get(agent_id).cloned())
+            .and_then(|inner| inner.by_id.get(agent_id).cloned())
     }
 
     fn handles(&self) -> Vec<Arc<AgentHandle>> {
-        self.handles
+        self.inner
             .read()
-            .map(|handles| handles.values().cloned().collect())
+            .map(|inner| inner.by_id.values().cloned().collect())
             .unwrap_or_default()
     }
 
@@ -226,7 +291,7 @@ impl AgentRegistry {
     }
 
     pub fn len(&self) -> usize {
-        self.handles.read().map(|handles| handles.len()).unwrap_or(0)
+        self.inner.read().map(|inner| inner.by_id.len()).unwrap_or(0)
     }
 
     pub fn is_empty(&self) -> bool {
@@ -328,39 +393,62 @@ impl AgentRegistry {
         self.connect_handle(&handle).await
     }
 
-    /// Same, but for an agent that is not registered (session listing by
-    /// command/args/env). The ad-hoc connection is cached per launch config.
+    /// Resolve the shared handle for a launch config, reusing an existing
+    /// registered agent's warm connection when the config matches, and
+    /// creating an ad-hoc handle only for unknown combinations.
+    fn resolve_handle_for_command(
+        &self,
+        command: &str,
+        args: Option<Vec<String>>,
+        env: Option<IndexMap<String, String>>,
+    ) -> Arc<AgentHandle> {
+        let mut inner = self.inner.write().expect("registry poisoned");
+        let exact_key = launch_key(command, args.as_deref(), env.as_ref());
+        if let Some(handle) = inner.best_for_key(&exact_key) {
+            return handle;
+        }
+
+        // Caller omitted args/env entirely -> inherit the known agent definition.
+        if args.is_none()
+            && env.is_none()
+            && let Some((_, handle)) = inner
+                .by_id
+                .iter()
+                .find(|(_, handle)| handle.config().command == command)
+        {
+            return Arc::clone(handle);
+        }
+
+        let normalized_args = args.unwrap_or_else(|| vec!["acp".to_string()]);
+        let key = launch_key(command, Some(&normalized_args), env.as_ref());
+        if let Some(handle) = inner.best_for_key(&key) {
+            return handle;
+        }
+
+        let handle = self.build_handle(
+            AgentConfig {
+                id: format!("adhoc:{command}"),
+                name: command.to_string(),
+                command: command.to_string(),
+                args: Some(normalized_args),
+                env,
+                ..Default::default()
+            },
+            false,
+        );
+        inner.by_key.entry(key).or_default().push(Arc::clone(&handle));
+        handle
+    }
+
+    /// Same, but for an agent addressed by command/args/env (session listing by
+    /// unregistered launch configs). Shares connections with registered agents.
     pub async fn ensure_connected_by_command(
         self: &Arc<Self>,
         command: &str,
         args: Option<Vec<String>>,
         env: Option<IndexMap<String, String>>,
     ) -> Result<Arc<AcpClient>, String> {
-        let key = format!(
-            "{command}|{}|{}",
-            serde_json::to_string(&args).unwrap_or_default(),
-            serde_json::to_string(&env).unwrap_or_default()
-        );
-
-        let handle = {
-            let mut adhoc = self.adhoc.write().expect("registry poisoned");
-            match adhoc.get(&key) {
-                Some(handle) => Arc::clone(handle),
-                None => {
-                    let handle = self.build_handle(AgentConfig {
-                        id: format!("adhoc:{command}"),
-                        name: command.to_string(),
-                        command: command.to_string(),
-                        args,
-                        env,
-                        ..Default::default()
-                    });
-                    adhoc.insert(key, Arc::clone(&handle));
-                    handle
-                }
-            }
-        };
-
+        let handle = self.resolve_handle_for_command(command, args, env);
         self.connect_handle(&handle).await
     }
 
@@ -368,6 +456,12 @@ impl AgentRegistry {
         self: &Arc<Self>,
         handle: &Arc<AgentHandle>,
     ) -> Result<Arc<AcpClient>, String> {
+        // An uninstall may have retired this handle while we were waiting for
+        // the lock; never spawn a replacement process for a removed agent.
+        if handle.retired.load(Ordering::SeqCst) {
+            return Err(format!("Agent {} was removed", handle.config().id));
+        }
+
         // Per-agent lock: concurrent callers queue here, so only one process
         // is ever spawned.
         let mut slot = handle.connection.lock().await;
@@ -394,9 +488,6 @@ impl AgentRegistry {
         );
         if previous_sign_in.is_some() {
             client.sign_in_state().mark_signed_in();
-        }
-        if let Ok(mut info) = handle.info.write() {
-            info.sign_in = Some(client.sign_in_state());
         }
 
         // Track transitions driven by the connection itself.
@@ -427,6 +518,9 @@ impl AgentRegistry {
         handle.set_status(AgentRuntimeStatus::Starting, None);
         match client.connect(ConnectParams::default()).await {
             Ok(()) => {
+                if let Ok(mut info) = handle.info.write() {
+                    info.sign_in = Some(client.sign_in_state());
+                }
                 *slot = Some(Arc::clone(&client));
                 handle.set_status(AgentRuntimeStatus::Connected, None);
                 Ok(client)
@@ -495,13 +589,24 @@ impl AgentRegistry {
 
     /// Register a new agent (after install) and probe it immediately.
     pub async fn add_config(self: &Arc<Self>, config: AgentConfig) -> bool {
-        if self.handle(&config.id).is_some() {
-            return false;
-        }
-
-        let handle = self.build_handle(config.clone());
-        if let Ok(mut handles) = self.handles.write() {
-            handles.insert(config.id.clone(), Arc::clone(&handle));
+        // Check + insert under one lock: concurrent callers for the same id
+        // cannot both pass the existence check and leave an orphan handle.
+        let (handle, displaced_ad_hoc) = {
+            let mut inner = self.inner.write().expect("registry poisoned");
+            if inner.by_id.contains_key(&config.id) {
+                return false;
+            }
+            let handle = self.build_handle(config.clone(), true);
+            inner.by_id.insert(config.id.clone(), Arc::clone(&handle));
+            let displaced = inner.insert_handle(Arc::clone(&handle));
+            (handle, displaced)
+        };
+        // Ad-hoc connections with the same launch config were retired under the
+        // lock; tear them down so they cannot linger as orphan processes.
+        for ad_hoc in displaced_ad_hoc {
+            if let Some(client) = ad_hoc.connection.lock().await.take() {
+                client.disconnect().await;
+            }
         }
 
         let probe = probe_command(&config).await;
@@ -531,31 +636,53 @@ impl AgentRegistry {
     /// Remove an agent (uninstall). Stops the process first so Windows can
     /// delete the install directory afterwards.
     pub async fn remove_config(&self, agent_id: &str) -> bool {
-        let handle = match self.handle(agent_id) {
-            Some(handle) => handle,
-            None => return false,
+        let handle = {
+            let mut inner = self.inner.write().expect("registry poisoned");
+            let Some(handle) = inner.by_id.shift_remove(agent_id) else {
+                return false;
+            };
+            // Retire and unindex atomically: no caller can see a handle in the
+            // tables that is already retired, and concurrent removals cannot
+            // both succeed for the same id.
+            handle.retired.store(true, Ordering::SeqCst);
+            inner.remove_handle(&handle);
+            handle
         };
 
-        let connection = handle.connection.lock().await.take();
-        if let Some(client) = connection {
+        if let Some(client) = handle.connection.lock().await.take() {
             client
                 .disconnect_and_wait(Duration::from_secs(8))
                 .await;
-        }
-
-        if let Ok(mut handles) = self.handles.write() {
-            handles.shift_remove(agent_id);
         }
         let _ = self.removed_tx.send(agent_id.to_string());
         true
     }
 
-    /// Tear every connection down (server shutdown).
+    /// Tear every connection down (server shutdown), including ad-hoc ones.
     pub async fn destroy(&self) {
+        let mut handles: Vec<Arc<AgentHandle>> = self
+            .inner
+            .read()
+            .expect("registry poisoned")
+            .by_key
+            .values()
+            .flatten()
+            .cloned()
+            .collect();
         for handle in self.handles() {
+            if !handles.iter().any(|entry| Arc::ptr_eq(entry, &handle)) {
+                handles.push(handle);
+            }
+        }
+
+        for handle in handles {
+            handle.retired.store(true, Ordering::SeqCst);
             let connection = handle.connection.lock().await.take();
             if let Some(client) = connection {
                 client.disconnect().await;
+            }
+            if !handle.registered {
+                continue;
             }
             let status = {
                 let info = handle.info.read().expect("agent info poisoned");
@@ -632,6 +759,18 @@ async fn probe_command(config: &AgentConfig) -> ProbeOutcome {
         cli_path,
         version,
     }
+}
+
+/// Normalized launch identity shared by registered agents and ad-hoc
+/// sessions. `None` and an empty collection describe the same launch config.
+fn launch_key(
+    command: &str,
+    args: Option<&[String]>,
+    env: Option<&IndexMap<String, String>>,
+) -> String {
+    let args = serde_json::to_string(args.unwrap_or_default()).unwrap_or_default();
+    let env = serde_json::to_string(env.unwrap_or(&IndexMap::new())).unwrap_or_default();
+    format!("{command}|{args}|{env}")
 }
 
 fn missing_hint(command: &str) -> String {
@@ -779,5 +918,371 @@ mod tests {
         assert!(!registry.remove_config("ghost").await);
 
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    fn registry(agents: Vec<AgentConfig>) -> Arc<AgentRegistry> {
+        AgentRegistry::new(agents, Arc::new(EventSink::default()))
+    }
+
+    #[test]
+    fn ad_hoc_lookup_reuses_warm_registered_connection() {
+        let registry = registry(vec![agent("codex", "opencode", Some(vec!["acp".to_string()]))]);
+        let registered = registry.handle("codex").expect("registered handle");
+        let resolved = registry.resolve_handle_for_command(
+            "opencode",
+            Some(vec!["acp".to_string()]),
+            None,
+        );
+        assert!(Arc::ptr_eq(&registered, &resolved));
+    }
+
+    #[test]
+    fn launch_key_normalizes_missing_and_empty_args_env() {
+        let registry = registry(vec![agent("codex", "opencode", None)]);
+        let registered = registry.handle("codex").expect("registered handle");
+        let resolved = registry.resolve_handle_for_command(
+            "opencode",
+            Some(Vec::new()),
+            Some(IndexMap::new()),
+        );
+        assert!(Arc::ptr_eq(&registered, &resolved));
+    }
+
+    #[test]
+    fn omitted_args_env_inherit_registered_agent_by_command() {
+        let registry = registry(vec![agent("codex", "opencode", Some(vec!["acp".to_string()]))]);
+        let registered = registry.handle("codex").expect("registered handle");
+        let resolved = registry.resolve_handle_for_command("opencode", None, None);
+        assert!(Arc::ptr_eq(&registered, &resolved));
+    }
+
+    #[test]
+    fn ad_hoc_defaults_to_acp_args_and_is_reused() {
+        let registry = registry(vec![]);
+        let first = registry.resolve_handle_for_command("custom-agent", None, None);
+        assert_eq!(first.config().args, Some(vec!["acp".to_string()]));
+        assert!(!first.registered);
+        assert_eq!(registry.len(), 0);
+        let second = registry.resolve_handle_for_command(
+            "custom-agent",
+            Some(vec!["acp".to_string()]),
+            None,
+        );
+        assert!(Arc::ptr_eq(&first, &second));
+    }
+
+    #[tokio::test]
+    async fn ad_hoc_status_is_not_broadcast() {
+        let registry = registry(vec![agent("codex", "codex-acp", None)]);
+        let mut rx = registry.subscribe_status();
+        let adhoc = registry.resolve_handle_for_command("custom-agent", None, None);
+        adhoc.set_status(AgentRuntimeStatus::Starting, None);
+        assert!(
+            tokio::time::timeout(Duration::from_millis(100), rx.recv())
+                .await
+                .is_err(),
+            "ad-hoc status leaked to global subscribers"
+        );
+        registry
+            .handle("codex")
+            .expect("registered handle")
+            .set_status(AgentRuntimeStatus::Starting, None);
+        let event = tokio::time::timeout(Duration::from_millis(500), rx.recv())
+            .await
+            .expect("registered status event")
+            .expect("status event");
+        assert_eq!(event.config.id, "codex");
+    }
+
+    #[tokio::test]
+    async fn destroy_tears_down_ad_hoc_connections() {
+        use crate::acp::client::AcpClient;
+        use crate::acp::types::AgentLaunchConfig;
+
+        let registry = registry(vec![]);
+        let adhoc = registry.resolve_handle_for_command("custom-agent", None, None);
+        let client = AcpClient::new(
+            "agent:adhoc:custom-agent",
+            AgentLaunchConfig::from_config(&adhoc.config()),
+            Arc::new(EventSink::default()),
+        );
+        *adhoc.connection.lock().await = Some(Arc::clone(&client));
+
+        registry.destroy().await;
+
+        assert!(adhoc.connection.lock().await.is_none());
+        assert!(adhoc.retired.load(Ordering::SeqCst));
+        assert!(!client.is_connected().await);
+    }
+
+    #[tokio::test]
+    async fn remove_config_prevents_inflight_reconnect() {
+        let registry = registry(vec![agent("codex", "codex-acp", None)]);
+        let stale = registry.handle("codex").expect("registered handle");
+        assert!(registry.remove_config("codex").await);
+        let error = registry.connect_handle(&stale).await.unwrap_err();
+        assert!(error.contains("was removed"), "unexpected error: {error}");
+        assert!(stale.connection.lock().await.is_none());
+    }
+
+    #[tokio::test]
+    async fn failed_connect_keeps_previous_sign_in_state() {
+        use crate::acp::client::AcpClient;
+        use crate::acp::types::AgentLaunchConfig;
+
+        let registry = registry(vec![agent("ghost", "clover-definitely-missing-binary", None)]);
+        let handle = registry.handle("ghost").expect("registered handle");
+        let previous = AcpClient::new(
+            "agent:ghost",
+            AgentLaunchConfig::from_config(&handle.config()),
+            Arc::clone(&handle.sink),
+        );
+        previous.sign_in_state().mark_signed_in();
+        *handle.connection.lock().await = Some(Arc::clone(&previous));
+        handle.info.write().unwrap().sign_in = Some(previous.sign_in_state());
+
+        let error = registry.ensure_connected("ghost").await.unwrap_err();
+        assert!(!error.is_empty());
+        assert!(
+            handle
+                .info
+                .read()
+                .unwrap()
+                .sign_in
+                .as_ref()
+                .is_some_and(|state| Arc::ptr_eq(state, &previous.sign_in_state())),
+            "failed connect replaced previous sign-in state"
+        );
+    }
+
+    #[tokio::test]
+    async fn add_config_disconnects_displaced_ad_hoc_connection() {
+        use crate::acp::client::AcpClient;
+        use crate::acp::types::AgentLaunchConfig;
+
+        let command = "clover-definitely-missing-binary";
+        let args = Some(vec!["acp".to_string()]);
+        let registry = registry(vec![]);
+        let adhoc = registry.resolve_handle_for_command(command, args.clone(), None);
+        let client = AcpClient::new(
+            "agent:adhoc:clover-definitely-missing-binary",
+            AgentLaunchConfig::from_config(&adhoc.config()),
+            Arc::new(EventSink::default()),
+        );
+        *adhoc.connection.lock().await = Some(Arc::clone(&client));
+
+        assert!(
+            registry
+                .add_config(agent("codex", command, args.clone()))
+                .await
+        );
+
+        assert!(adhoc.connection.lock().await.is_none());
+        assert!(adhoc.retired.load(Ordering::SeqCst));
+        let registered = registry.handle("codex").expect("registered handle");
+        let reused = registry.resolve_handle_for_command(command, args, None);
+        assert!(Arc::ptr_eq(&registered, &reused));
+    }
+
+    #[tokio::test]
+    async fn remove_config_keeps_duplicate_launch_key_indexed() {
+        let registry = registry(vec![
+            agent("first", "codex-acp", None),
+            agent("second", "codex-acp", None),
+        ]);
+        let remaining = registry.handle("second").expect("remaining handle");
+        assert!(registry.remove_config("first").await);
+        let resolved = registry.resolve_handle_for_command("codex-acp", None, None);
+        assert!(Arc::ptr_eq(&remaining, &resolved));
+    }
+
+    #[tokio::test]
+    async fn concurrent_add_config_same_id_succeeds_once() {
+        let command = "clover-definitely-missing-binary";
+        let registry = registry(vec![]);
+        let mut tasks = Vec::new();
+        for _ in 0..8 {
+            let registry = Arc::clone(&registry);
+            let config = agent("codex", command, Some(vec!["acp".to_string()]));
+            tasks.push(tokio::spawn(async move { registry.add_config(config).await }));
+        }
+
+        let mut successes = 0;
+        for task in tasks {
+            if task.await.expect("add_config task") {
+                successes += 1;
+            }
+        }
+        assert_eq!(successes, 1);
+        assert_eq!(registry.len(), 1);
+        let registered = registry.handle("codex").expect("registered handle");
+        let resolved = registry.resolve_handle_for_command(
+            command,
+            Some(vec!["acp".to_string()]),
+            None,
+        );
+        assert!(Arc::ptr_eq(&registered, &resolved));
+    }
+
+    #[tokio::test]
+    async fn concurrent_add_config_same_id_different_commands_keeps_tables_consistent() {
+        let registry = registry(vec![]);
+        let mut tasks = Vec::new();
+        for command in [
+            "clover-definitely-missing-binary-a",
+            "clover-definitely-missing-binary-b",
+            "clover-definitely-missing-binary-c",
+        ] {
+            let registry = Arc::clone(&registry);
+            let config = agent("codex", command, None);
+            tasks.push(tokio::spawn(async move { registry.add_config(config).await }));
+        }
+
+        let mut successes = 0;
+        for task in tasks {
+            if task.await.expect("add_config task") {
+                successes += 1;
+            }
+        }
+        assert_eq!(successes, 1);
+        let inner = registry.inner.read().expect("inner lock");
+        assert_eq!(inner.by_id.len(), 1);
+        assert_eq!(inner.by_key.len(), 1);
+        for handle in inner.by_key.values().flatten() {
+            assert!(handle.registered);
+            assert!(Arc::ptr_eq(
+                inner.by_id.get(&handle.config().id).expect("id entry"),
+                handle,
+            ));
+        }
+    }
+
+    #[tokio::test]
+    async fn concurrent_add_config_and_command_lookup_keeps_single_handle() {
+        let command = "clover-definitely-missing-binary";
+        let args = Some(vec!["acp".to_string()]);
+        let registry = registry(vec![]);
+        let mut resolve_tasks = Vec::new();
+        let mut add_tasks = Vec::new();
+        for _ in 0..8 {
+            let resolve_registry = Arc::clone(&registry);
+            let resolve_args = args.clone();
+            resolve_tasks.push(tokio::spawn(async move {
+                resolve_registry.resolve_handle_for_command(command, resolve_args, None)
+            }));
+            let add_registry = Arc::clone(&registry);
+            let config = agent("codex", command, args.clone());
+            add_tasks.push(tokio::spawn(async move { add_registry.add_config(config).await }));
+        }
+
+        let (resolved_list, added_list) = tokio::join!(
+            async {
+                let mut list = Vec::new();
+                for task in resolve_tasks {
+                    list.push(task.await.expect("resolve task"));
+                }
+                list
+            },
+            async {
+                let mut list = Vec::new();
+                for task in add_tasks {
+                    list.push(task.await.expect("add task"));
+                }
+                list
+            },
+        );
+
+        assert_eq!(added_list.into_iter().filter(|ok| *ok).count(), 1);
+        let inner = registry.inner.read().expect("inner lock");
+        assert_eq!(inner.by_id.len(), 1);
+        assert_eq!(inner.by_key.len(), 1);
+        let registered = inner.by_id.get("codex").expect("registered handle");
+        assert!(Arc::ptr_eq(
+            inner
+                .by_key
+                .get(&registered.launch_key)
+                .and_then(|handles| handles.first())
+                .expect("key entry"),
+            registered,
+        ));
+        for handle in resolved_list {
+            assert!(
+                Arc::ptr_eq(&handle, registered) || handle.retired.load(Ordering::SeqCst),
+                "unretired ad-hoc handle survived registration"
+            );
+        }
+    }
+
+    #[tokio::test]
+    async fn duplicate_launch_key_keeps_both_handles_indexed() {
+        let args = Some(vec!["acp".to_string()]);
+        let registry = registry(vec![
+            agent("first", "codex-acp", args.clone()),
+            agent("second", "codex-acp", args),
+        ]);
+        let first = registry.handle("first").expect("first handle");
+        let second = registry.handle("second").expect("second handle");
+        let key = first.launch_key.clone();
+        assert_eq!(second.launch_key, key);
+
+        {
+            let inner = registry.inner.read().expect("inner lock");
+            assert_eq!(inner.by_key.get(&key).expect("key entry").len(), 2);
+            assert!(Arc::ptr_eq(
+                &inner.best_for_key(&key).expect("best handle"),
+                &first,
+            ));
+        }
+
+        assert!(registry.remove_config("first").await);
+        assert!(first.retired.load(Ordering::SeqCst));
+        {
+            let inner = registry.inner.read().expect("inner lock");
+            assert_eq!(inner.by_key.get(&key).expect("key entry").len(), 1);
+            assert!(Arc::ptr_eq(
+                &inner.best_for_key(&key).expect("best handle"),
+                &second,
+            ));
+        }
+
+        assert!(registry.remove_config("second").await);
+        assert!(registry
+            .inner
+            .read()
+            .expect("inner lock")
+            .by_key
+            .get(&key)
+            .is_none());
+    }
+
+    #[tokio::test]
+    async fn concurrent_remove_config_succeeds_once() {
+        let registry = registry(vec![agent("codex", "codex-acp", None)]);
+        let mut removed_rx = registry.subscribe_removed();
+        let mut tasks = Vec::new();
+        for _ in 0..8 {
+            let registry = Arc::clone(&registry);
+            tasks.push(tokio::spawn(async move { registry.remove_config("codex").await }));
+        }
+
+        let mut successes = 0;
+        for task in tasks {
+            if task.await.expect("remove_config task") {
+                successes += 1;
+            }
+        }
+        assert_eq!(successes, 1);
+        assert_eq!(registry.len(), 0);
+        let removed = tokio::time::timeout(Duration::from_millis(100), removed_rx.recv())
+            .await
+            .expect("one removed event")
+            .expect("removed id");
+        assert_eq!(removed, "codex");
+        assert!(
+            tokio::time::timeout(Duration::from_millis(100), removed_rx.recv())
+                .await
+                .is_err(),
+            "duplicate removed event"
+        );
     }
 }
