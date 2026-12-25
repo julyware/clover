@@ -1,5 +1,11 @@
 # @clover/mcp-restaurant
 
+## 1.6.6
+
+### Patch Changes
+
+- 0b7c4c9: Refine agent panel and content panel
+
 ## 1.6.5
 
 ### Patch Changes
