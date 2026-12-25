@@ -725,7 +725,8 @@
   gap: 8px;
   flex-shrink: 0;
   height: 2rem;
-  padding: 0 10px 0 12px;
+  /* 右侧为 app.component 中 fixed 定位的 .ast-right-panel-toggle 预留空间 */
+  padding: 0 42px 0 12px;
   border-bottom: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
 }
 
@@ -898,6 +899,15 @@
   flex-shrink: 0;
   padding: 6px 10px;
   border-bottom: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
+}
+
+/* Same header rendered inside .cf-header while a session is open */
+.cf-header > .cf-session-overlay-header {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border-bottom: none;
 }
 
 .cf-back-btn {
