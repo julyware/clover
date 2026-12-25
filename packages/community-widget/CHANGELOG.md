@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.8
+
+### Patch Changes
+
+- 2149d91: Reuse agent child process
+- Updated dependencies [2149d91]
+  - @julyware/common@3.6.8
+
 ## 3.6.7
 
 ### Patch Changes

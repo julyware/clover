@@ -1,5 +1,11 @@
 # @clover/mcp-restaurant
 
+## 1.6.8
+
+### Patch Changes
+
+- 2149d91: Reuse agent child process
+
 ## 1.6.7
 
 ### Patch Changes

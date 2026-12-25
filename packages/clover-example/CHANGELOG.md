@@ -1,5 +1,11 @@
 # @julyware/clover-example
 
+## 3.6.8
+
+### Patch Changes
+
+- 2149d91: Reuse agent child process
+
 ## 3.6.7
 
 ### Patch Changes
