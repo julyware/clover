@@ -1547,6 +1547,11 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
     void openExternalUrl(CLOVER_URLS.help);
   }
 
+  /** Open the donation page on the official site. */
+  protected openDonationPage(): void {
+    void openExternalUrl(CLOVER_URLS.donate);
+  }
+
   /**
    * Open the home page outside the app.
    *

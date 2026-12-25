@@ -1189,7 +1189,8 @@
             "trademarkLine": "Third-party agent and model icons belong to their respective vendors.",
             "close": "Close",
             "copyInfo": "Copy version information",
-            "copied": "Copied"
+            "copied": "Copied",
+            "donate": "Donate"
         },
         "importProject": {
             "title": "Import API",
