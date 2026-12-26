@@ -415,6 +415,8 @@
             "underDevelopment": "Fitur ini sedang dalam pengembangan.",
             "hideAgent": "Sembunyikan Agen",
             "showAgent": "Tampilkan Agen",
+            "hideContent": "Sembunyikan Konten",
+            "showContent": "Tampilkan Konten",
             "newTab": "Tab Baru",
             "noTabsOpen": "Tidak ada tab yang terbuka",
             "untitledFile": "Tanpa Judul",

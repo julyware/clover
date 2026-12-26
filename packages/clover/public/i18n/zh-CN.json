@@ -430,6 +430,8 @@
             "underDevelopment": "此功能正在开发中。",
             "hideAgent": "隐藏 Agent",
             "showAgent": "显示 Agent",
+            "hideContent": "隐藏内容面板",
+            "showContent": "显示内容面板",
             "newTab": "新建标签页",
             "noTabsOpen": "没有打开的标签页",
             "untitledFile": "未命名",

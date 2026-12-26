@@ -430,6 +430,8 @@
             "underDevelopment": "This feature is under development.",
             "hideAgent": "Hide Agent",
             "showAgent": "Show Agent",
+            "hideContent": "Hide Content",
+            "showContent": "Show Content",
             "newTab": "New Tab",
             "noTabsOpen": "No tabs open",
             "untitledFile": "Untitled",

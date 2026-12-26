@@ -429,6 +429,8 @@
             "underDevelopment": "此功能正在開發中。",
             "hideAgent": "隱藏 Agent",
             "showAgent": "顯示 Agent",
+            "hideContent": "隱藏內容面板",
+            "showContent": "顯示內容面板",
             "newTab": "新建標籤頁",
             "noTabsOpen": "沒有開啟的標籤頁",
             "untitledFile": "未命名",

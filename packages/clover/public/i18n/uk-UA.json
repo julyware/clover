@@ -415,6 +415,8 @@
             "underDevelopment": "Ця функція в розробці.",
             "hideAgent": "Приховати агента",
             "showAgent": "Показати агента",
+            "hideContent": "Приховати вміст",
+            "showContent": "Показати вміст",
             "newTab": "Нова вкладка",
             "noTabsOpen": "Немає відкритих вкладок",
             "untitledFile": "Без назви",

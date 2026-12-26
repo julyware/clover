@@ -415,6 +415,8 @@
             "underDevelopment": "תכונה זו נמצאת בפיתוח.",
             "hideAgent": "הסתר סוכן",
             "showAgent": "הצג סוכן",
+            "hideContent": "הסתר תוכן",
+            "showContent": "הצג תוכן",
             "newTab": "לשונית חדשה",
             "noTabsOpen": "אין לשוניות פתוחות",
             "untitledFile": "ללא שם",

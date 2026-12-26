@@ -415,6 +415,8 @@
             "underDevelopment": "এই বৈশিষ্ট্যটি বিকাশাধীন।",
             "hideAgent": "এজেন্ট লুকান",
             "showAgent": "এজেন্ট দেখান",
+            "hideContent": "কনটেন্ট লুকান",
+            "showContent": "কনটেন্ট দেখান",
             "newTab": "নতুন ট্যাব",
             "noTabsOpen": "কোনো ট্যাব খোলা নেই",
             "untitledFile": "শিরোনামহীন",

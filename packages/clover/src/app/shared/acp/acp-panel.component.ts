@@ -55,6 +55,8 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
   showSettings = signal<boolean>(false);
   /** Emitted when a recent task/session entry is clicked; the host opens it. */
   recentSessionOpen = output<RecentSessionEntry>();
+  /** Emitted when the header "new chat" button is clicked; the host starts a new task. */
+  newChat = output<void>();
   /** Welcome screen data: category tabs, each with its own quick-action tags. */
   protected readonly welcomeTabs = WELCOME_TABS;
   protected readonly activeWelcomeTabId = signal<WelcomeTabId>('working');
@@ -64,6 +66,10 @@ export class AcpPanelComponent implements OnInit, OnDestroy {
   protected hostWidth = signal<number>(0);
   protected isPanelWide = computed(() => this.hostWidth() >= AcpPanelComponent.PANEL_WIDE_THRESHOLD);
   protected hasSession = computed(() => this.acpService.sessionState().sessionId !== null);
+  /** agent-first 且内容面板收起时，fixed 的 .ast-right-panel-toggle 会压在 acp-header 上 */
+  protected readonly reserveFixedToggleSpace = computed(() =>
+    this.layoutService.dockMode() === 'agent-first' && !this.layoutService.astContentPanelOpen()
+  );
   /** Welcome screen shows only when the session has no messages and nothing is loading. */
   protected showWelcomeScreen = computed(() => !this.hasSession() && !this.acpService.isLoading());
 

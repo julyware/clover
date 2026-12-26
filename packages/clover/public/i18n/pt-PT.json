@@ -415,6 +415,8 @@
       "underDevelopment": "Esta funcionalidade está em desenvolvimento.",
       "hideAgent": "Ocultar agente",
       "showAgent": "Mostrar agente",
+      "hideContent": "Ocultar conteúdo",
+      "showContent": "Mostrar conteúdo",
       "newTab": "Novo separador",
       "noTabsOpen": "Nenhum separador aberto",
       "untitledFile": "Sem título",

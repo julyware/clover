@@ -415,6 +415,8 @@
       "underDevelopment": "Este recurso está em desenvolvimento.",
       "hideAgent": "Ocultar agente",
       "showAgent": "Mostrar agente",
+      "hideContent": "Ocultar conteúdo",
+      "showContent": "Mostrar conteúdo",
       "newTab": "Nova aba",
       "noTabsOpen": "Nenhuma aba aberta",
       "untitledFile": "Sem título",
