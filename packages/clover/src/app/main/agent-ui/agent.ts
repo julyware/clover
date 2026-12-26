@@ -857,7 +857,11 @@ export class AgentComponent {
     };
   }
 
-  async createNewTask(): Promise<void> {
+  async createNewTask(keepSelectedPath = false): Promise<void> {
+    // disconnect() 会重置 sessionState，先取当前会话的工作目录
+    const selectedPath = keepSelectedPath
+      ? (this.acpService.sessionState().cwd || this.acpService.selectedProjectPath())
+      : null;
     this.leaveCollab();
     this.panelError.set(null);
     // content-first 下内容面板常开（收放入口在 content 组件右上角），新建任务不应去关它；
@@ -867,12 +871,21 @@ export class AgentComponent {
     }
     // 通知父组件把关闭后的布局状态同步进 dock 快照
     this.layoutChanged.emit();
-    // 先清空 selectedProject，再设 isNewSession，
-    // 防止 effect 在 selectedProject 仍指向 Task 时触发 loadTaskSession
     await this.acpService.saveSelectedSessionId(null);
-    await this.acpService.saveSelectedProject(null);
-    await this.acpService.disconnect();
-    this.acpService.isNewSession.set(true);
+    if (keepSelectedPath && selectedPath) {
+      // new chat：保留当前会话的目录，不清空 selectedProjectPath（避免内容区先清后载）
+      await this.acpService.disconnect();
+      this.acpService.isNewSession.set(true);
+      if (selectedPath !== this.acpService.selectedProjectPath()) {
+        await this.acpService.saveSelectedProject(selectedPath);
+      }
+    } else {
+      // 先清空 selectedProject，再设 isNewSession，
+      // 防止 effect 在 selectedProject 仍指向 Task 时触发 loadTaskSession
+      await this.acpService.saveSelectedProject(null);
+      await this.acpService.disconnect();
+      this.acpService.isNewSession.set(true);
+    }
     // disconnect 重置了 sessionState（含 configOptions），重新拉取
     // 当前 agent 持久化的配置，恢复 mode/model 选择器
     void this.acpService.reloadConfigOptions();

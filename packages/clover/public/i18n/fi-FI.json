@@ -415,6 +415,8 @@
             "underDevelopment": "Tämä ominaisuus on kehitteillä.",
             "hideAgent": "Piilota agentti",
             "showAgent": "Näytä agentti",
+            "hideContent": "Piilota sisältö",
+            "showContent": "Näytä sisältö",
             "newTab": "Uusi välilehti",
             "noTabsOpen": "Ei avoimia välilehtiä",
             "untitledFile": "Nimetön",

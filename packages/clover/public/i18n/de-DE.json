@@ -415,6 +415,8 @@
             "underDevelopment": "Diese Funktion wird noch entwickelt.",
             "hideAgent": "Agent ausblenden",
             "showAgent": "Agent anzeigen",
+            "hideContent": "Inhalt ausblenden",
+            "showContent": "Inhalt anzeigen",
             "newTab": "Neuer Tab",
             "noTabsOpen": "Keine Tabs geöffnet",
             "untitledFile": "Unbenannt",

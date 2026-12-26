@@ -415,6 +415,8 @@
             "underDevelopment": "ฟีเจอร์นี้อยู่ระหว่างการพัฒนา",
             "hideAgent": "ซ่อนเอเจนต์",
             "showAgent": "แสดงเอเจนต์",
+            "hideContent": "ซ่อนเนื้อหา",
+            "showContent": "แสดงเนื้อหา",
             "newTab": "แท็บใหม่",
             "noTabsOpen": "ไม่มีแท็บที่เปิดอยู่",
             "untitledFile": "ไม่มีชื่อ",

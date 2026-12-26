@@ -415,6 +415,8 @@
             "underDevelopment": "Deze functie is in ontwikkeling.",
             "hideAgent": "Agent verbergen",
             "showAgent": "Agent tonen",
+            "hideContent": "Inhoud verbergen",
+            "showContent": "Inhoud tonen",
             "newTab": "Nieuw tabblad",
             "noTabsOpen": "Geen tabbladen geopend",
             "untitledFile": "Naamloos",

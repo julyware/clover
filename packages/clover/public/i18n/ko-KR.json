@@ -415,6 +415,8 @@
             "underDevelopment": "이 기능은 개발 중입니다.",
             "hideAgent": "에이전트 숨기기",
             "showAgent": "에이전트 표시",
+            "hideContent": "콘텐츠 숨기기",
+            "showContent": "콘텐츠 표시",
             "newTab": "새 탭",
             "noTabsOpen": "열린 탭 없음",
             "untitledFile": "제목 없음",

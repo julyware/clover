@@ -21,7 +21,14 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-left: 5px;
+  flex-shrink: 0;
+  height: 2rem;
+  padding: 0 5px;
+}
+
+/* 内容面板收起时，fixed 的 .ast-right-panel-toggle 会压到 acp-header 上，为其预留空间 */
+.acp-header.reserve-right-toggle {
+  padding-right: 42px;
 }
 
 .acp-title {
@@ -70,6 +77,18 @@
 .acp-icon-button svg {
   width: 16px;
   height: 16px;
+}
+
+.acp-new-chat-button svg {
+  width: 18px;
+  height: 18px;
+  /* 与 .ast-right-panel-toggle 的收起图标保持一致 */
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+
+.acp-new-chat-button:hover svg {
+  opacity: 1;
 }
 
 .status-dot {

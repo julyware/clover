@@ -415,6 +415,8 @@
             "underDevelopment": "Tính năng này đang được phát triển.",
             "hideAgent": "Ẩn Agent",
             "showAgent": "Hiển thị Agent",
+            "hideContent": "Ẩn Nội dung",
+            "showContent": "Hiển thị Nội dung",
             "newTab": "Tab mới",
             "noTabsOpen": "Không có tab nào đang mở",
             "untitledFile": "Chưa đặt tên",

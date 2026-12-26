@@ -415,6 +415,8 @@
             "underDevelopment": "هذه الميزة قيد التطوير.",
             "hideAgent": "إخفاء الوكيل",
             "showAgent": "إظهار الوكيل",
+            "hideContent": "إخفاء المحتوى",
+            "showContent": "إظهار المحتوى",
             "newTab": "علامة تبويب جديدة",
             "noTabsOpen": "لا توجد علامات تبويب مفتوحة",
             "untitledFile": "بلا عنوان",

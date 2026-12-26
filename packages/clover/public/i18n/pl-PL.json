@@ -415,6 +415,8 @@
             "underDevelopment": "Ta funkcja jest w fazie rozwoju.",
             "hideAgent": "Ukryj agenta",
             "showAgent": "Pokaż agenta",
+            "hideContent": "Ukryj zawartość",
+            "showContent": "Pokaż zawartość",
             "newTab": "Nowa karta",
             "noTabsOpen": "Brak otwartych kart",
             "untitledFile": "Bez tytułu",

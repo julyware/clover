@@ -415,6 +415,8 @@
             "underDevelopment": "यह सुविधा विकास के अंतर्गत है।",
             "hideAgent": "एजेंट छिपाएँ",
             "showAgent": "एजेंट दिखाएँ",
+            "hideContent": "सामग्री छिपाएँ",
+            "showContent": "सामग्री दिखाएँ",
             "newTab": "नया टैब",
             "noTabsOpen": "कोई टैब खुला नहीं है",
             "untitledFile": "बिना शीर्षक",

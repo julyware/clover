@@ -415,6 +415,8 @@
             "underDevelopment": "Denne funksjonen er under utvikling.",
             "hideAgent": "Skjul agent",
             "showAgent": "Vis agent",
+            "hideContent": "Skjul innhold",
+            "showContent": "Vis innhold",
             "newTab": "Ny fane",
             "noTabsOpen": "Ingen åpne faner",
             "untitledFile": "Uten tittel",

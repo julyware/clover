@@ -415,6 +415,8 @@
       "underDevelopment": "Questa funzionalità è in fase di sviluppo.",
       "hideAgent": "Nascondi agente",
       "showAgent": "Mostra agente",
+      "hideContent": "Nascondi contenuto",
+      "showContent": "Mostra contenuto",
       "newTab": "Nuova scheda",
       "noTabsOpen": "Nessuna scheda aperta",
       "untitledFile": "Senza titolo",

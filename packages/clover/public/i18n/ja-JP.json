@@ -415,6 +415,8 @@
             "underDevelopment": "この機能は開発中です。",
             "hideAgent": "エージェントを非表示",
             "showAgent": "エージェントを表示",
+            "hideContent": "コンテンツを非表示",
+            "showContent": "コンテンツを表示",
             "newTab": "新しいタブ",
             "noTabsOpen": "開いているタブはありません",
             "untitledFile": "無題",

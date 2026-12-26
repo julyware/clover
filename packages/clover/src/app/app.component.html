@@ -11,8 +11,7 @@
           [attr.aria-label]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
           [attr.aria-expanded]="!leftSidebarCollapsed()">
           <svg class="icon" width="20" height="20">
-            <!-- 展开/收起：箭头方向对应面板的展开方向 -->
-            <use [attr.href]="leftSidebarCollapsed() ? '#icon-rail-panel-open' : '#icon-rail-panel-close'"></use>
+            <use href="#icon-rail-sidebar-left"></use>
           </svg>
         </button>
         @if(dockMode() === 'agent-first') {
@@ -380,11 +379,11 @@
           <button type="button" class="ast-right-panel-toggle"
             (click)="dockMode() === 'content-first' ? toggleAgentPanel() : toggleAstContentPanel()"
             [style.top]="hasNativeTitleBar() ? '0' : '32px'"
-            [title]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : 'acp.welcome.toggleEditor') | translate: translationRevision"
-            [attr.aria-label]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : 'acp.welcome.toggleEditor') | translate: translationRevision"
+            [title]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
+            [attr.aria-label]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
             [attr.aria-pressed]="rightPanelOpen">
             <svg class="icon" width="20" height="20">
-              <use [attr.href]="rightPanelOpen ? '#icon-rail-panel-close' : '#icon-rail-panel-open'"></use>
+              <use href="#icon-rail-sidebar-right"></use>
             </svg>
           </button>
         }
