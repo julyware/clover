@@ -1,5 +1,11 @@
 # @julyware/common
 
+## 3.6.9
+
+### Patch Changes
+
+- 2b12892: Use new sidebar icon and support hiden files or folders on file picker
+
 ## 3.6.8
 
 ### Patch Changes
