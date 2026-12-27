@@ -1147,7 +1147,8 @@
         "iconView": "תצוגת סמלים",
         "emptyFolder": "תיקייה זו ריקה",
         "selected": "נבחר: {{path}}",
-        "localFiles": "קבצים מקומיים"
+        "localFiles": "קבצים מקומיים",
+        "showHidden": "הצג קבצים מוסתרים"
     },
     "dialogs": {
         "about": {

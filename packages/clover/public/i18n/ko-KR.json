@@ -1147,7 +1147,8 @@
         "iconView": "아이콘 보기",
         "emptyFolder": "이 폴더는 비어 있습니다",
         "selected": "선택됨: {{path}}",
-        "localFiles": "로컬 파일"
+        "localFiles": "로컬 파일",
+        "showHidden": "숨김 파일 표시"
     },
     "dialogs": {
         "about": {

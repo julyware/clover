@@ -1147,7 +1147,8 @@
         "iconView": "Kuvakenäkymä",
         "emptyFolder": "Tämä kansio on tyhjä",
         "selected": "Valittu: {{path}}",
-        "localFiles": "Paikalliset tiedostot"
+        "localFiles": "Paikalliset tiedostot",
+        "showHidden": "Näytä piilotetut tiedostot"
     },
     "dialogs": {
         "about": {

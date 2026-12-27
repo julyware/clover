@@ -130,7 +130,7 @@ export class FileService {
       case 'exists':
         return this.exists(filePath);
       case 'scan':
-        return this.scan(filePath, (request as any).depth ?? 1, (request as any).ignore ?? []);
+        return this.scan(filePath, (request as any).depth ?? 1, (request as any).ignore ?? [], (request as any).showHidden ?? false);
       case 'search':
         return this.search(filePath, request.search ?? { query: '' });
       case 'roots':
@@ -266,10 +266,10 @@ export class FileService {
     }
   }
 
-  async scan(dirPath: string, depth: number = 1, ignore: string[] = []): Promise<ScanNode> {
+  async scan(dirPath: string, depth: number = 1, ignore: string[] = [], showHidden: boolean = false): Promise<ScanNode> {
     const resolved = resolve(dirPath);
     const ignoreSet = new Set(ignore);
-    const root = await this.scanRecursive(resolved, depth, 0, ignoreSet);
+    const root = await this.scanRecursive(resolved, depth, 0, ignoreSet, showHidden);
     // Report the server's own platform so clients never have to guess whether
     // paths use "\" or "/" (the browser may run on a different OS).
     root.platform = process.platform;
@@ -311,7 +311,7 @@ export class FileService {
     return { platform: process.platform, separator: sep === '\\' ? '\\' : '/', roots };
   }
 
-  private async scanRecursive(dirPath: string, maxDepth: number, currentDepth: number, ignoreSet: Set<string>): Promise<ScanNode> {
+  private async scanRecursive(dirPath: string, maxDepth: number, currentDepth: number, ignoreSet: Set<string>, showHidden: boolean): Promise<ScanNode> {
     const resolved = resolve(dirPath);
     const s = await stat(resolved).catch(() => null);
     const name = basename(resolved);
@@ -337,10 +337,10 @@ export class FileService {
     const children: ScanNode[] = [];
     for (const entry of entries) {
       if (ignoreSet.has(entry.name)) continue;
-      if (entry.name.startsWith('.') && entry.name !== '.') continue;
+      if (!showHidden && entry.name.startsWith('.') && entry.name !== '.') continue;
 
       try {
-        const child = await this.scanRecursive(join(resolved, entry.name), maxDepth, currentDepth + 1, ignoreSet);
+        const child = await this.scanRecursive(join(resolved, entry.name), maxDepth, currentDepth + 1, ignoreSet, showHidden);
         children.push(child);
       } catch {
         // skip inaccessible entries

@@ -1147,7 +1147,8 @@
         "iconView": "Simge görünümü",
         "emptyFolder": "Bu klasör boş",
         "selected": "Seçili: {{path}}",
-        "localFiles": "Yerel Dosyalar"
+        "localFiles": "Yerel Dosyalar",
+        "showHidden": "Gizli dosyaları göster"
     },
     "dialogs": {
         "about": {

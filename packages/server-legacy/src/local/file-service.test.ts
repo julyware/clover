@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { FileService } from './file-service.js';
 
-describe('FileService search', () => {
+describe('FileService', () => {
   const roots: string[] = [];
 
   async function makeRoot(): Promise<string> {
@@ -72,5 +72,31 @@ describe('FileService search', () => {
     });
     expect(invalid.success).toBe(false);
     expect(invalid.message).toContain('Invalid regular expression');
+  });
+
+  it('lists hidden entries only when showHidden is set', async () => {
+    const root = await makeRoot();
+    await writeFile(join(root, 'visible.txt'), 'x');
+    await mkdir(join(root, '.hidden'));
+    await writeFile(join(root, '.dotfile'), 'd');
+
+    const service = new FileService(false);
+    const scan = (showHidden?: boolean) => service.handle({
+      type: 'file-request',
+      action: 'scan',
+      path: root,
+      depth: 1,
+      showHidden,
+    });
+
+    const normal = await scan();
+    expect(normal.success).toBe(true);
+    expect(normal.data.children.map((child: any) => child.name)).toEqual(['visible.txt']);
+
+    const shown = await scan(true);
+    expect(shown.success).toBe(true);
+    const names = shown.data.children.map((child: any) => child.name);
+    expect(names).toContain('.hidden');
+    expect(names).toContain('.dotfile');
   });
 });

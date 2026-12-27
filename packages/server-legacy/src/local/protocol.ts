@@ -33,6 +33,7 @@ export interface LocalFileRequest {
   newName?: string;
   depth?: number;
   ignore?: string[];
+  showHidden?: boolean;
   search?: SearchOptions;
   requestId?: string;
 }

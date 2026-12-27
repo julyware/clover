@@ -1147,7 +1147,8 @@
         "iconView": "Перегляд значків",
         "emptyFolder": "Ця папка порожня",
         "selected": "Вибрано: {{path}}",
-        "localFiles": "Локальні файли"
+        "localFiles": "Локальні файли",
+        "showHidden": "Показувати приховані файли"
     },
     "dialogs": {
         "about": {

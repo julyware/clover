@@ -42,6 +42,12 @@ export class FilePickerDialogComponent {
   loading = signal(false);
   viewMode = signal<'tree' | 'icon'>('icon');
   directoryItems = signal<AstTreeNode[]>([]);
+  /** Whether dot-prefixed entries are listed. */
+  showHidden = signal(false);
+  /** Dot-prefixed ignore entries would hide them again once hidden entries are on. */
+  ignoredEntries = computed(() => this.showHidden()
+    ? FilePickerDialogComponent.IGNORED_ENTRIES.filter(entry => !entry.startsWith('.'))
+    : FilePickerDialogComponent.IGNORED_ENTRIES);
   /** Path separator reported by the file server; "/" until the first scan. */
   pathSeparator = signal<'\\' | '/'>('/');
   /** True while the picker lists filesystem roots (Windows drives) instead of a directory. */
@@ -137,7 +143,7 @@ export class FilePickerDialogComponent {
     // Node ids are regenerated on every load, so any previous selection is stale.
     this.selectedNode.set(null);
     try {
-      const data = await this.localServerService.scanDir(path, 1, FilePickerDialogComponent.IGNORED_ENTRIES);
+      const data = await this.localServerService.scanDir(path, 1, this.ignoredEntries(), this.showHidden());
       if (seq !== this.loadSeq) return;
 
       // The server resolves the requested path against its own filesystem, so
@@ -211,7 +217,7 @@ export class FilePickerDialogComponent {
     if (node.children?.length > 0) return;
     const fullPath = getNodeAbsolutePath(this.treeData(), node);
     try {
-      const data = await this.localServerService.scanDir(fullPath, 1, FilePickerDialogComponent.IGNORED_ENTRIES);
+      const data = await this.localServerService.scanDir(fullPath, 1, this.ignoredEntries(), this.showHidden());
       const newChildren = (data.children || []).map((child: any) =>
         this.scanNodeToTreeNode(child, node.rootPath || fullPath, node)
       );
@@ -262,6 +268,11 @@ export class FilePickerDialogComponent {
 
   setViewMode(mode: 'tree' | 'icon') {
     this.viewMode.set(mode);
+  }
+
+  setShowHidden(show: boolean) {
+    this.showHidden.set(show);
+    this.refresh();
   }
 
   getFileIconName(label: string): string {

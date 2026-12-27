@@ -70,12 +70,12 @@ export function setupLocalRoutes(app: express.Application, services: LocalServic
     any,
     any
   >('/api/local/scan', requireAuth, async (req, res) => {
-    const { path: dirPath, depth, ignore } = req.body;
+    const { path: dirPath, depth, ignore, showHidden } = req.body;
     if (!dirPath) {
       res.status(400).json({ success: false, message: 'path is required' });
       return;
     }
-    const result = await fileService.handle({ type: 'file-request', action: 'scan', path: dirPath, depth, ignore } as any);
+    const result = await fileService.handle({ type: 'file-request', action: 'scan', path: dirPath, depth, ignore, showHidden } as any);
     res.json(result as ScanResponse);
   });
 

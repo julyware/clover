@@ -38,6 +38,10 @@
               </svg>
             </button>
           </div>
+          <label class="hidden-toggle">
+            <input type="checkbox" [checked]="showHidden()" (change)="setShowHidden($any($event.target).checked)">
+            <span>{{ 'filePicker.showHidden' | translate: translationRevision }}</span>
+          </label>
         </div>
 
         <!-- Content area -->

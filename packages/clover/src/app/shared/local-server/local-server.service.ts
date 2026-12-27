@@ -224,13 +224,13 @@ export class LocalServerService {
 
   // --- File operations (HTTP) ---
 
-  async scanDir(path: string, depth: number = 1, ignore: string[] = []): Promise<any> {
+  async scanDir(path: string, depth: number = 1, ignore: string[] = [], showHidden: boolean = false): Promise<any> {
     const token = await this.getToken();
     const base = this.getBaseUrl();
     const res = await fetch(`${base}/api/local/scan`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-      body: JSON.stringify({ path, depth, ignore })
+      body: JSON.stringify({ path, depth, ignore, showHidden })
     });
     const data = await res.json();
     if (!data.success) throw new Error(data.message);

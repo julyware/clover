@@ -96,6 +96,7 @@ async fn handle_file(state: &AppState, action: &str, body: Value) -> Response {
                 .filter_map(|item| item.as_str().map(str::to_string))
                 .collect()
         }),
+        show_hidden: body.get("showHidden").and_then(Value::as_bool),
         search: body
             .get("search")
             .cloned()

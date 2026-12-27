@@ -17,6 +17,7 @@ export interface ScanRequest {
   path: string;
   depth?: number;
   ignore?: string[];
+  showHidden?: boolean;
 }
 
 /** POST /api/local/scan 响应体 */

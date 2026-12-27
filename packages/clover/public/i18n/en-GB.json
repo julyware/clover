@@ -1147,7 +1147,8 @@
         "iconView": "Icon view",
         "emptyFolder": "This folder is empty",
         "selected": "Selected: {{path}}",
-        "localFiles": "Local Files"
+        "localFiles": "Local Files",
+        "showHidden": "Show hidden files"
     },
     "dialogs": {
         "about": {

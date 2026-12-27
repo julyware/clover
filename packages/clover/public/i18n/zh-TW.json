@@ -1161,7 +1161,8 @@
         "iconView": "圖示檢視",
         "emptyFolder": "此資料夾為空",
         "selected": "已選擇：{{path}}",
-        "localFiles": "本地檔案"
+        "localFiles": "本地檔案",
+        "showHidden": "顯示隱藏檔案"
     },
     "dialogs": {
         "about": {

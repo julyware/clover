@@ -42,6 +42,8 @@ pub struct FileRequest {
     #[serde(default)]
     pub ignore: Option<Vec<String>>,
     #[serde(default)]
+    pub show_hidden: Option<bool>,
+    #[serde(default)]
     pub search: Option<SearchOptions>,
     #[serde(default)]
     pub request_id: Option<String>,
@@ -160,7 +162,8 @@ impl FileService {
             "scan" => {
                 let depth = request.depth.unwrap_or(1);
                 let ignore = request.ignore.clone().unwrap_or_default();
-                Self::scan(path, depth, ignore).await
+                let show_hidden = request.show_hidden.unwrap_or(false);
+                Self::scan(path, depth, ignore, show_hidden).await
             }
             "search" => {
                 let options = request.search.clone().unwrap_or_default();
@@ -404,13 +407,13 @@ impl FileService {
     // Tree scan / roots
     // ------------------------------------------------------------------
 
-    async fn scan(dir_path: &str, depth: i64, ignore: Vec<String>) -> anyhow::Result<Value> {
+    async fn scan(dir_path: &str, depth: i64, ignore: Vec<String>, show_hidden: bool) -> anyhow::Result<Value> {
         let resolved = normalize(&std::path::absolute(dir_path)?);
         let ignore: HashSet<String> = ignore.into_iter().collect();
 
         // Directory walking is blocking: keep it off the async workers.
         let mut root = tokio::task::spawn_blocking(move || {
-            scan_recursive(&resolved, depth, 0, &ignore)
+            scan_recursive(&resolved, depth, 0, &ignore, show_hidden)
         })
         .await?;
 
@@ -891,6 +894,7 @@ fn scan_recursive(
     max_depth: i64,
     current_depth: i64,
     ignore: &HashSet<String>,
+    show_hidden: bool,
 ) -> Value {
     let metadata = std::fs::metadata(dir_path).ok();
     let is_dir = metadata.as_ref().is_some_and(|m| m.is_dir());
@@ -915,8 +919,8 @@ fn scan_recursive(
         if ignore.contains(&name) {
             continue;
         }
-        // Hidden entries are skipped, matching the TS scanner.
-        if name.starts_with('.') && name != "." {
+        // Dot-prefixed entries are skipped by default, matching the TS scanner.
+        if !show_hidden && name.starts_with('.') && name != "." {
             continue;
         }
         children.push(scan_recursive(
@@ -924,6 +928,7 @@ fn scan_recursive(
             max_depth,
             current_depth + 1,
             ignore,
+            show_hidden,
         ));
     }
 
@@ -1145,5 +1150,40 @@ mod tests {
                 .unwrap_or_default()
                 .contains("Invalid regular expression")
         );
+    }
+
+    #[tokio::test]
+    async fn scan_lists_hidden_entries_only_when_requested() {
+        let dir = tempfile::tempdir().unwrap();
+        std::fs::write(dir.path().join("visible.txt"), "x").unwrap();
+        std::fs::create_dir(dir.path().join(".hidden")).unwrap();
+        std::fs::write(dir.path().join(".dotfile"), "d").unwrap();
+
+        let request = |show_hidden| FileRequest {
+            action: "scan".to_string(),
+            path: dir.path().to_string_lossy().into_owned(),
+            depth: Some(1),
+            show_hidden: Some(show_hidden),
+            ..Default::default()
+        };
+        let service = FileService::new(false);
+        let names = |value: &Value| -> Vec<String> {
+            value["children"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|node| node["name"].as_str().unwrap().to_string())
+                .collect()
+        };
+
+        let normal = service.handle(request(false)).await;
+        assert!(normal.success, "{:?}", normal.message);
+        assert_eq!(names(&normal.data.unwrap()), vec!["visible.txt"]);
+
+        let shown = service.handle(request(true)).await;
+        assert!(shown.success, "{:?}", shown.message);
+        let shown_names = names(&shown.data.unwrap());
+        assert!(shown_names.contains(&".hidden".to_string()));
+        assert!(shown_names.contains(&".dotfile".to_string()));
     }
 }

@@ -1147,7 +1147,8 @@
         "iconView": "Ikonvy",
         "emptyFolder": "Den här mappen är tom",
         "selected": "Vald: {{path}}",
-        "localFiles": "Lokala filer"
+        "localFiles": "Lokala filer",
+        "showHidden": "Visa dolda filer"
     },
     "dialogs": {
         "about": {
