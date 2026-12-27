@@ -1147,7 +1147,8 @@
         "iconView": "Ikonvisning",
         "emptyFolder": "Denne mappen er tom",
         "selected": "Valgt: {{path}}",
-        "localFiles": "Lokale filer"
+        "localFiles": "Lokale filer",
+        "showHidden": "Vis skjulte filer"
     },
     "dialogs": {
         "about": {

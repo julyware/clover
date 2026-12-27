@@ -1147,7 +1147,8 @@
         "iconView": "Значки",
         "emptyFolder": "Эта папка пуста",
         "selected": "Выбрано: {{path}}",
-        "localFiles": "Локальные файлы"
+        "localFiles": "Локальные файлы",
+        "showHidden": "Показывать скрытые файлы"
     },
     "dialogs": {
         "about": {

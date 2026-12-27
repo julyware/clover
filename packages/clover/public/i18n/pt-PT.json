@@ -1147,7 +1147,8 @@
     "iconView": "Vista de ícones",
     "emptyFolder": "Esta pasta está vazia",
     "selected": "Selecionado: {{path}}",
-    "localFiles": "Ficheiros locais"
+    "localFiles": "Ficheiros locais",
+    "showHidden": "Mostrar ficheiros ocultos"
   },
   "dialogs": {
     "about": {

@@ -1147,7 +1147,8 @@
         "iconView": "มุมมองแบบไอคอน",
         "emptyFolder": "โฟลเดอร์นี้ว่างเปล่า",
         "selected": "เลือกแล้ว: {{path}}",
-        "localFiles": "ไฟล์ในเครื่อง"
+        "localFiles": "ไฟล์ในเครื่อง",
+        "showHidden": "แสดงไฟล์ที่ซ่อนอยู่"
     },
     "dialogs": {
         "about": {

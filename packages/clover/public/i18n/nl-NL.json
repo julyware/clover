@@ -1147,7 +1147,8 @@
         "iconView": "Pictogramweergave",
         "emptyFolder": "Deze map is leeg",
         "selected": "Geselecteerd: {{path}}",
-        "localFiles": "Lokale bestanden"
+        "localFiles": "Lokale bestanden",
+        "showHidden": "Verborgen bestanden weergeven"
     },
     "dialogs": {
         "about": {

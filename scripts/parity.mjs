@@ -707,6 +707,9 @@ define('http.local.scan', 'http', async (ctx) => [
       body: { path: ctx.workspace, depth: 4, ignore: ['node_modules', 'data'] },
     }),
   ),
+  ctx.step('showHidden', await ctx.call('POST', '/api/local/scan', {
+    body: { path: ctx.workspace, depth: 2, showHidden: true },
+  })),
   ctx.step('missing path', await ctx.call('POST', '/api/local/scan', { body: {} })),
   ctx.step('nonexistent', await ctx.call('POST', '/api/local/scan', { body: { path: join(ctx.workspace, 'nope') } })),
 ]);

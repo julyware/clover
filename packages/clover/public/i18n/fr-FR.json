@@ -1147,7 +1147,8 @@
         "iconView": "Vue par icônes",
         "emptyFolder": "Ce dossier est vide",
         "selected": "Sélectionné : {{path}}",
-        "localFiles": "Fichiers locaux"
+        "localFiles": "Fichiers locaux",
+        "showHidden": "Afficher les fichiers cachés"
     },
     "dialogs": {
         "about": {

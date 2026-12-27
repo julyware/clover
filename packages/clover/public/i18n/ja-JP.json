@@ -1147,7 +1147,8 @@
         "iconView": "アイコンビュー",
         "emptyFolder": "このフォルダーは空です",
         "selected": "選択中: {{path}}",
-        "localFiles": "ローカルファイル"
+        "localFiles": "ローカルファイル",
+        "showHidden": "隠しファイルを表示"
     },
     "dialogs": {
         "about": {

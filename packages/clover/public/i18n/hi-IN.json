@@ -1147,7 +1147,8 @@
         "iconView": "आइकन दृश्य",
         "emptyFolder": "यह फ़ोल्डर खाली है",
         "selected": "चयनित: {{path}}",
-        "localFiles": "स्थानीय फ़ाइलें"
+        "localFiles": "स्थानीय फ़ाइलें",
+        "showHidden": "छिपी फ़ाइलें दिखाएँ"
     },
     "dialogs": {
         "about": {

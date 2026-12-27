@@ -1147,7 +1147,8 @@
         "iconView": "Tampilan ikon",
         "emptyFolder": "Folder ini kosong",
         "selected": "Dipilih: {{path}}",
-        "localFiles": "File Lokal"
+        "localFiles": "File Lokal",
+        "showHidden": "Tampilkan file tersembunyi"
     },
     "dialogs": {
         "about": {

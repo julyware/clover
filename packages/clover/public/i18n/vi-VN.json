@@ -1147,7 +1147,8 @@
         "iconView": "Dạng biểu tượng",
         "emptyFolder": "Thư mục này trống",
         "selected": "Đã chọn: {{path}}",
-        "localFiles": "Tệp cục bộ"
+        "localFiles": "Tệp cục bộ",
+        "showHidden": "Hiển thị tệp ẩn"
     },
     "dialogs": {
         "about": {

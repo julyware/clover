@@ -96,6 +96,24 @@
   color: var(--vscode-accent-foreground, #ffffff);
 }
 
+.hidden-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.35rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--vscode-foreground);
+  cursor: pointer;
+}
+
+.hidden-toggle input[type="checkbox"] {
+  margin: 0;
+  accent-color: var(--vscode-checkbox-background);
+  cursor: pointer;
+}
+
 .content-container {
   flex: 1 1 0;
   overflow: auto;
