@@ -24,7 +24,7 @@
 // CI sets NODE_AUTH_TOKEN (see .github/workflows/publish-clover-cli.yml).
 
 import { execFileSync, execSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import {
@@ -171,6 +171,13 @@ function main() {
       .find((candidate) => existsSync(candidate));
     if (!binary) {
       fail(`${platform.id} has no binary under ${join(platform.dir, 'bin')}`);
+    }
+    // GitHub Actions artifacts do not preserve POSIX file modes, so the
+    // executable bit set by build-npm.mjs is lost when the publish job
+    // downloads the per-platform packages. Restore it before packing, or the
+    // published tarball installs a non-executable binary (spawn EACCES).
+    if (process.platform !== 'win32') {
+      chmodSync(binary, 0o755);
     }
   }
 
