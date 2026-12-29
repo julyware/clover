@@ -20,6 +20,7 @@ import { AstMenuComponent } from "../../shared/ast-menu/ast-menu.component";
 import { RagService } from "../../shared/rag/rag.service";
 import { RagMetricsService } from "../../shared/rag/rag-metrics.service";
 import { LayoutService } from "../layout.service";
+import { MyConfigService } from "../../my-config.service";
 import { CollabPanelComponent } from "./collab/collab-panel.component";
 import { CollabService } from "./collab/collab.service";
 import { ProcessingIndicatorComponent } from "./processing-indicator.component";
@@ -39,7 +40,8 @@ const PROJECT_COLORS = [
   templateUrl: "./agent.html",
   styleUrls: ["./agent.css"],
   host: {
-    'class': 'agent-container'
+    'class': 'agent-container',
+    '[class.agent-only]': 'agentOnly()'
   },
   standalone: true,
   imports: [
@@ -63,6 +65,9 @@ export class AgentComponent {
   protected readonly translationRevisionSignal = this.translations.revision;
   protected acpService = inject(AcpService);
   protected layoutService = inject(LayoutService);
+  private readonly configService = inject(MyConfigService);
+  /** Agent-only embedding: render only the content-first panel, skip workbench actions. */
+  protected readonly agentOnly = computed(() => this.configService.getAgentOnly());
   protected collabService = inject(CollabService);
   protected ragService = inject(RagService);
   protected localServerService = inject(LocalServerService);
@@ -199,6 +204,20 @@ export class AgentComponent {
   skillsManagerToggle = output<void>();
   mcpManagerToggle = output<void>();
   ragManagerToggle = output<void>();
+
+  /** In agent-only mode the host AppComponent has no workbench overlays to open. */
+  protected emitOverviewToggle(): void {
+    if (!this.agentOnly()) this.overviewToggle.emit();
+  }
+  protected emitSkillsManagerToggle(): void {
+    if (!this.agentOnly()) this.skillsManagerToggle.emit();
+  }
+  protected emitMcpManagerToggle(): void {
+    if (!this.agentOnly()) this.mcpManagerToggle.emit();
+  }
+  protected emitRagManagerToggle(): void {
+    if (!this.agentOnly()) this.ragManagerToggle.emit();
+  }
 
   /** Knowledge-base tooltip, mirroring the AppComponent sidebar button. */
   protected readonly ragButtonTitle = computed(() => {

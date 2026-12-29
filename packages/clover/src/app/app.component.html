@@ -1,596 +1,602 @@
-@let translationRevision = translationRevisionSignal();
+@if (agentOnly()) {
+  <!-- Agent-only embedding: the root DOM contains only the content-first agent
+       panel (agent.html:238-366). No workbench shell, titlebar or modals. -->
+  <div ast-agent></div>
+} @else {
+  @let translationRevision = translationRevisionSignal();
 
-<div data-layer="app-body" class="AppBody ast-app-body"
-  [attr.inert]="currentDisplayViewId === 5 || currentDisplayViewId === 6 ? '' : null">
-    <div data-layer="left-side-area" class="LeftSideArea ast-left-side-area">
-      <div #upBtnlist data-layer="up-btnlist" class="UpBtnlist ast-up-btnlist">
-        <!-- 侧边栏开关：折叠紧邻左栏的那块面板。agent-first 下是会话侧边栏，
-             content-first 下是 Content 面板里的文件树侧栏。 -->
-        <button type="button" class="acp-icon-button rail-sidebar-toggle" (click)="toggleLeftSidebar()"
-          [title]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
-          [attr.aria-label]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
-          [attr.aria-expanded]="!leftSidebarCollapsed()">
-          <svg class="icon" width="20" height="20">
-            <use href="#icon-rail-sidebar-left"></use>
-          </svg>
-        </button>
-        @if(dockMode() === 'agent-first') {
-          <button type="button" data-svg-wrapper="" data-layer="skills-btn" class="acp-icon-button SkillsBtn" [class.active]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
-            [attr.aria-label]="'app.menu.skills' | translate: translationRevision" [attr.aria-pressed]="showSkillsManager()"
-            (click)="toggleSkillsManager()">
-            <!-- 沿用修改前的 S 形 Skills 标识 -->
-            <svg class="icon" width="20" height="20"><use href="#icon-ui-skills"></use></svg>
-          </button>
-          <button type="button" data-svg-wrapper="" data-layer="mcp-btn" class="acp-icon-button McpServersBtn" [class.active]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
-            [attr.aria-label]="'app.menu.mcpServers' | translate: translationRevision" [attr.aria-pressed]="showMcpManager()"
-            (click)="toggleMcpManager()">
+  <div data-layer="app-body" class="AppBody ast-app-body"
+    [attr.inert]="currentDisplayViewId === 5 || currentDisplayViewId === 6 ? '' : null">
+      <div data-layer="left-side-area" class="LeftSideArea ast-left-side-area">
+        <div #upBtnlist data-layer="up-btnlist" class="UpBtnlist ast-up-btnlist">
+          <!-- 侧边栏开关：折叠紧邻左栏的那块面板。agent-first 下是会话侧边栏，
+               content-first 下是 Content 面板里的文件树侧栏。 -->
+          <button type="button" class="acp-icon-button rail-sidebar-toggle" (click)="toggleLeftSidebar()"
+            [title]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
+            [attr.aria-label]="(leftSidebarCollapsed() ? 'app.sidebar.expand' : 'app.sidebar.collapse') | translate: translationRevision"
+            [attr.aria-expanded]="!leftSidebarCollapsed()">
             <svg class="icon" width="20" height="20">
-              <use href="#icon-mcp"></use>
+              <use href="#icon-rail-sidebar-left"></use>
             </svg>
           </button>
-          <button type="button" data-svg-wrapper="" data-layer="rag-btn" class="acp-icon-button RagKnowledgeBtn" [class.active]="showRagManager()" [title]="ragButtonTitle()"
-            [class.indexing]="ragService.isIndexing()"
-            [attr.aria-busy]="ragService.isIndexing() ? 'true' : null"
-            [attr.aria-label]="ragButtonTitle()" [attr.aria-pressed]="showRagManager()"
-            (click)="toggleRagManager()">
-            <svg class="icon" width="20" height="20">
-              <use href="#icon-rail-book"></use>
-            </svg>
-            @if (ragService.isIndexing()) {
-              <!-- Indexing documents: a small spinning vortex overlaid on the book icon -->
-              <span class="rag-indexing-badge" [title]="'app.sidebar.indexingDocuments' | translate: translationRevision"
-                    role="status" [attr.aria-label]="'app.sidebar.indexingDocuments' | translate: translationRevision">
-                <svg class="rag-indexing-vortex" width="13" height="13"><use href="#icon-ui-vortex"></use></svg>
-              </span>
-            }
-          </button>
-        }
-        @if(dockMode() === 'content-first') {
-          <button type="button" data-svg-wrapper="" data-layer="explorer-btn" class="acp-icon-button ExplorerBtn" [class.active]="layoutService.contentSidebarView() === 'explorer'"
-          [title]="'app.menu.explorer' | translate: translationRevision"
-          [attr.aria-label]="'app.menu.explorer' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'explorer'"
-          (click)="openContentExplorer()">
-            <svg class="icon" width="20" height="20">
-              <use href="#icon-rail-folder"></use>
-            </svg>
-          </button>
-          <button type="button" data-svg-wrapper="" data-layer="search-btn" class="acp-icon-button SearchBtn" [class.active]="layoutService.contentSidebarView() === 'search'"
-          [title]="'app.menu.search' | translate: translationRevision"
-          [attr.aria-label]="'app.menu.search' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'search'"
-          (click)="openContentSearch()">
-            <svg class="icon" width="20" height="20">
-              <use href="#icon-rail-search"></use>
-            </svg>
-          </button>
-          <button type="button" data-svg-wrapper="" data-layer="community-manage" class="acp-icon-button CommunityManage" [class.active]="currentDisplayViewId === 4" [title]="'app.menu.community' | translate: translationRevision"
-          [attr.aria-label]="'app.menu.community' | translate: translationRevision"
-          (click)="toggleDisplayViewId(4)">
-            <svg class="icon" width="20" height="20">
-              <use href="#icon-rail-community"></use>
-            </svg>
-          </button>
-        }
-        <!-- <div data-svg-wrapper="" data-layer="plugins-btn" class="btn-svg PluginsBtn" title="Plugins" (click)="toggleDisplayViewId(3)">
-          <svg class="icon" width="25" height="25">
-            <use href="#icon-ui-plugin"></use>
-          </svg>
-        </div> -->
-      </div>
-      <div class="ast-down-btnlist">
-        <!-- Dock 图标：单一来源，按当前 dockMode 渲染，点击在两种布局间切换。
-             图形语义化：Agent = 对话气泡，Content = 文档；左右位置对应该模式的实际排布。
-             统一线宽与不透明度，选中态一律由 .active 指示条表达，本图标只承担布局语义 -->
-        <ng-template #dockIcon let-id>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <!-- 图形本身只占 y≈4..16，整体下移 1.5 做视觉居中 -->
-            <g transform="translate(0,1.5)">
-            @switch (id) {
-              @case ('agent-first') {
-                <!-- Agent 左 + Content 右 -->
-                <g>
-                  <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
-                  <path d="M3.9 12.5v2.8l3-2.8"/>
-                </g>
-                <g transform="translate(11,0)">
-                  <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
-                  <path d="M8 4v3h3"/>
-                </g>
-              }
-              @case ('content-first') {
-                <!-- Content 左 + Agent 右 -->
-                <g>
-                  <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
-                  <path d="M8 4v3h3"/>
-                </g>
-                <g transform="translate(11,0)">
-                  <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
-                  <path d="M3.9 12.5v2.8l3-2.8"/>
-                </g>
-              }
-            }
-            </g>
-          </svg>
-        </ng-template>
-        <button type="button" class="acp-icon-button" (click)="toggleDockMode()"
-          [title]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision"
-          [attr.aria-label]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision">
-          <ng-container [ngTemplateOutlet]="dockIcon" [ngTemplateOutletContext]="{ $implicit: dockMode() }"></ng-container>
-        </button>
-        <button #menuBtn type="button" data-svg-wrapper="" data-layer="project-folder-btn" class="acp-icon-button" [class.active]="isMenuOpen" (click)="toggleMenu($event)"
-          [title]="'content.more' | translate: translationRevision"
-          [attr.aria-label]="'content.more' | translate: translationRevision"
-          aria-haspopup="menu" [attr.aria-expanded]="isMenuOpen">
-          <svg class="icon" width="20" height="20">
-            <use href="#icon-rail-more"></use>
-          </svg>
-        </button>
-        <!-- 设置直达：与下拉菜单里的 Settings 项走同一个 onMenuAction，菜单入口仍保留 -->
-        <button type="button" data-layer="settings-btn" class="acp-icon-button RailSettingsBtn" [class.active]="currentDisplayViewId === 5"
-          [title]="'app.menu.settings' | translate: translationRevision"
-          [attr.aria-label]="'app.menu.settings' | translate: translationRevision" [attr.aria-pressed]="currentDisplayViewId === 5"
-          (click)="onMenuAction('settings')">
-          <svg class="icon" width="20" height="20">
-            <use href="#icon-rail-settings"></use>
-          </svg>
-        </button>
-        <div ast-menu [(isOpen)]="isMenuOpen" [menuInitiator]="menuAnchor" [verticalOffset]="menuBtn.offsetHeight - 10"
-          (mouseentermenu)="onMenuMouseEnter()" (mouseleavemenu)="onMenuMouseLeave()"
-          class="app-menu-dropdown ast-right-menu">
-          @if(dockMode() === 'content-first') {
-            <!-- File Group -->
-            <div #fileMenuItem class="app-menu-item has-submenu"
-            (mouseenter)="fileSubmenu.onParentHover()"
-            (mouseleave)="fileSubmenu.onParentLeave()">
-            <div>
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
-              <span>{{ 'app.menu.file' | translate: translationRevision }}</span>
-            </div>
-            <span class="submenu-arrow">
-              <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
-            </span>
-            <div #fileSubmenu ast-submenu [parentItem]="fileMenuItem" class="submenu-container ast-right-menu"
-            (mouseenter)="fileSubmenu.onMouseEnter()" (mouseleave)="fileSubmenu.onMouseLeave()">
-            <div class="app-menu-item" (click)="onMenuAction('new-file')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-file-plus"></use></svg>
-              <span>{{ 'app.menu.newFile' | translate: translationRevision }}</span>
-            </div>
-            <div class="app-menu-item" (click)="onMenuAction('open-file')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
-              <span>{{ 'app.menu.openFile' | translate: translationRevision }}</span>
-            </div>
-            <div class="app-menu-item" (click)="onMenuAction('open-folder')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
-              <span>{{ 'app.menu.openFolder' | translate: translationRevision }}</span>
-            </div>
-            <!-- Import API is temporarily disabled: keep the item commented until its flow is implemented.
-            <div class="app-menu-item" (click)="onMenuAction('import-api')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-import"></use></svg>
-              <span>{{ 'app.menu.importApi' | translate: translationRevision }}</span>
-            </div>
-            -->
-            <div class="app-menu-item" (click)="onMenuAction('close-folder')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-close"></use></svg>
-              <span>{{ 'app.menu.closeFolder' | translate: translationRevision }}</span>
-            </div>
-            </div>
-            </div>
-
-            <!-- View Group -->
-            <div #viewMenuItem class="app-menu-item has-submenu"
-            (mouseenter)="viewSubmenu.onParentHover()"
-            (mouseleave)="viewSubmenu.onParentLeave()">
-            <div>
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
-              <span>{{ 'app.menu.view' | translate: translationRevision }}</span>
-            </div>
-            <span class="submenu-arrow">
-              <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
-            </span>
-            <div #viewSubmenu ast-submenu [parentItem]="viewMenuItem" class="submenu-container ast-right-menu"
-            (mouseenter)="viewSubmenu.onMouseEnter()" (mouseleave)="viewSubmenu.onMouseLeave()">
-            <div class="app-menu-item" (click)="onMenuAction('search')">
-              <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
-              <span>{{ 'app.menu.search' | translate: translationRevision }}</span>
-            </div>
-            <div class="app-menu-item" (click)="onMenuAction('terminal')">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"></polyline>
-              <line x1="12" y1="19" x2="20" y2="19"></line>
+          @if(dockMode() === 'agent-first') {
+            <button type="button" data-svg-wrapper="" data-layer="skills-btn" class="acp-icon-button SkillsBtn" [class.active]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
+              [attr.aria-label]="'app.menu.skills' | translate: translationRevision" [attr.aria-pressed]="showSkillsManager()"
+              (click)="toggleSkillsManager()">
+              <!-- 沿用修改前的 S 形 Skills 标识 -->
+              <svg class="icon" width="20" height="20"><use href="#icon-ui-skills"></use></svg>
+            </button>
+            <button type="button" data-svg-wrapper="" data-layer="mcp-btn" class="acp-icon-button McpServersBtn" [class.active]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
+              [attr.aria-label]="'app.menu.mcpServers' | translate: translationRevision" [attr.aria-pressed]="showMcpManager()"
+              (click)="toggleMcpManager()">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-mcp"></use>
               </svg>
-              <span>{{ 'app.menu.terminal' | translate: translationRevision }}</span>
-            </div>
-            </div>
-            </div>
-          }
-
-          <!-- Settings -->
-          <div class="app-menu-item" (click)="onMenuAction('settings')">
-            <svg class="icon" width="16" height="16"><use href="#icon-ui-settings"></use></svg>
-            <span>{{ 'app.menu.settings' | translate: translationRevision }}</span>
-          </div>
-          <!-- Home -->
-          <div class="app-menu-item" (click)="onOpenHome($event)">
-            <svg class="icon" width="16" height="16">
-            <use href="#icon-ui-home"></use>
-            </svg>
-            <a [href]="homeUrl()" target="_blank" rel="noopener noreferrer">{{ 'app.menu.home' | translate: translationRevision }}</a>
-          </div>
-          <div class="app-menu-separator"></div>
-
-          <!-- Auth + Profile -->
-          @if(!coreService.isAuthenticated()) {
-            <div class="app-menu-item" (click)="onMenuAction('sign-in')">
-            <svg width="16" height="16"><use href="#icon-ui-sign-in"></use></svg>
-            <span>{{ 'app.menu.signIn' | translate: translationRevision }}</span>
-            </div>
-          } @else {
-            <div class="app-menu-item" (click)="onMenuAction('profile')">
-            <svg class="icon" width="16" height="16"><use href="#icon-ui-user"></use></svg>
-            <span>{{ 'app.menu.profile' | translate: translationRevision }}</span>
-            </div>
-            <div class="app-menu-separator"></div>
-            <div class="app-menu-item" (click)="onMenuAction('sign-out')">
-            <svg width="16" height="16"><use href="#icon-ui-sign-out"></use></svg>
-            <span>{{ 'app.menu.signOut' | translate: translationRevision }}</span>
-            </div>
-          }
-          <!-- Help -->
-          <div class="app-menu-item" (click)="onMenuAction('help')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-              <line x1="12" y1="17" x2="12.01" y2="17"/>
-            </svg>
-            <span>{{ 'app.menu.help' | translate: translationRevision }}</span>
-          </div>
-          <!-- Share Feedback -->
-          <div class="app-menu-item" (click)="onMenuAction('share-feedback')">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
-            </svg>
-            <span>{{ 'app.menu.shareFeedback' | translate: translationRevision }}</span>
-          </div>
-          <!-- About -->
-          <div class="app-menu-item" (click)="onMenuAction('about')">
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="16" x2="12" y2="12"/>
-              <line x1="12" y1="8" x2="12.01" y2="8"/>
-            </svg>
-            <span>{{ 'app.menu.aboutClover' | translate: translationRevision }} <small>v{{version}}</small></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ast-app-main">
-      @if (!hasNativeTitleBar()) {
-        <app-titlebar></app-titlebar>
-      }
-      <div class="ast-panel-container" [class.dock-left]="dockMode() === 'agent-first'">
-        <!-- 水平拖动条 -->
-        @if(astContentPanelOpen() && agentPanelOpen()) {
-          <div class="ast-split-overlay">
-            <div class="split-line-ew ast-split-handle-ew"
-              [style.left]="dockMode() === 'content-first' ? 'calc(100% - ' + agentPanelWidthPx() + 'px - 2px)' : 'calc(' + agentPanelWidthPx() + 'px - 2px)'"
-              (mousedown)="dragStart($event, 'ew')"></div>
-          </div>
-        }
-
-        <!-- Docked Agent panel -->
-        <div *appKeepAlive="agentPanelOpen()" ast-agent [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
-         [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
-         (editorToggle)="toggleAstContentPanel()" 
-         (close)="toggleAgentPanel()"
-         (overviewToggle)="onOverviewToggle()" 
-         (layoutChanged)="onAgentLayoutChanged()" 
-         (themeApply)="onA2uiThemeApply($event)" 
-         (skillsManagerToggle)="toggleSkillsManager()" 
-         (mcpManagerToggle)="toggleMcpManager()" 
-         (ragManagerToggle)="toggleRagManager()"></div>
-
-        <!-- Middle panel -->
-        <div *appKeepAlive="astContentPanelOpen()" class="card-base ast-middle-panel" [style.width]="agentPanelOpen() ? 'calc(' + leftPct + ' * (100% - 15px))' : '100%'">
-            <div class="ast-middle-panel-body">
-              <!-- 垂直拖动条 -->
-              <div class="ast-split-overlay" [style.display]="terminalPanelShow ? 'block' : 'none'">
-                <div class="split-line-ns ast-split-handle-ns"
-                  [style.top]="'calc(' + topPct * 100 + '% - 2px)'" (mousedown)="dragStart($event, 'ns')"></div>
-              </div>
-
-              <!-- workspace：overview 在 agent-first 下由 content 组件内的分段控件切换，在 content-first 下挂在 agent 面板上 -->
-              <div ast-content [hasNativeTitleBar]="hasNativeTitleBar()" [class.agent-first]="dockMode() === 'agent-first'"
-                (dataListChangeOutput)="onHandleDataListChange($event)" (indicatorDetail)="toggleIndicatorDetailPanel($event)"
-                (agentPanelToggle)="toggleAgentPanel()"
-                (openTerminal)="openTerminalAtHome()"
-                (openChat)="openAgentChat()"
-                (disconnectTerminal)="disconnectAllTerminals()" [style.height]="topPct * 100 + '%'">
-              </div>
-              @if(terminalPanelShow || keepTerminalInstance.value) {
-                <div ast-tab-group [fobiddenContextMenu]="true" [style.display]="terminalPanelShow ? '' : 'none'"
-                  [style.height]="(1 - topPct) * 100 + '%'" class="ast-terminal-tab-container"
-                  [tabType]="{'type':'lightcolorselection', 'height':'42px', 'borderTop': true}" [addTabEnable]="true"
-                  (addNewTab)="onAddNewTerminalTab($event)">
-                  @if (terminalOpenedList.length>0) {
-                    @for (openedTab of terminalOpenedList; track openedTab.id) {
-                      <div ast-tab [id]="openedTab.id" [label]="((openedTab.symbol || '') + ' ' + openedTab.title)"
-                        [saved]="openedTab['saved']" [minWidth]="'10rem'" [(isActivated)]="openedTab.isActive" role="tabpanel"
-                        aria-hidden="false" [closable]="openedTab.isClosable" (onCloseTab)="onCloseTerminalTab($event)"
-                        (onClickTab)="onClickTerminalTab($event)">
-                        <app-terminal [dataList]="dataList" [cwd]="openedTab.cwd" [theme]="themeService.getCurrentTheme()"></app-terminal>
-                      </div>
-                    }
-                  }
-                </div>
-              }
-              <div data-layer="overview-longstrip" class="OverviewLongstrip ast-overview-longstrip">
-                <button type="button" data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" [title]="'app.menu.terminal' | translate: translationRevision" [attr.aria-label]="'app.menu.terminal' | translate: translationRevision" [attr.aria-pressed]="terminalPanelShow" (click)="toggleTerminal()">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="4 17 10 11 4 5"></polyline>
-                    <line x1="12" y1="19" x2="20" y2="19"></line>
-                  </svg>
-                </button>
-                <div data-layer="just-fill-cnr" class="JustFillCnr ast-justfill-place"></div>
-                @if (coreService.uploadTasks() && coreService.uploadTasks().length > 0) {
-                  <div class="upload-progress-container" (click)="showUploadProgressDetails()">
-                    <div class="upload-progress-bar" [style.width.%]="coreService.totalProgress() * 100"
-                      [style.background]="coreService.totalProgress() === 1 ? '#4ade80' : '#3b82f6'">
-                      <span class="progress-text">{{ coreService.progressPercentage() }}%</span>
-                    </div>
-                    <span class="progress-icon">📁</span>
-                  </div>
-                }
-                @if (coreService.saving()) {
-                  <button type="button" class="saving-indicator btn-svg" [title]="'app.status.saving' | translate: translationRevision" [attr.aria-label]="'app.status.saving' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(2)">
-                    <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
-                    <span>{{ 'app.status.saving' | translate: translationRevision }}</span>
-                  </button>
-                }
-                @if (coreService.forking()) {
-                  <button type="button" class="forking-indicator btn-svg" [title]="'app.status.forking' | translate: translationRevision" [attr.aria-label]="'app.status.forking' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(3)">
-                    <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
-                    <span>{{ 'app.status.forking' | translate: translationRevision }}</span>
-                  </button>
-                }
-                <div data-layer="status-cnr" class="StatusCnr ast-methodtype">
-                  <div data-layer="Status" class="Status ast-projectname">{{ 'app.status.label' | translate: translationRevision }}</div>
-                </div>
-                <button type="button" data-layer="notification-cnr" class="NotificationCnr ast-notification-cnr" [title]="'app.notifications.title' | translate: translationRevision" [attr.aria-label]="'app.notifications.title' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(1)">
-                  <div data-svg-wrapper="" data-layer="notification" class="Notification">
-                    <svg class="icon" width="20" height="21">
-                      <use href="#icon-ui-bell"></use>
-                    </svg>
-                  </div>
-                  <div data-layer="0" class="ast-projectname">{{ notificationService.notificationCount() }}</div>
-                </button>
-              </div>
-            </div><!-- /ast-middle-panel-body -->
-          </div>
-        @let rightPanelOpen = dockMode() === 'content-first' ? agentPanelOpen() : astContentPanelOpen();
-        <!-- 右上角唯一的面板开关：content-first 收放 Agent 面板，agent-first 收放内容面板；
-             agent-first 的 New Task 场景不显示（与原 acp-panel editor-toggle 行为一致） -->
-        @if (!(dockMode() === 'agent-first' && acpService.isNewSession())) {
-          <button type="button" class="ast-right-panel-toggle"
-            (click)="dockMode() === 'content-first' ? toggleAgentPanel() : toggleAstContentPanel()"
-            [style.top]="hasNativeTitleBar() ? '0' : '32px'"
-            [title]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
-            [attr.aria-label]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
-            [attr.aria-pressed]="rightPanelOpen">
-            <svg class="icon" width="20" height="20">
-              <use href="#icon-rail-sidebar-right"></use>
-            </svg>
-          </button>
-        }
-      </div>
-    </div>
-</div>
-
-@if(currentDisplayViewId == 5) {
-  <app-settings class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)" (generateCustomTheme)="onGenerateCustomTheme()"></app-settings>
-} @else if(currentDisplayViewId == 6) {
-  <div user-center class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)"></div>
-}
-
-<app-notification></app-notification>
-
-<!-- Content-first：从 agent 面板弹出的 Overview 浮窗。position:fixed 脱离面板容器的 flex/overflow 约束，
-     agent 面板与 content 面板的位置、宽度均不受影响；支持关闭按钮、点击遮罩关闭、点击卡片关闭 -->
-@if (agentOverlayOverviewOpen()) {
-  <div class="ast-overview-popup-backdrop" (click)="closeOverview()"></div>
-  <div class="ast-overview-popup" role="dialog" aria-modal="true" [attr.aria-label]="'app.overview.title' | translate: translationRevision">
-    <div class="ast-overview-popup-header">
-      <div class="ast-overview-popup-title">{{ 'app.overview.title' | translate: translationRevision }}</div>
-      <button type="button" class="ast-overview-popup-close" [title]="'app.common.close' | translate: translationRevision" (click)="closeOverview()">×</button>
-    </div>
-    <div class="ast-overview-popup-body">
-      <ast-overview (closed)="closeOverview()"></ast-overview>
-    </div>
-  </div>
-}
-
-@if(indicatorDetailType != 'none') {
-  <div class="indicator-panel" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
-    <div class="indicator-panel-header">
-      <div>{{ 'app.notifications.title' | translate: translationRevision }}</div>
-      <button type="button" class="close-btn" [title]="'app.common.close' | translate: translationRevision" (click)="indicatorDetailType = 'none'">×</button>
-    </div>
-    <div class="indicator-panel-content">
-      @if(indicatorDetailType == 1) {
-        @if (notificationService.notifications().length === 0) {
-          <div class="no-indicator">{{ 'app.notifications.empty' | translate: translationRevision }}</div>
-        } @else {
-          @for (notification of notificationService.notifications(); track notification.id) {
-            <div class="indicator-item">
-              <div class="indicator-message">{{ notification.message }}</div>
-              <div class="indicator-timestamp">{{ notification.timestamp | date:'short' }}</div>
-            </div>
-          }
-        }
-      } @else if(indicatorDetailType == 2) {
-        <div class="indicator-item">
-          <div class="indicator-message">{{coreService.progressDetails()}}</div>
-        </div>
-      } @else if(indicatorDetailType == 3) {
-        <div class="indicator-item">
-          <div class="indicator-message">{{ 'app.status.forking' | translate: translationRevision }}</div>
-        </div>
-      }
-    </div>
-  </div>
-}
-
-<!-- Skills Manager Dialog -->
-<ast-modal [visible]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
-           modalSize="xlarge" [draggable]="false"
-           (close)="closeSkillsManager()">
-  <div class="ast-modal-body">
-    @if (showSkillsManager()) {
-      <app-skill-manager />
-    }
-  </div>
-</ast-modal>
-
-<!-- MCP Manager Dialog -->
-<ast-modal [visible]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
-           modalSize="xlarge" [draggable]="false"
-           (close)="closeMcpManager()">
-  <div class="ast-modal-body">
-    @if (showMcpManager()) {
-      <app-mcp-manager />
-    }
-  </div>
-</ast-modal>
-
-<!-- RAG Knowledge Base Dialog -->
-<ast-modal [visible]="showRagManager()" [title]="'app.menu.knowledgeBase' | translate: translationRevision"
-           modalSize="xlarge" [draggable]="false"
-           (close)="closeRagManager()">
-  <div class="ast-modal-body">
-    @if (showRagManager()) {
-      <app-rag-manager (indexingStarted)="closeRagManager()" />
-    }
-  </div>
-</ast-modal>
-
-<!-- About Clover Dialog -->
-<ast-modal class="about-modal" [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
-           modalSize="medium" [draggable]="true"
-           (close)="closeAbout()">
-  <div class="ast-modal-body about-modal-body">
-    <div class="about-dialog">
-      <div class="about-brand">
-        <div class="about-logo" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="40" height="40" fill="none">
-            <circle cx="16" cy="16" r="16" fill="rgba(255, 255, 255, 0.12)" />
-            <g transform="translate(2,2)" fill="#ffffff">
-              <path d="M14 13.2c-2.6-3.4-1.6-7.4 1.9-8.4 3.5-1 5.8 2.2 4.6 5.5-.6 1.7-2.6 3.3-4.6 4.3z" />
-              <path d="M14.8 13.6c3.4-2.6 7.4-1.6 8.4 1.9 1 3.5-2.2 5.8-5.5 4.6-1.7-.6-3.3-2.6-4.3-4.6z" />
-              <path d="M14 14.8c2.6 3.4 1.6 7.4-1.9 8.4-3.5 1-5.8-2.2-4.6-5.5.6-1.7 2.6-3.3 4.6-4.3z" />
-              <path d="M13.2 14.4c-3.4 2.6-7.4 1.6-8.4-1.9-1-3.5 2.2-5.8 5.5-4.6 1.7.6 3.3 2.6 4.3 4.6z" />
-            </g>
-          </svg>
-        </div>
-        <div class="about-identity">
-          <div class="about-title">Clover {{ version }}</div>
-          @if (buildCommit) {
-            <div class="about-build">
-              {{ 'dialogs.about.build' | translate: { commit: buildCommit, channel: buildChannel }: translationRevision }}
-            </div>
-          }
-          <p class="about-tagline">{{ 'dialogs.about.description' | translate: translationRevision }}</p>
-        </div>
-      </div>
-
-      <dl class="about-meta">
-        <div class="about-meta-row">
-          <dt>{{ 'dialogs.about.platform' | translate: translationRevision }}</dt>
-          <dd>{{ updateService.platformLabel }}</dd>
-        </div>
-        <div class="about-meta-row">
-          <dt>{{ 'dialogs.about.runtime' | translate: translationRevision }}</dt>
-          <dd>{{ runtimeLabel() }}</dd>
-        </div>
-        <div class="about-meta-row">
-          <dt>{{ 'dialogs.about.configuration' | translate: translationRevision }}</dt>
-          <dd>{{ configPathLabel }}</dd>
-        </div>
-      </dl>
-
-      <div class="about-links">
-        <button type="button" class="about-link" (click)="openDocumentation()">
-          {{ 'dialogs.about.documentation' | translate: translationRevision }}
-        </button>
-        <button type="button" class="about-link" (click)="openFeedbackPage()">
-          {{ 'dialogs.about.reportIssue' | translate: translationRevision }}
-        </button>
-        <button type="button" class="about-link" (click)="updateService.check()"
-                [disabled]="updateService.checkState() === 'checking'">
-          @switch (updateService.checkState()) {
-            @case ('checking') { {{ 'dialogs.about.checking' | translate: translationRevision }} }
-            @default { {{ 'dialogs.about.checkUpdate' | translate: translationRevision }} }
-          }
-        </button>
-        <button type="button" class="about-link" (click)="updateService.openReleasesPage()">
-          {{ 'dialogs.about.releaseNotes' | translate: translationRevision }}
-        </button>
-        <button type="button" class="about-link" (click)="openDonationPage()">
-          {{ 'dialogs.about.donate' | translate: translationRevision }}
-        </button>
-      </div>
-
-      @switch (updateService.checkState()) {
-        @case ('upToDate') {
-          <p class="about-update-result about-update-ok">
-            {{ 'dialogs.about.upToDate' | translate: translationRevision }}
-          </p>
-        }
-        @case ('available') {
-          <p class="about-update-result about-update-available">
-            {{ 'dialogs.about.available' | translate: { version: updateService.latestVersion() }: translationRevision }}
-            <button type="button" class="about-download-link" (click)="updateService.openDownload()"
-                    [title]="updateService.latestInstaller()?.name ?? ''">
-              @if (updateService.latestInstaller()) {
-                {{ 'dialogs.about.downloadFor' | translate: { platform: updateService.platformLabel }: translationRevision }}
-              } @else {
-                {{ 'dialogs.about.download' | translate: translationRevision }}
+            </button>
+            <button type="button" data-svg-wrapper="" data-layer="rag-btn" class="acp-icon-button RagKnowledgeBtn" [class.active]="showRagManager()" [title]="ragButtonTitle()"
+              [class.indexing]="ragService.isIndexing()"
+              [attr.aria-busy]="ragService.isIndexing() ? 'true' : null"
+              [attr.aria-label]="ragButtonTitle()" [attr.aria-pressed]="showRagManager()"
+              (click)="toggleRagManager()">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-rail-book"></use>
+              </svg>
+              @if (ragService.isIndexing()) {
+                <!-- Indexing documents: a small spinning vortex overlaid on the book icon -->
+                <span class="rag-indexing-badge" [title]="'app.sidebar.indexingDocuments' | translate: translationRevision"
+                      role="status" [attr.aria-label]="'app.sidebar.indexingDocuments' | translate: translationRevision">
+                  <svg class="rag-indexing-vortex" width="13" height="13"><use href="#icon-ui-vortex"></use></svg>
+                </span>
               }
             </button>
-          </p>
-        }
-        @case ('error') {
-          <p class="about-update-result about-update-error">
-            {{ 'dialogs.about.checkFailed' | translate: translationRevision }}
-          </p>
-        }
-      }
+          }
+          @if(dockMode() === 'content-first') {
+            <button type="button" data-svg-wrapper="" data-layer="explorer-btn" class="acp-icon-button ExplorerBtn" [class.active]="layoutService.contentSidebarView() === 'explorer'"
+            [title]="'app.menu.explorer' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.explorer' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'explorer'"
+            (click)="openContentExplorer()">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-rail-folder"></use>
+              </svg>
+            </button>
+            <button type="button" data-svg-wrapper="" data-layer="search-btn" class="acp-icon-button SearchBtn" [class.active]="layoutService.contentSidebarView() === 'search'"
+            [title]="'app.menu.search' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.search' | translate: translationRevision" [attr.aria-pressed]="layoutService.contentSidebarView() === 'search'"
+            (click)="openContentSearch()">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-rail-search"></use>
+              </svg>
+            </button>
+            <button type="button" data-svg-wrapper="" data-layer="community-manage" class="acp-icon-button CommunityManage" [class.active]="currentDisplayViewId === 4" [title]="'app.menu.community' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.community' | translate: translationRevision"
+            (click)="toggleDisplayViewId(4)">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-rail-community"></use>
+              </svg>
+            </button>
+          }
+          <!-- <div data-svg-wrapper="" data-layer="plugins-btn" class="btn-svg PluginsBtn" title="Plugins" (click)="toggleDisplayViewId(3)">
+            <svg class="icon" width="25" height="25">
+              <use href="#icon-ui-plugin"></use>
+            </svg>
+          </div> -->
+        </div>
+        <div class="ast-down-btnlist">
+          <!-- Dock 图标：单一来源，按当前 dockMode 渲染，点击在两种布局间切换。
+               图形语义化：Agent = 对话气泡，Content = 文档；左右位置对应该模式的实际排布。
+               统一线宽与不透明度，选中态一律由 .active 指示条表达，本图标只承担布局语义 -->
+          <ng-template #dockIcon let-id>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <!-- 图形本身只占 y≈4..16，整体下移 1.5 做视觉居中 -->
+              <g transform="translate(0,1.5)">
+              @switch (id) {
+                @case ('agent-first') {
+                  <!-- Agent 左 + Content 右 -->
+                  <g>
+                    <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
+                    <path d="M3.9 12.5v2.8l3-2.8"/>
+                  </g>
+                  <g transform="translate(11,0)">
+                    <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
+                    <path d="M8 4v3h3"/>
+                  </g>
+                }
+                @case ('content-first') {
+                  <!-- Content 左 + Agent 右 -->
+                  <g>
+                    <path d="M4 4h4l3 3v7.4a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V5.6A1.6 1.6 0 0 1 4 4z"/>
+                    <path d="M8 4v3h3"/>
+                  </g>
+                  <g transform="translate(11,0)">
+                    <path d="M4 4.5h4.5a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-2.5 2.5H4a2.5 2.5 0 0 1-2.5-2.5V7A2.5 2.5 0 0 1 4 4.5z"/>
+                    <path d="M3.9 12.5v2.8l3-2.8"/>
+                  </g>
+                }
+              }
+              </g>
+            </svg>
+          </ng-template>
+          <button type="button" class="acp-icon-button" (click)="toggleDockMode()"
+            [title]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision"
+            [attr.aria-label]="(dockMode() === 'agent-first' ? 'app.layout.agentFirst' : 'app.layout.contentFirst') | translate: translationRevision">
+            <ng-container [ngTemplateOutlet]="dockIcon" [ngTemplateOutletContext]="{ $implicit: dockMode() }"></ng-container>
+          </button>
+          <button #menuBtn type="button" data-svg-wrapper="" data-layer="project-folder-btn" class="acp-icon-button" [class.active]="isMenuOpen" (click)="toggleMenu($event)"
+            [title]="'content.more' | translate: translationRevision"
+            [attr.aria-label]="'content.more' | translate: translationRevision"
+            aria-haspopup="menu" [attr.aria-expanded]="isMenuOpen">
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-more"></use>
+            </svg>
+          </button>
+          <!-- 设置直达：与下拉菜单里的 Settings 项走同一个 onMenuAction，菜单入口仍保留 -->
+          <button type="button" data-layer="settings-btn" class="acp-icon-button RailSettingsBtn" [class.active]="currentDisplayViewId === 5"
+            [title]="'app.menu.settings' | translate: translationRevision"
+            [attr.aria-label]="'app.menu.settings' | translate: translationRevision" [attr.aria-pressed]="currentDisplayViewId === 5"
+            (click)="onMenuAction('settings')">
+            <svg class="icon" width="20" height="20">
+              <use href="#icon-rail-settings"></use>
+            </svg>
+          </button>
+          <div ast-menu [(isOpen)]="isMenuOpen" [menuInitiator]="menuAnchor" [verticalOffset]="menuBtn.offsetHeight - 10"
+            (mouseentermenu)="onMenuMouseEnter()" (mouseleavemenu)="onMenuMouseLeave()"
+            class="app-menu-dropdown ast-right-menu">
+            @if(dockMode() === 'content-first') {
+              <!-- File Group -->
+              <div #fileMenuItem class="app-menu-item has-submenu"
+              (mouseenter)="fileSubmenu.onParentHover()"
+              (mouseleave)="fileSubmenu.onParentLeave()">
+              <div>
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
+                <span>{{ 'app.menu.file' | translate: translationRevision }}</span>
+              </div>
+              <span class="submenu-arrow">
+                <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
+              </span>
+              <div #fileSubmenu ast-submenu [parentItem]="fileMenuItem" class="submenu-container ast-right-menu"
+              (mouseenter)="fileSubmenu.onMouseEnter()" (mouseleave)="fileSubmenu.onMouseLeave()">
+              <div class="app-menu-item" (click)="onMenuAction('new-file')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-file-plus"></use></svg>
+                <span>{{ 'app.menu.newFile' | translate: translationRevision }}</span>
+              </div>
+              <div class="app-menu-item" (click)="onMenuAction('open-file')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
+                <span>{{ 'app.menu.openFile' | translate: translationRevision }}</span>
+              </div>
+              <div class="app-menu-item" (click)="onMenuAction('open-folder')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-folder"></use></svg>
+                <span>{{ 'app.menu.openFolder' | translate: translationRevision }}</span>
+              </div>
+              <!-- Import API is temporarily disabled: keep the item commented until its flow is implemented.
+              <div class="app-menu-item" (click)="onMenuAction('import-api')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-import"></use></svg>
+                <span>{{ 'app.menu.importApi' | translate: translationRevision }}</span>
+              </div>
+              -->
+              <div class="app-menu-item" (click)="onMenuAction('close-folder')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-close"></use></svg>
+                <span>{{ 'app.menu.closeFolder' | translate: translationRevision }}</span>
+              </div>
+              </div>
+              </div>
 
-      <div class="about-legal">
-        <div>{{ 'dialogs.about.copyright' | translate: { year: copyrightYear }: translationRevision }}</div>
-        <div>{{ 'dialogs.about.licenseLine' | translate: translationRevision }}</div>
-        <div>{{ 'dialogs.about.trademarkLine' | translate: translationRevision }}</div>
+              <!-- View Group -->
+              <div #viewMenuItem class="app-menu-item has-submenu"
+              (mouseenter)="viewSubmenu.onParentHover()"
+              (mouseleave)="viewSubmenu.onParentLeave()">
+              <div>
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
+                <span>{{ 'app.menu.view' | translate: translationRevision }}</span>
+              </div>
+              <span class="submenu-arrow">
+                <svg width="12" height="12"><use href="#icon-ui-chevron-right"></use></svg>
+              </span>
+              <div #viewSubmenu ast-submenu [parentItem]="viewMenuItem" class="submenu-container ast-right-menu"
+              (mouseenter)="viewSubmenu.onMouseEnter()" (mouseleave)="viewSubmenu.onMouseLeave()">
+              <div class="app-menu-item" (click)="onMenuAction('search')">
+                <svg class="icon" width="16" height="16"><use href="#icon-ui-search"></use></svg>
+                <span>{{ 'app.menu.search' | translate: translationRevision }}</span>
+              </div>
+              <div class="app-menu-item" (click)="onMenuAction('terminal')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+                </svg>
+                <span>{{ 'app.menu.terminal' | translate: translationRevision }}</span>
+              </div>
+              </div>
+              </div>
+            }
+
+            <!-- Settings -->
+            <div class="app-menu-item" (click)="onMenuAction('settings')">
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-settings"></use></svg>
+              <span>{{ 'app.menu.settings' | translate: translationRevision }}</span>
+            </div>
+            <!-- Home -->
+            <div class="app-menu-item" (click)="onOpenHome($event)">
+              <svg class="icon" width="16" height="16">
+              <use href="#icon-ui-home"></use>
+              </svg>
+              <a [href]="homeUrl()" target="_blank" rel="noopener noreferrer">{{ 'app.menu.home' | translate: translationRevision }}</a>
+            </div>
+            <div class="app-menu-separator"></div>
+
+            <!-- Auth + Profile -->
+            @if(!coreService.isAuthenticated()) {
+              <div class="app-menu-item" (click)="onMenuAction('sign-in')">
+              <svg width="16" height="16"><use href="#icon-ui-sign-in"></use></svg>
+              <span>{{ 'app.menu.signIn' | translate: translationRevision }}</span>
+              </div>
+            } @else {
+              <div class="app-menu-item" (click)="onMenuAction('profile')">
+              <svg class="icon" width="16" height="16"><use href="#icon-ui-user"></use></svg>
+              <span>{{ 'app.menu.profile' | translate: translationRevision }}</span>
+              </div>
+              <div class="app-menu-separator"></div>
+              <div class="app-menu-item" (click)="onMenuAction('sign-out')">
+              <svg width="16" height="16"><use href="#icon-ui-sign-out"></use></svg>
+              <span>{{ 'app.menu.signOut' | translate: translationRevision }}</span>
+              </div>
+            }
+            <!-- Help -->
+            <div class="app-menu-item" (click)="onMenuAction('help')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>{{ 'app.menu.help' | translate: translationRevision }}</span>
+            </div>
+            <!-- Share Feedback -->
+            <div class="app-menu-item" (click)="onMenuAction('share-feedback')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>{{ 'app.menu.shareFeedback' | translate: translationRevision }}</span>
+            </div>
+            <!-- About -->
+            <div class="app-menu-item" (click)="onMenuAction('about')">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>{{ 'app.menu.aboutClover' | translate: translationRevision }} <small>v{{version}}</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ast-app-main">
+        @if (!hasNativeTitleBar()) {
+          <app-titlebar></app-titlebar>
+        }
+        <div class="ast-panel-container" [class.dock-left]="dockMode() === 'agent-first'">
+          <!-- 水平拖动条 -->
+          @if(astContentPanelOpen() && agentPanelOpen()) {
+            <div class="ast-split-overlay">
+              <div class="split-line-ew ast-split-handle-ew"
+                [style.left]="dockMode() === 'content-first' ? 'calc(100% - ' + agentPanelWidthPx() + 'px - 2px)' : 'calc(' + agentPanelWidthPx() + 'px - 2px)'"
+                (mousedown)="dragStart($event, 'ew')"></div>
+            </div>
+          }
+
+          <!-- Docked Agent panel -->
+          <div *appKeepAlive="agentPanelOpen()" ast-agent [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
+           [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
+           (editorToggle)="toggleAstContentPanel()" 
+           (close)="toggleAgentPanel()"
+           (overviewToggle)="onOverviewToggle()" 
+           (layoutChanged)="onAgentLayoutChanged()" 
+           (themeApply)="onA2uiThemeApply($event)" 
+           (skillsManagerToggle)="toggleSkillsManager()" 
+           (mcpManagerToggle)="toggleMcpManager()" 
+           (ragManagerToggle)="toggleRagManager()"></div>
+
+          <!-- Middle panel -->
+          <div *appKeepAlive="astContentPanelOpen()" class="card-base ast-middle-panel" [style.width]="agentPanelOpen() ? 'calc(' + leftPct + ' * (100% - 15px))' : '100%'">
+              <div class="ast-middle-panel-body">
+                <!-- 垂直拖动条 -->
+                <div class="ast-split-overlay" [style.display]="terminalPanelShow ? 'block' : 'none'">
+                  <div class="split-line-ns ast-split-handle-ns"
+                    [style.top]="'calc(' + topPct * 100 + '% - 2px)'" (mousedown)="dragStart($event, 'ns')"></div>
+                </div>
+
+                <!-- workspace：overview 在 agent-first 下由 content 组件内的分段控件切换，在 content-first 下挂在 agent 面板上 -->
+                <div ast-content [hasNativeTitleBar]="hasNativeTitleBar()" [class.agent-first]="dockMode() === 'agent-first'"
+                  (dataListChangeOutput)="onHandleDataListChange($event)" (indicatorDetail)="toggleIndicatorDetailPanel($event)"
+                  (agentPanelToggle)="toggleAgentPanel()"
+                  (openTerminal)="openTerminalAtHome()"
+                  (openChat)="openAgentChat()"
+                  (disconnectTerminal)="disconnectAllTerminals()" [style.height]="topPct * 100 + '%'">
+                </div>
+                @if(terminalPanelShow || keepTerminalInstance.value) {
+                  <div ast-tab-group [fobiddenContextMenu]="true" [style.display]="terminalPanelShow ? '' : 'none'"
+                    [style.height]="(1 - topPct) * 100 + '%'" class="ast-terminal-tab-container"
+                    [tabType]="{'type':'lightcolorselection', 'height':'42px', 'borderTop': true}" [addTabEnable]="true"
+                    (addNewTab)="onAddNewTerminalTab($event)">
+                    @if (terminalOpenedList.length>0) {
+                      @for (openedTab of terminalOpenedList; track openedTab.id) {
+                        <div ast-tab [id]="openedTab.id" [label]="((openedTab.symbol || '') + ' ' + openedTab.title)"
+                          [saved]="openedTab['saved']" [minWidth]="'10rem'" [(isActivated)]="openedTab.isActive" role="tabpanel"
+                          aria-hidden="false" [closable]="openedTab.isClosable" (onCloseTab)="onCloseTerminalTab($event)"
+                          (onClickTab)="onClickTerminalTab($event)">
+                          <app-terminal [dataList]="dataList" [cwd]="openedTab.cwd" [theme]="themeService.getCurrentTheme()"></app-terminal>
+                        </div>
+                      }
+                    }
+                  </div>
+                }
+                <div data-layer="overview-longstrip" class="OverviewLongstrip ast-overview-longstrip">
+                  <button type="button" data-svg-wrapper="" data-layer="terminal-btn" class="btn-svg terminalBtn" [title]="'app.menu.terminal' | translate: translationRevision" [attr.aria-label]="'app.menu.terminal' | translate: translationRevision" [attr.aria-pressed]="terminalPanelShow" (click)="toggleTerminal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="4 17 10 11 4 5"></polyline>
+                      <line x1="12" y1="19" x2="20" y2="19"></line>
+                    </svg>
+                  </button>
+                  <div data-layer="just-fill-cnr" class="JustFillCnr ast-justfill-place"></div>
+                  @if (coreService.uploadTasks() && coreService.uploadTasks().length > 0) {
+                    <div class="upload-progress-container" (click)="showUploadProgressDetails()">
+                      <div class="upload-progress-bar" [style.width.%]="coreService.totalProgress() * 100"
+                        [style.background]="coreService.totalProgress() === 1 ? '#4ade80' : '#3b82f6'">
+                        <span class="progress-text">{{ coreService.progressPercentage() }}%</span>
+                      </div>
+                      <span class="progress-icon">📁</span>
+                    </div>
+                  }
+                  @if (coreService.saving()) {
+                    <button type="button" class="saving-indicator btn-svg" [title]="'app.status.saving' | translate: translationRevision" [attr.aria-label]="'app.status.saving' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(2)">
+                      <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
+                      <span>{{ 'app.status.saving' | translate: translationRevision }}</span>
+                    </button>
+                  }
+                  @if (coreService.forking()) {
+                    <button type="button" class="forking-indicator btn-svg" [title]="'app.status.forking' | translate: translationRevision" [attr.aria-label]="'app.status.forking' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(3)">
+                      <svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-ui-spinner"></use></svg>
+                      <span>{{ 'app.status.forking' | translate: translationRevision }}</span>
+                    </button>
+                  }
+                  <div data-layer="status-cnr" class="StatusCnr ast-methodtype">
+                    <div data-layer="Status" class="Status ast-projectname">{{ 'app.status.label' | translate: translationRevision }}</div>
+                  </div>
+                  <button type="button" data-layer="notification-cnr" class="NotificationCnr ast-notification-cnr" [title]="'app.notifications.title' | translate: translationRevision" [attr.aria-label]="'app.notifications.title' | translate: translationRevision" (click)="toggleIndicatorDetailPanel(1)">
+                    <div data-svg-wrapper="" data-layer="notification" class="Notification">
+                      <svg class="icon" width="20" height="21">
+                        <use href="#icon-ui-bell"></use>
+                      </svg>
+                    </div>
+                    <div data-layer="0" class="ast-projectname">{{ notificationService.notificationCount() }}</div>
+                  </button>
+                </div>
+              </div><!-- /ast-middle-panel-body -->
+            </div>
+          @let rightPanelOpen = dockMode() === 'content-first' ? agentPanelOpen() : astContentPanelOpen();
+          <!-- 右上角唯一的面板开关：content-first 收放 Agent 面板，agent-first 收放内容面板；
+               agent-first 的 New Task 场景不显示（与原 acp-panel editor-toggle 行为一致） -->
+          @if (!(dockMode() === 'agent-first' && acpService.isNewSession())) {
+            <button type="button" class="ast-right-panel-toggle"
+              (click)="dockMode() === 'content-first' ? toggleAgentPanel() : toggleAstContentPanel()"
+              [style.top]="hasNativeTitleBar() ? '0' : '32px'"
+              [title]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
+              [attr.aria-label]="(dockMode() === 'content-first' ? (rightPanelOpen ? 'workspace.content.hideAgent' : 'workspace.content.showAgent') : (rightPanelOpen ? 'workspace.content.hideContent' : 'workspace.content.showContent')) | translate: translationRevision"
+              [attr.aria-pressed]="rightPanelOpen">
+              <svg class="icon" width="20" height="20">
+                <use href="#icon-rail-sidebar-right"></use>
+              </svg>
+            </button>
+          }
+        </div>
+      </div>
+  </div>
+
+  @if(currentDisplayViewId == 5) {
+    <app-settings class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)" (generateCustomTheme)="onGenerateCustomTheme()"></app-settings>
+  } @else if(currentDisplayViewId == 6) {
+    <div user-center class="app-overlay-view" [hasNativeTitleBar]="hasNativeTitleBar()" [previousViewId]="previousViewId" (goBack)="onGoBack($event)"></div>
+  }
+
+  <app-notification></app-notification>
+
+  <!-- Content-first：从 agent 面板弹出的 Overview 浮窗。position:fixed 脱离面板容器的 flex/overflow 约束，
+       agent 面板与 content 面板的位置、宽度均不受影响；支持关闭按钮、点击遮罩关闭、点击卡片关闭 -->
+  @if (agentOverlayOverviewOpen()) {
+    <div class="ast-overview-popup-backdrop" (click)="closeOverview()"></div>
+    <div class="ast-overview-popup" role="dialog" aria-modal="true" [attr.aria-label]="'app.overview.title' | translate: translationRevision">
+      <div class="ast-overview-popup-header">
+        <div class="ast-overview-popup-title">{{ 'app.overview.title' | translate: translationRevision }}</div>
+        <button type="button" class="ast-overview-popup-close" [title]="'app.common.close' | translate: translationRevision" (click)="closeOverview()">×</button>
+      </div>
+      <div class="ast-overview-popup-body">
+        <ast-overview (closed)="closeOverview()"></ast-overview>
       </div>
     </div>
-  </div>
+  }
 
-  <div class="ast-describe-btns about-footer">
-    <button type="button" class="about-copy-btn" (click)="copyAboutInfo()"
-            [title]="(aboutInfoCopied() ? 'dialogs.about.copied' : 'dialogs.about.copyInfo') | translate: translationRevision">
-      <svg width="16" height="16"><use href="#icon-ui-copy"></use></svg>
-    </button>
-    @if (aboutInfoCopied()) {
-      <span class="about-copied-toast">{{ 'dialogs.about.copied' | translate: translationRevision }}</span>
-    }
-    <button type="button" class="ast-confirm-btn about-close-btn" (click)="closeAbout()">
-      <span class="ast-confirm">{{ 'dialogs.about.close' | translate: translationRevision }}</span>
-    </button>
-  </div>
-</ast-modal>
+  @if(indicatorDetailType != 'none') {
+    <div class="indicator-panel" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="indicator-panel-header">
+        <div>{{ 'app.notifications.title' | translate: translationRevision }}</div>
+        <button type="button" class="close-btn" [title]="'app.common.close' | translate: translationRevision" (click)="indicatorDetailType = 'none'">×</button>
+      </div>
+      <div class="indicator-panel-content">
+        @if(indicatorDetailType == 1) {
+          @if (notificationService.notifications().length === 0) {
+            <div class="no-indicator">{{ 'app.notifications.empty' | translate: translationRevision }}</div>
+          } @else {
+            @for (notification of notificationService.notifications(); track notification.id) {
+              <div class="indicator-item">
+                <div class="indicator-message">{{ notification.message }}</div>
+                <div class="indicator-timestamp">{{ notification.timestamp | date:'short' }}</div>
+              </div>
+            }
+          }
+        } @else if(indicatorDetailType == 2) {
+          <div class="indicator-item">
+            <div class="indicator-message">{{coreService.progressDetails()}}</div>
+          </div>
+        } @else if(indicatorDetailType == 3) {
+          <div class="indicator-item">
+            <div class="indicator-message">{{ 'app.status.forking' | translate: translationRevision }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
 
-<!-- 全局右键菜单：挂在根部，不参与任何面板布局（桌面外壳下替代原生菜单） -->
-<ast-context-menu />
+  <!-- Skills Manager Dialog -->
+  <ast-modal [visible]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeSkillsManager()">
+    <div class="ast-modal-body">
+      @if (showSkillsManager()) {
+        <app-skill-manager />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- MCP Manager Dialog -->
+  <ast-modal [visible]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeMcpManager()">
+    <div class="ast-modal-body">
+      @if (showMcpManager()) {
+        <app-mcp-manager />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- RAG Knowledge Base Dialog -->
+  <ast-modal [visible]="showRagManager()" [title]="'app.menu.knowledgeBase' | translate: translationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeRagManager()">
+    <div class="ast-modal-body">
+      @if (showRagManager()) {
+        <app-rag-manager (indexingStarted)="closeRagManager()" />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- About Clover Dialog -->
+  <ast-modal class="about-modal" [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
+             modalSize="medium" [draggable]="true"
+             (close)="closeAbout()">
+    <div class="ast-modal-body about-modal-body">
+      <div class="about-dialog">
+        <div class="about-brand">
+          <div class="about-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="40" height="40" fill="none">
+              <circle cx="16" cy="16" r="16" fill="rgba(255, 255, 255, 0.12)" />
+              <g transform="translate(2,2)" fill="#ffffff">
+                <path d="M14 13.2c-2.6-3.4-1.6-7.4 1.9-8.4 3.5-1 5.8 2.2 4.6 5.5-.6 1.7-2.6 3.3-4.6 4.3z" />
+                <path d="M14.8 13.6c3.4-2.6 7.4-1.6 8.4 1.9 1 3.5-2.2 5.8-5.5 4.6-1.7-.6-3.3-2.6-4.3-4.6z" />
+                <path d="M14 14.8c2.6 3.4 1.6 7.4-1.9 8.4-3.5 1-5.8-2.2-4.6-5.5.6-1.7 2.6-3.3 4.6-4.3z" />
+                <path d="M13.2 14.4c-3.4 2.6-7.4 1.6-8.4-1.9-1-3.5 2.2-5.8 5.5-4.6 1.7.6 3.3 2.6 4.3 4.6z" />
+              </g>
+            </svg>
+          </div>
+          <div class="about-identity">
+            <div class="about-title">Clover {{ version }}</div>
+            @if (buildCommit) {
+              <div class="about-build">
+                {{ 'dialogs.about.build' | translate: { commit: buildCommit, channel: buildChannel }: translationRevision }}
+              </div>
+            }
+            <p class="about-tagline">{{ 'dialogs.about.description' | translate: translationRevision }}</p>
+          </div>
+        </div>
+
+        <dl class="about-meta">
+          <div class="about-meta-row">
+            <dt>{{ 'dialogs.about.platform' | translate: translationRevision }}</dt>
+            <dd>{{ updateService.platformLabel }}</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>{{ 'dialogs.about.runtime' | translate: translationRevision }}</dt>
+            <dd>{{ runtimeLabel() }}</dd>
+          </div>
+          <div class="about-meta-row">
+            <dt>{{ 'dialogs.about.configuration' | translate: translationRevision }}</dt>
+            <dd>{{ configPathLabel }}</dd>
+          </div>
+        </dl>
+
+        <div class="about-links">
+          <button type="button" class="about-link" (click)="openDocumentation()">
+            {{ 'dialogs.about.documentation' | translate: translationRevision }}
+          </button>
+          <button type="button" class="about-link" (click)="openFeedbackPage()">
+            {{ 'dialogs.about.reportIssue' | translate: translationRevision }}
+          </button>
+          <button type="button" class="about-link" (click)="updateService.check()"
+                  [disabled]="updateService.checkState() === 'checking'">
+            @switch (updateService.checkState()) {
+              @case ('checking') { {{ 'dialogs.about.checking' | translate: translationRevision }} }
+              @default { {{ 'dialogs.about.checkUpdate' | translate: translationRevision }} }
+            }
+          </button>
+          <button type="button" class="about-link" (click)="updateService.openReleasesPage()">
+            {{ 'dialogs.about.releaseNotes' | translate: translationRevision }}
+          </button>
+          <button type="button" class="about-link" (click)="openDonationPage()">
+            {{ 'dialogs.about.donate' | translate: translationRevision }}
+          </button>
+        </div>
+
+        @switch (updateService.checkState()) {
+          @case ('upToDate') {
+            <p class="about-update-result about-update-ok">
+              {{ 'dialogs.about.upToDate' | translate: translationRevision }}
+            </p>
+          }
+          @case ('available') {
+            <p class="about-update-result about-update-available">
+              {{ 'dialogs.about.available' | translate: { version: updateService.latestVersion() }: translationRevision }}
+              <button type="button" class="about-download-link" (click)="updateService.openDownload()"
+                      [title]="updateService.latestInstaller()?.name ?? ''">
+                @if (updateService.latestInstaller()) {
+                  {{ 'dialogs.about.downloadFor' | translate: { platform: updateService.platformLabel }: translationRevision }}
+                } @else {
+                  {{ 'dialogs.about.download' | translate: translationRevision }}
+                }
+              </button>
+            </p>
+          }
+          @case ('error') {
+            <p class="about-update-result about-update-error">
+              {{ 'dialogs.about.checkFailed' | translate: translationRevision }}
+            </p>
+          }
+        }
+
+        <div class="about-legal">
+          <div>{{ 'dialogs.about.copyright' | translate: { year: copyrightYear }: translationRevision }}</div>
+          <div>{{ 'dialogs.about.licenseLine' | translate: translationRevision }}</div>
+          <div>{{ 'dialogs.about.trademarkLine' | translate: translationRevision }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ast-describe-btns about-footer">
+      <button type="button" class="about-copy-btn" (click)="copyAboutInfo()"
+              [title]="(aboutInfoCopied() ? 'dialogs.about.copied' : 'dialogs.about.copyInfo') | translate: translationRevision">
+        <svg width="16" height="16"><use href="#icon-ui-copy"></use></svg>
+      </button>
+      @if (aboutInfoCopied()) {
+        <span class="about-copied-toast">{{ 'dialogs.about.copied' | translate: translationRevision }}</span>
+      }
+      <button type="button" class="ast-confirm-btn about-close-btn" (click)="closeAbout()">
+        <span class="ast-confirm">{{ 'dialogs.about.close' | translate: translationRevision }}</span>
+      </button>
+    </div>
+  </ast-modal>
+
+  <!-- 全局右键菜单：挂在根部，不参与任何面板布局（桌面外壳下替代原生菜单） -->
+  <ast-context-menu />
+}

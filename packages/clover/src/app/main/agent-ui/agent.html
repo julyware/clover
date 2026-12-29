@@ -1,240 +1,253 @@
 @let translationRevision = translationRevisionSignal();
 
-@if (layoutService.dockMode() === 'agent-first') {
-  <div class="agent-sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
-    <!-- Session search -->
-    <div class="sidebar-search">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="11" cy="11" r="8"/>
-        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-      </svg>
-      <input class="search-input" type="text" [placeholder]="'workspace.agent.searchSessions' | translate: translationRevision"
-        [value]="searchQuery()" (input)="onSearchInput($event)" />
-    </div>
-
-    <!-- New Task nav -->
-    <div class="sidebar-nav">
-      <div class="nav-item" [class.active]="isNewTaskActive()"
-        (click)="createNewTask()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="10"/>
-          <path d="M12 8v8m-4-4h8"/>
+@if (agentOnly()) {
+  <ng-container [ngTemplateOutlet]="contentFirstBody" />
+} @else {
+  @if (layoutService.dockMode() === 'agent-first') {
+    <div class="agent-sidebar" [class.collapsed]="layoutService.sidebarCollapsed()">
+      <!-- Session search -->
+      <div class="sidebar-search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
-        <span>{{ 'workspace.agent.newTask' | translate: translationRevision }}</span>
+        <input class="search-input" type="text" [placeholder]="'workspace.agent.searchSessions' | translate: translationRevision"
+          [value]="searchQuery()" (input)="onSearchInput($event)" />
       </div>
 
-      <!-- Remote server connector: point the app at a local or remote server. -->
-      <div class="nav-item" [class.active]="remoteServerDialogVisible()"
-        (click)="openRemoteServerDialog()"
-        [title]="remoteServerTitle()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="7" rx="2"/>
-          <rect x="2" y="14" width="20" height="7" rx="2"/>
-          <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
-          <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
-        </svg>
-        <span>{{ 'workspace.agent.remoteServer' | translate: translationRevision }}</span>
-        @if (remoteServerUrl()) {
-          <span class="nav-item-badge">{{ 'workspace.agent.remoteBadge' | translate: translationRevision }}</span>
-        }
-      </div>
-    </div>
+      <!-- New Task nav -->
+      <div class="sidebar-nav">
+        <div class="nav-item" [class.active]="isNewTaskActive()"
+          (click)="createNewTask()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v8m-4-4h8"/>
+          </svg>
+          <span>{{ 'workspace.agent.newTask' | translate: translationRevision }}</span>
+        </div>
 
-    <div class="sidebar-content custom-scroll" #sidebarContent>
-      <!-- Tasks Header -->
-      <div class="nav-item"
-        (click)="layoutService.toggleTasksSection()">
-        <svg><use href="#icon-ui-task-done"></use></svg>
-        <span class="nav-item-label">{{ 'workspace.agent.tasks' | translate: { count: filteredTasks().length }: translationRevision }}</span>
-        <svg class="sidebar-chevron" [class.collapsed]="layoutService.tasksSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="9 18 15 12 9 6"/>
-        </svg>
-      </div>
-
-      <!-- Left: Task List -->
-      @if (!layoutService.tasksSectionCollapsed() && filteredTasks().length > 0) {
-        <div class="task-list custom-scroll">
-          @for (task of filteredTasks(); track task.id) {
-            <div class="task-item"
-              [attr.data-session-id]="task.sessions[0]?.sessionId || null"
-              [class.active]="isTaskActive(task)"
-              [class.loading]="isSessionLoading(task.sessions[0]?.sessionId)"
-              (click)="loadTaskSession(task.id!, task.sessions[0]?.sessionId || '')">
-              <span class="task-title">{{ task.sessions[0]?.title || ('workspace.agent.untitled' | translate: translationRevision) }}</span>
-              <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteTask($event, task.id!)" [title]="'workspace.agent.deleteTask' | translate: translationRevision">
-                <svg><use href="#icon-ui-trash"></use></svg>
-              </button>
-              @if (isSessionLoading(task.sessions[0]?.sessionId) || isSessionProcessing(task.sessions[0]?.sessionId)) {
-                <app-processing-indicator />
-              }
-            </div>
+        <!-- Remote server connector: point the app at a local or remote server. -->
+        <div class="nav-item" [class.active]="remoteServerDialogVisible()"
+          (click)="openRemoteServerDialog()"
+          [title]="remoteServerTitle()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="7" rx="2"/>
+            <rect x="2" y="14" width="20" height="7" rx="2"/>
+            <line x1="6" y1="6.5" x2="6.01" y2="6.5"/>
+            <line x1="6" y1="17.5" x2="6.01" y2="17.5"/>
+          </svg>
+          <span>{{ 'workspace.agent.remoteServer' | translate: translationRevision }}</span>
+          @if (remoteServerUrl()) {
+            <span class="nav-item-badge">{{ 'workspace.agent.remoteBadge' | translate: translationRevision }}</span>
           }
         </div>
-      }
+      </div>
 
-      <div class="sidebar-header" (click)="layoutService.toggleProjectsSection()">
-        <div class="sidebar-header-label">
-          <svg class="sidebar-header-icon"><use href="#icon-ui-folder"></use></svg>
-          <span class="sidebar-title">{{ 'workspace.agent.projects' | translate: translationRevision }}</span>
-          <svg class="sidebar-chevron" [class.collapsed]="layoutService.projectsSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <div class="sidebar-content custom-scroll" #sidebarContent>
+        <!-- Tasks Header -->
+        <div class="nav-item"
+          (click)="layoutService.toggleTasksSection()">
+          <svg><use href="#icon-ui-task-done"></use></svg>
+          <span class="nav-item-label">{{ 'workspace.agent.tasks' | translate: { count: filteredTasks().length }: translationRevision }}</span>
+          <svg class="sidebar-chevron" [class.collapsed]="layoutService.tasksSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"/>
           </svg>
         </div>
-        <button class="icon-btn" [title]="'workspace.agent.addProject' | translate: translationRevision" (click)="openFolderPicker(); $event.stopPropagation()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 5v14m-7-7h14"/>
-          </svg>
-        </button>
-      </div>
 
-      <!-- Left: Project List -->
-      @if (!layoutService.projectsSectionCollapsed()) {
-        <div class="project-list custom-scroll">
-        @for (project of projects(); track project.path) {
-          <div class="project-item" [class.active]="isProjectActive(project)"
-            [attr.data-project-path]="project.path"
-            (click)="selectProject(project.path)">
-            <svg class="sidebar-chevron" [class.collapsed]="isProjectCollapsed(project.path)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"/>
-            </svg>
-            <span class="project-icon" [style.background]="project.color">{{ getInitial(project.name) }}</span>
-            <span class="project-name">{{ project.name }}</span>
-            <button class="project-more-btn" [title]="'workspace.agent.moreActions' | translate: translationRevision"
-              (click)="showProjectMenu($event, project)"
-              (contextmenu)="showProjectContextMenu($event, project)">
-              <svg aria-hidden="true">
-                <use href="#icon-ui-more"></use>
-              </svg>
-            </button>
-          </div>
-
-          @if (!isProjectCollapsed(project.path) && sessionsOf(project).length > 0) {
-          <div class="project-sessions">
-            @for (session of sessionsOf(project); track session.sessionId) {
-              <div class="session-item" [class.active]="isSessionActive(project, session)"
-                [attr.data-session-id]="session.sessionId"
-                [class.loading]="isSessionLoading(session.sessionId)"
-                [class.disabled]="acpService.loadingSessionId() !== null"
-                (click)="loadSession(session.sessionId)"
-                (contextmenu)="showSessionContextMenu($event, session)">
-                <div class="session-title-row">
-                  <span class="session-title">{{ session.title || ('workspace.agent.untitledSession' | translate: translationRevision) }}</span>
-                  @if (isSessionProcessing(session.sessionId) || isSessionLoading(session.sessionId)) {
-                    <app-processing-indicator />
-                  }
-                </div>
-                <div class="session-meta">
-                  <span class="session-agent" [title]="getAgentName(session.agentId)">
-                    {{ getAgentIcon(session.agentId) }}
-                  </span>
-                  <div class="session-actions">
-                    <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="loadSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.loadSession' | translate: translationRevision">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
-                        <polyline points="13 2 13 9 20 9"/>
-                      </svg>
-                    </button>
-                    <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="resumeSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.resumeSession' | translate: translationRevision">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"/>
-                      </svg>
-                    </button>
-                    <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteSession($event, session.sessionId, session.agentId)" [title]="'workspace.agent.deleteSession' | translate: translationRevision">
-                      <svg><use href="#icon-ui-trash"></use></svg>
-                    </button>
-                  </div>
-                </div>
+        <!-- Left: Task List -->
+        @if (!layoutService.tasksSectionCollapsed() && filteredTasks().length > 0) {
+          <div class="task-list custom-scroll">
+            @for (task of filteredTasks(); track task.id) {
+              <div class="task-item"
+                [attr.data-session-id]="task.sessions[0]?.sessionId || null"
+                [class.active]="isTaskActive(task)"
+                [class.loading]="isSessionLoading(task.sessions[0]?.sessionId)"
+                (click)="loadTaskSession(task.id!, task.sessions[0]?.sessionId || '')">
+                <span class="task-title">{{ task.sessions[0]?.title || ('workspace.agent.untitled' | translate: translationRevision) }}</span>
+                <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteTask($event, task.id!)" [title]="'workspace.agent.deleteTask' | translate: translationRevision">
+                  <svg><use href="#icon-ui-trash"></use></svg>
+                </button>
+                @if (isSessionLoading(task.sessions[0]?.sessionId) || isSessionProcessing(task.sessions[0]?.sessionId)) {
+                  <app-processing-indicator />
+                }
               </div>
             }
           </div>
-          }
         }
+
+        <div class="sidebar-header" (click)="layoutService.toggleProjectsSection()">
+          <div class="sidebar-header-label">
+            <svg class="sidebar-header-icon"><use href="#icon-ui-folder"></use></svg>
+            <span class="sidebar-title">{{ 'workspace.agent.projects' | translate: translationRevision }}</span>
+            <svg class="sidebar-chevron" [class.collapsed]="layoutService.projectsSectionCollapsed()" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+          <button class="icon-btn" [title]="'workspace.agent.addProject' | translate: translationRevision" (click)="openFolderPicker(); $event.stopPropagation()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14m-7-7h14"/>
+            </svg>
+          </button>
         </div>
-      }
+
+        <!-- Left: Project List -->
+        @if (!layoutService.projectsSectionCollapsed()) {
+          <div class="project-list custom-scroll">
+          @for (project of projects(); track project.path) {
+            <div class="project-item" [class.active]="isProjectActive(project)"
+              [attr.data-project-path]="project.path"
+              (click)="selectProject(project.path)">
+              <svg class="sidebar-chevron" [class.collapsed]="isProjectCollapsed(project.path)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+              <span class="project-icon" [style.background]="project.color">{{ getInitial(project.name) }}</span>
+              <span class="project-name">{{ project.name }}</span>
+              <button class="project-more-btn" [title]="'workspace.agent.moreActions' | translate: translationRevision"
+                (click)="showProjectMenu($event, project)"
+                (contextmenu)="showProjectContextMenu($event, project)">
+                <svg aria-hidden="true">
+                  <use href="#icon-ui-more"></use>
+                </svg>
+              </button>
+            </div>
+
+            @if (!isProjectCollapsed(project.path) && sessionsOf(project).length > 0) {
+            <div class="project-sessions">
+              @for (session of sessionsOf(project); track session.sessionId) {
+                <div class="session-item" [class.active]="isSessionActive(project, session)"
+                  [attr.data-session-id]="session.sessionId"
+                  [class.loading]="isSessionLoading(session.sessionId)"
+                  [class.disabled]="acpService.loadingSessionId() !== null"
+                  (click)="loadSession(session.sessionId)"
+                  (contextmenu)="showSessionContextMenu($event, session)">
+                  <div class="session-title-row">
+                    <span class="session-title">{{ session.title || ('workspace.agent.untitledSession' | translate: translationRevision) }}</span>
+                    @if (isSessionProcessing(session.sessionId) || isSessionLoading(session.sessionId)) {
+                      <app-processing-indicator />
+                    }
+                  </div>
+                  <div class="session-meta">
+                    <span class="session-agent" [title]="getAgentName(session.agentId)">
+                      {{ getAgentIcon(session.agentId) }}
+                    </span>
+                    <div class="session-actions">
+                      <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="loadSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.loadSession' | translate: translationRevision">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                          <polyline points="13 2 13 9 20 9"/>
+                        </svg>
+                      </button>
+                      <button class="session-action-btn" [disabled]="acpService.loadingSessionId() !== null" (click)="resumeSession(session.sessionId); $event.stopPropagation()" [title]="'workspace.agent.resumeSession' | translate: translationRevision">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="5 3 19 12 5 21 5 3"/>
+                        </svg>
+                      </button>
+                      <button class="session-action-btn session-action-btn--delete" [disabled]="acpService.loadingSessionId() !== null" (click)="deleteSession($event, session.sessionId, session.agentId)" [title]="'workspace.agent.deleteSession' | translate: translationRevision">
+                        <svg><use href="#icon-ui-trash"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+            }
+          }
+          </div>
+        }
+      </div>
     </div>
-  </div>
 
-  <!-- Right: ACP panel (always occupies the right panel) -->
-  @if (isBrowser()) {
-    @if (collabService.panelOpen()) {
-      <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />
-    } @else {
-      <app-acp-panel class="custom-scroll box-base-outflow"
-        (editorToggle)="editorToggle.emit()"
-        (overviewToggle)="overviewToggle.emit()"
-        (themeApply)="themeApply.emit($event)"
-        (recentSessionOpen)="openRecentSession($event)"
-        (newChat)="createNewTask(true)"
-      />
-    }
-  }
-
-  <!-- Project ⋯ dropdown menu (kept outside .project-item so its clicks don't trigger row selection) -->
-  @if (projectMenuOpen) {
-  <div ast-menu [(isOpen)]="projectMenuOpen" [menuInitiator]="projectMenuInitiator"
-    [menuWidth]="300"
-    class="more-btn-dropdown-content ast-right-menu project-context-menu">
-    <div class="ast-menu-every-item" (click)="onProjectMenuAction('toggle-collapse', $event)">
-      @if (contextProject && isProjectCollapsed(contextProject.path)) {
-        <svg width="16" height="16"><use href="#icon-ui-chevron-down"></use></svg>
-        <span>{{ 'workspace.agent.expandProject' | translate: translationRevision }}</span>
+    <!-- Right: ACP panel (always occupies the right panel) -->
+    @if (isBrowser()) {
+      @if (collabService.panelOpen()) {
+        <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />
       } @else {
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="18 15 12 9 6 15"/>
-        </svg>
-        <span>{{ 'workspace.agent.collapseProject' | translate: translationRevision }}</span>
+        <app-acp-panel class="custom-scroll box-base-outflow"
+          (editorToggle)="editorToggle.emit()"
+          (overviewToggle)="overviewToggle.emit()"
+          (themeApply)="themeApply.emit($event)"
+          (recentSessionOpen)="openRecentSession($event)"
+          (newChat)="createNewTask(true)"
+        />
       }
+    }
+
+    <!-- Project ⋯ dropdown menu (kept outside .project-item so its clicks don't trigger row selection) -->
+    @if (projectMenuOpen) {
+    <div ast-menu [(isOpen)]="projectMenuOpen" [menuInitiator]="projectMenuInitiator"
+      [menuWidth]="300"
+      class="more-btn-dropdown-content ast-right-menu project-context-menu">
+      <div class="ast-menu-every-item" (click)="onProjectMenuAction('toggle-collapse', $event)">
+        @if (contextProject && isProjectCollapsed(contextProject.path)) {
+          <svg width="16" height="16"><use href="#icon-ui-chevron-down"></use></svg>
+          <span>{{ 'workspace.agent.expandProject' | translate: translationRevision }}</span>
+        } @else {
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+          </svg>
+          <span>{{ 'workspace.agent.collapseProject' | translate: translationRevision }}</span>
+        }
+      </div>
+      <div class="ast-menu-every-item" (click)="onProjectMenuAction('collab', $event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.5" />
+          <circle cx="5" cy="19" r="2.5" />
+          <circle cx="19" cy="19" r="2.5" />
+          <path d="M10.5 7 6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
+        </svg>
+        <span>{{ 'workspace.agent.multiAgentCollaboration' | translate: translationRevision }}</span>
+      </div>
+      <div class="ast-menu-every-item" (click)="onProjectMenuAction('delete', $event)">
+        <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
+        <span>{{ 'workspace.agent.deleteProject' | translate: translationRevision }}</span>
+      </div>
     </div>
-    <div class="ast-menu-every-item" (click)="onProjectMenuAction('collab', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="5" r="2.5" />
-        <circle cx="5" cy="19" r="2.5" />
-        <circle cx="19" cy="19" r="2.5" />
-        <path d="M10.5 7 6.5 16.5M13.5 7l4 9.5M7.5 19h9" />
-      </svg>
-      <span>{{ 'workspace.agent.multiAgentCollaboration' | translate: translationRevision }}</span>
+    }
+
+    <!-- Session right-click context menu (kept outside .session-item so its clicks don't bubble into row click) -->
+    @if (sessionMenuOpen) {
+    <div ast-menu [(isOpen)]="sessionMenuOpen" [menuInitiator]="sessionMenuInitiator"
+      class="more-btn-dropdown-content ast-right-menu session-context-menu">
+      <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
+        (click)="onSessionMenuAction('load', $event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+          <polyline points="13 2 13 9 20 9"/>
+        </svg>
+        <span>{{ 'workspace.agent.loadSession' | translate: translationRevision }}</span>
+      </div>
+      <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
+        (click)="onSessionMenuAction('resume', $event)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span>{{ 'workspace.agent.resumeSession' | translate: translationRevision }}</span>
+      </div>
+      <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
+        (click)="onSessionMenuAction('delete', $event)">
+        <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
+        <span>{{ 'workspace.agent.deleteSession' | translate: translationRevision }}</span>
+      </div>
     </div>
-    <div class="ast-menu-every-item" (click)="onProjectMenuAction('delete', $event)">
-      <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
-      <span>{{ 'workspace.agent.deleteProject' | translate: translationRevision }}</span>
-    </div>
-  </div>
+    }
+
+    <!-- File Picker Dialog -->
+    <app-file-picker-dialog #filePicker (selected)="onFolderSelected($event)"></app-file-picker-dialog>
+
+  } @else {
+    <ng-container [ngTemplateOutlet]="contentFirstBody" />
   }
 
-  <!-- Session right-click context menu (kept outside .session-item so its clicks don't bubble into row click) -->
-  @if (sessionMenuOpen) {
-  <div ast-menu [(isOpen)]="sessionMenuOpen" [menuInitiator]="sessionMenuInitiator"
-    class="more-btn-dropdown-content ast-right-menu session-context-menu">
-    <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
-      (click)="onSessionMenuAction('load', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
-        <polyline points="13 2 13 9 20 9"/>
-      </svg>
-      <span>{{ 'workspace.agent.loadSession' | translate: translationRevision }}</span>
-    </div>
-    <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
-      (click)="onSessionMenuAction('resume', $event)">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="5 3 19 12 5 21 5 3"/>
-      </svg>
-      <span>{{ 'workspace.agent.resumeSession' | translate: translationRevision }}</span>
-    </div>
-    <div class="ast-menu-every-item" [class.disabled]="acpService.loadingSessionId() !== null"
-      (click)="onSessionMenuAction('delete', $event)">
-      <svg width="16" height="16"><use href="#icon-ui-trash"></use></svg>
-      <span>{{ 'workspace.agent.deleteSession' | translate: translationRevision }}</span>
-    </div>
-  </div>
-  }
+  <!-- Remote server connector. Rendered outside the dock-mode branches so the
+       entry point is available in both the agent-first and content-first layouts. -->
+  <app-remote-server-dialog
+    [visible]="remoteServerDialogVisible()"
+    (close)="closeRemoteServerDialog()"
+    (connected)="onRemoteServerConnected($event)"
+  ></app-remote-server-dialog>
+}
 
-  <!-- File Picker Dialog -->
-  <app-file-picker-dialog #filePicker (selected)="onFolderSelected($event)"></app-file-picker-dialog>
-
-} @else {
-  <!-- Content-first: the Agent panel only shows sessions of the selected project.
-       A selected session opens as an overlay on top of the list; the chat input
-       and the Skills / MCP / RAG entries stay pinned below it at all times. -->
+<ng-template #contentFirstBody>
   <div class="agent-main-content-first">
     @if (isBrowser()) {
       @if (collabService.panelOpen()) {
@@ -255,7 +268,7 @@
                   {{ contentFirstActiveSession()?.title || acpService.sessionState().title || 'Session' }}
                 </span>
                 <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
-                  (click)="overviewToggle.emit()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
+                  (click)="emitOverviewToggle()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
                   <svg class="icon" width="20" height="20">
                     <use href="#icon-ui-grid"></use>
                   </svg>
@@ -324,10 +337,10 @@
             <app-acp-auth-prompt />
             <app-acp-chat-input />
             <div class="cf-tools">
-              <button class="cf-tool-btn" [title]="'workspace.agent.skills' | translate: translationRevision" (click)="skillsManagerToggle.emit()">
+              <button class="cf-tool-btn" [title]="'workspace.agent.skills' | translate: translationRevision" (click)="emitSkillsManagerToggle()">
                 <svg width="20" height="20"><use href="#icon-ui-skills"></use></svg>
               </button>
-              <button class="cf-tool-btn" [title]="'workspace.agent.mcpServers' | translate: translationRevision" (click)="mcpManagerToggle.emit()">
+              <button class="cf-tool-btn" [title]="'workspace.agent.mcpServers' | translate: translationRevision" (click)="emitMcpManagerToggle()">
                 <svg width="20" height="20">
                   <use href="#icon-mcp"></use>
                 </svg>
@@ -335,7 +348,7 @@
               <button class="cf-tool-btn cf-rag-btn" [title]="ragButtonTitle()"
                 [class.indexing]="ragService.isIndexing()"
                 [attr.aria-busy]="ragService.isIndexing() ? 'true' : null"
-                (click)="ragManagerToggle.emit()">
+                (click)="emitRagManagerToggle()">
                 <svg class="icon" width="20" height="20">
                   <use href="#icon-rail-book"></use>
                 </svg>
@@ -363,12 +376,4 @@
       <app-acp-permission-dialog />
     }
   </div>
-}
-
-<!-- Remote server connector. Rendered outside the dock-mode branches so the
-     entry point is available in both the agent-first and content-first layouts. -->
-<app-remote-server-dialog
-  [visible]="remoteServerDialogVisible()"
-  (close)="closeRemoteServerDialog()"
-  (connected)="onRemoteServerConnected($event)"
-></app-remote-server-dialog>
+</ng-template>

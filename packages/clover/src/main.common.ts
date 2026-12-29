@@ -48,10 +48,15 @@ loadCommunityWidget().then(() => {
 });
 
 // 👇 新增：定义启动函数
-export function startAngularApp(doc?: DocModelType, fileName?: string) {
+export function startAngularApp(
+  doc?: DocModelType,
+  fileName?: string,
+  ao = false,
+) {
   const defaultConfig = {
     doc: doc,
-    fileName: fileName
+    fileName: fileName,
+    agentOnly: ao,
   };
 
   // console.log(environment)

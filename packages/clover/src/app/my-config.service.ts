@@ -9,6 +9,8 @@ export interface MyConfig {
   doc?: DocModelType;
   fileName?: string;
   serverUrl?: string;
+  /** Render only the content-first agent panel, without the desktop workbench shell. */
+  agentOnly?: boolean;
 }
 
 @Injectable({
@@ -35,6 +37,10 @@ export class MyConfigService {
 
   getServerUrl(): string | undefined {
     return this.config.serverUrl;
+  }
+
+  getAgentOnly(): boolean {
+    return this.config.agentOnly === true;
   }
 
 }
