@@ -1,4 +1,5 @@
-import { Injectable, afterNextRender, computed, effect, signal } from '@angular/core';
+import { Injectable, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { MyConfigService } from '../my-config.service';
 
 /**
  * Dock 布局模式，只有两种：
@@ -166,6 +167,11 @@ function loadUiState(): CloverUiState {
  */
 @Injectable({ providedIn: 'root' })
 export class LayoutService {
+  private readonly configService = inject(MyConfigService);
+
+  /** Agent-only embedding: lock content-first layout and never touch persisted UI state. */
+  readonly agentOnly = computed(() => this.configService.getAgentOnly());
+
   /** The persisted UI-state document. See {@link CloverUiState}. */
   private readonly uiState = signal<CloverUiState>(DEFAULT_UI_STATE);
 
@@ -175,19 +181,19 @@ export class LayoutService {
   private readonly view = computed(() => this.uiState().view);
 
   /** Current dock layout mode. */
-  readonly dockMode = computed(() => this.view().dockMode);
+  readonly dockMode = computed(() => this.agentOnly() ? 'content-first' : this.view().dockMode);
 
   /** 中间面板（编辑器）是否展开 */
-  readonly astContentPanelOpen = computed(() => this.view().astContentPanelOpen);
+  readonly astContentPanelOpen = computed(() => this.agentOnly() ? false : this.view().astContentPanelOpen);
 
   /** Agent 面板是否展开 */
-  readonly agentPanelOpen = computed(() => this.view().agentPanelOpen);
+  readonly agentPanelOpen = computed(() => this.agentOnly() ? true : this.view().agentPanelOpen);
 
   /** Overview 面板是否展开。仅 content-first 模式下可达（入口图标在 Agent 面板右上角） */
-  readonly overviewOpen = computed(() => this.view().overviewOpen);
+  readonly overviewOpen = computed(() => this.agentOnly() ? false : this.view().overviewOpen);
 
   /** Workspace 面板是否展开。仅 agent-first 模式下可达（入口图标在 Agent 面板右上角） */
-  readonly workspaceOpen = computed(() => this.view().workspaceOpen);
+  readonly workspaceOpen = computed(() => this.agentOnly() ? false : this.view().workspaceOpen);
 
   /** content-first 左栏当前视图，App 活动栏与 Content 面板共用 */
   readonly contentSidebarView = computed(() => this.view().contentSidebarView);
@@ -217,23 +223,27 @@ export class LayoutService {
     // Restore after the first render: the document feeds structural template
     // branches, so reading it before hydration would desync the SSR markup.
     afterNextRender(() => {
+      if (this.agentOnly()) return;
       this.uiState.set(loadUiState());
       this.hydrated = true;
     });
 
     effect(() => {
       const state = this.uiState();
-      // Never write the defaults over the stored document before it is read.
-      if (!this.hydrated) return;
+      // Never write the defaults over the stored document before it is read,
+      // and never overwrite the desktop layout while embedded in agent-only mode.
+      if (!this.hydrated || this.agentOnly()) return;
       persistUiState(state);
     });
   }
 
   private patchState(patch: Partial<CloverUiState>): void {
+    if (this.agentOnly()) return;
     this.uiState.update(state => ({ ...state, ...patch }));
   }
 
   private patchView(patch: Partial<CloverViewState>): void {
+    if (this.agentOnly()) return;
     this.uiState.update(state => ({ ...state, view: { ...state.view, ...patch } }));
   }
 

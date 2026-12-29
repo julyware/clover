@@ -3,6 +3,7 @@ import { AfterViewInit, Component, ElementRef, Injector, OnDestroy, OnInit, Writ
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Integer, Sequence, Utf8String } from 'asn1js';
 import { ConfigService, CoreService } from './core.service';
+import { MyConfigService } from './my-config.service';
 import { AstTabComponent } from './shared/ast-tab/ast-tab.component';
 import { AstTabGroupComponent } from './shared/ast-tab/ast-tab-group/ast-tab-group.component';
 import { ContentComponent } from './main/content/content.component';
@@ -90,6 +91,9 @@ interface DockItem {
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
   protected coreService = inject(CoreService);
+  private readonly configService = inject(MyConfigService);
+  /** Agent-only embedding: render only the content-first agent panel. */
+  protected readonly agentOnly = computed(() => this.configService.getAgentOnly());
   /** 桌面外壳下接管全局右键菜单（屏蔽原生菜单 + 提供自定义菜单项）。 */
   private readonly contextMenu = inject(ContextMenuService);
   protected themeService = inject(ThemeService);
@@ -357,6 +361,13 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   }
 
   ngOnInit(): void {
+    if (this.agentOnly()) {
+      // Keep the VS Code theme on <body>; skip all desktop workbench lifecycle hooks.
+      if (typeof document !== 'undefined') {
+        document.body.classList.toggle('vscode-dark-theme', this.themeService.getCurrentTheme() === 'dark');
+      }
+      return;
+    }
     let judeType = this.coreService instanceof CoreService;
     console.log("--++++++----")
 

@@ -1,5 +1,6 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { MyConfigService } from './my-config.service';
 
 /**
  * Typography variables owned by Settings → Appearance.
@@ -32,12 +33,29 @@ export class ThemeService {
   private generatedVariables: Record<string, string> = {};
   private currentGoogleFonts: string[] = [];
 
+  private readonly myConfigService = inject(MyConfigService, { optional: true });
+
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
-    this.currentTheme = this.loadTheme();
+    this.currentTheme = this.isAgentOnly() ? this.loadHostTheme() : this.loadTheme();
     this.generatedVariables = this.loadThemeVariables();
     this.applyTheme();
     // Restore Google Fonts if previously persisted
     this.restoreGoogleFonts();
+  }
+
+  /** Agent-only embedding inside a host page (e.g. official-site): follow the host theme. */
+  private isAgentOnly(): boolean {
+    try {
+      return !!this.myConfigService?.getAgentOnly();
+    } catch {
+      return false;
+    }
+  }
+
+  /** Host page owns the theme via `<html data-theme="Light|Dark">`. */
+  private loadHostTheme(): string {
+    if (!isPlatformBrowser(this.platformId)) return 'default';
+    return document.documentElement.dataset['theme'] === 'Dark' ? 'dark' : 'default';
   }
 
   toggleTheme(): void {
@@ -62,6 +80,12 @@ export class ThemeService {
 
   private applyTheme(): void {
     if (isPlatformBrowser(this.platformId)) {
+      if (this.isAgentOnly()) {
+        // Never overwrite the host page's `data-theme` attribute (Light/Dark);
+        // only mirror the dark state through the body class Clover styles read.
+        document.body.classList.toggle('vscode-dark-theme', this.currentTheme === 'dark');
+        return;
+      }
       document.documentElement.setAttribute('data-theme', this.currentTheme);
       this.applyThemeVariablesTo(document.documentElement, this.generatedVariables);
     }
