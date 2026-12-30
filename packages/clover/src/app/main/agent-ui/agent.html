@@ -286,10 +286,10 @@
             <!-- Session list of the selected project -->
             <div class="cf-session-list custom-scroll">
               @for (session of contentFirstSessions(); track session.sessionId) {
-                <button class="cf-session-item"
+                <div class="cf-session-item"
                   [class.active]="acpService.sessionState().sessionId === session.sessionId && contentFirstSessionOpen()"
                   [class.loading]="acpService.loadingSessionId() === session.sessionId"
-                  [disabled]="acpService.loadingSessionId() !== null"
+                  [class.disabled]="acpService.loadingSessionId() !== null"
                   (click)="openContentFirstSession(session.sessionId)">
                   <span class="cf-session-icon" [title]="getAgentName(session.agentId)">
                     {{ getAgentIcon(session.agentId) }}
@@ -299,7 +299,13 @@
                     <app-processing-indicator />
                   }
                   <span class="cf-session-time">{{ getRelativeTime(session.updatedAt) }}</span>
-                </button>
+                  <button type="button" class="cf-session-delete"
+                    [disabled]="acpService.loadingSessionId() !== null"
+                    (click)="deleteSession($event, session.sessionId, session.agentId)"
+                    [title]="'workspace.agent.deleteSession' | translate: translationRevision">
+                    <svg width="14" height="14"><use href="#icon-ui-trash"></use></svg>
+                  </button>
+                </div>
               }
 
               @if (contentFirstSessions().length === 0) {
