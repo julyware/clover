@@ -1,7 +1,13 @@
 @if (agentOnly()) {
   <!-- Agent-only embedding: the root DOM contains only the content-first agent
-       panel (agent.html:238-366). No workbench shell, titlebar or modals. -->
-  <div ast-agent></div>
+       panel (agent.html:238-366) and the manager dialogs opened from its toolbar.
+       No workbench shell or titlebar. -->
+  <div ast-agent
+    [remoteServerDialogVisible]="showRemoteServerDialog()"
+    (remoteServerDialogOpen)="openRemoteServerDialog()"
+    (skillsManagerToggle)="toggleSkillsManager()"
+    (mcpManagerToggle)="toggleMcpManager()"
+    (ragManagerToggle)="toggleRagManager()"></div>
 } @else {
   @let translationRevision = translationRevisionSignal();
 
@@ -289,7 +295,9 @@
 
           <!-- Docked Agent panel -->
           <div *appKeepAlive="agentPanelOpen()" ast-agent [style.flex]="astContentPanelOpen() ? 'none' : '1 1 0'"
-           [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'" 
+           [style.width]="astContentPanelOpen() ? agentPanelWidthPx() + 'px' : 'auto'"
+           [remoteServerDialogVisible]="showRemoteServerDialog()"
+           (remoteServerDialogOpen)="openRemoteServerDialog()"
            (editorToggle)="toggleAstContentPanel()" 
            (close)="toggleAgentPanel()"
            (overviewToggle)="onOverviewToggle()" 
@@ -450,39 +458,6 @@
     </div>
   }
 
-  <!-- Skills Manager Dialog -->
-  <ast-modal [visible]="showSkillsManager()" [title]="'app.menu.skills' | translate: translationRevision"
-             modalSize="xlarge" [draggable]="false"
-             (close)="closeSkillsManager()">
-    <div class="ast-modal-body">
-      @if (showSkillsManager()) {
-        <app-skill-manager />
-      }
-    </div>
-  </ast-modal>
-
-  <!-- MCP Manager Dialog -->
-  <ast-modal [visible]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: translationRevision"
-             modalSize="xlarge" [draggable]="false"
-             (close)="closeMcpManager()">
-    <div class="ast-modal-body">
-      @if (showMcpManager()) {
-        <app-mcp-manager />
-      }
-    </div>
-  </ast-modal>
-
-  <!-- RAG Knowledge Base Dialog -->
-  <ast-modal [visible]="showRagManager()" [title]="'app.menu.knowledgeBase' | translate: translationRevision"
-             modalSize="xlarge" [draggable]="false"
-             (close)="closeRagManager()">
-    <div class="ast-modal-body">
-      @if (showRagManager()) {
-        <app-rag-manager (indexingStarted)="closeRagManager()" />
-      }
-    </div>
-  </ast-modal>
-
   <!-- About Clover Dialog -->
   <ast-modal class="about-modal" [visible]="showAbout()" [title]="'app.menu.aboutClover' | translate: translationRevision"
              modalSize="medium" [draggable]="true"
@@ -600,3 +575,46 @@
   <!-- 全局右键菜单：挂在根部，不参与任何面板布局（桌面外壳下替代原生菜单） -->
   <ast-context-menu />
 }
+
+@let managerTranslationRevision = translationRevisionSignal();
+
+<!-- Manager dialogs: shown in both the workbench shell and the agent-only embedding -->
+<!-- Skills Manager Dialog -->
+  <ast-modal [visible]="showSkillsManager()" [title]="'app.menu.skills' | translate: managerTranslationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeSkillsManager()">
+    <div class="ast-modal-body">
+      @if (showSkillsManager()) {
+        <app-skill-manager />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- MCP Manager Dialog -->
+  <ast-modal [visible]="showMcpManager()" [title]="'app.menu.mcpServers' | translate: managerTranslationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeMcpManager()">
+    <div class="ast-modal-body">
+      @if (showMcpManager()) {
+        <app-mcp-manager />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- RAG Knowledge Base Dialog -->
+  <ast-modal [visible]="showRagManager()" [title]="'app.menu.knowledgeBase' | translate: managerTranslationRevision"
+             modalSize="xlarge" [draggable]="false"
+             (close)="closeRagManager()">
+    <div class="ast-modal-body">
+      @if (showRagManager()) {
+        <app-rag-manager (indexingStarted)="closeRagManager()" />
+      }
+    </div>
+  </ast-modal>
+
+  <!-- Remote server connector dialog -->
+  <app-remote-server-dialog
+    [visible]="showRemoteServerDialog()"
+    (close)="closeRemoteServerDialog()"
+    (connected)="onRemoteServerConnected($event)"
+  ></app-remote-server-dialog>

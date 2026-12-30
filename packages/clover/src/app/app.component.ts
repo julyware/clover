@@ -28,6 +28,7 @@ import { NotificationService } from './shared/notification/notification.service'
 import { McpManagerComponent } from './shared/mcp-manager/mcp-manager.component';
 import { SkillManagerComponent } from './shared/skill-manager/skill-manager.component';
 import { RagManagerComponent } from './shared/rag/rag-manager.component';
+import { RemoteServerDialogComponent } from './shared/remote-server/remote-server-dialog.component';
 import { RagService } from './shared/rag/rag.service';
 import { RagMetricsService } from './shared/rag/rag-metrics.service';
 import { AstDraggableComponent } from './shared/ast-draggable/ast-draggable.component';
@@ -86,7 +87,7 @@ interface DockItem {
     standalone: true,
     imports: [UserCenterComponent, SettingsComponent, AstMenuComponent, AstSubmenuComponent, AstTabGroupComponent,
       AstTabComponent, ContentComponent, OverviewComponent, NotificationComponent, TerminalComponent, DatePipe, NgTemplateOutlet,
-        AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, AstModalComponent,
+        AgentComponent, KeepAliveDirective, McpManagerComponent, SkillManagerComponent, RagManagerComponent, RemoteServerDialogComponent, AstModalComponent,
         TranslatePipe, ContextMenuComponent, TitlebarComponent], // Add TerminalComponent to imports
 })
 export class AppComponent extends AstDraggableComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -200,6 +201,8 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
   showMcpManager = signal<boolean>(false);
   /** Whether the RAG knowledge base dialog is open. */
   showRagManager = signal<boolean>(false);
+  /** Whether the remote-server connector dialog is open. */
+  showRemoteServerDialog = signal<boolean>(false);
   /** Whether the About dialog is open. */
   showAbout = signal<boolean>(false);
   /** Commit this bundle was built from, shown as "Build #<commit>". */
@@ -1500,6 +1503,19 @@ export class AppComponent extends AstDraggableComponent implements OnInit, After
 
   closeRagManager(): void {
     this.showRagManager.set(false);
+  }
+
+  openRemoteServerDialog(): void {
+    this.showRemoteServerDialog.set(true);
+  }
+
+  closeRemoteServerDialog(): void {
+    this.showRemoteServerDialog.set(false);
+  }
+
+  async onRemoteServerConnected(url: string): Promise<void> {
+    this.showRemoteServerDialog.set(false);
+    await this.agentComp()?.onRemoteServerConnected(url);
   }
 
   /** 打开 About 对话框；检查更新只在用户点击按钮时发起。 */
