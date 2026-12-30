@@ -237,14 +237,6 @@
   } @else {
     <ng-container [ngTemplateOutlet]="contentFirstBody" />
   }
-
-  <!-- Remote server connector. Rendered outside the dock-mode branches so the
-       entry point is available in both the agent-first and content-first layouts. -->
-  <app-remote-server-dialog
-    [visible]="remoteServerDialogVisible()"
-    (close)="closeRemoteServerDialog()"
-    (connected)="onRemoteServerConnected($event)"
-  ></app-remote-server-dialog>
 }
 
 <ng-template #contentFirstBody>
@@ -267,12 +259,14 @@
                 <span class="cf-session-overlay-title">
                   {{ contentFirstActiveSession()?.title || acpService.sessionState().title || 'Session' }}
                 </span>
-                <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
-                  (click)="emitOverviewToggle()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
-                  <svg class="icon" width="20" height="20">
-                    <use href="#icon-ui-grid"></use>
-                  </svg>
-                </button>
+                @if (!agentOnly()) {
+                  <button class="cf-icon-btn" [class.active]="layoutService.overviewOpen()"
+                    (click)="emitOverviewToggle()" [title]="'workspace.agent.overview' | translate: translationRevision" style="margin-left: auto;">
+                    <svg class="icon" width="20" height="20">
+                      <use href="#icon-ui-grid"></use>
+                    </svg>
+                  </button>
+                }
               </div>
             } @else {
               <div class="cf-header-title">

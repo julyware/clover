@@ -815,6 +815,13 @@
   padding: 6px 8px;
 }
 
+@container (min-width: 800px) {
+  .cf-session-list {
+    padding-left: calc(15% + 8px);
+    padding-right: calc(15% + 8px);
+  }
+}
+
 .cf-session-item {
   display: flex;
   align-items: center;

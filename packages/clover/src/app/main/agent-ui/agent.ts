@@ -1,4 +1,4 @@
-import { Component, ElementRef, Injector, afterNextRender, inject, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
+import { Component, ElementRef, Injector, afterNextRender, inject, input, signal, computed, effect, viewChild, output, PLATFORM_ID } from "@angular/core";
 import { CommonModule, isPlatformBrowser } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { AcpService } from "../../shared/acp/acp.service";import type { ProjectInfo } from "../../shared/acp/acp.service";
@@ -11,7 +11,6 @@ import { AcpChatInputComponent } from "../../shared/acp/acp-chat-input.component
 import { AcpAuthPromptComponent } from "../../shared/acp/acp-auth-prompt.component";
 import { AcpPermissionDialogComponent } from "../../shared/acp/acp-permission-dialog.component";
 import { FilePickerDialogComponent } from "../../shared/file-picker-dialog/file-picker-dialog.component";
-import { RemoteServerDialogComponent } from "../../shared/remote-server/remote-server-dialog.component";
 import { TranslatePipe } from "../../shared/i18n/translate.pipe";
 import { TranslationService } from "../../shared/i18n/translation.service";
 import { LocalServerService } from "../../shared/local-server/local-server.service";
@@ -55,7 +54,6 @@ const PROJECT_COLORS = [
     AcpPermissionDialogComponent,
     CollabPanelComponent,
     AstMenuComponent,
-    RemoteServerDialogComponent,
     ProcessingIndicatorComponent,
     TranslatePipe,
   ],
@@ -86,8 +84,6 @@ export class AgentComponent {
   // Remote server connector
   // ============================================================================
 
-  /** Whether the remote-server dialog is open. */
-  protected readonly remoteServerDialogVisible = signal(false);
   /**
    * The server the app is currently bound to; empty means the server that
    * hosts this page (same origin). Tracked as a signal because the service
@@ -102,14 +98,12 @@ export class AgentComponent {
       : this.translations.translate('workspace.agent.connectToServer');
   });
 
-  /** Open the remote-server dialog. */
-  openRemoteServerDialog(): void {
-    this.remoteServerDialogVisible.set(true);
-  }
+  /** Whether the host AppComponent's remote-server dialog is open (mirrored for the active state). */
+  readonly remoteServerDialogVisible = input(false);
 
-  /** Close the remote-server dialog without switching servers. */
-  closeRemoteServerDialog(): void {
-    this.remoteServerDialogVisible.set(false);
+  /** Ask the host AppComponent to open the remote-server dialog. */
+  openRemoteServerDialog(): void {
+    this.remoteServerDialogOpen.emit();
   }
 
   /**
@@ -120,7 +114,6 @@ export class AgentComponent {
    */
   async onRemoteServerConnected(url: string): Promise<void> {
     this.remoteServerUrl.set(url);
-    this.remoteServerDialogVisible.set(false);
 
     // The selected project/session live on the previous server.
     this.contentFirstOpenSessionId.set(null);
@@ -198,6 +191,8 @@ export class AgentComponent {
   close = output<void>();
   /** Re-emitted upward when panel/layout state is changed directly through services (e.g. createNewTask). */
   layoutChanged = output<void>();
+  /** Emitted when the remote-server dialog should open (owned by AppComponent). */
+  remoteServerDialogOpen = output<void>();
   /** Re-emitted upward when user clicks "应用到项目UI" in A2UI theme preview. */
   themeApply = output<Record<string, any>>();
   /** Content-first toolbar entries: open the managers owned by AppComponent. */
@@ -210,13 +205,13 @@ export class AgentComponent {
     if (!this.agentOnly()) this.overviewToggle.emit();
   }
   protected emitSkillsManagerToggle(): void {
-    if (!this.agentOnly()) this.skillsManagerToggle.emit();
+    this.skillsManagerToggle.emit();
   }
   protected emitMcpManagerToggle(): void {
-    if (!this.agentOnly()) this.mcpManagerToggle.emit();
+    this.mcpManagerToggle.emit();
   }
   protected emitRagManagerToggle(): void {
-    if (!this.agentOnly()) this.ragManagerToggle.emit();
+    this.ragManagerToggle.emit();
   }
 
   /** Knowledge-base tooltip, mirroring the AppComponent sidebar button. */

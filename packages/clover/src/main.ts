@@ -43,8 +43,11 @@ const initData = async () => {
 }
 
 
+// 调试 agent-only 分支：默认关闭，访问时加 ?ao=1 开启（需刷新页面生效）。
+const ao = new URLSearchParams(location.search).get('ao') === '1';
+
 /**
  * 
  * 启动主应用, main.common.ts 中只定义启动入口函数
  */
-startAngularApp(initData);
+startAngularApp(initData, undefined, ao);
