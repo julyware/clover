@@ -179,6 +179,7 @@ export const Clover = (
   doc?: DocModelType,
   fileName?: string,
   ao?: boolean,
+  serverUrl?: string,
 ) => {
   const agentOnly = !!ao;
 
@@ -198,7 +199,7 @@ export const Clover = (
   // @ts-ignore: js is generated in dist/
   return import('./browser/main.js')
     .then(m => {
-      return m.startAngularApp(doc, fileName, agentOnly);
+      return m.startAngularApp(doc, fileName, agentOnly, serverUrl);
     })
     .catch(err => {
       console.error('Cannot import ', err);
