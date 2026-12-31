@@ -1,5 +1,11 @@
 # @julyware/clover-cli
 
+## 3.6.12
+
+### Patch Changes
+
+- eddbfd6: Change project/sessions query strategy
+
 ## 3.6.11
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.12
+
+### Patch Changes
+
+- eddbfd6: Change project/sessions query strategy
+- Updated dependencies [eddbfd6]
+  - @julyware/common@3.6.12
+
 ## 3.6.11
 
 ### Patch Changes

@@ -1,5 +1,11 @@
 # @clover/mcp-rag
 
+## 1.6.12
+
+### Patch Changes
+
+- eddbfd6: Change project/sessions query strategy
+
 ## 1.6.11
 
 ### Patch Changes

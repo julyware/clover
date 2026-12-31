@@ -1,6 +1,6 @@
 {
   "name": "@clover/mcp-restaurant",
-  "version": "1.6.11",
+  "version": "1.6.12",
   "private": true,
   "type": "module",
   "main": "./dist/index.cjs",
