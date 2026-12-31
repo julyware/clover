@@ -456,7 +456,15 @@ export class AgentComponent {
 
     // 初始的 isNewSession / selectedProjectPath 已由 AcpService 从本地镜像还原
     // （见 selected-project-cache.util），这里不再强制切回 New Task。
-    if (typeof window !== 'undefined') {
+    // 外部宿主接管 session list（agentOnly 且隐藏内置列表）时，不查询项目/任务
+    // 列表，也不恢复上次选中项；首帧直接进入新会话欢迎页。
+    if (this.agentOnly() && !this.sessionlistView()) {
+      this.acpService.selectionResolved.set(true);
+      this.acpService.isRestoringPreviousSession.set(false);
+      this.selectionPending.set(false);
+      this.acpService.finishBoot();
+      this.acpService.isNewSession.set(true);
+    } else if (typeof window !== 'undefined') {
       this.acpService.listAll().then(() => {
         this.hydrateSelection();
       }).catch(err => {
