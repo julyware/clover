@@ -20,6 +20,8 @@ import { RagService } from "../../shared/rag/rag.service";
 import { RagMetricsService } from "../../shared/rag/rag-metrics.service";
 import { LayoutService } from "../layout.service";
 import { MyConfigService } from "../../my-config.service";
+import { WELCOME_TABS, type WelcomeAction, type WelcomeTabId } from "../../shared/acp/welcome-presets";
+import { buildThemePrompt, randomThemePromptSeed, THEME_SKILL_NAME } from "../../shared/skill-manager/built-in/theme-prompt-seeds";
 import { CollabPanelComponent } from "./collab/collab-panel.component";
 import { CollabService } from "./collab/collab.service";
 import { ProcessingIndicatorComponent } from "./processing-indicator.component";
@@ -68,6 +70,14 @@ export class AgentComponent {
   protected readonly agentOnly = computed(() => this.configService.getAgentOnly());
   /** Whether the built-in session list is rendered in agent-only mode (default true). */
   protected readonly sessionlistView = computed(() => this.configService.getSessionlistView());
+  /** Welcome screen shown in the embedded panel when no session is open. */
+  protected readonly welcomeTabs = WELCOME_TABS;
+  protected readonly activeWelcomeTabId = signal<WelcomeTabId>('working');
+  protected readonly activeWelcomeActions = computed(() =>
+    WELCOME_TABS.find(tab => tab.id === this.activeWelcomeTabId())?.actions ?? []
+  );
+  private lastThemeSeedLabel?: string;
+  protected readonly chatInput = viewChild(AcpChatInputComponent);
   protected collabService = inject(CollabService);
   protected ragService = inject(RagService);
   protected localServerService = inject(LocalServerService);
@@ -405,7 +415,10 @@ export class AgentComponent {
     //   Clover(..., (api) => api.loadSession({ sessionId, cwd?, agentId? }))
     const onReady = this.configService.getOnReady();
     if (onReady) {
-      onReady({ loadSession: (options) => this.loadExternalSession(options) });
+      onReady({
+        loadSession: (options) => this.loadExternalSession(options),
+        newConversation: () => this.newConversation(),
+      });
     }
 
     effect(() => {
@@ -577,10 +590,38 @@ export class AgentComponent {
     return index >= 0 ? PROJECT_COLORS[index % PROJECT_COLORS.length] : 'transparent';
   }
 
+  /** Switches the welcome screen's category tab. */
+  protected selectWelcomeTab(id: WelcomeTabId): void {
+    this.activeWelcomeTabId.set(id);
+  }
+
+  /** Prefills the chat input with a welcome quick-action prompt. */
+  protected applyWelcomeAction(action: WelcomeAction): void {
+    if (action.themeGenerator) {
+      const seed = randomThemePromptSeed(this.lastThemeSeedLabel);
+      this.lastThemeSeedLabel = seed.label;
+      this.chatInput()?.prefillPrompt(`/${THEME_SKILL_NAME} ${buildThemePrompt(seed)}`);
+      return;
+    }
+    if (action.promptKey) {
+      this.chatInput()?.prefillPrompt(this.translations.translate(action.promptKey));
+    }
+  }
+
+  /** Resets the embedded panel to a fresh conversation (host `newConversation`). */
+  async newConversation(): Promise<void> {
+    this.panelError.set(null);
+    await this.closeContentFirstSession();
+  }
+
   /** Loads a session requested by the host through the Clover(..., onReady) controller. */
   async loadExternalSession(detail: { sessionId: string; cwd?: string; agentId?: string }): Promise<void> {
     if (this.acpService.loadingSessionId()) return;
     this.leaveCollab();
+    // The host can click a session before the boot-time agent list request has
+    // finished; loadSessionInternal switches agents and needs the installed
+    // list (otherwise it throws "Agent <id> not found").
+    await this.acpService.loadInstalledAgents();
     const fallback = this.acpService.findSessionInfo(detail.sessionId, this.selectedProject());
     const cwd = detail.cwd || fallback.cwd;
     const agentId = detail.agentId || fallback.agentId;

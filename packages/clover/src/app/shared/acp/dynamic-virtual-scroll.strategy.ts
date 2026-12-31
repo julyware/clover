@@ -353,6 +353,24 @@ export class DynamicVirtualScrollStrategy {
     return { start, end: dataLength, dataLength };
   }
 
+  /**
+   * Re-reads the viewport size and re-renders the range after the host becomes
+   * laid out/visible. Used after settling reveals the transcript: the first
+   * measurement pass can run while the embedded panel has no height yet, which
+   * left the rendered range/offset stale until the next scroll event.
+   */
+  realign(): void {
+    const viewport = this.viewport;
+    if (!viewport) return;
+    viewport.checkViewportSize();
+    if (this.pinned) {
+      this.anchorMode = 'bottom';
+    }
+    this.rebuild();
+    this.updateRenderedRange();
+    this.scheduleMeasure();
+  }
+
   /** Aligns the bottom edge immediately (`auto`) or with a smooth animation. */
   scrollToBottomNow(behavior: ScrollBehavior = 'auto'): void {
     const viewport = this.viewport;
