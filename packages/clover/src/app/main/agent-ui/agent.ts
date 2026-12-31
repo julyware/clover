@@ -66,6 +66,8 @@ export class AgentComponent {
   private readonly configService = inject(MyConfigService);
   /** Agent-only embedding: render only the content-first panel, skip workbench actions. */
   protected readonly agentOnly = computed(() => this.configService.getAgentOnly());
+  /** Whether the built-in session list is rendered in agent-only mode (default true). */
+  protected readonly sessionlistView = computed(() => this.configService.getSessionlistView());
   protected collabService = inject(CollabService);
   protected ragService = inject(RagService);
   protected localServerService = inject(LocalServerService);
@@ -398,6 +400,14 @@ export class AgentComponent {
   }
 
   constructor() {
+    // Hand the host a controller once the agent component exists, so it can open
+    // persisted sessions without a global window event:
+    //   Clover(..., (api) => api.loadSession({ sessionId, cwd?, agentId? }))
+    const onReady = this.configService.getOnReady();
+    if (onReady) {
+      onReady({ loadSession: (options) => this.loadExternalSession(options) });
+    }
+
     effect(() => {
       const sessionId = this.restoringSidebarSessionId();
       if (!sessionId || this.activeSessionId() !== sessionId) return;
@@ -565,6 +575,28 @@ export class AgentComponent {
     // 按 path 找 index，不能按 name：不同目录下可能有同名项目，按 name 会撞色。
     const index = this.projects().findIndex(p => p.path === project.path);
     return index >= 0 ? PROJECT_COLORS[index % PROJECT_COLORS.length] : 'transparent';
+  }
+
+  /** Loads a session requested by the host through the Clover(..., onReady) controller. */
+  async loadExternalSession(detail: { sessionId: string; cwd?: string; agentId?: string }): Promise<void> {
+    if (this.acpService.loadingSessionId()) return;
+    this.leaveCollab();
+    const fallback = this.acpService.findSessionInfo(detail.sessionId, this.selectedProject());
+    const cwd = detail.cwd || fallback.cwd;
+    const agentId = detail.agentId || fallback.agentId;
+    this.panelError.set(null);
+    this.acpService.isNewSession.set(false);
+    this.contentFirstOpenSessionId.set(detail.sessionId);
+    try {
+      await this.acpService.loadSession(detail.sessionId, cwd, agentId);
+      this.acpService.selectedProjectPath.set(cwd || null);
+      await this.acpService.saveSelectedSessionId(detail.sessionId);
+      recordRecentOpenedSession(detail.sessionId);
+    } catch (error: any) {
+      console.error('[Agent] Failed to load session from host:', error);
+      if (this.acpService.authRequired()) return;
+      this.panelError.set(error?.message || this.translations.translate('workspace.agent.failedToLoadSession'));
+    }
   }
 
   /** Content-first: open a session's chat content over the session list. */

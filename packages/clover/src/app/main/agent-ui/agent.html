@@ -246,6 +246,7 @@
         <app-collab-panel class="custom-scroll box-base-outflow" (close)="closeCollab()" />
       } @else {
         <div class="cf-panel box-base-outflow">
+          @if (!agentOnly() || sessionlistView()) {
           <div class="cf-header">
             @if (contentFirstSessionOpen() || acpService.isRestoringPreviousSession()) {
               <div class="cf-session-overlay-header">
@@ -281,9 +282,11 @@
               </div>
             }
           </div>
+          }
 
           <div class="cf-body">
             <!-- Session list of the selected project -->
+            @if (!agentOnly() || (agentOnly() && sessionlistView())) {
             <div class="cf-session-list custom-scroll">
               @for (session of contentFirstSessions(); track session.sessionId) {
                 <div class="cf-session-item"
@@ -317,6 +320,7 @@
                 </div>
               }
             </div>
+            }
 
             <!-- Selected session content, overlaid on the session list -->
             @if (contentFirstSessionOpen() || acpService.isRestoringPreviousSession()) {
