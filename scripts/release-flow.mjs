@@ -254,6 +254,35 @@ function pnpmCapture(commandLine) {
   return spawnSync(`pnpm ${commandLine}`, { cwd: ROOT, encoding: 'utf8', shell: true });
 }
 
+// Captures output while still echoing it. A freshly published npm version can
+// stay in npm's automated review (staged) state for minutes; a retry then gets
+// a 409 "previously staged version" instead of the version showing up, so the
+// retry path has to read pnpm's output to tell that apart from a real failure.
+function pnpmRunCaptured(commandLine) {
+  const result = spawnSync(`pnpm ${commandLine}`, {
+    cwd: ROOT,
+    shell: true,
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (result.error) throw result.error;
+  if (result.stdout) process.stdout.write(result.stdout);
+  if (result.stderr) process.stderr.write(result.stderr);
+  return result;
+}
+
+function isAlreadyOnNpm(result, expectedVersion) {
+  const raw = `${result.stdout || ''}${result.stderr || ''}`;
+  const text = raw
+    .replace(/\u001b\[[0-9;]*m/g, '')
+    .replace(/[│╭╮╰╯─┏┓┗┛━┃]/g, ' ')
+    .replace(/\s+/g, ' ');
+  return (
+    /previously (?:staged|published) version|previously published versions/i.test(text) &&
+    text.includes(expectedVersion)
+  );
+}
+
 function gitHead() {
   return execCapture('git', ['rev-parse', 'HEAD']).trim();
 }
@@ -645,13 +674,11 @@ function pushBranch() {
   }
 }
 
-async function npmLatest(names) {
-  const latest = {};
-  for (const name of names) {
-    const tags = await fetchJson(`https://registry.npmjs.org/-/package/${encodeURIComponent(name)}/dist-tags`);
-    latest[name] = tags?.latest ?? null;
-  }
-  return latest;
+async function npmHasVersion(name, expected) {
+  const doc = await fetchJson(
+    `https://registry.npmjs.org/${encodeURIComponent(name)}/${encodeURIComponent(expected)}`,
+  );
+  return Boolean(doc && doc.version === expected);
 }
 
 async function publishNpm() {
@@ -661,8 +688,11 @@ async function publishNpm() {
   }
 
   if (opts.resume) {
-    const latest = await npmLatest(NPM_LIBS);
-    const missing = NPM_LIBS.filter((name) => latest[name] !== version);
+    const missing = [];
+    for (const name of NPM_LIBS) {
+      if (await npmHasVersion(name, version)) log(`npm: ${name}@${version} already published`);
+      else missing.push(name);
+    }
     if (missing.length === 0) {
       log(`all JS packages already report ${version} on npm; skipping publish`);
       return;
@@ -671,7 +701,13 @@ async function publishNpm() {
     // existing version), so resume publishes only what is still missing.
     log(`resume: publishing ${missing.join(', ')}`);
     for (const name of missing) {
-      pnpmRun(`-r publish --filter ${name} --no-git-checks`);
+      const result = pnpmRunCaptured(`-r publish --filter ${name} --no-git-checks`);
+      if (result.status === 0) continue;
+      if (isAlreadyOnNpm(result, version)) {
+        warn(`${name}@${version} is already accepted by npm (staged/processing); not publishing it again`);
+        continue;
+      }
+      throw new Error(`pnpm -r publish --filter ${name} --no-git-checks exited with ${result.status}`);
     }
     return;
   }
