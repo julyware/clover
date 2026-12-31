@@ -330,6 +330,34 @@
                 }
                 <app-acp-chat class="cf-session-chat" (themeApply)="themeApply.emit($event)" />
               </div>
+            } @else {
+              @if (agentOnly() && !sessionlistView()) {
+                <div class="cf-welcome">
+                  <div class="cf-welcome-content">
+                    <h2 class="cf-welcome-title">{{ 'acp.welcome.title' | translate: translationRevision }}</h2>
+                    <div class="cf-welcome-tabs">
+                      @for (tab of welcomeTabs; track tab.id) {
+                        <button type="button" class="cf-welcome-tab"
+                          [class.active]="tab.id === activeWelcomeTabId()"
+                          (click)="selectWelcomeTab(tab.id)">
+                          {{ tab.labelKey | translate: translationRevision }}
+                        </button>
+                      }
+                    </div>
+                    <div class="cf-welcome-actions">
+                      @for (action of activeWelcomeActions(); track action.id) {
+                        <button type="button" class="cf-welcome-action" (click)="applyWelcomeAction(action)">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3l1.9 4.6L18.5 9.5 13.9 11.4 12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>
+                          </svg>
+                          <span>{{ action.labelKey | translate: translationRevision }}</span>
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
             }
           </div>
 

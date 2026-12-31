@@ -102,6 +102,7 @@ export class AcpChatComponent implements OnDestroy {
    */
   private ignoreUserScrollUntil = 0;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
+  private realignFrame: number | null = null;
 
   /**
    * Tool detail panels (edit diff / read info) the user expanded, keyed by tool
@@ -266,6 +267,7 @@ export class AcpChatComponent implements OnDestroy {
         this.scrollStrategy.setPinned(true);
         this.scrollStrategy.scrollToBottomNow('auto');
         this.updateCurrentGroupIndex();
+        this.schedulePostRevealRealign();
       }
     });
 
@@ -353,6 +355,10 @@ export class AcpChatComponent implements OnDestroy {
     if (this.cacheWriteTimer !== null) {
       clearTimeout(this.cacheWriteTimer);
       this.cacheWriteTimer = null;
+    }
+    if (this.realignFrame !== null) {
+      cancelAnimationFrame(this.realignFrame);
+      this.realignFrame = null;
     }
     this.imageLightboxRef?.dispose();
     this.imageLightboxRef = null;
@@ -655,6 +661,7 @@ export class AcpChatComponent implements OnDestroy {
       this.scrollStrategy.beginSettle(() => {
         this.isNearBottom.set(true);
         this.updateCurrentGroupIndex();
+        this.schedulePostRevealRealign();
       });
       return;
     }
@@ -666,6 +673,7 @@ export class AcpChatComponent implements OnDestroy {
     this.settleTimer = setTimeout(() => {
       this.settleTimer = null;
       this.settling.set(false);
+      this.schedulePostRevealRealign();
     }, SETTLE_FALLBACK_MS);
 
     this.scrollStrategy.setPinned(true);
@@ -676,6 +684,28 @@ export class AcpChatComponent implements OnDestroy {
       }
       this.settling.set(false);
       this.isNearBottom.set(true);
+      this.updateCurrentGroupIndex();
+      this.schedulePostRevealRealign();
+    });
+  }
+
+  /**
+   * After the reveal paints, re-check the viewport size and rendered range one
+   * frame later. Fixes first-load blank transcripts in embedded panels where
+   * the initial settle ran before the overlay had a measurable height.
+   */
+  private schedulePostRevealRealign(): void {
+    if (this.realignFrame !== null) {
+      cancelAnimationFrame(this.realignFrame);
+    }
+    if (typeof requestAnimationFrame === 'undefined') {
+      this.scrollStrategy.realign();
+      this.updateCurrentGroupIndex();
+      return;
+    }
+    this.realignFrame = requestAnimationFrame(() => {
+      this.realignFrame = null;
+      this.scrollStrategy.realign();
       this.updateCurrentGroupIndex();
     });
   }
