@@ -52,11 +52,13 @@ export function startAngularApp(
   doc?: DocModelType,
   fileName?: string,
   ao = false,
+  serverUrl?: string,
 ) {
   const defaultConfig = {
     doc: doc,
     fileName: fileName,
     agentOnly: ao,
+    serverUrl: serverUrl,
   };
 
   // console.log(environment)

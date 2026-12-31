@@ -1,5 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import type { SearchOptions, SearchResultPayload } from './search.types';
+import { MY_CONFIG } from '../../tokens';
+import type { MyConfig } from '../../my-config.service';
 
 const PROBE_TIMEOUT_MS = 1500;
 
@@ -70,6 +72,9 @@ export class LocalServerService {
    */
   readonly serverUrlHistory = signal<string[]>([]);
 
+  /** Server URL supplied by the embedder via `Clover(..., serverUrl)`; wins over localStorage. */
+  private readonly configuredServerUrl = (inject(MY_CONFIG, { optional: true }) as MyConfig | null)?.serverUrl?.trim() || '';
+
   constructor() {
     // Read serverUrl from localStorage (UI Settings) - only in browser
     if (typeof localStorage !== 'undefined') {
@@ -78,6 +83,9 @@ export class LocalServerService {
         this.serverUrl = stored;
       }
       this.serverUrlHistory.set(this.readHistory());
+    }
+    if (this.configuredServerUrl) {
+      this.serverUrl = this.configuredServerUrl;
     }
   }
 

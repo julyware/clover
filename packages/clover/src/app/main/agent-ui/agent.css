@@ -742,7 +742,16 @@
   height: 2rem;
   /* 右侧为 app.component 中 fixed 定位的 .ast-right-panel-toggle 预留空间 */
   padding: 0 42px 0 12px;
-  border-bottom: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
+}
+
+@container (min-width: 800px) {
+  .cf-header {
+    padding-left: calc(15% + 12px);
+    padding-right: calc(15% + 42px);
+  }
+  :host(.agent-only) .cf-header {
+    padding-right: calc(15% + 12px);
+  }
 }
 
 .cf-header-title {
@@ -817,8 +826,8 @@
 
 @container (min-width: 800px) {
   .cf-session-list {
-    padding-left: calc(15% + 8px);
-    padding-right: calc(15% + 8px);
+    padding-left: 15%;
+    padding-right: 15%;
   }
 }
 
@@ -1024,7 +1033,6 @@
 /* Composer: chat input + tool entries, pinned to the bottom of the panel */
 .cf-composer {
   flex-shrink: 0;
-  border-top: 1px solid var(--vscode-widget-border, rgba(128, 128, 128, 0.2));
 }
 
 .cf-tools {
@@ -1036,8 +1044,8 @@
 
 @container (min-width: 800px) {
   .cf-tools {
-    padding-left: calc(15% + 14px);
-    padding-right: calc(15% + 14px);
+    padding-left: 15%;
+    padding-right: 15%;
   }
 }
 
