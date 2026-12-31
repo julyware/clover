@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.11
+
+### Patch Changes
+
+- 5057249: Support externel session load/new
+- Updated dependencies [5057249]
+  - @julyware/common@3.6.11
+
 ## 3.6.10
 
 ### Patch Changes

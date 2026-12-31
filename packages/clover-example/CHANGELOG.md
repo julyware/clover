@@ -1,5 +1,11 @@
 # @julyware/clover-example
 
+## 3.6.11
+
+### Patch Changes
+
+- 5057249: Support externel session load/new
+
 ## 3.6.10
 
 ### Patch Changes
