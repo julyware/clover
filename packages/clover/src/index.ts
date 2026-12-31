@@ -3,7 +3,10 @@
  * inlined-styles.ts需要在运行npm run build:common才会生成
  */
 import { DocModelType } from './app/shared/model';
+import type { CloverApi } from './app/clover-api';
 import { GLOBAL_STYLES } from './inlined-styles';
+
+export type { CloverApi, CloverLoadSessionOptions } from './app/clover-api';
 
 const appendInlineStyle = (text: string) => {
   // 动态创建 <style> 标签并插入全局样式
@@ -180,6 +183,8 @@ export const Clover = (
   fileName?: string,
   ao?: boolean,
   serverUrl?: string,
+  sessionlistView = true,
+  onReady?: (api: CloverApi) => void,
 ) => {
   const agentOnly = !!ao;
 
@@ -199,7 +204,7 @@ export const Clover = (
   // @ts-ignore: js is generated in dist/
   return import('./browser/main.js')
     .then(m => {
-      return m.startAngularApp(doc, fileName, agentOnly, serverUrl);
+      return m.startAngularApp(doc, fileName, agentOnly, serverUrl, sessionlistView, onReady);
     })
     .catch(err => {
       console.error('Cannot import ', err);

@@ -53,12 +53,16 @@ export function startAngularApp(
   fileName?: string,
   ao = false,
   serverUrl?: string,
+  sessionlistView = true,
+  onReady?: (api: import('./app/clover-api').CloverApi) => void,
 ) {
   const defaultConfig = {
     doc: doc,
     fileName: fileName,
     agentOnly: ao,
     serverUrl: serverUrl,
+    sessionlistView: sessionlistView,
+    onReady: onReady,
   };
 
   // console.log(environment)

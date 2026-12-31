@@ -3,6 +3,8 @@ import { Inject, Injectable } from '@angular/core';
 import { MY_CONFIG } from './tokens';
 import { DocModelType } from './shared/model';
 
+import type { CloverApi } from './clover-api';
+
 export interface MyConfig {
   apiUrl?: string;
   timeout?: number;
@@ -11,6 +13,10 @@ export interface MyConfig {
   serverUrl?: string;
   /** Render only the content-first agent panel, without the desktop workbench shell. */
   agentOnly?: boolean;
+  /** Whether the agent-only panel shows its built-in session list (default true). */
+  sessionlistView?: boolean;
+  /** Called once the embedded panel is ready, with a controller the host can use. */
+  onReady?: (api: CloverApi) => void;
 }
 
 @Injectable({
@@ -41,6 +47,14 @@ export class MyConfigService {
 
   getAgentOnly(): boolean {
     return this.config.agentOnly === true;
+  }
+
+  getSessionlistView(): boolean {
+    return this.config.sessionlistView !== false;
+  }
+
+  getOnReady(): ((api: CloverApi) => void) | undefined {
+    return this.config.onReady;
   }
 
 }
