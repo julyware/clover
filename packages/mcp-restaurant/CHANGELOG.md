@@ -1,5 +1,11 @@
 # @clover/mcp-restaurant
 
+## 1.6.10
+
+### Patch Changes
+
+- 17b1763: Support agent-only mode UI
+
 ## 1.6.9
 
 ### Patch Changes

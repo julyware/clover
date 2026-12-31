@@ -1,5 +1,13 @@
 # @julyware/community-widget
 
+## 3.6.10
+
+### Patch Changes
+
+- 17b1763: Support agent-only mode UI
+- Updated dependencies [17b1763]
+  - @julyware/common@3.6.10
+
 ## 3.6.9
 
 ### Patch Changes

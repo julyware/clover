@@ -1,5 +1,11 @@
 # @julyware/clover-desktop
 
+## 3.6.10
+
+### Patch Changes
+
+- 17b1763: Support agent-only mode UI
+
 ## 3.6.9
 
 ### Patch Changes
