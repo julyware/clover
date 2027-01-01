@@ -228,10 +228,14 @@ export class DynamicVirtualScrollStrategy {
   }
 
   onContentRendered(): void {
-    // The viewport queues this callback *before* the views are actually stamped
-    // out, so measuring synchronously would read stale elements. Defer to the
-    // next frame instead, when the DOM reflects the rendered range.
-    this.scheduleMeasure();
+    // CDK invokes this after the new range's views have been stamped out and
+    // before the frame is painted. Measuring synchronously lets the real
+    // heights, the offset table and the scroll correction land in the same
+    // frame as the range change; deferring to rAF exposed one painted frame at
+    // the stale offset, making the transcript jump by the estimation error.
+    if (!this.measure()) {
+      this.scheduleMeasure();
+    }
   }
 
   onRenderedOffsetChanged(): void {
@@ -641,10 +645,10 @@ export class DynamicVirtualScrollStrategy {
    * on every group rendering exactly one element (both branches of the group
    * template in acp-chat.component.html do).
    */
-  private measure(): void {
+  private measure(): boolean {
     const viewport = this.viewport;
     const wrapper = viewport?._contentWrapper?.nativeElement;
-    if (!viewport || !wrapper) return;
+    if (!viewport || !wrapper) return false;
 
     const range = viewport.getRenderedRange();
     const children = wrapper.children;
@@ -653,7 +657,7 @@ export class DynamicVirtualScrollStrategy {
     if (count === 0) {
       // Nothing stamped out yet (the range has not caught up with the data).
       // Do not let this count as a stable settle pass.
-      return;
+      return false;
     }
 
     let changed = false;
@@ -697,6 +701,7 @@ export class DynamicVirtualScrollStrategy {
     }
 
     this.maybeFinishSettle(changed);
+    return true;
   }
 
   /**
